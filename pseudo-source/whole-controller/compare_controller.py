@@ -17,6 +17,7 @@ sys.path.insert(0,str(ROOT/'pseudo-source/tests'))
 sys.path.insert(0,str(ROOT/'tools/audit'))
 from slot_rom_replay import ROM, IMAGE, CPU, FixtureMemory
 from dual_bin import Adapter, Snapshot, Output, Stimulus, compare
+from empirical_inputs import load as load_empirical, TAGS
 
 def device(a):
     return a==0x0f00 or 0x3000<=a<0x3070 or 0x3fc0<=a<0x4000
@@ -36,9 +37,17 @@ class Memory(FixtureMemory):
         super().__init__(ROM)
         self.mem[:]=initial
         self.events=[]
+        self.empirical={}
     def read8(self,a):
         a&=65535
         if not allowed(a):raise ValueError(f'unmodeled read {a:04X}')
+        if self.empirical:
+            control=self.mem[0x3030]&0x7f
+            mux=(self.mem[0x3008]>>3)&7
+            if control==0x14 and 0x3031<=a<=0x3033:
+                return self.empirical[f'{0x10000+a-0x3031:X}']
+            if a==0x3034 and ((control==1 and mux==2) or (control==0x11 and mux==1)):
+                return self.empirical['10003']
         return super().read8(a)
     def read16(self,a):
         return self.read8(a)<<8|self.read8(a+1)
@@ -63,13 +72,16 @@ class Factory:
                        'checkpoint':'7A84 before RTI','device':'fixed logical register samples'}
         self.cpu.s.sp=0x3f6
         self.cpu.s.ccr=0xc0
-    def mutable_state_ids(self):return {id(self.memory),id(self.memory.mem),id(self.cpu),id(self.memory.events)}
+    def mutable_state_ids(self):return {id(self.memory),id(self.memory.mem),id(self.cpu),id(self.memory.events),id(self.memory.empirical)}
     def initial(self):
         return state(self.memory.mem[:0x3b0]+self.memory.mem[0x800:0x900])
     def advance(self,stimulus,limit):
         mem,cpu=self.memory,self.cpu
         mem.events.clear()
         for key,value in stimulus.inputs:
+            if key in TAGS:
+                mem.empirical[key]=value
+                continue
             a=int(key,16)
             if not device(a):raise ValueError('external stimuli must be device channels')
             mem.mem[a]=value
@@ -121,7 +133,7 @@ class Host:
         try:self.proc.wait(timeout=2)
         except subprocess.TimeoutExpired:self.proc.kill();self.proc.wait()
 
-def run(binary,scenario,epochs,directory):
+def run(binary,scenario,epochs,directory,empirical=None):
     initial=bytearray(IMAGE)
     # Explicit fixture post-boot starting state, not a simulated reset.
     # 1800 signature absent, no optional code or callbacks.
@@ -143,7 +155,9 @@ def run(binary,scenario,epochs,directory):
                     'reason':'initial canonical owner projection differs before execution',
                     'initial_differences':diffs}
         stream=tuple(Stimulus(i,i,(('3034',(128+i)%256),('3031',(96+i)%256))) for i in range(epochs))
+        if empirical is not None:stream,meta=empirical
         result=compare(left,right,stream,instruction_limit=100000)
+        if empirical is not None:result['empirical']=meta
         result['scenario']=scenario
         result['scope_limits']=['post-boot dispatcher only','no asynchronous arrivals',
                                 'fixed logical device responses','owner and calibration fixture not fully qualified']
@@ -155,15 +169,21 @@ def main():
     parser.add_argument('binary')
     parser.add_argument('--epochs',type=int,default=160)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--empirical',type=Path,action='append',default=[])
+    parser.add_argument('--start-sample',type=int)
+    parser.add_argument('--period-us',type=int,default=10000)
     args=parser.parse_args()
     if not 1<=args.epochs<=1000:parser.error('epochs must be 1..1000')
     args.out.mkdir(parents=True,exist_ok=True)
     reports=[]
-    for scenario in ('alternate','ordinary'):
+    jobs=[(s,None,s) for s in ('alternate','ordinary')] if not args.empirical else [
+        ('ordinary',load_empirical(path,args.period_us,args.epochs,args.start_sample),path.stem)
+        for path in args.empirical]
+    for scenario,empirical,label in jobs:
         with tempfile.TemporaryDirectory() as tmp:
-            result=run(args.binary,scenario,args.epochs,Path(tmp))
-        (args.out/f'{scenario}.json').write_text(json.dumps(result,indent=2)+'\n')
-        print(scenario,result['verdict'],result['completed_epochs'],flush=True)
+            result=run(args.binary,scenario,args.epochs,Path(tmp),empirical)
+        (args.out/f'{label}.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(label,result['verdict'],result['completed_epochs'],flush=True)
         if result.get('first_divergence'):
             failure=result['first_divergence']
             print('first divergence:',failure['category'],'epoch',failure['epoch'],flush=True)

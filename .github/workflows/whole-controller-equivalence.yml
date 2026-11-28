@@ -18,7 +18,14 @@ jobs:
           python-version: '3.12'
       - run: cmake -S pseudo-source/whole-controller -B build/controller-probe
       - run: cmake --build build/controller-probe --parallel 2
-      - run: timeout 180s python3 pseudo-source/whole-controller/compare_controller.py build/controller-probe/pcm_controller_probe --out build/controller-evidence
+      - name: Empirical adapter unit tests
+        run: PYTHONPATH=tools/audit:pseudo-source/whole-controller python3 -m unittest discover -s pseudo-source/whole-controller -p test_empirical_inputs.py
+      - name: Empirical joined replay
+        if: success()
+        run: |
+          timeout 180s python3 pseudo-source/whole-controller/compare_controller.py build/controller-probe/pcm_controller_probe --empirical pseudo-source/whole-controller/empirical/2026-08-19_16.58.52.csv --empirical pseudo-source/whole-controller/empirical/2026-08-20_14.47.05.csv --empirical pseudo-source/whole-controller/empirical/2026-08-24_15.54.14.csv --out build/controller-evidence/empirical
+      - if: '!cancelled()'
+        run: timeout 180s python3 pseudo-source/whole-controller/compare_controller.py build/controller-probe/pcm_controller_probe --out build/controller-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:

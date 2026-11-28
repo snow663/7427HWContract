@@ -18,6 +18,15 @@ static const Mapping joined_map[]={
  W(0xfd,scheduler.run_counter),F(4,0x10,scheduler.clear_after_run_count),
  F(0x1a,0x20,runtime.special_fast_group),F(0x3b,0x10,runtime.engine_service),
  F(0x72,0x80,runtime.service_output_mirror),F(0x43,0x80,runtime.first_conversion),
+ F(0x51,4,runtime.refresh_requested),B(0xa4,spark.transmission_status),
+ B(0x299,transmission.governor_requested_throttle),B(0x857,spark.iac_desired_speed),
+ W(0x2a3,iac.bank[0].cold),W(0x2a5,iac.bank[0].bound),
+ W(0x2ad,iac.bank[1].cold),W(0x2af,iac.bank[1].bound),
+ W(0x859,iac.rpm_error_filtered),B(0x85c,iac.startup_rpm_adder),
+ B(0x85d,iac.startup_rpm_divider),B(0x85e,iac.startup_rpm_hold),
+ B(0x866,iac.hold[0]),B(0x867,iac.hold[1]),B(0x86b,iac.startup_flow),
+ B(0x86c,iac.startup_flow_divider),W(0x86e,iac.derivative_filtered),
+ W(0x871,iac.selected_cold),B(0x875,iac.cold_delay),W(0x87d,iac.composite_flow),
  B(0xfb,io.brake_count),F(0x9c,1,io.brake_active),
  B(0x229,spark.map_fault_count),F(0x18,0x10,spark.map_fault),W(0x260,spark.reference_age),
  B(0xd9,transmission.selected_gear),B(0x8a,transmission.tcc_flags),
@@ -43,12 +52,19 @@ static bool device(uint16_t a)
 { return a==0x0f00||(a>=0x3000 && a<0x3070)||(a>=0x3fc0 && a<0x4000); }
 static bool allowed(uint16_t a)
 { return a<0x400||(a>=0x800&&a<0x900)||device(a)||a>=0x4000||a==0x1800||a==0x1801; }
+static bool empirical_enabled;
+static uint8_t empirical_adc[4];
 static PcmStatus probe_read8(void *ctx,uint16_t a,uint8_t *out)
 {
     Fixture *f=ctx;
     if(!allowed(a)) { fprintf(stderr,"unmodeled read %04x\n",(unsigned)a);return PCM_NO_HARDWARE; }
     controller_transfer(f,false);
     *out=f->memory[a];
+    if(empirical_enabled) {
+        unsigned control=f->memory[0x3030]&0x7fu,mux=(f->memory[0x3008]>>3)&7u;
+        if(control==0x14u && a>=0x3031u && a<=0x3033u)*out=empirical_adc[a-0x3031u];
+        if(a==0x3034u && ((control==1u && mux==2u)||(control==0x11u && mux==1u))) *out=empirical_adc[3];
+    }
     if(a==0x3030) *out|=0x80; /* explicit immediate-ready fixture */
     return PCM_OK;
 }
@@ -137,11 +153,21 @@ int main(int argc,char **argv)
     while(scanf("%u",&count)==1) {
         if(count>16)return 2;
         controller_transfer(&f,false);
+        unsigned tags=0;
         for(unsigned i=0;i<count;++i) {
             unsigned a,v;
-            if(scanf("%u%u",&a,&v)!=2||a>0xffffu||v>255u||!device((uint16_t)a))return 2;
-            f.memory[a]=(uint8_t)v;
+            if(scanf("%u%u",&a,&v)!=2||v>255u)return 2;
+            if(a>=0x10000u && a<=0x10003u) {
+                unsigned index=a-0x10000u;
+                if(tags&(1u<<index))return 2;
+                tags|=1u<<index;empirical_adc[index]=(uint8_t)v;
+            } else {
+                if(a>0xffffu||!device((uint16_t)a))return 2;
+                f.memory[a]=(uint8_t)v;
+            }
         }
+        if(tags!=0 && tags!=15u)return 2;
+        empirical_enabled=tags==15u;
         controller_transfer(&f,true);
         f.used=f.attempts=0;f.masked=false;pcm.unresolved_task=PCM_TASK_COUNT;
         PcmStatus status=pcm_dispatcher(&pcm);
