@@ -392,7 +392,7 @@ PcmStatus closure_pressure_main(Pcm *pcm)
     if(table) {
         SYS_RUN(pcm_read8(pcm,0xb5,&temp));
         SYS_RUN(temperature_column(pcm,&col));
-        SYS_RUN(egr_surface(pcm,(uint8_t)(((uint16_t)temp*160u)>>8),col,table,&v));
+        SYS_RUN(egr_surface(pcm,col,(uint8_t)(((uint16_t)temp*160u)>>8),table,&v));
         a=add8(a,(uint8_t)(v-128u));
     }
     pressure_trace("B680",a);
