@@ -412,7 +412,7 @@ PcmStatus closure_pressure_main(Pcm *pcm)
             v=v<b?0:(uint8_t)(v-b);
             SYS_RUN(pcm_read8(pcm,table+1u,&b));
             if(v>b) v=b;
-            SYS_RUN(sys_curve16(pcm,v,table+2u,&v));
+            SYS_RUN(egr_scaled(pcm,v,table+2u,&v));
             a=add8(a,(uint8_t)(v-128u));
         }
     }

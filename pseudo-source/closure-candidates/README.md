@@ -45,9 +45,13 @@ logical device fixture, records mask and nominal delay effects, and adds the
 mid-pair changing capture values still require explicit device witnesses.
 No batch 3 test result or canonical implementation promotion is asserted.
 
-## Batch 4 pressure/TCC candidates
+## Canonical input integration
 
-B56B, B587, BCC6 and C00B are staged using committed ROM bytes and the
-resident transmission contract, retaining the existing tested component
-helpers. Replay includes the parent, ordered stores, state and failure prefixes;
-coverage gaps remain reported. Candidate code has not yet been validated.
+The three passing candidate groups link the single canonical source bodies under src/transmission; the batch headers are compatibility aliases only. The scheduler's supplied-prefix default remains unchanged. Explicit opt-in selects the resident prefix for a coherent logical-address provider. This does not certify the full AE85 service join. Regenerate audit inventory and rerun exact-head checks before merging.
+
+## Pressure/TCC reconciliation
+
+The pressure candidates now link against the merged canonical input library.
+Temperature compensation uses the recovered A/B order at B673, and B6AD uses
+F4A4's capped, scaled curve, not the fixed 16-step entry. Existing failing
+witnesses remain in the replay. The four pressure bodies are still staged.
