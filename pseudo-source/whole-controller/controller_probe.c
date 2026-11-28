@@ -119,6 +119,8 @@ int main(int argc,char **argv)
     profiles.root.ac=&pcm_reference_ac_calibration;
     profiles.root.environment=&pcm_reference_environment_calibration;
     f.extra_transfer=joined_transfer;
+    /* Do not inherit any isolated fixture task substitutions. */
+    memset(f.platform.task,0,sizeof(f.platform.task));
     f.platform.read8=probe_read8;f.platform.read16=probe_read16;
     f.platform.write8=probe_write8;f.platform.write16=probe_write16;
     f.platform.mask_irq=probe_mask;f.platform.delay_cycles=probe_delay;

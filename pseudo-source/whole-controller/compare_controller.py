@@ -81,7 +81,7 @@ class Factory:
             if cpu.s.pc==0x7a84:
                 if cpu.s.sp!=entry_sp:
                     reason='unbalanced dispatcher stack';break
-                return Snapshot('dispatcher_complete',True,'',outputs(mem.events),self.initial(),
+                return Snapshot('dispatcher_complete',True,'',outputs(mem.events),self.initial()+(('irq_masked',int(bool(cpu.s.ccr&0x10))),),
                                 {'pc':f'{cpu.s.pc:04X}','instructions':n,'masked':bool(cpu.s.ccr&0x10)})
             if cpu.s.pc<0x7100:
                 reason=f'external or unmapped execution {cpu.s.pc:04X}';break
@@ -113,7 +113,7 @@ class Host:
         ok=row['status']==0
         return Snapshot('dispatcher_complete' if ok else '',ok,
                         '' if ok else f"C status {row['status']}; task {row['unresolved']}",
-                        outputs(row['events']),state(bytes.fromhex(row['state'])),
+                        outputs(row['events']),state(bytes.fromhex(row['state']))+(('irq_masked',int(bool(row['masked']))),),
                         {'status':row['status'],'unresolved':row['unresolved'],'masked':bool(row['masked'])})
     def close(self):
         if self.proc.poll() is None:
@@ -165,7 +165,16 @@ def main():
         (args.out/f'{scenario}.json').write_text(json.dumps(result,indent=2)+'\n')
         print(scenario,result['verdict'],result['completed_epochs'],flush=True)
         if result.get('first_divergence'):
-            print('first divergence:',result['first_divergence']['category'],flush=True)
+            failure=result['first_divergence']
+            print('first divergence:',failure['category'],'epoch',failure['epoch'],flush=True)
+            left,right=failure['evidence']['left'],failure['evidence']['right']
+            ls,rs=dict(left['state']),dict(right['state'])
+            print('retained differences:',[(k,v,rs.get(k)) for k,v in ls.items() if rs.get(k)!=v][:40],flush=True)
+            for side in ('left','right'):
+                print(side,'diagnostics',failure['evidence'][side]['diagnostics'],flush=True)
+            if left['outputs']!=right['outputs']:
+                print('ROM ordered outputs:',left['outputs'][:30],flush=True)
+                print('C ordered outputs:',right['outputs'][:30],flush=True)
         if result.get('reason'):print(result['reason'],flush=True)
         reports.append(result)
     # Red on missing or differing behavior. Never infer whole equivalence from
