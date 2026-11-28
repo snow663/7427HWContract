@@ -27,4 +27,8 @@ PcmStatus pcm_resident_capture_e58c(Pcm *,uint16_t,uint16_t,uint8_t,uint16_t *);
 PcmStatus pcm_resident_lag_f420(Pcm *,uint16_t,uint16_t,uint16_t,uint16_t *);
 uint16_t pcm_resident_mul_f5a2(uint16_t,uint16_t);
 PcmStatus pcm_transmission_input_resident(Pcm *);
+PcmStatus pcm_resident_pressure_shape(Pcm *,uint16_t *);
+PcmStatus pcm_resident_pressure_main(Pcm *);
+PcmStatus pcm_resident_tcc_command(Pcm *);
+PcmStatus pcm_resident_pressure_group(Pcm *);
 #endif

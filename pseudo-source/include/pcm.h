@@ -84,6 +84,8 @@ typedef struct {
     /* Research-only opt-in: provider must maintain coherent logical RAM and
      * serial owner views and mask/capture semantics. */
     bool enable_resident_transmission_input;
+    /* Explicit research admission for the raw pressure/TCC provider. */
+    bool enable_resident_pressure_tcc;
 } PcmPlatform;
 
 typedef struct {

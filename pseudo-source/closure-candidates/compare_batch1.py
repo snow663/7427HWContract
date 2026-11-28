@@ -17,7 +17,6 @@ class ClosureMemory(Memory):
         if 0x400<=a<0x4000:
             if not 0x800<=a<0x900:
                 self.external_writes.add((cpu.s.pc,a,width))
-                if a>=0x3000: pass
             assert a+width<=0x4000, (hex(a),width)
             self.events.append(f'b{a:04x}{v:02x}' if width==1 else f'w{a:04x}{v:04x}')
             self.count+=1

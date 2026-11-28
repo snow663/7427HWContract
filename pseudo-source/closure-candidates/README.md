@@ -55,3 +55,13 @@ The pressure candidates now link against the merged canonical input library.
 Temperature compensation uses the recovered A/B order at B673, and B6AD uses
 F4A4's capped, scaled curve, not the fixed 16-step entry. Existing failing
 witnesses remain in the replay. The four pressure bodies are still staged.
+
+## Pressure/TCC integration
+
+The exact staged head f6395b9 passed 3,557 pressure/TCC ROM/C comparisons
+(run 46172445958), with 604/787 instruction starts and 215/280 conditional
+outcomes. It recorded six raw writes at BA52 outside the declared internal/GEN
+RAM domain under inconsistent randomized histories; no physical behavior is
+certified for them. The four bodies now move into canonical single-routine
+files, with test-only stderr tracing removed. Preserve uncovered edges and
+require exact-head replay, regenerated audit tables and full regression.

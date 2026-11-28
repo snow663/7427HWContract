@@ -1,51 +1,57 @@
-#include "batch4.h"
+#ifndef PCM_RESIDENT_PRESSURE_INTERNAL_H
+#define PCM_RESIDENT_PRESSURE_INTERNAL_H
+#include "resident_transmission.h"
 #include "control.h"
-#include <stdio.h>
-#include <stdlib.h>
-/* Diagnostic output only during a replay of a preserved counterexample. */
-static void pressure_trace(const char *stage,uint8_t value)
-{ if(getenv("PCM_CLOSURE_TRACE")) fprintf(stderr,"%s=%02x ",stage,(unsigned)value); }
+#include "../emissions/egr_internal.h"
+static inline int32_t s16(uint16_t x) { return x<0x8000u?(int32_t)x:(int32_t)x-65536; }
 
-#include "../src/emissions/egr_internal.h"
+static inline int s8(uint8_t x) { return x<128u?(int)x:(int)x-256; }
 
-static int32_t s16(uint16_t x) { return x<0x8000u?(int32_t)x:(int32_t)x-65536; }
-static int s8(uint8_t x) { return x<128u?(int)x:(int)x-256; }
-static uint8_t sat8(int x) { return (uint8_t)(x>127?127:x< -128?-128:x); }
-static uint16_t sat16(int32_t x) { return (uint16_t)(x>32767?32767:x< -32768?-32768:x); }
-static uint8_t add8(uint8_t a,uint8_t b) { return sat8(s8(a)+s8(b)); }
-static uint8_t sub8(uint8_t a,uint8_t b) { return sat8(s8(a)-s8(b)); }
-static PcmStatus test(Pcm *pcm,uint16_t a,uint8_t m,bool *set)
+static inline uint8_t sat8(int x) { return (uint8_t)(x>127?127:x< -128?-128:x); }
+
+static inline uint16_t sat16(int32_t x) { return (uint16_t)(x>32767?32767:x< -32768?-32768:x); }
+
+static inline uint8_t add8(uint8_t a,uint8_t b) { return sat8(s8(a)+s8(b)); }
+
+static inline uint8_t sub8(uint8_t a,uint8_t b) { return sat8(s8(a)-s8(b)); }
+
+static inline PcmStatus test(Pcm *pcm,uint16_t a,uint8_t m,bool *set)
 {
     uint8_t v;
     SYS_RUN(pcm_read8(pcm,a,&v));
     *set=(v&m)!=0;
     return PCM_OK;
 }
-static PcmStatus curve(Pcm *pcm,uint16_t table,uint16_t input,uint8_t *v)
+
+static inline PcmStatus curve(Pcm *pcm,uint16_t table,uint16_t input,uint8_t *v)
 {
     uint8_t a;
     SYS_RUN(pcm_read8(pcm,input,&a));
     return sys_curve16(pcm,a,table,v);
 }
-static PcmStatus indexed_curve(Pcm *pcm,uint16_t table,uint8_t offset,uint8_t *v)
+
+static inline PcmStatus indexed_curve(Pcm *pcm,uint16_t table,uint8_t offset,uint8_t *v)
 {
     uint16_t ptr;
     SYS_RUN(pcm_read16(pcm,(uint16_t)(table+offset),&ptr));
     return curve(pcm,ptr,0xb2,v);
 }
-static PcmStatus copy8(Pcm *pcm,uint16_t from,uint16_t to)
+
+static inline PcmStatus copy8(Pcm *pcm,uint16_t from,uint16_t to)
 {
     uint8_t a;
     SYS_RUN(pcm_read8(pcm,from,&a));
     return pcm_write8(pcm,to,a);
 }
-static PcmStatus copy16(Pcm *pcm,uint16_t from,uint16_t to)
+
+static inline PcmStatus copy16(Pcm *pcm,uint16_t from,uint16_t to)
 {
     uint16_t a;
     SYS_RUN(pcm_read16(pcm,from,&a));
     return pcm_write16(pcm,to,a);
 }
-static PcmStatus shape_rate(Pcm *pcm,uint16_t table,uint8_t index,uint16_t *out)
+
+static inline PcmStatus shape_rate(Pcm *pcm,uint16_t table,uint8_t index,uint16_t *out)
 {
     uint8_t v;
     uint16_t old;
@@ -54,7 +60,8 @@ static PcmStatus shape_rate(Pcm *pcm,uint16_t table,uint8_t index,uint16_t *out)
     *out=sat16(s16(old)+8*((int)v-128));
     return PCM_OK;
 }
-static PcmStatus shape_seed(Pcm *pcm,uint8_t index)
+
+static inline PcmStatus shape_seed(Pcm *pcm,uint8_t index)
 {
     uint8_t v;
     bool seeded;
@@ -64,97 +71,8 @@ static PcmStatus shape_seed(Pcm *pcm,uint8_t index)
     SYS_RUN(pcm_write16(pcm,0x13e,(uint16_t)((uint16_t)(uint8_t)(v-128u)<<8)));
     return pcm_update8(pcm,0x8f,0,1);
 }
-/* BCC6..BE36. Return D as well as its retained 013E publication. */
-PcmStatus closure_pressure_shape(Pcm *pcm,uint16_t *out)
-{
-    bool fault,range,event,latch;
-    uint8_t gear,index,age,v,limit;
-    uint16_t ratio,bound,result=0;
-    SYS_RUN(test(pcm,0x98,4,&fault));
-    if(!fault) SYS_RUN(test(pcm,0xa2,0x70,&fault));
-    if(fault) {
-        SYS_RUN(pcm_update8(pcm,0x8e,1,0));
-        goto publish;
-    }
-    SYS_RUN(test(pcm,0x83,1,&event));
-    if(event) {
-        SYS_RUN(pcm_update8(pcm,0x8e,0,1));
-        SYS_RUN(pcm_update8(pcm,0x8f,1,0));
-        SYS_RUN(pcm_write8(pcm,0x13d,0));
-        SYS_RUN(pcm_write8(pcm,0x13c,0));
-        goto publish;
-    }
-    SYS_RUN(test(pcm,0x83,8,&event));
-    if(event) goto steady;
-    SYS_RUN(test(pcm,0x8e,1,&latch));
-    if(!latch) goto steady;
-    SYS_RUN(pcm_read8(pcm,0xd9,&gear));
-    index=(uint8_t)(gear-1u);
-    if(index&128u) goto steady;
-    SYS_RUN(pcm_read8(pcm,0xdb,&age));
-    SYS_RUN(pcm_read8(pcm,0x5f2du+index,&limit));
-    if(age>=limit) goto steady;
-    if(index<2) {
-        index=(uint8_t)(2u*index);
-        SYS_RUN(pcm_read16(pcm,0x5f19u+index,&bound));
-        SYS_RUN(pcm_read16(pcm,0xf9,&ratio));
-        if(bound<=ratio) goto publish;
-        SYS_RUN(test(pcm,0x91,0x10,&range));
-        if(range) goto steady;
-        SYS_RUN(shape_seed(pcm,index));
-        SYS_RUN(pcm_read8(pcm,0xd9,&gear));
-        index=(uint8_t)(2u*(uint8_t)(gear-1u));
-        SYS_RUN(indexed_curve(pcm,0xbe37,index,&v));
-        SYS_RUN(pcm_read8(pcm,0xf9,&age));
-        if(v<age) {
-            SYS_RUN(shape_rate(pcm,0xbe3d,index,&result));
-            goto publish;
-        }
-        SYS_RUN(pcm_read16(pcm,0x5f1du+index,&bound));
-        SYS_RUN(pcm_read16(pcm,0xf9,&ratio));
-        if(bound>=ratio) {
-            SYS_RUN(pcm_read8(pcm,0x13d,&age));
-            SYS_RUN(pcm_write8(pcm,0x13d,(uint8_t)(age+1u)));
-            SYS_RUN(indexed_curve(pcm,0xbe49,index,&v));
-            SYS_RUN(pcm_read8(pcm,0x13d,&age));
-            if(v<age) goto steady;
-        }
-        SYS_RUN(shape_rate(pcm,0xbe43,index,&result));
-        goto publish;
-    }
-    SYS_RUN(curve(pcm,0x6864,0xb2,&v));
-    SYS_RUN(pcm_read8(pcm,0x13c,&age));
-    if(v>=age) {
-        SYS_RUN(copy8(pcm,0xdb,0x13c));
-        goto publish;
-    }
-    SYS_RUN(curve(pcm,0x6787,0xb2,&v));
-    SYS_RUN(pcm_read8(pcm,0x13c,&age));
-    unsigned sum=(unsigned)v+age;
-    SYS_RUN(pcm_read8(pcm,0xdb,&limit));
-    if((sum>255u?255u:sum)>=limit) {
-        SYS_RUN(shape_seed(pcm,4));
-        SYS_RUN(shape_rate(pcm,0xbe3d,4,&result));
-        goto publish;
-    }
-    SYS_RUN(indexed_curve(pcm,0xbe49,4,&v));
-    SYS_RUN(pcm_read8(pcm,0x13d,&age));
-    if(v<age) goto steady;
-    SYS_RUN(pcm_write8(pcm,0x13d,(uint8_t)(age+1u)));
-    SYS_RUN(shape_rate(pcm,0xbe43,4,&result));
-    goto publish;
-steady:
-    SYS_RUN(pcm_update8(pcm,0x8e,1,0));
-    SYS_RUN(pcm_read8(pcm,0xd9,&gear));
-    if(gear) {
-        SYS_RUN(curve(pcm,(uint16_t)(0x6754u+(uint8_t)(17u*(gear-1u))),0xb2,&v));
-        result=(uint16_t)((uint16_t)(uint8_t)(v-128u)<<8);
-    }
-publish:
-    *out=result;
-    return pcm_write16(pcm,0x13e,result);
-}
-static PcmStatus pattern_index(Pcm *pcm,uint8_t *index)
+
+static inline PcmStatus pattern_index(Pcm *pcm,uint8_t *index)
 {
     bool set;
     SYS_RUN(test(pcm,0x9f,6,&set));
@@ -166,7 +84,8 @@ static PcmStatus pattern_index(Pcm *pcm,uint8_t *index)
     *index=(uint8_t)(*index<<1);
     return PCM_OK;
 }
-static PcmStatus down_snapshot(Pcm *pcm,uint8_t *gear)
+
+static inline PcmStatus down_snapshot(Pcm *pcm,uint8_t *gear)
 {
     bool set;
     SYS_RUN(pcm_read8(pcm,0xd9,gear));
@@ -174,8 +93,9 @@ static PcmStatus down_snapshot(Pcm *pcm,uint8_t *gear)
     if(set) ++*gear;
     return PCM_OK;
 }
+
 /* B60B..B66B: literal stack numerator and unsigned quotient. */
-static PcmStatus temperature_column(Pcm *pcm,uint8_t *col)
+static inline PcmStatus temperature_column(Pcm *pcm,uint8_t *col)
 {
     uint8_t t,first,last,upper,lower;
     SYS_RUN(pcm_read8(pcm,0xb2,&t));
@@ -200,7 +120,8 @@ static PcmStatus temperature_column(Pcm *pcm,uint8_t *col)
     }
     return PCM_BAD_CONFIGURATION;
 }
-static PcmStatus pressure_baro(Pcm *pcm,uint8_t gain,uint8_t *value)
+
+static inline PcmStatus pressure_baro(Pcm *pcm,uint8_t gain,uint8_t *value)
 {
     uint8_t baro;
     SYS_RUN(pcm_read8(pcm,0xac,&baro));
@@ -213,7 +134,8 @@ static PcmStatus pressure_baro(Pcm *pcm,uint8_t gain,uint8_t *value)
     *value=p>=16384u?127:(uint8_t)(p>>7);
     return PCM_OK;
 }
-static PcmStatus speed_floor(Pcm *pcm,uint8_t *pressure)
+
+static inline PcmStatus speed_floor(Pcm *pcm,uint8_t *pressure)
 {
     bool set;
     uint8_t age,gear,v;
@@ -262,7 +184,8 @@ finish:
     SYS_RUN(copy16(pcm,0xeb,0xef));
     return pcm_write8(pcm,0x145,*pressure);
 }
-static PcmStatus engagement(Pcm *pcm,uint8_t *pressure)
+
+static inline PcmStatus engagement(Pcm *pcm,uint8_t *pressure)
 {
     bool set,entry,reverse;
     uint8_t speed,limit,age,v,b,temp,deadband;
@@ -351,115 +274,8 @@ clear:
     SYS_RUN(pcm_update8(pcm,0x8e,2,0));
     return pcm_write8(pcm,0x141,0);
 }
-/* B587..B88C, stage order and headroom state preserved. */
-PcmStatus closure_pressure_main(Pcm *pcm)
-{
-    uint8_t a,b,v,gear,index,throttle,temp,col,cap;
-    uint16_t table,shape;
-    bool set;
-    SYS_RUN(pcm_read8(pcm,0x111,&a));
-    if(a) return pcm_write8(pcm,0xe2,a);
-    SYS_RUN(pcm_read8(pcm,0x9f,&b));
-    SYS_RUN(test(pcm,0xa2,0x20,&set));
-    v=0;
-    if(!set) SYS_RUN(pcm_read8(pcm,0xd7,&v));
-    SYS_RUN(pcm_read16(pcm,(uint16_t)((v&128u?0xb967u:0xb961u)+(b&6u)),&table));
-    SYS_RUN(pcm_read8(pcm,0xb2,&throttle));
-    SYS_RUN(egr_surface(pcm,throttle,(uint8_t)(2u*v),table,&a));
-    pressure_trace("B5AC",a);
-    SYS_RUN(down_snapshot(pcm,&gear));
-    index=(uint8_t)(gear-1u);
-    if(!(index&128u)) {
-        SYS_RUN(pcm_read8(pcm,0x115u+index,&v));
-        if(!v) {
-            SYS_RUN(pattern_index(pcm,&index));
-            SYS_RUN(pcm_read16(pcm,0xb96du+index,&table));
-            if(table) {
-                SYS_RUN(curve(pcm,table,0xb2,&v));
-                v=(uint8_t)(v-128u);
-            }
-        }
-        a=add8(a,v);
-    }
-    pressure_trace("B5E3",a);
-    SYS_RUN(pcm_pressure_adaptive_cell(pcm,&v));
-    int reduced=s8(v);
-    reduced=reduced>=0?reduced/8:-((-reduced+7)/8);
-    a=add8(a,(uint8_t)reduced);
-    pressure_trace("B5F2",a);
-    SYS_RUN(pcm_read8(pcm,0xd9,&gear));
-    SYS_RUN(pcm_read16(pcm,0xb991u+(uint8_t)(gear<<1),&table));
-    if(table) {
-        SYS_RUN(pcm_read8(pcm,0xb5,&temp));
-        SYS_RUN(temperature_column(pcm,&col));
-        SYS_RUN(egr_surface(pcm,col,(uint8_t)(((uint16_t)temp*160u)>>8),table,&v));
-        a=add8(a,(uint8_t)(v-128u));
-    }
-    pressure_trace("B680",a);
-    SYS_RUN(closure_pressure_shape(pcm,&shape));
-    a=add8(a,(uint8_t)(shape>>8));
-    pressure_trace("B68C",a);
-    SYS_RUN(pcm_pressure_shift_reduction(pcm,a,&a));
-    pressure_trace("B68F",a);
-    SYS_RUN(test(pcm,0x83,0x10,&set));
-    if(set) {
-        SYS_RUN(pcm_read8(pcm,0xd9,&index));
-        SYS_RUN(pattern_index(pcm,&index));
-        SYS_RUN(pcm_read16(pcm,0xb97fu+index,&table));
-        if(table) {
-            SYS_RUN(pcm_read8(pcm,0xd7,&v));
-            SYS_RUN(pcm_read8(pcm,table,&b));
-            v=v<b?0:(uint8_t)(v-b);
-            SYS_RUN(pcm_read8(pcm,table+1u,&b));
-            if(v>b) v=b;
-            SYS_RUN(egr_scaled(pcm,v,table+2u,&v));
-            a=add8(a,(uint8_t)(v-128u));
-        }
-    }
-    pressure_trace("B6B9",a);
-    SYS_RUN(pcm_pressure_modifiers(pcm,a,&a));
-    pressure_trace("B6BC",a);
-    SYS_RUN(down_snapshot(pcm,&gear));
-    index=(uint8_t)(gear-1u);
-    v=0;
-    if(!(index&128u)) {
-        SYS_RUN(pcm_read16(pcm,0xb999u+(uint8_t)(index<<1),&table));
-        if(table) SYS_RUN(curve(pcm,table,0xb2,&v));
-    }
-    pressure_trace("B6D6",v);
-    SYS_RUN(pressure_baro(pcm,v,&a));
-    pressure_trace("B6E8",a);
-    SYS_RUN(pcm_write8(pcm,0x142,a));
-    SYS_RUN(speed_floor(pcm,&a));
-    SYS_RUN(engagement(pcm,&a));
-    SYS_RUN(test(pcm,0x9c,2,&set));
-    if(set) {
-        SYS_RUN(pcm_read8(pcm,0xd9,&gear));
-        SYS_RUN(pcm_read8(pcm,0x5f21u+gear,&v));
-        a=sub8(a,v);
-        if(a&128u) a=0;
-    }
-    SYS_RUN(pcm_read8(pcm,0x5f2c,&cap));
-    /* B855 SBA; RORA/ROLA reconstruct A and set V=N xor carry. */
-    { uint8_t diff=(uint8_t)(cap-a); bool borrow=cap<a;
-      bool overflow=((diff&128u)!=0)!=borrow;
-      v=overflow?(uint8_t)(127u+borrow):diff; }
-    SYS_RUN(pcm_read8(pcm,0xe0,&b));
-    if(s8(v)<s8(b)) SYS_RUN(pcm_write8(pcm,0xe0,v));
-    SYS_RUN(pcm_read8(pcm,0xdf,&b));
-    if(s8(a)<s8(b)) SYS_RUN(pcm_write8(pcm,0xdf,a));
-    SYS_RUN(test(pcm,0x98,8,&set));
-    if(!set) {
-        SYS_RUN(pcm_transmission_fault_gate_664(pcm));
-        SYS_RUN(test(pcm,0x98,0x20,&set));
-    }
-    if(set||cap<a) a=cap;
-    SYS_RUN(pcm_read8(pcm,0x112,&v));
-    a=add8(a,v);
-    if(a&128u) a=0;
-    return pcm_write8(pcm,0xe2,a);
-}
-static PcmStatus descriptor(Pcm *pcm,uint16_t table,uint16_t fallback,uint16_t *ptr)
+
+static inline PcmStatus descriptor(Pcm *pcm,uint16_t table,uint16_t fallback,uint16_t *ptr)
 {
     uint8_t gear,selector;
     bool valid;
@@ -469,13 +285,15 @@ static PcmStatus descriptor(Pcm *pcm,uint16_t table,uint16_t fallback,uint16_t *
     if(!valid) *ptr=fallback;
     return PCM_OK;
 }
-static PcmStatus base_curve(Pcm *pcm,uint16_t table,uint16_t fallback,uint16_t pair)
+
+static inline PcmStatus base_curve(Pcm *pcm,uint16_t table,uint16_t fallback,uint16_t pair)
 {
     uint16_t ptr;
     SYS_RUN(descriptor(pcm,table,fallback,&ptr));
     return pcm_tcc_base_curve(pcm,ptr,pair);
 }
-static PcmStatus rate(Pcm *pcm,bool release,uint8_t *v)
+
+static inline PcmStatus rate(Pcm *pcm,bool release,uint8_t *v)
 {
     uint16_t ptr;
     SYS_RUN(pcm_read8(pcm,0x110,v));
@@ -487,14 +305,16 @@ static PcmStatus rate(Pcm *pcm,bool release,uint8_t *v)
     SYS_RUN(descriptor(pcm,release?0xc3c4:0xc3a2,release?0x6d1a:0x6e08,&ptr));
     return curve(pcm,ptr,0xb2,v);
 }
-static PcmStatus clear_tcc(Pcm *pcm,bool preserve_hold)
+
+static inline PcmStatus clear_tcc(Pcm *pcm,bool preserve_hold)
 {
     if(!preserve_hold) SYS_RUN(pcm_write16(pcm,0x11f,0));
     SYS_RUN(pcm_update8(pcm,0x89,0x70,0));
     SYS_RUN(pcm_update8(pcm,0x8a,0x40,0));
     return pcm_write16(pcm,0x126,0);
 }
-static PcmStatus tcc_tail(Pcm *pcm)
+
+static inline PcmStatus tcc_tail(Pcm *pcm)
 {
     uint16_t d,f,limit;
     SYS_RUN(pcm_read16(pcm,0x12b,&d));
@@ -513,7 +333,8 @@ static PcmStatus tcc_tail(Pcm *pcm)
     a=a==127u&&c?127u:(uint8_t)(a+c);
     return pcm_write8(pcm,0xe9,a);
 }
-static PcmStatus command_delta(Pcm *pcm,uint8_t rate_,bool release,uint16_t *out,bool *carry)
+
+static inline PcmStatus command_delta(Pcm *pcm,uint8_t rate_,bool release,uint16_t *out,bool *carry)
 {
     uint16_t d=(uint16_t)rate_*8u;
     uint8_t a=(uint8_t)(d>>8),b=(uint8_t)d,old,high;
@@ -542,7 +363,8 @@ static PcmStatus command_delta(Pcm *pcm,uint8_t rate_,bool release,uint16_t *out
     *out=(uint16_t)(((uint16_t)a<<8)|b);
     return PCM_OK;
 }
-static PcmStatus converge(Pcm *pcm)
+
+static inline PcmStatus converge(Pcm *pcm)
 {
     SYS_RUN(copy8(pcm,0x12d,0xe6));
     SYS_RUN(pcm_update8(pcm,0x89,0,0x20));
@@ -553,7 +375,8 @@ static PcmStatus converge(Pcm *pcm)
     SYS_RUN(copy8(pcm,0x6e51,0xf5));
     return tcc_tail(pcm);
 }
-static PcmStatus apply_converged(Pcm *pcm)
+
+static inline PcmStatus apply_converged(Pcm *pcm)
 {
     bool set;
     uint8_t age,v,a,b;
@@ -609,7 +432,8 @@ static PcmStatus apply_converged(Pcm *pcm)
     SYS_RUN(pcm_write16(pcm,0xf3,d));
     return tcc_tail(pcm);
 }
-static PcmStatus apply(Pcm *pcm)
+
+static inline PcmStatus apply(Pcm *pcm)
 {
     bool set,carry;
     uint16_t d,limit,slip;
@@ -664,7 +488,8 @@ static PcmStatus apply(Pcm *pcm)
     SYS_RUN(pcm_read16(pcm,0x129,&limit));
     return d>=limit?converge(pcm):tcc_tail(pcm);
 }
-static PcmStatus release(Pcm *pcm)
+
+static inline PcmStatus release(Pcm *pcm)
 {
     bool set,borrow;
     uint8_t v,age;
@@ -710,26 +535,4 @@ static PcmStatus release(Pcm *pcm)
     SYS_RUN(pcm_read8(pcm,0x12d,&age));
     return v>=age?tcc_tail(pcm):clear_tcc(pcm,false);
 }
-PcmStatus closure_tcc_command(Pcm *pcm)
-{
-    bool set;
-    SYS_RUN(test(pcm,0x8a,0x10,&set));
-    if(set) return PCM_OK;
-    SYS_RUN(test(pcm,0x8b,4,&set));
-    if(set) return apply(pcm);
-    SYS_RUN(test(pcm,0x8b,2,&set));
-    return set?release(pcm):clear_tcc(pcm,false);
-}
-/* B56B dispatches only when both calibration bits are clear. */
-PcmStatus closure_pressure_group(Pcm *pcm)
-{
-    bool set;
-    SYS_RUN(test(pcm,0x400f,0xc0,&set));
-    if(set) return PCM_OK;
-    SYS_RUN(closure_pressure_main(pcm));
-    SYS_RUN(pcm_pressure_current_reference(pcm));
-    SYS_RUN(pcm_pressure_learning_count(pcm));
-    SYS_RUN(pcm_tcc_event_timers(pcm));
-    SYS_RUN(pcm_tcc_throttle_events(pcm));
-    return closure_tcc_command(pcm);
-}
+#endif
