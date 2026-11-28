@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(pcm_whole_controller_probe LANGUAGES C)
+set(BUILD_TESTING OFF CACHE BOOL "Canonical CTest build" FORCE)
+add_subdirectory(.. canonical)
+add_executable(pcm_controller_probe controller_probe.c)
+target_link_libraries(pcm_controller_probe PRIVATE pcm_pseudo_source)
+target_compile_features(pcm_controller_probe PRIVATE c_std_11)
