@@ -18,6 +18,8 @@ static const Mapping joined_map[]={
  W(0xfd,scheduler.run_counter),F(4,0x10,scheduler.clear_after_run_count),
  F(0x1a,0x20,runtime.special_fast_group),F(0x3b,0x10,runtime.engine_service),
  F(0x72,0x80,runtime.service_output_mirror),F(0x43,0x80,runtime.first_conversion),
+ B(0xfb,io.brake_count),F(0x9c,1,io.brake_active),
+ B(0x229,spark.map_fault_count),F(0x18,0x10,spark.map_fault),W(0x260,spark.reference_age),
  B(0xd9,transmission.selected_gear),B(0x8a,transmission.tcc_flags),
  B(0x8b,transmission.tcc_state),W(0x126,transmission.tcc_command),
  W(0x12b,transmission.tcc_lower_limit),B(0x4c,transmission.output_shadow)

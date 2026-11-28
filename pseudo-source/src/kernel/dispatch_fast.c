@@ -9,6 +9,8 @@ PcmStatus pcm_dispatch_fast(Pcm *pcm)
 {
     if (pcm->runtime.special_fast_group) {
         if (pcm->scheduler.phase & 1u) {
+            /* $79E1 BSET $43,$80 precedes the alternate RPM call. */
+            pcm->runtime.first_conversion = true;
             RUN(pcm_alternate_rpm(pcm));
             RUN(pcm_watchdog_service(pcm));
         }
