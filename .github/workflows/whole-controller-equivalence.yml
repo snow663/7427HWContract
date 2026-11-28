@@ -1,0 +1,26 @@
+name: Whole-controller equivalence probe
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'pseudo-source/whole-controller/**'
+      - 'pseudo-source/src/**'
+      - '.github/workflows/whole-controller-equivalence.yml'
+permissions:
+  contents: read
+jobs:
+  joined-dispatcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: cmake -S pseudo-source/whole-controller -B build/controller-probe
+      - run: cmake --build build/controller-probe --parallel 2
+      - run: timeout 180s python3 pseudo-source/whole-controller/compare_controller.py build/controller-probe/pcm_controller_probe --out build/controller-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controller-equivalence-evidence
+          path: build/controller-evidence
