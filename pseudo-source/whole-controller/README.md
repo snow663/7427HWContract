@@ -50,3 +50,23 @@ report is diagnostic evidence, not a relaxed acceptance criterion.
 No recovery of original external test programs or native target compilation
 is required for the absent-module logical domain. Physical device timing
 and enabled external code remain explicitly bounded external obligations.
+
+## Empirical replay
+
+Three real 12-row contiguous excerpts are committed in empirical/; their
+source hashes and original row numbers identify them. The complete user-held
+40,034-row normalized corpus can be supplied via repeated --empirical paths.
+No geographic coordinates or controller outputs are committed in excerpts.
+
+```sh
+python3 pseudo-source/whole-controller/compare_controller.py build/controller-probe/pcm_controller_probe --empirical pseudo-source/whole-controller/empirical/2026-08-19_16.58.52.csv --epochs 160 --out build/empirical-evidence
+```
+
+The four virtual channels are routed only to the documented ADCTL 14 TPS,
+MAP, O2 result registers and mux 2/control 1 or mux 1/control 11 battery
+ADR4 reads. The voltage/pressure scales are provisional scenario assumptions,
+not a verified ADX or physical ADC calibration. Other conversions retain the
+existing fixed fixture. RPM and temperature are retained as context only;
+no REF/IRQ events are synthesized. The 10 ms grid is illustrative and stops
+before a stale observation or beyond the recording. Each recording starts
+independently. All normal strict comparator checks remain enabled.
