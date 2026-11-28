@@ -10,8 +10,15 @@ from slot_rom_replay import IMAGE, ROM, compare, decode, successors, word
 from transmission_group_replay import Case, Memory, CPU, FailedWrite
 
 class ClosureMemory(Memory):
+    # Additional raw logical writes are compared, NOT hardware-qualified.
+    # Corrupt/inconsistent retained states may select a non-RAM bank.
+    external_writes=set()
     def write(self,a,v,width):
-        if 0x800<=a<0x900:
+        if 0x400<=a<0x4000:
+            if not 0x800<=a<0x900:
+                self.external_writes.add((cpu.s.pc,a,width))
+                if a>=0x3000: pass
+            assert a+width<=0x4000, (hex(a),width)
             self.events.append(f'b{a:04x}{v:02x}' if width==1 else f'w{a:04x}{v:04x}')
             self.count+=1
             if self.count==self.case.fail: raise FailedWrite

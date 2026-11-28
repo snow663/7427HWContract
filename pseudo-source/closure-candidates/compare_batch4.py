@@ -70,6 +70,7 @@ def main(binary):
                           for i in range(0,min(len(want),len(got)),2) if want[i:i+2]!=got[i:i+2]]
                     print('RAM byte differences:',diff[:40],flush=True)
             raise
+    print('raw writes outside declared internal/GEN RAM fixture:',sorted((hex(pc),hex(a),w) for pc,a,w in memory.external_writes))
     required,conditional=set(),set()
     for start,end in RANGES:
         pc=start
