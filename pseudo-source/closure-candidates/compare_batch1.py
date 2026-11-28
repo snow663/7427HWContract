@@ -10,8 +10,14 @@ from slot_rom_replay import IMAGE, ROM, compare, decode, successors, word
 from transmission_group_replay import Case, Memory, CPU, FailedWrite
 
 class ClosureMemory(Memory):
+    # Additional raw logical writes are compared, NOT hardware-qualified.
+    # Corrupt/inconsistent retained states may select a non-RAM bank.
+    external_writes=set()
     def write(self,a,v,width):
-        if 0x800<=a<0x900:
+        if 0x400<=a<0x4000:
+            if not 0x800<=a<0x900:
+                self.external_writes.add((cpu.s.pc,a,width))
+            assert a+width<=0x4000, (hex(a),width)
             self.events.append(f'b{a:04x}{v:02x}' if width==1 else f'w{a:04x}{v:04x}')
             self.count+=1
             if self.count==self.case.fail: raise FailedWrite
@@ -22,6 +28,7 @@ class ClosureMemory(Memory):
 memory = ClosureMemory(ROM)
 cpu = CPU(memory)
 seen, edges = set(), set()
+pressure_trace=False
 RANGES = ((0xb2b2,0xb2c9),(0xb2c9,0xb2ed),(0xb2ed,0xb319),
           (0xe5cf,0xe5f1),(0xe5f1,0xe60b),(0xe60b,0xe62d),(0xe6f5,0xe717))
 
@@ -49,6 +56,8 @@ def stock(case):
                 if pc in (0xaf74,0xafc4): memory.events.append('sei')
                 if pc in (0xaf8f,0xafec): memory.events.append('cli')
                 if pc==0xf3ed: memory.events.append('delay11')
+                if pressure_trace and pc in (0xb5ac,0xb5e3,0xb5f2,0xb680,0xb68c,0xb68f,0xb6b9,0xb6bc,0xb6d6,0xb6e8):
+                    print(f'ROM stage {pc:04x} A={cpu.s.a:02x} B={cpu.s.b:02x} X={cpu.s.x:04x}',flush=True)
                 seen.add(pc)
                 cpu.step()
                 edges.add((pc,cpu.s.pc))
@@ -59,7 +68,7 @@ def stock(case):
             status='failed'
         if status=='ok' and case.entry==0xb2b2:
             memory.events.append(f'x{cpu.s.x:04x}')
-        if status=='ok' and case.entry in (0xe58c,0xf420,0xf5a2):
+        if status=='ok' and case.entry in (0xe58c,0xf420,0xf5a2,0xbcc6):
             memory.events.append(f'd{cpu.s.d:04x}')
         memory.events.extend([status,(memory.mem[:0x350]+memory.mem[0x800:0x900]).hex()])
         if status=='failed': break

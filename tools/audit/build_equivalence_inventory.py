@@ -34,9 +34,7 @@ CLASSIFICATIONS = {
     "intentionally_excluded_or_replaced",
     "unresolved_or_missing",
 }
-MISSING_GROUPS = {
-    0xB56B: "pressure_tcc",
-}
+MISSING_GROUPS = {}
 PREFIX_ENTRIES = {0xAEA4, 0xB018, 0xB089, 0xC483, 0xB1F0, 0xB23C, 0xB2C9, 0xB2ED}
 PREFIX_SOURCE = "pseudo-source/src/transmission/transmission_input_prefix.c"
 # Reviewed non-bijective mappings, not guesses based on a containing range.

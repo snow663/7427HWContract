@@ -19,7 +19,7 @@ from slot_rom_replay import ROM, IMAGE, CPU, FixtureMemory
 from dual_bin import Adapter, Snapshot, Output, Stimulus, compare
 
 def device(a):
-    return 0x3000<=a<0x3070 or 0x3fc0<=a<0x4000
+    return a==0x0f00 or 0x3000<=a<0x3070 or 0x3fc0<=a<0x4000
 
 def allowed(a):
     return a<0x400 or 0x800<=a<0x900 or device(a) or a>=0x4000 or a in (0x1800,0x1801)

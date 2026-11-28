@@ -16,7 +16,9 @@ initial projection mismatch is inconclusive, not silently normalized away.
 Immediate ADC readiness, frozen timer samples, absent extension code and
 no asynchronous arrivals define this first domain. Any unmapped access,
 nonreturn, missing task, or unknown external execution is not a match.
-The pressure/TCC canonical dependency is intentionally still unsupplied.
+Pressure/TCC now uses the staged canonical resident opt-in; its coverage and
+provider limitations remain open. The documented F5CF write to 0F00 is a
+raw logical device transaction; its physical meaning is not asserted.
 No native C binary or physical actuation is involved.
 
 Run from the repository root:

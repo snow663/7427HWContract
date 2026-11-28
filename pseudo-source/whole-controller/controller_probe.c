@@ -40,7 +40,7 @@ static void joined_transfer(Pcm *pcm,uint8_t *mem,bool load)
     }
 }
 static bool device(uint16_t a)
-{ return (a>=0x3000 && a<0x3070)||(a>=0x3fc0 && a<0x4000); }
+{ return a==0x0f00||(a>=0x3000 && a<0x3070)||(a>=0x3fc0 && a<0x4000); }
 static bool allowed(uint16_t a)
 { return a<0x400||(a>=0x800&&a<0x900)||device(a)||a>=0x4000||a==0x1800||a==0x1801; }
 static PcmStatus probe_read8(void *ctx,uint16_t a,uint8_t *out)
@@ -130,6 +130,7 @@ int main(int argc,char **argv)
     f.platform.bind_fuel_ram_owners=true;
     f.platform.enable_resident_slow_slots=true;
     f.platform.enable_resident_transmission_input=true;
+    f.platform.enable_resident_pressure_tcc=true;
     controller_transfer(&f,true);
     snapshot(&f,PCM_OK);
     unsigned count;
