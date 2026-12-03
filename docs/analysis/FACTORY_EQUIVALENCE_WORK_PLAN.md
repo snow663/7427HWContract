@@ -1,5 +1,7 @@
 # Full factory-equivalence development plan — 2026-11-24
 
+> **Scope revision, 2026-12-03:** The current Phase 1 objective is [disassembly-faithful pseudo-source](PSEUDO_SOURCE_FIDELITY.md), not native firmware or whole-system equivalence. The original plan below is retained as historical work and Phase 2/3 qualification guidance; its native requirements do not define Phase 1 completeness. The counts below are historical; use the generated JSON inventory for the current census.
+
 ## Objective and source of truth
 
 Reconstruct and demonstrate the functional behavior of the factory GM BMHM `$31`

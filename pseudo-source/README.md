@@ -1,9 +1,17 @@
 # Modular PCM pseudo-source
 
-This is the source outline for our replacement 16197427 firmware. Each logical
-routine has its own C file. The existing stock BMHM analysis supplies the
-hardware and scheduling reference; algorithms and calibration layout can evolve
-independently behind named interfaces.
+This is the disassembly-faithful C-style representation of the factory BMHM
+$31 firmware. It is the authoritative reconstruction target, not a replacement
+firmware design. Native compilation, ABI, memory relocation and system
+qualification follow source closure. See the
+[Phase 1 fidelity contract](../docs/analysis/PSEUDO_SOURCE_FIDELITY.md).
+Preserve factory algorithms, branches and side effects; do not redesign them
+to suit a target compiler. Existing host tests provide scoped evidence.
+
+Current baseline (5acbd852): 465 indexed routines, zero missing resident
+bodies in the functional inventory, three partial entries. Counts and progress
+narrative below are historical; neither indexed routines nor green tests
+constitute reviewed source fidelity.
 
 The current deliverable is host-compilable C with connected fuel, injector,
 spark/knock, idle, EGR and system bodies and scoped stock-ROM comparisons.
@@ -410,3 +418,16 @@ suites**. Its own [focused integration CI](https://github.com/snow663/7427HWCont
 passes all **56 fast contracts and 15 selected source/ROM suites**.
 The remaining 34 ROM suites are reserved for the final full release gate.
 See [the reconciliation ledger](reference/reconciliation_2026-11-22.md).
+
+## Disassembly supplements and consolidated address inventory
+
+The [rooted supplement](reference/reference_gap_pseudocode.md) maps the original
+456 unreferenced PCs to existing C modules or literal machine-state leaves.
+The [alternate supplement](reference/alternate_instruction_pseudocode.md)
+represents all 44 unrooted decoded starts, including F564 and the three tail
+jumps. They are part of the authoritative disassembly-level source representation,
+not compiled or scheduled C routines. Keep their machine-specific side effects
+visible when reviewing the linked C modules. See the
+[alternate reconciliation audit](../docs/audit/ALTERNATE_RECONCILIATION_2026-12-03.md).
+Run `python tools/source_fidelity/baseline.py` for the unified PC/source context
+inventory. Reference coverage and independently reviewed semantics are distinct.
