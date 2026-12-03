@@ -7,6 +7,7 @@ on:
       - 'docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
       - 'maps/structure/**'
       - 'maps/audit/**'
+      - 'maps/source_fidelity/**'
       - 'pseudo-source/**'
 permissions:
   contents: read
@@ -23,6 +24,8 @@ jobs:
         run: python tools/source_fidelity/baseline.py --out build/source-fidelity-baseline
       - name: Check supplemental address accounting
         run: python tools/source_fidelity/check_gap_supplement.py
+      - name: Validate alternate code and replay multiply helper
+        run: python tools/source_fidelity/check_alternate_supplement.py
       - name: Preserve instruction-level worklist
         uses: actions/upload-artifact@v4
         with:

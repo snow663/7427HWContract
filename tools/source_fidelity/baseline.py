@@ -106,6 +106,15 @@ def main():
                        for name, n in sorted(group_routines.items())},
         "scope": "index-reference candidates and legacy inventory; not instruction semantic or execution coverage",
     }
+    # Retain the original reference-gap count as a historical/provenance axis.
+    # Supplemental sources are separately identified rather than counted as C claims.
+    supplemental = {int(row["pc"], 16): row for row in rows("maps/source_fidelity/reference_gap_mapping.csv")}
+    alternate = rows("maps/source_fidelity/alternate_instruction_mapping.csv")
+    assert set(supplemental) == set(by_pc) - set(mapped)
+    summary["rooted_address_accounting"] = len(set(mapped) | set(supplemental))
+    summary["rooted_unaccounted_after_supplement"] = len(set(by_pc) - set(mapped) - set(supplemental))
+    summary["alternate_address_accounting"] = len(alternate)
+    summary["total_decoded_address_accounting"] = summary["rooted_address_accounting"] + len(alternate)
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     fields = ["pc", "bytes_hex", "mnemonic", "operand", "reference_status", "candidate_routines"]
@@ -116,6 +125,20 @@ def main():
     write_csv(args.out / "instruction_reference_coverage.csv", fields, data)
     write_csv(args.out / "unreferenced_instruction_starts.csv", fields,
               [row for row in data if row["reference_status"] == "review_gap"])
+    unified = []
+    for pc, row in sorted(by_pc.items()):
+        candidate = supplemental.get(pc)
+        unified.append({"pc": row["pc"], "bytes_hex": row["bytes_hex"],
+                        "kind": "rooted", "representation": "explicit_supplement" if candidate else "index_reference",
+                        "context": candidate["existing_c"] if candidate else ";".join(sorted(mapped[pc])),
+                        "pseudo": candidate["pseudo"] if candidate else ""})
+    for row in alternate:
+        unified.append({"pc": row["pc"], "bytes_hex": row["bytes_hex"],
+                        "kind": "alternate_candidate", "representation": "explicit_supplement",
+                        "context": row["context"], "pseudo": row["pseudo"]})
+    write_csv(args.out / "unified_address_accounting.csv",
+              ["pc", "bytes_hex", "kind", "representation", "context", "pseudo"],
+              sorted(unified, key=lambda row: int(row["pc"], 16)))
     print(json.dumps(summary, indent=2, sort_keys=True))
 
 
