@@ -99,8 +99,7 @@ review coverage and 2 for malformed/stale evidence. A zero result is a
 reviewed ledger closure over the recorded universe, not a machine proof of
 semantics or a native readiness certificate. Reviewers must confirm the
 underlying ROM structural scope; counts alone do not prove that scope.
-The ledger starts empty deliberately; no new fidelity certificates are
-asserted in this change. Review groups are invalidated if the referenced
+The review ledger starts without new semantic certificates; this is not zero reconstruction. The [fresh reconstruction baseline](../audit/PSEUDO_SOURCE_RECONSTRUCTION_BASELINE_2026-12-03.md) records existing source-reference coverage and the actual review candidates. Review groups are invalidated if the referenced
 source content or map rows change.
 
 Existing functional readiness is unchanged and remains independent:

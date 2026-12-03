@@ -19,6 +19,13 @@ jobs:
         run: python tools/source_fidelity/checks.py -v
       - name: Report reviewed coverage without asserting readiness
         run: python tools/source_fidelity/check.py
+      - name: Recompute source-reference baseline
+        run: python tools/source_fidelity/baseline.py --out build/source-fidelity-baseline
+      - name: Preserve instruction-level worklist
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-fidelity-baseline
+          path: build/source-fidelity-baseline/
       - name: Check explicit completion verdict
         run: |
           set +e
