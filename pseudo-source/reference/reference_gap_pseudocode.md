@@ -25,7 +25,7 @@ L7B59: PC = pull16(); transfer(PC); // ROM 39: RTS
 
 ## $9240–$924F (8)
 
-C context: `src/idle/iac_boot.c`. Inlined sys_update(004C,0,10); X and return explicit here.
+C context: `src/idle/iac_boot.c` for 9240..9246; `src/idle/iac_error.c` for 9247..924F. First helper inlines sys_update(004C,0,10); second represents the input-shadow predicate with an inverted carry return. Literal X and carry effects retained here.
 
 ```c
 L9240: X = nzv16(0x004C); // ROM CE 00 4C: LDX #$004C
