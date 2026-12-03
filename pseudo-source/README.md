@@ -418,3 +418,16 @@ suites**. Its own [focused integration CI](https://github.com/snow663/7427HWCont
 passes all **56 fast contracts and 15 selected source/ROM suites**.
 The remaining 34 ROM suites are reserved for the final full release gate.
 See [the reconciliation ledger](reference/reconciliation_2026-11-22.md).
+
+## Disassembly supplements and consolidated address inventory
+
+The [rooted supplement](reference/reference_gap_pseudocode.md) maps the original
+456 unreferenced PCs to existing C modules or literal machine-state leaves.
+The [alternate supplement](reference/alternate_instruction_pseudocode.md)
+represents all 44 unrooted decoded starts, including F564 and the three tail
+jumps. They are part of the authoritative disassembly-level source representation,
+not compiled or scheduled C routines. Keep their machine-specific side effects
+visible when reviewing the linked C modules. See the
+[alternate reconciliation audit](../docs/audit/ALTERNATE_RECONCILIATION_2026-12-03.md).
+Run `python tools/source_fidelity/baseline.py` for the unified PC/source context
+inventory. Reference coverage and independently reviewed semantics are distinct.

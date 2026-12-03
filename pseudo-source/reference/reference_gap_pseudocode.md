@@ -4,7 +4,7 @@ Frozen baseline 5acbd852: 456 PCs, 29 contiguous groups. Machine-state C-like re
 
 ## Notation
 
-A/B are 8-bit; D aliases A:B; X/Y/SP/PC are 16-bit. u8/u16 truncate. read8/16 and write8/16 are ordered bus accesses; words are big-endian. nzv8/16 truncate, set N/Z, clear V; add8 sets H/N/Z/V/C (optional carry input); sub8/16 set N/Z/V/C (borrow); inc8 sets N/Z/V on old 0x7F overflow and preserves C. bit returns 0 or 1. Unmentioned flags unchanged. Branches preserve flags. push8 writes at SP then decrements; pull8 increments then reads; push16 pushes low then high, pull16 pulls high then low. RTI pulls CCR,B,A,X,Y,PC in order, respecting X-mask restriction. CLI interrupt admission is symbolic. FDIV normal case: X=floor((oldD<<16)/oldX), D=remainder, Z=(X==0), C=V=0; exceptional D and flags need manual verification. Labels outside a block refer to resident code, fallthrough to next decoded PC. Call return and hardware timing remain separate review obligations.
+A/B are 8-bit; D aliases A:B; X/Y/SP/PC are 16-bit. u8/u16 truncate. read8/16 and write8/16 are ordered bus accesses; words are big-endian. nzv8/16 truncate, set N/Z, clear V; add8 sets H/N/Z/V/C (optional carry input); sub8/16 set N/Z/V/C (borrow); inc8 sets N/Z/V on old 0x7F overflow and preserves C. bit returns 0 or 1. Unmentioned flags unchanged. Branches preserve flags. push8 writes at SP then decrements; pull8 increments then reads; push16 pushes low then high, pull16 pulls high then low. RTI pulls CCR,B,A,X,Y,PC in order, respecting X-mask restriction. CLI interrupt admission is symbolic. FDIV normal case: X=floor((oldD<<16)/oldX), D=remainder, Z=(X==0), C=V=0; if oldX==0 or oldD>=oldX, X=FFFF, D is indeterminate, Z=0, V=(oldD>=oldX), C=(oldX==0); other flags unchanged. This follows the manual-derived tests/audit/test_hc11_isa.py contract, not the simulator's chosen exceptional remainder. Labels outside a block refer to resident code, fallthrough to next decoded PC. Call return and hardware timing remain separate review obligations.
 
 ## $74D1–$74D1 (1)
 
@@ -59,7 +59,7 @@ LB9BE: X = u16(X + B); // ROM 3A: ABX
 LB9BF: Y = u16(Y + B); // ROM 18 3A: ABY 
 LB9C1: X = nzv16(read16(u16(X + 0x00))); // ROM EE 00: LDX $00,X
 LB9C3: Y = nzv16(read16(u16(Y + 0x00))); // ROM 18 EE 00: LDY $00,Y
-LB9C6: write8(0x014B, 0); N = V = C = 0; Z = 1; // ROM 7F 01 4B: CLR $014B
+LB9C6: (void)read8(0x014B); write8(0x014B, 0); N = V = C = 0; Z = 1; // ROM 7F 01 4B: CLR $014B
 LB9C9: B = nzv8(read8(0x014B)); // ROM F6 01 4B: LDAB $014B
 LB9CC: (void)sub8(B, 0x11); // ROM C1 11: CMPB #$11
 LB9CE: if (!C) goto LB9E8; // ROM 24 18: BCC $B9E8
@@ -98,7 +98,7 @@ LBA05: X = nzv16(0xBC65); // ROM CE BC 65: LDX #$BC65
 LBA08: C = bit(B,7); B = u8(B << 1); N = bit(B,7); Z = (B == 0); V = N ^ C; // ROM 58: ASLB 
 LBA09: X = u16(X + B); // ROM 3A: ABX 
 LBA0A: X = nzv16(read16(u16(X + 0x00))); // ROM EE 00: LDX $00,X
-LBA0C: write8(0x014B, 0); N = V = C = 0; Z = 1; // ROM 7F 01 4B: CLR $014B
+LBA0C: (void)read8(0x014B); write8(0x014B, 0); N = V = C = 0; Z = 1; // ROM 7F 01 4B: CLR $014B
 LBA0F: A = nzv8(0x80); // ROM 86 80: LDAA #$80
 LBA11: B = nzv8(read8(0x014B)); // ROM F6 01 4B: LDAB $014B
 LBA14: (void)sub8(B, 0x11); // ROM C1 11: CMPB #$11
@@ -204,7 +204,7 @@ LC95C: swap(D, X); // ROM 8F: XGDX
 LC95D: A = nzv8(read8(0x00A9)); // ROM B6 00 A9: LDAA $00A9
 LC960: A = sub8(A, read8(0x5D36)); // ROM B0 5D 36: SUBA $5D36
 LC963: B = 0; N = V = C = 0; Z = 1; // ROM 5F: CLRB 
-LC964: fractional_divide_D_by_X(); /* exceptional result/flags require manual review */ // ROM 03: FDIV 
+LC964: fractional_divide_D_by_X(); /* overflow or zero divisor: X=FFFF, D indeterminate, Z=0, V=(oldD>=oldX), C=(oldX==0) */ // ROM 03: FDIV 
 LC965: swap(D, X); // ROM 8F: XGDX 
 LC966: A = nzv8(~A); C = 1; // ROM 43: COMA 
 LC967: write8(0xAB, nzv8(A)); // ROM 97 AB: STAA $AB

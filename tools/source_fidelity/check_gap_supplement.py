@@ -1,5 +1,6 @@
 """Validate reference gap accounting, not semantic equivalence."""
 from pathlib import Path
+import json
 import re
 from baseline import anchors, rows
 
@@ -33,7 +34,14 @@ def main():
             rendered[pc] = (pseudo, raw)
     if set(rendered) != {row["pc"] for row in supplemental}:
         raise ValueError("rendered source population differs")
+    evidence = json.loads((ROOT / "maps/structure/bmhm_global_structure_rom_evidence.json").read_text())
+    ranges = [(int(item["start"], 16), bytes.fromhex(item["bytes_hex"])) for item in evidence["byte_ranges"]]
     for row in supplemental:
+        pc = int(row["pc"], 16)
+        raw = bytes.fromhex(row["bytes_hex"])
+        if not any(start <= pc and pc + len(raw) <= start + len(data)
+                   and data[pc-start:pc-start+len(raw)] == raw for start, data in ranges):
+            raise ValueError("supplement differs from recorded factory bytes: " + row["pc"])
         if by_pc[int(row["pc"], 16)]["bytes_hex"] != row["bytes_hex"]:
             raise ValueError("stale bytes: " + row["pc"])
         if rendered[row["pc"]] != (row["pseudo"], row["bytes_hex"]):
