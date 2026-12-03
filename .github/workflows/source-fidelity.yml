@@ -21,6 +21,8 @@ jobs:
         run: python tools/source_fidelity/check.py
       - name: Recompute source-reference baseline
         run: python tools/source_fidelity/baseline.py --out build/source-fidelity-baseline
+      - name: Check supplemental address accounting
+        run: python tools/source_fidelity/check_gap_supplement.py
       - name: Preserve instruction-level worklist
         uses: actions/upload-artifact@v4
         with:
