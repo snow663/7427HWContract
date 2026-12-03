@@ -3,16 +3,15 @@
   "as_of": "2026-11-28",
   "branch": "work/pseudo-source-development",
   "inventory": {
-    "indexed": 461,
-    "implemented_outline": 237,
-    "implemented_algorithm": 219,
-    "dependency_boundary": 5
+    "indexed": 465,
+    "implemented_outline": 239,
+    "implemented_algorithm": 222,
+    "dependency_boundary": 4
   },
   "boundary_routines": [
     "pcm_spark_extension",
     "pcm_spark_output_extension",
     "pcm_reset_entry",
-    "pcm_pressure_tcc",
     "pcm_connection_probe"
   ],
   "optional_hooks": {
@@ -65,11 +64,15 @@
     "transmission_input_research_requires": [
       "enable_resident_transmission_input",
       "coherent logical RAM and serial state provider"
+    ],
+    "pressure_tcc_research_requires": [
+      "enable_resident_pressure_tcc",
+      "coherent logical RAM and device provider"
     ]
   },
   "gates": {
     "source_slow_slots": "resident_scoped_C",
-    "current_transmission_fast_groups": "open_required_for_full_factory_equivalence_before_feature_removal",
+    "current_transmission_fast_groups": "resident_bodies_present; incomplete_transition_coverage_and_joined_provider_proof_open",
     "partial_factory_entries": "7100_host_reset_to_runtime; AE85_joined_service_and_provider_proof; F5DC_enabled_module_ABI",
     "external_hooks": "open",
     "named_RAM_ALDL_aliases": "open",
