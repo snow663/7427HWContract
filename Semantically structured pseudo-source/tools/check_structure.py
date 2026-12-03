@@ -3,6 +3,8 @@ import csv
 import json
 from pathlib import Path
 import subprocess
+import sys
+from admission import validate_admissions
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parent
@@ -43,6 +45,18 @@ def main():
         assert row["migration_status"] in allowed
         if row["migration_status"] != "pending_review":
             assert row["new_module"] in paths
+    # Independent full-fidelity gate stays distinct from scoped admission.
+    sys.path.insert(0, str(ROOT / "tools/source_fidelity"))
+    from check import catalog, validate, LEDGER
+    universe = catalog(ROOT)
+    fully_reviewed = validate(ROOT, universe, json.loads((ROOT / LEDGER).read_text()))
+    admissions = validate_admissions(ROOT, HERE, modules,
+        json.loads((HERE / "audit/admission_reviews.json").read_text()), universe, fully_reviewed)
+    for row in routines + entries:
+        if row["migration_status"] != "pending_review":
+            assert row["migration_status"] in {"scoped_verified", "semantic_reviewed"}
+            assert row["migration_status"] == next(m["status"] for m in modules if m["path"] == row["new_module"])
+    print(f"Mandatory semantic admissions: {admissions}/{len(modules)}")
     print(f"Legacy tree preserved: {tree}")
     print(f"Migration inventory: {len(routines)} routines; {len(entries)} resident entries; {len(modules)} new modules")
     print("Structural check only; semantic review is independent.")

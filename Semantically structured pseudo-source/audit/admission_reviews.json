@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "reviews": [
+    {
+      "module_id": "F564",
+      "module_blob": "b77e538a67a24117514ef178db28f46722d1ea54",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (source reconstruction and scoped replay review)",
+      "scope": "F564..F5A1;39 alternate starts",
+      "targets": [
+        "alternate:F564",
+        "alternate:F565",
+        "alternate:F566",
+        "alternate:F567",
+        "alternate:F568",
+        "alternate:F569",
+        "alternate:F56A",
+        "alternate:F56C",
+        "alternate:F56D",
+        "alternate:F56F",
+        "alternate:F571",
+        "alternate:F573",
+        "alternate:F574",
+        "alternate:F576",
+        "alternate:F578",
+        "alternate:F57A",
+        "alternate:F57C",
+        "alternate:F57E",
+        "alternate:F580",
+        "alternate:F581",
+        "alternate:F583",
+        "alternate:F585",
+        "alternate:F587",
+        "alternate:F589",
+        "alternate:F58B",
+        "alternate:F58C",
+        "alternate:F58E",
+        "alternate:F590",
+        "alternate:F592",
+        "alternate:F594",
+        "alternate:F595",
+        "alternate:F597",
+        "alternate:F59A",
+        "alternate:F59C",
+        "alternate:F59D",
+        "alternate:F59E",
+        "alternate:F59F",
+        "alternate:F5A0",
+        "alternate:F5A1"
+      ],
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "blob": "6b1939fe504c79fbc348b5b71be5bf036035f578"
+        },
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "blob": "3dc41766e1a34da2d4c6fb3ff8c4d9c6f79aff3e"
+        }
+      ],
+      "findings": "The 39 literal statements preserve the recorded alternate sequence and the scalar formula represents rounded saturating Q8 multiplication. D/X/Y/SP/PC and NZVC matched 2169 ROM-byte replay cases in CI 47173620906; 70756 partial-product algebra comparisons support the scalar reduction. No rooted caller established.",
+      "open_scope": "scratch writes;H flag;interrupt histories;caller context",
+      "decision": "admit reviewed arithmetic/return scope only; do not award full semantic completion"
+    }
+  ]
+}

@@ -25,6 +25,10 @@ Reorganize according to actual control/data flow, not merely existing filenames.
 All factory systems, including transmission, emissions and manufacturing
 modes, remain in scope. Shared tails and aliases must be mapped explicitly.
 
+## Mandatory admission rule
+
+**Each routine shall enter the new tree through semantic review, so the new tree represents genuine progress rather than duplication.** The [binding admission policy](contracts/semantic_admission.md) governs every module. Unreviewed drafts are not admitted or counted as migrated.
+
 ## Migration procedure
 
 1. Inspect factory bytes, instruction starts, call graph and dependencies.
@@ -40,9 +44,7 @@ modes, remain in scope. Shared tails and aliases must be mapped explicitly.
    at docs/audit/source_fidelity_reviews.json using its content hashes and
    evidence requirements. Native compilation is a later phase.
 
-Statuses: pending_review (not migrated, NOT missing); draft (new source
-exists); scoped_verified (specific behavior verified, limits explicit);
-semantic_reviewed (complete declared resident scope reviewed with evidence).
+Statuses: pending_review (not migrated, NOT missing); draft (work in progress outside admitted modules); scoped_verified (specific behavior verified, limits explicit); semantic_reviewed (complete declared resident scope reviewed with evidence).
 A copied body, a green test or an address reference alone cannot justify
 semantic_reviewed.
 

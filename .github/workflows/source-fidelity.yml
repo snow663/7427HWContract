@@ -27,6 +27,8 @@ jobs:
         run: python tools/source_fidelity/check_gap_supplement.py
       - name: Validate alternate code and replay multiply helper
         run: python tools/source_fidelity/check_alternate_supplement.py
+      - name: Test mandatory semantic admission rules
+        run: python 'Semantically structured pseudo-source/tools/test_admission.py' -v
       - name: Validate parallel semantic-source structure
         run: python 'Semantically structured pseudo-source/tools/check_structure.py'
       - name: Preserve instruction-level worklist
