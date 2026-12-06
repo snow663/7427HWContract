@@ -65,6 +65,548 @@
       "findings": "The 39 literal statements preserve the recorded alternate sequence and the scalar formula represents rounded saturating Q8 multiplication. D/X/Y/SP/PC and NZVC matched 2169 ROM-byte replay cases in CI 47173620906; 70756 partial-product algebra comparisons support the scalar reduction. No rooted caller established.",
       "open_scope": "scratch writes;H flag;interrupt histories;caller context",
       "decision": "admit reviewed arithmetic/return scope only; do not award full semantic completion"
+    },
+    {
+      "module_id": "7100",
+      "module_blob": "e39df13a29ee48e83eec7285ed0fc99b13cd6489",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7100..7128;19 rooted starts",
+      "targets": [
+        "instruction:7100",
+        "instruction:7103",
+        "instruction:7106",
+        "instruction:7108",
+        "instruction:710A",
+        "instruction:710D",
+        "instruction:710F",
+        "instruction:7111",
+        "instruction:7113",
+        "instruction:7115",
+        "instruction:7118",
+        "instruction:711A",
+        "instruction:711C",
+        "instruction:711F",
+        "instruction:7120",
+        "instruction:7122",
+        "instruction:7124",
+        "instruction:7126",
+        "instruction:7128"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_entry.c",
+          "blob": "f9914ef473ca147a8e631da81583ba971c630e21"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_cpu.c",
+          "blob": "a8e12a9c289d904cb7e8f3bc115fe6932fc6e977"
+        }
+      ],
+      "findings": "Legacy reset-entry delegates to a host task. Factory explicitly sets SP, relocates register base and performs ordered OPTION/TMSK2/OPT2/BPROT operations; CC7C call and port/board stores follow. No invented whole-CCR software reset.",
+      "open_scope": "reset electrical admission and timed register restrictions; interrupt histories; remaining reset entry; downstream callee review",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "CC7C",
+      "module_blob": "71e63ba418b79aabcc18b8ea272d5272a9ac4929",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "CC7C..CCC0;34 rooted starts",
+      "targets": [
+        "instruction:CC7C",
+        "instruction:CC7D",
+        "instruction:CC7F",
+        "instruction:CC81",
+        "instruction:CC83",
+        "instruction:CC85",
+        "instruction:CC87",
+        "instruction:CC89",
+        "instruction:CC8B",
+        "instruction:CC8D",
+        "instruction:CC8F",
+        "instruction:CC91",
+        "instruction:CC93",
+        "instruction:CC95",
+        "instruction:CC97",
+        "instruction:CC99",
+        "instruction:CC9B",
+        "instruction:CC9D",
+        "instruction:CC9F",
+        "instruction:CCA1",
+        "instruction:CCA3",
+        "instruction:CCA5",
+        "instruction:CCA7",
+        "instruction:CCA9",
+        "instruction:CCAB",
+        "instruction:CCAD",
+        "instruction:CCAF",
+        "instruction:CCB1",
+        "instruction:CCB3",
+        "instruction:CCB6",
+        "instruction:CCB8",
+        "instruction:CCBB",
+        "instruction:CCBD",
+        "instruction:CCC0"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/drivers/refresh_registers.c",
+          "blob": "470793368b2152b24b5bd53a713e44399f34cdc5"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_cpu.c",
+          "blob": "a8e12a9c289d904cb7e8f3bc115fe6932fc6e977"
+        }
+      ],
+      "findings": "Legacy 20 ordered register stores match with X=3000; first 17 writes are relative to incoming X, last 3 absolute. Preserve repeated immediate load, A/CCR and RTS effects.",
+      "open_scope": "arbitrary X caller contexts, protected register acceptance and interrupt histories",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F3ED",
+      "module_blob": "1bf35c4791fbc29b948821bc41c3e086ffd65364",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F3ED..F3ED;1 rooted starts",
+      "targets": [
+        "instruction:F3ED"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/drivers/board_latch.c",
+          "blob": "f130cdc3b052f8d39b6a6c941b0a5781498414cf"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_outputs.c",
+          "blob": "641269db549e707fc7dfe65f6c7768a4ad883896"
+        }
+      ],
+      "findings": "F3ED is literal RTS. Host delay approximates JSR/RTS but loses stack effects. No invented timer routine.",
+      "open_scope": "call-site timing and peripheral settling not qualified; callers reviewed separately",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "712B",
+      "module_blob": "771e7926c4f32d57e55c10d84ac4e524d8502b5a",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "712B..7162;23 rooted starts",
+      "targets": [
+        "instruction:712B",
+        "instruction:712E",
+        "instruction:7132",
+        "instruction:7137",
+        "instruction:713A",
+        "instruction:713D",
+        "instruction:7140",
+        "instruction:7143",
+        "instruction:7146",
+        "instruction:7148",
+        "instruction:714A",
+        "instruction:714D",
+        "instruction:7150",
+        "instruction:7152",
+        "instruction:7154",
+        "instruction:7156",
+        "instruction:7159",
+        "instruction:715A",
+        "instruction:715B",
+        "instruction:715D",
+        "instruction:715E",
+        "instruction:715F",
+        "instruction:7162"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_outputs.c",
+          "blob": "641269db549e707fc7dfe65f6c7768a4ad883896"
+        },
+        {
+          "path": "pseudo-source/src/drivers/board_latch.c",
+          "blob": "f130cdc3b052f8d39b6a6c941b0a5781498414cf"
+        }
+      ],
+      "findings": "Live ROM[400B].0 selects B93A/B91A; legacy precomputed word abstracts that read. Two literal F3ED delays omitted from reset_outputs; retain ordered readback, SCI word read and 29 word stores.",
+      "open_scope": "board electrical interpretation, timing and interrupt histories",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F2FD",
+      "module_blob": "58131f66767bfd08fc8dc7a31d19f8db9f243de1",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F2FD..F325;21 rooted starts",
+      "targets": [
+        "instruction:F2FD",
+        "instruction:F2FF",
+        "instruction:F301",
+        "instruction:F303",
+        "instruction:F304",
+        "instruction:F307",
+        "instruction:F309",
+        "instruction:F30B",
+        "instruction:F30C",
+        "instruction:F30D",
+        "instruction:F30E",
+        "instruction:F30F",
+        "instruction:F311",
+        "instruction:F315",
+        "instruction:F318",
+        "instruction:F31B",
+        "instruction:F31E",
+        "instruction:F321",
+        "instruction:F322",
+        "instruction:F323",
+        "instruction:F325"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/system/ram_clear.c",
+          "blob": "e68eabe1af309e00fc4ce3e57a3d905444bda9cb"
+        }
+      ],
+      "findings": "Legacy count-aligned byte prefix and low-byte block wrap correct. CLR performs operand read before write; legacy write-only shortcut omits that effect. Exact register/CCR state and zero block count executing 256 iterations preserved.",
+      "open_scope": "bus-read side effects, caller aliases and interrupt histories not replayed",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "7164",
+      "module_blob": "649a116bbfb6ee8a42e3bdcadf24b25804c53e5e",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7164..7188;14 rooted starts",
+      "targets": [
+        "instruction:7164",
+        "instruction:7167",
+        "instruction:716A",
+        "instruction:716D",
+        "instruction:7170",
+        "instruction:7173",
+        "instruction:7176",
+        "instruction:7179",
+        "instruction:717C",
+        "instruction:717F",
+        "instruction:7182",
+        "instruction:7184",
+        "instruction:7185",
+        "instruction:7188"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_ram.c",
+          "blob": "e9401d1773d0aa6ecc38a42d210ce8e54a4bc618"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_clear_ram.c",
+          "blob": "1dd45da37a03037bd2a2ab919522541f67091d33"
+        },
+        {
+          "path": "pseudo-source/src/system/ram_clear.c",
+          "blob": "e68eabe1af309e00fc4ce3e57a3d905444bda9cb"
+        }
+      ],
+      "findings": "Three exact RAM clear calls then serial byte loop. Legacy ranges correct; restore CLR read-before-write, X/CCR and call effects. 03FF excluded.",
+      "open_scope": "retained-memory stage 71C3..7392; provider aliases and interrupt histories",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "718A",
+      "module_blob": "59ab616264da3c4651d7382176db1d1a67b07dca",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "718A..71C0;23 rooted starts",
+      "targets": [
+        "instruction:718A",
+        "instruction:718D",
+        "instruction:7190",
+        "instruction:7193",
+        "instruction:7196",
+        "instruction:7198",
+        "instruction:719A",
+        "instruction:719C",
+        "instruction:719E",
+        "instruction:71A1",
+        "instruction:71A3",
+        "instruction:71A5",
+        "instruction:71A7",
+        "instruction:71AA",
+        "instruction:71AC",
+        "instruction:71AE",
+        "instruction:71B0",
+        "instruction:71B2",
+        "instruction:71B4",
+        "instruction:71B7",
+        "instruction:71BA",
+        "instruction:71BD",
+        "instruction:71C0"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_sensors.c",
+          "blob": "d2cf504f1457b444c858fffa134e60577dc75892"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_admit.c",
+          "blob": "31a270da1265933812d82329dd9dac8a1f232d19"
+        }
+      ],
+      "findings": "Diagnostic window latches 0050.3 before later gates; persists if later gate fails. Raw reads/ordering, CLR operand read and tail JMP7459 replace host boundary. Calls preserve actual machine context.",
+      "open_scope": "F20D/F245/C56F callee semantics and RAM aliases; manufacturing-mode runtime body",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "7459",
+      "module_blob": "57b678dba6a36fabb1bd52d027f087c2c75899c6",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7459..7469;7 rooted starts",
+      "targets": [
+        "instruction:7459",
+        "instruction:745B",
+        "instruction:745E",
+        "instruction:7461",
+        "instruction:7464",
+        "instruction:7467",
+        "instruction:7469"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_timers.c",
+          "blob": "da90c1acefdc8566b759c9235aa4582a89aeebff"
+        },
+        {
+          "path": "pseudo-source/src/drivers/timer_arm.c",
+          "blob": "7216c06c71e99648a02343ab11889683ec2a8a0c"
+        }
+      ],
+      "findings": "Factory +8 literal rather than tunable first_compare_counts. Acknowledge TFLG1 before TCNT word read, add16 wrap, TOC3 store, TMSK1 A0 enable. No invented C return.",
+      "open_scope": "physical timer phase and interrupt arrival histories",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "746C",
+      "module_blob": "38144a620613f087ae0558a9e636bb8b4295ce20",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "746C..74D1;47 rooted starts",
+      "targets": [
+        "instruction:746C",
+        "instruction:7470",
+        "instruction:7473",
+        "instruction:7476",
+        "instruction:7478",
+        "instruction:747B",
+        "instruction:747E",
+        "instruction:7481",
+        "instruction:7483",
+        "instruction:7484",
+        "instruction:7486",
+        "instruction:7488",
+        "instruction:748A",
+        "instruction:748C",
+        "instruction:748E",
+        "instruction:7490",
+        "instruction:7492",
+        "instruction:7494",
+        "instruction:7496",
+        "instruction:7498",
+        "instruction:749A",
+        "instruction:749C",
+        "instruction:749E",
+        "instruction:74A0",
+        "instruction:74A2",
+        "instruction:74A4",
+        "instruction:74A6",
+        "instruction:74A7",
+        "instruction:74AA",
+        "instruction:74AB",
+        "instruction:74AD",
+        "instruction:74B0",
+        "instruction:74B3",
+        "instruction:74B4",
+        "instruction:74B7",
+        "instruction:74B9",
+        "instruction:74BB",
+        "instruction:74BE",
+        "instruction:74C0",
+        "instruction:74C1",
+        "instruction:74C3",
+        "instruction:74C6",
+        "instruction:74C8",
+        "instruction:74CB",
+        "instruction:74CD",
+        "instruction:74D0",
+        "instruction:74D1"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/system/ram_refresh.c",
+          "blob": "38273a3dc7254d3a7630523629d981bc79f4c14c"
+        },
+        {
+          "path": "pseudo-source/src/system/stack_watermark.c",
+          "blob": "0a54a89a264c70cbee23dc3144734861d5eb3d6d"
+        },
+        {
+          "path": "pseudo-source/src/system/background_pass.c",
+          "blob": "3d0d91af01202126adb9f85f9bd72012c72f33be"
+        }
+      ],
+      "findings": "Legacy per-block refresh and watermark logic largely correct. CLR029B byte operand read, retained X across CLI, second saved-watermark read and WAI frame/wake/branch explicit. Mask per block, not whole loop.",
+      "open_scope": "interrupt admission histories, actual wake events, ISR bodies and hardware aliases",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+    },
+    {
+      "module_id": "74D3",
+      "module_blob": "cc5910f70127545ed28ef207cae3bd8af21f5e6f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "74D3..74E9;9 rooted starts",
+      "targets": [
+        "instruction:74D3",
+        "instruction:74D6",
+        "instruction:74D9",
+        "instruction:74DC",
+        "instruction:74DF",
+        "instruction:74E2",
+        "instruction:74E5",
+        "instruction:74E7",
+        "instruction:74E9"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/system/controller_baselines.c",
+          "blob": "033474575b3aad031fefcb665862a5f8ad96eb5c"
+        },
+        {
+          "path": "pseudo-source/src/drivers/board_latch.c",
+          "blob": "f130cdc3b052f8d39b6a6c941b0a5781498414cf"
+        }
+      ],
+      "findings": "Legacy ordered board words, delays and gear byte agree; explicit D/A/B, CCR and JSR/RTS stack semantics restored.",
+      "open_scope": "physical board meanings, delay timing and interrupt histories",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
     }
   ]
 }
