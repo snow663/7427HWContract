@@ -67,3 +67,26 @@ Run from repo root:
 python "Semantically structured pseudo-source/tools/check_structure.py"
 ```
 This checks the parallel tree and frozen legacy source, not semantic equivalence.
+
+## Cumulative significant findings register
+
+The root [Significant Findings.pdf](../Significant%20Findings.pdf) is the
+living engineering reference for significant reconstruction discoveries.
+Every semantic-review batch must evaluate new findings for inclusion.
+Use stable SF identifiers; distinguish factory observations, engineering
+interpretation, prior host abstractions, corrected errors and open scope.
+Record exact addresses, evidence and the applicable audit/PR references.
+Do not promote scoped review to full semantic equivalence. Update the
+editable register and regenerate the PDF in the same PR whenever findings
+or their evidence status change.
+
+Editable source: docs/audit/significant_findings.txt. Regenerate from the
+repository root with:
+
+```sh
+node tools/source_fidelity/render_findings.js docs/audit/significant_findings.txt "Significant Findings.pdf"
+```
+
+The text uses explicit section separators (`===`), numbered finding headings
+(`# `) and evidence lines (`@ `). Add pages rather than overflowing existing
+ones. Update issue-date/footer text in the renderer for later issues.
