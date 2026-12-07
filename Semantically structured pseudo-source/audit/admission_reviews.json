@@ -1199,6 +1199,435 @@
       "findings": "Existing negative byte sum is correct. Restore actual X=0014 descending through 000B, B count to zero, A modulo-256 subtraction, final DECB flags, X=000A and return. FF96 tail jump enters this same body.",
       "open_scope": "retained RAM alias binding, interrupt histories and unestablished external callers",
       "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F275",
+      "module_blob": "c69fbf623150ad6cf382b7e7abdb55f0a91eb8d3",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F275..F27F;7 rooted starts",
+      "targets": [
+        "instruction:F275",
+        "instruction:F278",
+        "instruction:F279",
+        "instruction:F27A",
+        "instruction:F27B",
+        "instruction:F27D",
+        "instruction:F27F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_mux.c",
+          "blob": "6f1ee5e906632fa624a5a07fbcc3a510faa9d4f4"
+        }
+      ],
+      "findings": "Legacy two fresh PORTD reads agree for X=3000. Restore indexed incoming X, three literal ASLA operations and final accumulator/CCR effects. Selector is not masked to three bits by this routine.",
+      "open_scope": "hardware PORTD settling and nonstandard caller X/A contexts; interrupt interleavings",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F25F",
+      "module_blob": "764be3953cdd3170ca30e750589a3410b60fd162",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F25F..F274;9 rooted starts",
+      "targets": [
+        "instruction:F25F",
+        "instruction:F262",
+        "instruction:F265",
+        "instruction:F267",
+        "instruction:F26B",
+        "instruction:F26C",
+        "instruction:F26E",
+        "instruction:F271",
+        "instruction:F274"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_convert.c",
+          "blob": "34ee102b984ba5df28d3c790e90dd91a14162cbe"
+        }
+      ],
+      "findings": "Existing twelve-poll timeout logic is correct for X=3000. Literal 001A.1 is cleared first; ADCTL start is absolute 3030 while status poll is X+30. Timeout sets 003A.0 and 001A.1 but returns normally. No abort or fresh-result guarantee; B contains remaining poll count.",
+      "open_scope": "physical ADC completion timing and device read side effects; interrupt interleavings",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F20D",
+      "module_blob": "9db0c81d3361b1351bfff2a290860e9f791ec8c9",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F20D..F243;24 rooted starts",
+      "targets": [
+        "instruction:F20D",
+        "instruction:F210",
+        "instruction:F212",
+        "instruction:F215",
+        "instruction:F217",
+        "instruction:F21A",
+        "instruction:F21C",
+        "instruction:F21F",
+        "instruction:F221",
+        "instruction:F224",
+        "instruction:F226",
+        "instruction:F229",
+        "instruction:F22B",
+        "instruction:F22E",
+        "instruction:F230",
+        "instruction:F232",
+        "instruction:F234",
+        "instruction:F236",
+        "instruction:F238",
+        "instruction:F23B",
+        "instruction:F23D",
+        "instruction:F23F",
+        "instruction:F241",
+        "instruction:F243"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/adc_auxiliary.c",
+          "blob": "97e81b36b5b7559b7669cd71f9ca23d227a485d6"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_mux.c",
+          "blob": "6f1ee5e906632fa624a5a07fbcc3a510faa9d4f4"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_convert.c",
+          "blob": "34ee102b984ba5df28d3c790e90dd91a14162cbe"
+        }
+      ],
+      "findings": "Legacy mux7/6/1 acquisition and publication order match. Restore exact X base, JSR versus BSR call forms, raw stores 082D,01A1,082F,00A5,00A7 and shared RTS tail at F25E. No mask mutation in this body; timeout still samples.",
+      "open_scope": "RAM alias semantics, ADC peripheral response and caller mask histories; shared tail represented in F245 module",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F245",
+      "module_blob": "5ccc371b77f056c424c1a515f74bb76f01f9aef3",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F245..F25E;11 rooted starts",
+      "targets": [
+        "instruction:F245",
+        "instruction:F248",
+        "instruction:F24A",
+        "instruction:F24C",
+        "instruction:F24E",
+        "instruction:F250",
+        "instruction:F254",
+        "instruction:F256",
+        "instruction:F259",
+        "instruction:F25B",
+        "instruction:F25E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/adc_inputs.c",
+          "blob": "ccc06d6fee480c31b69368172e17ba0dcf67a516"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_convert.c",
+          "blob": "34ee102b984ba5df28d3c790e90dd91a14162cbe"
+        }
+      ],
+      "findings": "Legacy TPS/MAP/O2 order and sample_map gate agree. Preserve raw 0050.0 test after TPS publication; when set, ADR2 is not read and 082E remains untouched. Shared RTS at F25E also serves F20D. Timeout does not bypass reads.",
+      "open_scope": "producer and consumer ownership of 0050.0 and sensor aliases; peripheral/interrupt histories",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "C56F",
+      "module_blob": "f7b3aee65bc14156f08ff5976d1f07a3234e0214",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "C56F..C582;10 rooted starts",
+      "targets": [
+        "instruction:C56F",
+        "instruction:C572",
+        "instruction:C574",
+        "instruction:C577",
+        "instruction:C579",
+        "instruction:C57A",
+        "instruction:C57D",
+        "instruction:C57F",
+        "instruction:C580",
+        "instruction:C582"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/battery_input.c",
+          "blob": "1ab7af215e6965a25b263c9e36a669b03361e2ab"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_mux.c",
+          "blob": "6f1ee5e906632fa624a5a07fbcc3a510faa9d4f4"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_convert.c",
+          "blob": "34ee102b984ba5df28d3c790e90dd91a14162cbe"
+        }
+      ],
+      "findings": "Mux2 selection occurs before SEI; conversion and ADR4 capture in B under mask; CLI precedes STAB0055. The instruction following CLI executes before maskable IRQ admission per current ISA contract. This is not save-and-restore of prior I; startup caller can leave with I cleared.",
+      "open_scope": "actual pending IRQ and XIRQ histories, analog settling and 0055 owner binding",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "C614",
+      "module_blob": "9ce8df1c97c8bf8de464889e90ccd0ae15f15faf",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "C614..C667;34 rooted starts",
+      "targets": [
+        "instruction:C614",
+        "instruction:C617",
+        "instruction:C619",
+        "instruction:C61C",
+        "instruction:C61D",
+        "instruction:C620",
+        "instruction:C623",
+        "instruction:C624",
+        "instruction:C626",
+        "instruction:C628",
+        "instruction:C62A",
+        "instruction:C62C",
+        "instruction:C62D",
+        "instruction:C62F",
+        "instruction:C632",
+        "instruction:C634",
+        "instruction:C637",
+        "instruction:C63A",
+        "instruction:C63D",
+        "instruction:C640",
+        "instruction:C642",
+        "instruction:C645",
+        "instruction:C648",
+        "instruction:C64B",
+        "instruction:C64E",
+        "instruction:C650",
+        "instruction:C653",
+        "instruction:C656",
+        "instruction:C659",
+        "instruction:C65C",
+        "instruction:C65E",
+        "instruction:C661",
+        "instruction:C664",
+        "instruction:C667"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/baro_seed.c",
+          "blob": "11ad4fa219609e77df16839befa53da6d09d2351"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup16.c",
+          "blob": "260cab208e3612569bf509f9b8be7a09110f8286"
+        }
+      ],
+      "findings": "Interior BARO seed entry uses retained high byte 02F4; only zero triggers default 4E68 and full word seed with B=0. Below 13 selects literal 8F; otherwise rounded 151/256 scaling. Four independent live lookup calls preserve separate reads and raw output stores. No new MAP acquisition here.",
+      "open_scope": "BARO runtime upstream and RAM ownership; interrupt histories; lookup caller joins",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "C96A",
+      "module_blob": "14ecc009b600852f30e54473c58ef3755b6aee68",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "C96A..C9BF;37 rooted starts",
+      "targets": [
+        "instruction:C96A",
+        "instruction:C96D",
+        "instruction:C970",
+        "instruction:C974",
+        "instruction:C978",
+        "instruction:C97B",
+        "instruction:C97C",
+        "instruction:C97D",
+        "instruction:C97F",
+        "instruction:C981",
+        "instruction:C983",
+        "instruction:C985",
+        "instruction:C987",
+        "instruction:C989",
+        "instruction:C98C",
+        "instruction:C98E",
+        "instruction:C991",
+        "instruction:C995",
+        "instruction:C998",
+        "instruction:C99A",
+        "instruction:C99D",
+        "instruction:C99F",
+        "instruction:C9A2",
+        "instruction:C9A4",
+        "instruction:C9A6",
+        "instruction:C9A8",
+        "instruction:C9AA",
+        "instruction:C9AD",
+        "instruction:C9AF",
+        "instruction:C9B1",
+        "instruction:C9B3",
+        "instruction:C9B4",
+        "instruction:C9B6",
+        "instruction:C9B8",
+        "instruction:C9BA",
+        "instruction:C9BC",
+        "instruction:C9BF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/coolant_input.c",
+          "blob": "f419ead9179d9e7ffee9c47195a1c4eb4747ee4e"
+        },
+        {
+          "path": "pseudo-source/src/sensors/temperature_internal.h",
+          "blob": "c21a363e9207326fa4e8057842b129642128978c"
+        }
+      ],
+      "findings": "Existing table selection and 106/120 hysteresis agree. Preserve short-circuit 0043.7 then 004E.0 reads; converted sample published to A8 before range change. Fault fallback reads late default before runtime threshold and conditionally replaces it with early default; no-fault path rereads A8. Index is computed from fresh 0006 after first-conversion flag clear.",
+      "open_scope": "table/flag ownership, asynchronous read changes and physical thermistor transfer behavior",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F4BD",
+      "module_blob": "8038579244821f4111a51996c64ebc6cacc3a84c",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F4BD..F4DD;25 rooted starts",
+      "targets": [
+        "instruction:F4BD",
+        "instruction:F4BE",
+        "instruction:F4C0",
+        "instruction:F4C1",
+        "instruction:F4C2",
+        "instruction:F4C3",
+        "instruction:F4C5",
+        "instruction:F4C6",
+        "instruction:F4C7",
+        "instruction:F4C8",
+        "instruction:F4C9",
+        "instruction:F4CB",
+        "instruction:F4CC",
+        "instruction:F4CD",
+        "instruction:F4CF",
+        "instruction:F4D0",
+        "instruction:F4D1",
+        "instruction:F4D3",
+        "instruction:F4D5",
+        "instruction:F4D6",
+        "instruction:F4D8",
+        "instruction:F4D9",
+        "instruction:F4DB",
+        "instruction:F4DC",
+        "instruction:F4DD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup16.c",
+          "blob": "260cab208e3612569bf509f9b8be7a09110f8286"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup_capped.c",
+          "blob": "4ad7cbc05f11f4d41357d8e453659556b82a1fe6"
+        }
+      ],
+      "findings": "Legacy scalar interpolation matches stable unsigned knots. Factory F4BD subtracts B offset with underflow clamp then falls into F4C1; F4C1 preserves incoming B/X using stack, reads both adjacent knots as one word and rereads first knot after rounded product. A returns interpolated value with live CCR. F499/F49A cap wrapper remains separate.",
+      "open_scope": "ordered bus/read replay for changing knots, live stack/CCR proof, other caller entries and interrupt histories; F499/F49A not migrated",
+      "decision": "admit scoped representation; no full semantic certificate"
     }
   ]
 }
