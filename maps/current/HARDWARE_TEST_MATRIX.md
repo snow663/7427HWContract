@@ -70,7 +70,7 @@ Do not interpret a source-group label as proof that a timer drives a particular 
 | $F0,X | UNKNOWN_HW | OTHER | 2 | Classify hardware effect and minimal-OS requirement. |
 | $F4,X | UNKNOWN_HW | OTHER | 2 | Classify hardware effect and minimal-OS requirement. |
 | $F5,X | UNKNOWN_HW | OTHER | 1 | Classify hardware effect and minimal-OS requirement. |
-| 0,X | UNKNOWN_HW | OTHER | 59 | Classify hardware effect and minimal-OS requirement. |
+| 0,X | UNKNOWN_HW | OTHER | 58 | Classify hardware effect and minimal-OS requirement. |
 | 0,X | UNKNOWN_HW | SPARK_EST | 1 | Prove spark/EST handoff units, latch timing, and bypass/run behavior. |
 | 0,Y | UNKNOWN_HW | OTHER | 3 | Classify hardware effect and minimal-OS requirement. |
 | 0x0004 | DIRECT_RAM | SPARK_EST | 7 | Prove spark/EST handoff units, latch timing, and bypass/run behavior. |

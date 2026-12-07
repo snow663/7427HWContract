@@ -3,16 +3,17 @@
 - Parsed source lines: 25885
 - Parsed instruction rows: 15002
 - Hardware/direct/ROM access rows emitted: 7507
-- Hardware-facing rows emitted: 427
+- Hardware-facing rows emitted: 426
 
 ## Address class counts
 - DIRECT_RAM: 4467
 - ROM_TABLE: 2200
 - EXT_RAM: 412
-- UNKNOWN_HW: 192
+- UNKNOWN_HW: 191
 - HC11_REG: 133
 - ASIC_3FXX: 76
 - ALDL: 26
+- STACK_RELATIVE: 1
 - UNCLASSIFIED: 1
 
 ## ASIC addresses/ranges found (24)
