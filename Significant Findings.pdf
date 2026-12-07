@@ -1,0 +1,286 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 6 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3759 >>
+stream
+0.09 0.18 0.28 rg 0 724 612 68 re f
+0.66 0.82 0.88 rg BT /F2 9 Tf 1 0 0 1 43 767 Tm (7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS) Tj ET
+1 1 1 rg BT /F2 20 Tf 1 0 0 1 43 739 Tm (01 | Reconstruction & alternate code) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 700 Tm (Scope: BMHM $31 / GM 16197427. Initial issue, 2026-12-06. Evidence through merged PR #66) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 686 Tm (\(190f5bd\). This report records findings, not a firmware-equivalence certificate.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 660 Tm (SF-001 | Instruction accounting) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 643 Tm (14,523 rooted starts plus 44 alternate candidates = 14,567 accounted decoded starts. The) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 629 Tm (original 14,067 referenced starts were supplemented by 456 rooted statements. The 44) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 615 Tm (alternate starts occupy 74 bytes. Accounting does not establish reachability or semantic) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 601 Tm (fidelity.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 575 Tm (SF-002 | $F564 - rounded saturating multiply) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 558 Tm (P = D_in * X_in + 128; D_out = min\(65535, P >> 8\); X_out = P >> 16. Unsigned Q8 rounding) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 544 Tm (and saturation; X is a returned high word, not preserved. Seven scratch bytes and CCR) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 530 Tm (effects matter. Scoped ROM-byte replay: 2,169 cases \(D/X/Y/SP/PC/NZVC\), CI 47173620906.) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 516 Tm (Separate algebra check: 70,756 pairs. No rooted caller established.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 490 Tm (SF-003 | Alternate entry points) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 473 Tm ($7AA5 is RTS; $A5D8 branches to SWI at $A5D7. $FF90/$FF93/$FF96 tail-jump to $9899 \(store) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 459 Tm (A at $0008\), $A3FA \(IAC reset request\) and $F326 \(retained checksum\), respectively. Tail) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 445 Tm (transfers do not push a second return address. External invocation remains unproven.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 419 Tm (SF-004 | Machine effects and review discipline) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 402 Tm (CLR retains the operand read before the zero write. FDIV overflow/zero divisor leaves D) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 388 Tm (indeterminate, X=$FFFF; exceptional Z/V/C contract is explicit. Never substitute) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 374 Tm (emulator-specific values. Legacy source remains frozen; admitted modules require) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 360 Tm (content-bound review, exact evidence and stated limits.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 334 Tm (Baseline status) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 317 Tm (26 structured modules; 717 rooted + 39 alternate starts scoped-reviewed; 34/465 legacy) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 303 Tm (routine mappings and 17/253 resident entries migrated. Full semantic closure is not) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 289 Tm (claimed.) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 267 Tm (Evidence: PR #63; alternate reconciliation audit; structured admission ledger; PRs #64-66.) Tj ET
+0.80 0.85 0.88 RG 43 43 m 569 43 l S
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 28 Tm (BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence) Tj ET
+0.09 0.30 0.40 rg BT /F2 9 Tf 1 0 0 1 535 28 Tm (1 / 6) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3914 >>
+stream
+0.09 0.18 0.28 rg 0 724 612 68 re f
+0.66 0.82 0.88 rg BT /F2 9 Tf 1 0 0 1 43 767 Tm (7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS) Tj ET
+1 1 1 rg BT /F2 20 Tf 1 0 0 1 43 739 Tm (02 | Reset, outputs & memory) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 692 Tm (SF-005 | $7100 - actual reset prelude) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 675 Tm (SP=$03FF; X=$1000; INIT write $03 at X+$3D relocates register base to $3000. Ordered) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 661 Tm (OPTION, TMSK2, OPT2 and BPROT operations follow. Hardware reset supplies initial CCR; LDS) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 647 Tm (is not a complete software CCR reset. Legacy host callback is a boundary, not the factory) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 633 Tm (routine.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 607 Tm (SF-006 | $CC7C - shared register initializer) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 590 Tm (Twenty ordered byte stores. First 17 are relative to incoming X, last three absolute) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 576 Tm (\($3061/$3063/$3065\). X=$3000 in reset context. Preserve repeated immediate loads, A/CCR) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 562 Tm (effects and RTS; do not force X globally. Legacy values agree in that context.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 536 Tm (SF-007 | $712B / $F3ED / $74D3 - board sequencing) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 519 Tm (ROM[$400B].0 selects $B93A/$B91A. $3FFC write, JSR/RTS delay, readback, second delay, bit) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 505 Tm (changes and writeback must remain ordered. SCI $302E word read precedes SCCR2=$26. Clear) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 491 Tm (29 words $3FC0-$3FF8. $F3ED is literal RTS: extended JSR+RTS is nominally 11 E cycles.) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 477 Tm (Legacy reset_outputs omitted the two delay calls. $74D3 writes $D000 to $3FCC and $DFFF to) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 463 Tm ($3FEA with intervening calls, then $00D9=1.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 437 Tm (SF-008 | $F2FD / $7164 - RAM clear footprint) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 420 Tm (Alignment is by count, not address. Byte prefix uses CLR \(read then write\), then four word) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 406 Tm (stores per 8-byte block. The low byte of count>>3 controls a do/while; zero means 256) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 392 Tm (blocks, unless prefix already exhausted count. Startup clears $0036-$00FF, $0100-$029C and) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 378 Tm ($0800-$08FF, then byte-clears $0360-$03FE; $03FF is excluded. Preserve stack and CCR) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 364 Tm (effects.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 338 Tm (SF-009 | $718A - factory-mode admission) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 321 Tm (Three acquisition calls precede checks. $082F must be $28-$63 inclusive; this sets $0050.3) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 307 Tm (even if later tests fail. Require $00A6 and $082D >= $FC and $00A5 <= 5. Success sets) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 293 Tm ($0044.0, clears $0001, writes $B93A to $3FFC and jumps to $7459, skipping normal) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 279 Tm (initialization. Do not replace with a host return.) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 257 Tm (Evidence: STARTUP_REVIEW_BATCH_01.md \(PR #64\); static ROM and legacy comparison.) Tj ET
+0.80 0.85 0.88 RG 43 43 m 569 43 l S
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 28 Tm (BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence) Tj ET
+0.09 0.30 0.40 rg BT /F2 9 Tf 1 0 0 1 535 28 Tm (2 / 6) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 4290 >>
+stream
+0.09 0.18 0.28 rg 0 724 612 68 re f
+0.66 0.82 0.88 rg BT /F2 9 Tf 1 0 0 1 43 767 Tm (7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS) Tj ET
+1 1 1 rg BT /F2 20 Tf 1 0 0 1 43 739 Tm (03 | Integrity & retained adaptation) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 692 Tm (SF-010 | $71C3 - ROM identity and failure path) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 675 Tm (CONFIG $303F must equal $0B. Then sum comparison and ID $31 establish ordinary acceptance;) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 661 Tm (ID $AA accepts even on checksum mismatch. Invalid CONFIG sets $003A.2; invalid ROM) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 647 Tm (identity/checksum sets $003A.1. Failure sets $0005.4, clears board control bit 3 with) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 633 Tm (delay, sets $001A.5/$000F.5, updates retained checksum. $7205 reads $082F once; $7208) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 619 Tm (repeatedly compares captured A against $64. It is not ADC polling; >= $64 may never return) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 605 Tm (absent intervening state change.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 579 Tm (SF-011 | $F2AA - ROM checksum and watchdog) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 562 Tm (Rooted entry X=$4008: modulo-65536 byte sum through $FFFF returns in Y, not D. Recorded) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 548 Tm (ROM computed $688C = stored word $4006; ID $4008=$31. First 255 eight-byte groups then 23) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 534 Tm (sets of 256 groups; 24 COP $55/$AA pairs. General incoming X alignment prefix and stack) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 520 Tm (effects retained; alternate inputs not verified as supported callers.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 494 Tm (SF-012 | $720C / $F326 - retained fault integrity) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 477 Tm ($F326 subtracts ten bytes from zero \(descending $0014-$000B, modulo 256\), A=result,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 463 Tm (X=$000A, B=0. Compare result with $0015. On mismatch clear $0000-$000A, $000B-$0035 and) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 449 Tm ($029D-$034D, seed $02F6 from ROM[$5B24]:$80, reset BLM cells, set $0046.6. $0086.3 set on) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 435 Tm (both paths. ROM fault does not by itself unconditionally reset adaptive memory.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 409 Tm (SF-013 | $723F - adaptive checksum & neutral fill) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 392 Tm (Accumulate 52 bytes descending $032B-$02F8 modulo 256; remember any nonzero cumulative) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 378 Tm (sum. Accept only final zero AND an observed nonzero intermediate sum. All-zero memory) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 364 Tm (fails despite zero checksum. Failure writes $80 to all 52 bytes and sets $003A.6. 52*128) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 350 Tm (mod 256=0, so neutral fill is self-checksumming. Neutral-value intent is inferred;) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 336 Tm (per-cell scaling still requires owner review.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 310 Tm (SF-014 | $F280 / $F28E - BLM startup policy) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 293 Tm (Reset 21 cells $02B3-$02C7 to $80. Boot clamp reads upper/lower limits $48FD/$48FE once;) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 279 Tm (for each cell, upper comparison and possible write precede a fresh lower comparison. Two) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 265 Tm (independent tests, not else-if. Boot limits differ from runtime bounds. Preserve X, A/B) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 251 Tm (and CCR exit effects.) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 229 Tm (Evidence: STARTUP_REVIEW_BATCH_02.md \(PR #65\); static review and recorded-ROM byte sum.) Tj ET
+0.80 0.85 0.88 RG 43 43 m 569 43 l S
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 28 Tm (BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence) Tj ET
+0.09 0.30 0.40 rg BT /F2 9 Tf 1 0 0 1 535 28 Tm (3 / 6) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 4006 >>
+stream
+0.09 0.18 0.28 rg 0 724 612 68 re f
+0.66 0.82 0.88 rg BT /F2 9 Tf 1 0 0 1 43 767 Tm (7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS) Tj ET
+1 1 1 rg BT /F2 20 Tf 1 0 0 1 43 739 Tm (04 | Controller initialization & foreground) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 692 Tm (SF-015 | $726B - diagnostic recovery) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 675 Tm (Seed $01F6 from ROM[$4132]:$00. Nineteen unrolled recovery groups cover $001F-$0031:) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 661 Tm (decrement nonzero counts below individual ROM thresholds. Conditional $001E.2 recovery can) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 647 Tm (add two to $0031; clear that bit only on its taken branch. Two separate clears to $0019,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 633 Tm (optional $0017.5 clear from ROM[$400F].7. Last three stores use live B=0; do not invent a) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 619 Tm (new target loop.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 593 Tm (SF-016 | $7393 - controller seeding) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 576 Tm (Copy raw MAP $082E to $01C6/$01C3. Compute saturated 16-bit 2*\(\(uint8_t\)\(raw-26\)*151+64\);) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 562 Tm (publish high byte to $01C0/$01C7. Preserve MUL/ASLD flags and old coolant saved on stack) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 548 Tm (across three calls. Seed only the documented byte/word destinations, including throttle,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 534 Tm (IAC, EGR and baseline state. Downstream callee effects remain separately reviewed.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 508 Tm (SF-017 | $7431 - literal post-controller seeds) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 491 Tm (Scheduler phase $0E to $0002, $80 to $0248, $14 to $0049; call $F28E; COP writes $55/$AA;) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 477 Tm ($004C=$40. If $0004.3 is set, ROM[$4D96] seeds $02CE. Legacy reset_serial name is) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 463 Tm (misleading: this is not SCI initialization or a selectable phase parameter.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 437 Tm (SF-018 | $7459 - first compare interval) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 420 Tm (Write $FF to TFLG1 \($3023\), read TCNT \($300E\), add literal 8 with 16-bit wrap, write TOC3) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 406 Tm (\($301A\), then TMSK1 \($3022\)=$A0. The interval is a factory instruction constant, not the) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 392 Tm (legacy first_compare_counts calibration parameter. Do not infer later recurrence from this) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 378 Tm (first arm.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 352 Tm (SF-019 | $746C - foreground refresh and WAI) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 335 Tm (Request $0051.2 gates refresh; cursor $029B advances through $0000-$03FF then $0800-$08FF) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 321 Tm (in 16-byte blocks. Eight ordered word read/write pairs per block; SEI/CLI per block.) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 307 Tm (Terminal CLR affects high byte $029B only. Scan $03B0-$03FF; compare watermark $02D1 with) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 293 Tm (a fresh second read when nonzero. WAI pre-stacks the frame; wake/RTI resumes at $74D1,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 279 Tm (which branches to $746C. Do not return like an ordinary C routine.) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 257 Tm (Evidence: STARTUP_REVIEW_BATCH_01/02.md \(PRs #64-65\); static review; IRQ histories open.) Tj ET
+0.80 0.85 0.88 RG 43 43 m 569 43 l S
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 28 Tm (BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence) Tj ET
+0.09 0.30 0.40 rg BT /F2 9 Tf 1 0 0 1 535 28 Tm (4 / 6) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3840 >>
+stream
+0.09 0.18 0.28 rg 0 724 612 68 re f
+0.66 0.82 0.88 rg BT /F2 9 Tf 1 0 0 1 43 767 Tm (7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS) Tj ET
+1 1 1 rg BT /F2 20 Tf 1 0 0 1 43 739 Tm (05 | Sensor acquisition & ADC behavior) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 692 Tm (SF-020 | $F275 - ADC multiplexer) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 675 Tm (Clear PORTD mask $38 using indexed X+8 read-modify-write; shift A left three times, OR a) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 661 Tm (second fresh PORTD read, write. No extra three-bit selector mask. Legacy agrees for) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 647 Tm (X=$3000 but omits machine register/flag context.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 621 Tm (SF-021 | $F25F - ADC timeout is not an abort) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 604 Tm (Clear $001A.1, write control to absolute $3030, then poll completion bit 7 at X+$30 up to) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 590 Tm (12 times. On timeout set $003A.0 and $001A.1 and return normally. B is remaining poll) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 576 Tm (count. Callers still sample result registers; freshness is not guaranteed. Sticky and) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 562 Tm (current timeout flags are distinct raw effects.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 536 Tm (SF-022 | $F20D / $F245 - acquisition and MAP routing) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 519 Tm (Aux mux 7/6/1 sequence publishes $082D, $01A1, $082F, $00A5 and $00A7; no local IRQ-mask) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 505 Tm (mutation. Primary sequence acquires TPS to $00A6, checks $0050.0, conditionally reads ADR2) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 491 Tm (and stores MAP to $082E, then O2 to $01D5. If bit set, both ordinary MAP read and store) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 477 Tm (are skipped. This proves the gate, not the entire synchronous MAP producer. $F20D) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 463 Tm (tail-branches to shared RTS $F25E; no extra frame.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 437 Tm (SF-023 | $C56F - battery acquisition and IRQ mask) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 420 Tm (Mux 2 selected before SEI. Convert and read ADR4 into B under mask; CLI then STAB $0055.) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 406 Tm (Prior I is not saved/restored: startup may leave I cleared. Under existing ISA contract) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 392 Tm (the following instruction executes before maskable IRQ admission. XIRQ and actual) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 378 Tm (pending-interrupt histories remain open.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 352 Tm (SF-024 | $C614 - retained BARO seed) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 335 Tm (Read high byte $02F4; only zero selects ROM[$4E68], publishes $02F3 and seeds full word) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 321 Tm ($02F4 with low byte zero. Input below 13 selects $8F; otherwise rounded) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 307 Tm (\(input-13\)*151/256. Four distinct lookup calls using tables $4B60/$4C89/$4975/$49D1 and) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 293 Tm (offset $60 publish $01E4/$01E3/$01CD/$01CE. No new MAP acquisition at this interior entry.) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 271 Tm (Evidence: STARTUP_REVIEW_BATCH_03.md \(PR #66\); static review, not analog validation.) Tj ET
+0.80 0.85 0.88 RG 43 43 m 569 43 l S
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 28 Tm (BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence) Tj ET
+0.09 0.30 0.40 rg BT /F2 9 Tf 1 0 0 1 535 28 Tm (5 / 6) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 4277 >>
+stream
+0.09 0.18 0.28 rg 0 724 612 68 re f
+0.66 0.82 0.88 rg BT /F2 9 Tf 1 0 0 1 43 767 Tm (7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS) Tj ET
+1 1 1 rg BT /F2 20 Tf 1 0 0 1 43 739 Tm (06 | Temperature, math & evidence register) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 692 Tm (SF-025 | $C96A - dual-range coolant conversion) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 675 Tm (Read $082D; select table $FC45 if $0043.7 or $004E.0 set, otherwise $FD45. Publish) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 661 Tm (converted byte to $00A8 before range adjustment: <=106 sets $004E.0, >120 clears it,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 647 Tm (107-120 retains it. These are raw converted units, not degrees. Fault bits $0016 mask $60) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 633 Tm (select fallback: read $5B1A first, then compare runtime word $00FD against $5B18; may) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 619 Tm (replace with $5B1B. Normal path rereads $00A8. Publish $0006, clear first-conversion flag,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 605 Tm (reread $0006 and clamp \(value-16\) to 0..192 for $0283.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 579 Tm (SF-026 | $F4BD / $F4C1 - shared lookup) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 562 Tm (Offset entry subtracts B from A and clamps underflow to zero; direct entry bypasses) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 548 Tm (offset. Preserve B/X via stack. Read adjacent knots as one word, round absolute slope) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 534 Tm (product by fraction, reread first knot for final adjustment. For stable knots: q=A,) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 520 Tm (index=q>>4, fraction=\(q&15\)*16; step=\(abs\(second-first\)*fraction+128\)>>8; result=first +/-) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 506 Tm (step. Equal scalar output does not prove bus order. Capped wrapper $F499/$F49A remains) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 492 Tm (open.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 466 Tm (Evidence and limitations) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 449 Tm (Static scoped reviews compare original bytes, decoded instructions and legacy C. Only) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 435 Tm (SF-002 includes the cited new ROM-byte replay. Physical bus timing, interrupts, RAM alias) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 421 Tm (binding and joined reset execution remain open. A routine may be admitted in) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 407 Tm (scoped_verified state without a full semantic certificate. No factory feature removals or) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 393 Tm (BIN changes are implied.) Tj ET
+0.09 0.30 0.40 rg BT /F2 12 Tf 1 0 0 1 43 367 Tm (Source register and update rule) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 350 Tm (Repository snow663/7427HWContract. Factory ROM SHA-256:) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 336 Tm (6188975246cf0042979f3a1694e3d43a2985a1452e7547a3b9e8a66d10e65004. Sources:) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 322 Tm (docs/audit/ALTERNATE_RECONCILIATION_2026-12-03.md; Semantically structured) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 308 Tm (pseudo-source/audit/STARTUP_REVIEW_BATCH_01.md, _02.md, _03.md;) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 294 Tm (audit/admission_reviews.json and corrections.csv in that tree. PRs #63-66; CI 47173620906.) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 280 Tm (Append stable SF IDs as review advances; revise evidence status and record superseded) Tj ET
+0.13 0.18 0.22 rg BT /F1 10.5 Tf 1 0 0 1 43 266 Tm (interpretations. Preserve source provenance and regenerate PDF each batch.) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 244 Tm (End of initial issue. Next: environment/spark producers, remaining startup callees and) Tj ET
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 232 Tm (interrupt handlers.) Tj ET
+0.80 0.85 0.88 RG 43 43 m 569 43 l S
+0.32 0.38 0.43 rg BT /F1 9 Tf 1 0 0 1 43 28 Tm (BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence) Tj ET
+0.09 0.30 0.40 rg BT /F2 9 Tf 1 0 0 1 535 28 Tm (6 / 6) Tj ET
+endstream
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000218 00000 n 
+0000000293 00000 n 
+0000000429 00000 n 
+0000004239 00000 n 
+0000004375 00000 n 
+0000008340 00000 n 
+0000008477 00000 n 
+0000012819 00000 n 
+0000012957 00000 n 
+0000017015 00000 n 
+0000017153 00000 n 
+0000021045 00000 n 
+0000021183 00000 n 
+trailer
+<< /Size 17 /Root 1 0 R >>
+startxref
+25512
+%%EOF

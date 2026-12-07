@@ -1,0 +1,76 @@
+01 | Reconstruction & alternate code
+Scope: BMHM $31 / GM 16197427. Initial issue, 2026-12-06. Evidence through merged PR #66 (190f5bd). This report records findings, not a firmware-equivalence certificate.
+# SF-001 | Instruction accounting
+14,523 rooted starts plus 44 alternate candidates = 14,567 accounted decoded starts. The original 14,067 referenced starts were supplemented by 456 rooted statements. The 44 alternate starts occupy 74 bytes. Accounting does not establish reachability or semantic fidelity.
+# SF-002 | $F564 - rounded saturating multiply
+P = D_in * X_in + 128; D_out = min(65535, P >> 8); X_out = P >> 16. Unsigned Q8 rounding and saturation; X is a returned high word, not preserved. Seven scratch bytes and CCR effects matter. Scoped ROM-byte replay: 2,169 cases (D/X/Y/SP/PC/NZVC), CI 47173620906. Separate algebra check: 70,756 pairs. No rooted caller established.
+# SF-003 | Alternate entry points
+$7AA5 is RTS; $A5D8 branches to SWI at $A5D7. $FF90/$FF93/$FF96 tail-jump to $9899 (store A at $0008), $A3FA (IAC reset request) and $F326 (retained checksum), respectively. Tail transfers do not push a second return address. External invocation remains unproven.
+# SF-004 | Machine effects and review discipline
+CLR retains the operand read before the zero write. FDIV overflow/zero divisor leaves D indeterminate, X=$FFFF; exceptional Z/V/C contract is explicit. Never substitute emulator-specific values. Legacy source remains frozen; admitted modules require content-bound review, exact evidence and stated limits.
+# Baseline status
+26 structured modules; 717 rooted + 39 alternate starts scoped-reviewed; 34/465 legacy routine mappings and 17/253 resident entries migrated. Full semantic closure is not claimed.
+@ Evidence: PR #63; alternate reconciliation audit; structured admission ledger; PRs #64-66.
+===
+02 | Reset, outputs & memory
+# SF-005 | $7100 - actual reset prelude
+SP=$03FF; X=$1000; INIT write $03 at X+$3D relocates register base to $3000. Ordered OPTION, TMSK2, OPT2 and BPROT operations follow. Hardware reset supplies initial CCR; LDS is not a complete software CCR reset. Legacy host callback is a boundary, not the factory routine.
+# SF-006 | $CC7C - shared register initializer
+Twenty ordered byte stores. First 17 are relative to incoming X, last three absolute ($3061/$3063/$3065). X=$3000 in reset context. Preserve repeated immediate loads, A/CCR effects and RTS; do not force X globally. Legacy values agree in that context.
+# SF-007 | $712B / $F3ED / $74D3 - board sequencing
+ROM[$400B].0 selects $B93A/$B91A. $3FFC write, JSR/RTS delay, readback, second delay, bit changes and writeback must remain ordered. SCI $302E word read precedes SCCR2=$26. Clear 29 words $3FC0-$3FF8. $F3ED is literal RTS: extended JSR+RTS is nominally 11 E cycles. Legacy reset_outputs omitted the two delay calls. $74D3 writes $D000 to $3FCC and $DFFF to $3FEA with intervening calls, then $00D9=1.
+# SF-008 | $F2FD / $7164 - RAM clear footprint
+Alignment is by count, not address. Byte prefix uses CLR (read then write), then four word stores per 8-byte block. The low byte of count>>3 controls a do/while; zero means 256 blocks, unless prefix already exhausted count. Startup clears $0036-$00FF, $0100-$029C and $0800-$08FF, then byte-clears $0360-$03FE; $03FF is excluded. Preserve stack and CCR effects.
+# SF-009 | $718A - factory-mode admission
+Three acquisition calls precede checks. $082F must be $28-$63 inclusive; this sets $0050.3 even if later tests fail. Require $00A6 and $082D >= $FC and $00A5 <= 5. Success sets $0044.0, clears $0001, writes $B93A to $3FFC and jumps to $7459, skipping normal initialization. Do not replace with a host return.
+@ Evidence: STARTUP_REVIEW_BATCH_01.md (PR #64); static ROM and legacy comparison.
+===
+03 | Integrity & retained adaptation
+# SF-010 | $71C3 - ROM identity and failure path
+CONFIG $303F must equal $0B. Then sum comparison and ID $31 establish ordinary acceptance; ID $AA accepts even on checksum mismatch. Invalid CONFIG sets $003A.2; invalid ROM identity/checksum sets $003A.1. Failure sets $0005.4, clears board control bit 3 with delay, sets $001A.5/$000F.5, updates retained checksum. $7205 reads $082F once; $7208 repeatedly compares captured A against $64. It is not ADC polling; >= $64 may never return absent intervening state change.
+# SF-011 | $F2AA - ROM checksum and watchdog
+Rooted entry X=$4008: modulo-65536 byte sum through $FFFF returns in Y, not D. Recorded ROM computed $688C = stored word $4006; ID $4008=$31. First 255 eight-byte groups then 23 sets of 256 groups; 24 COP $55/$AA pairs. General incoming X alignment prefix and stack effects retained; alternate inputs not verified as supported callers.
+# SF-012 | $720C / $F326 - retained fault integrity
+$F326 subtracts ten bytes from zero (descending $0014-$000B, modulo 256), A=result, X=$000A, B=0. Compare result with $0015. On mismatch clear $0000-$000A, $000B-$0035 and $029D-$034D, seed $02F6 from ROM[$5B24]:$80, reset BLM cells, set $0046.6. $0086.3 set on both paths. ROM fault does not by itself unconditionally reset adaptive memory.
+# SF-013 | $723F - adaptive checksum & neutral fill
+Accumulate 52 bytes descending $032B-$02F8 modulo 256; remember any nonzero cumulative sum. Accept only final zero AND an observed nonzero intermediate sum. All-zero memory fails despite zero checksum. Failure writes $80 to all 52 bytes and sets $003A.6. 52*128 mod 256=0, so neutral fill is self-checksumming. Neutral-value intent is inferred; per-cell scaling still requires owner review.
+# SF-014 | $F280 / $F28E - BLM startup policy
+Reset 21 cells $02B3-$02C7 to $80. Boot clamp reads upper/lower limits $48FD/$48FE once; for each cell, upper comparison and possible write precede a fresh lower comparison. Two independent tests, not else-if. Boot limits differ from runtime bounds. Preserve X, A/B and CCR exit effects.
+@ Evidence: STARTUP_REVIEW_BATCH_02.md (PR #65); static review and recorded-ROM byte sum.
+===
+04 | Controller initialization & foreground
+# SF-015 | $726B - diagnostic recovery
+Seed $01F6 from ROM[$4132]:$00. Nineteen unrolled recovery groups cover $001F-$0031: decrement nonzero counts below individual ROM thresholds. Conditional $001E.2 recovery can add two to $0031; clear that bit only on its taken branch. Two separate clears to $0019, optional $0017.5 clear from ROM[$400F].7. Last three stores use live B=0; do not invent a new target loop.
+# SF-016 | $7393 - controller seeding
+Copy raw MAP $082E to $01C6/$01C3. Compute saturated 16-bit 2*((uint8_t)(raw-26)*151+64); publish high byte to $01C0/$01C7. Preserve MUL/ASLD flags and old coolant saved on stack across three calls. Seed only the documented byte/word destinations, including throttle, IAC, EGR and baseline state. Downstream callee effects remain separately reviewed.
+# SF-017 | $7431 - literal post-controller seeds
+Scheduler phase $0E to $0002, $80 to $0248, $14 to $0049; call $F28E; COP writes $55/$AA; $004C=$40. If $0004.3 is set, ROM[$4D96] seeds $02CE. Legacy reset_serial name is misleading: this is not SCI initialization or a selectable phase parameter.
+# SF-018 | $7459 - first compare interval
+Write $FF to TFLG1 ($3023), read TCNT ($300E), add literal 8 with 16-bit wrap, write TOC3 ($301A), then TMSK1 ($3022)=$A0. The interval is a factory instruction constant, not the legacy first_compare_counts calibration parameter. Do not infer later recurrence from this first arm.
+# SF-019 | $746C - foreground refresh and WAI
+Request $0051.2 gates refresh; cursor $029B advances through $0000-$03FF then $0800-$08FF in 16-byte blocks. Eight ordered word read/write pairs per block; SEI/CLI per block. Terminal CLR affects high byte $029B only. Scan $03B0-$03FF; compare watermark $02D1 with a fresh second read when nonzero. WAI pre-stacks the frame; wake/RTI resumes at $74D1, which branches to $746C. Do not return like an ordinary C routine.
+@ Evidence: STARTUP_REVIEW_BATCH_01/02.md (PRs #64-65); static review; IRQ histories open.
+===
+05 | Sensor acquisition & ADC behavior
+# SF-020 | $F275 - ADC multiplexer
+Clear PORTD mask $38 using indexed X+8 read-modify-write; shift A left three times, OR a second fresh PORTD read, write. No extra three-bit selector mask. Legacy agrees for X=$3000 but omits machine register/flag context.
+# SF-021 | $F25F - ADC timeout is not an abort
+Clear $001A.1, write control to absolute $3030, then poll completion bit 7 at X+$30 up to 12 times. On timeout set $003A.0 and $001A.1 and return normally. B is remaining poll count. Callers still sample result registers; freshness is not guaranteed. Sticky and current timeout flags are distinct raw effects.
+# SF-022 | $F20D / $F245 - acquisition and MAP routing
+Aux mux 7/6/1 sequence publishes $082D, $01A1, $082F, $00A5 and $00A7; no local IRQ-mask mutation. Primary sequence acquires TPS to $00A6, checks $0050.0, conditionally reads ADR2 and stores MAP to $082E, then O2 to $01D5. If bit set, both ordinary MAP read and store are skipped. This proves the gate, not the entire synchronous MAP producer. $F20D tail-branches to shared RTS $F25E; no extra frame.
+# SF-023 | $C56F - battery acquisition and IRQ mask
+Mux 2 selected before SEI. Convert and read ADR4 into B under mask; CLI then STAB $0055. Prior I is not saved/restored: startup may leave I cleared. Under existing ISA contract the following instruction executes before maskable IRQ admission. XIRQ and actual pending-interrupt histories remain open.
+# SF-024 | $C614 - retained BARO seed
+Read high byte $02F4; only zero selects ROM[$4E68], publishes $02F3 and seeds full word $02F4 with low byte zero. Input below 13 selects $8F; otherwise rounded (input-13)*151/256. Four distinct lookup calls using tables $4B60/$4C89/$4975/$49D1 and offset $60 publish $01E4/$01E3/$01CD/$01CE. No new MAP acquisition at this interior entry.
+@ Evidence: STARTUP_REVIEW_BATCH_03.md (PR #66); static review, not analog validation.
+===
+06 | Temperature, math & evidence register
+# SF-025 | $C96A - dual-range coolant conversion
+Read $082D; select table $FC45 if $0043.7 or $004E.0 set, otherwise $FD45. Publish converted byte to $00A8 before range adjustment: <=106 sets $004E.0, >120 clears it, 107-120 retains it. These are raw converted units, not degrees. Fault bits $0016 mask $60 select fallback: read $5B1A first, then compare runtime word $00FD against $5B18; may replace with $5B1B. Normal path rereads $00A8. Publish $0006, clear first-conversion flag, reread $0006 and clamp (value-16) to 0..192 for $0283.
+# SF-026 | $F4BD / $F4C1 - shared lookup
+Offset entry subtracts B from A and clamps underflow to zero; direct entry bypasses offset. Preserve B/X via stack. Read adjacent knots as one word, round absolute slope product by fraction, reread first knot for final adjustment. For stable knots: q=A, index=q>>4, fraction=(q&15)*16; step=(abs(second-first)*fraction+128)>>8; result=first +/- step. Equal scalar output does not prove bus order. Capped wrapper $F499/$F49A remains open.
+# Evidence and limitations
+Static scoped reviews compare original bytes, decoded instructions and legacy C. Only SF-002 includes the cited new ROM-byte replay. Physical bus timing, interrupts, RAM alias binding and joined reset execution remain open. A routine may be admitted in scoped_verified state without a full semantic certificate. No factory feature removals or BIN changes are implied.
+# Source register and update rule
+Repository snow663/7427HWContract. Factory ROM SHA-256: 6188975246cf0042979f3a1694e3d43a2985a1452e7547a3b9e8a66d10e65004. Sources: docs/audit/ALTERNATE_RECONCILIATION_2026-12-03.md; Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_01.md, _02.md, _03.md; audit/admission_reviews.json and corrections.csv in that tree. PRs #63-66; CI 47173620906. Append stable SF IDs as review advances; revise evidence status and record superseded interpretations. Preserve source provenance and regenerate PDF each batch.
+@ End of initial issue. Next: environment/spark producers, remaining startup callees and interrupt handlers.
