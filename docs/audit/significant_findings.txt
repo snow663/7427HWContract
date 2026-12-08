@@ -195,3 +195,14 @@ Monitor028E rounds with word wrap, unlike 0062. Phase low five bits=04 gates del
 # SF-067 | $A687-$A6FF - adaptive timing and live cap
 Adaptive adoption tests N of the wrapped difference; cap uses unsigned borrow. The piecewise reference term matched literal arithmetic for all 65,536 raw period words. Battery term uses 00A7, not REF input0055. Store01EC before fresh3FC0 read, then cap to fresh period minus39 modulo65536; reread01EC for clamp recovery.
 @ Evidence: STARTUP_REVIEW_BATCH_17.md; 124 new rooted starts, 22 relative edges and four JSR sites. Historical 699,057 C/ROM comparisons preserved, not rerun. Normal continuation A700 remains open.
+===
+20 | Base and environmental spark terms
+# SF-068 | $A700-$A779 - retained table selection
+Shift load history01C1 to01C2 before sampling01C0. Retained0050.6 selects the base table before current idle correction. Coolant mode and cold-idle floor use distinct samples; disabled altitude retains01FB rather than zeroing it.
+# SF-069 | $A77A-$A791 - staged octane rounding
+Two successive MUL/ADCA roundings with live020A sample between them. Across all 16,777,216 unsigned byte triples, collapsing the stages to one rounded product changes 2,099,069 results. Example factors1,128,128 yield1 sequentially but0 when merged.
+# SF-070 | $A792-$A81D - EGR and composite handoff
+Inactive EGR writes bias413E in the high byte; active path filters into01F4. A7D7 consumes live D, not a reload of01F4. Rounding wraps; ABX sums terms and each SUBB/SBCA pair propagates borrow. Conditional transmission bias precedes adaptive and transmission retard.
+# SF-071 | $A81E-$A84D - MAT sign and product
+Select curve using0041.1, truncate MUL high byte into083C, then sample sign again. Negative path reloads083C; positive path uses live A through TAB/ABX. Both paths update01FD with word wrap before A84E.
+@ Evidence: STARTUP_REVIEW_BATCH_18.md; 142 rooted starts, 20 relative edges, seven calls. Historical 753,561 C/ROM comparisons retained, not rerun. Scalar rounding comparison is not CPU execution; idle/transient/decel continuation remains open.
