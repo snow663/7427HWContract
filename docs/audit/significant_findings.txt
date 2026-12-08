@@ -128,3 +128,23 @@ Grow snapshots $02A9/$02AC when $0009 masks $10/$20 set; carry uses fallback $50
 # SF-044 | $920E / $93C5 / $9240 - helper side effects
 Kicker: clear $0037 mask $18; clear timer $088D only if bit2 remains set, then clear bit2. Conditionally set $0036.6; always set $004B.7. Step-disable: if $0009.0 set, preserve whole $000A; otherwise retain mask $0C. Ring request loads X=$004C and sets bit4, then returns. Distinct calls preserve real stack effects.
 @ Evidence: STARTUP_REVIEW_BATCH_07.md; 209 new distinct rooted starts across seven modules. Nested startup representations now present; joined reset, IRQ and hardware histories not certified.
+===
+13 | Exception and timer control
+# SF-045 | $FC09 / $FC2C / $FC44 - real machine transfers
+XIRQ PULA/ORAA/PSHA edits the saved CCR before actual RTI. COP and external reset converge at FC2C without a call frame. SPI and overflow share FC44 RTI; SWI, clock failure and illegal traps loop at their own branches. Host statuses are bounded abstractions, not machine transfers.
+# SF-046 | $7875 / $78D9 - shared pulse reservoir
+Both timer bodies conditionally consume 023A through 0046.0. Pulse arithmetic saturates but compare arithmetic wraps. CPD/BPL tests N alone and the selected deadline can be reread. Individual enables are configuration dependent; no stock physical pin claim.
+# SF-047 | $CE7C - sampled counter and live table reads
+Save original counter sample on stack, subtract unsigned baseline, clip nonzero high byte, update baseline before floor gate. Reread RPM for bias; first carry bypasses old accumulator read. Observation is not retard degrees.
+@ Evidence: batches 09 and 10; 29 and 114 rooted starts. Historical leaf and timer comparisons preserved, not rerun here.
+===
+14 | Reference entry and alternate control
+# SF-048 | $74EA / $751B - reference and ADC effects
+Factory mode jumps FC11. Ordinary OC1 compare preserves stack sample and both board strobe RMWs. Optional MAP sample uses ASLD and three MUL instructions before ADR1; register effects survive the delay.
+# SF-049 | $77C7 / $77F7 - compare arm rereads
+Publish armed word before acknowledging/enabling timer. Reload armed word before CPD and again before STD, rather than caching the original candidate. N-only modular comparison; minimum delay six.
+# SF-050 | $7827 / $F550 - crank-gain ABI
+Live D supplies crank gain input. PULX at 7852 loads original word into X, not old entry X. F550 uses rounded split product; all 16,777,216 stable word/gain combinations match scalar arithmetic. Stack alias behavior remains qualified.
+# SF-051 | $7AA5 / $A5D8 / $FF90-$FF96 - alternate stubs
+Five literal instruction effects reviewed: RTS, BRA to A5D7, JMP to 9899/A3FA/F326. No rooted caller or downstream equivalence inferred. All 44 alternate starts now scoped.
+@ Evidence: batch 11 and maintenance batch 12; alternate ROM map and frozen supplement. No native or whole-entry certificate.

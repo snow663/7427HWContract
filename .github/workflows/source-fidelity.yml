@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/source_fidelity/**'
       - 'docs/audit/source_fidelity_reviews.json'
+      - 'docs/audit/significant_findings.txt'
+      - 'Significant Findings.pdf'
       - 'docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
       - 'maps/structure/**'
       - 'maps/audit/**'
@@ -15,6 +17,8 @@ on:
     paths:
       - 'tools/source_fidelity/**'
       - 'docs/audit/source_fidelity_reviews.json'
+      - 'docs/audit/significant_findings.txt'
+      - 'Significant Findings.pdf'
       - 'docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
       - 'maps/structure/**'
       - 'maps/audit/**'
@@ -54,6 +58,10 @@ jobs:
           python 'Semantically structured pseudo-source/tools/report_progress.py' > build/semantic-progress.md
           cat build/semantic-progress.md
           cat build/semantic-progress.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify significant findings PDF is current
+        run: |
+          node tools/source_fidelity/render_findings.js docs/audit/significant_findings.txt build/significant-findings.pdf
+          cmp "Significant Findings.pdf" build/significant-findings.pdf
       - name: Preserve instruction-level worklist
         uses: actions/upload-artifact@v4
         with:
