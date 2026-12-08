@@ -6431,6 +6431,472 @@
       "findings": "Real stack word saved/replaced by N-only branch; two independent3FF6 reads, four real F3ED calls, NOP ABB6, two separate01EC samples (second held in X before3FE6 write). Four ordered writes then actual stack pulls.",
       "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
       "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "CB15",
+      "module_blob": "848121a136251a1f35a4cc7e62077f92bd3d1702",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "CB15..CC34;107 rooted starts",
+      "targets": [
+        "instruction:CB15",
+        "instruction:CB16",
+        "instruction:CB19",
+        "instruction:CB1C",
+        "instruction:CB1E",
+        "instruction:CB20",
+        "instruction:CB22",
+        "instruction:CB24",
+        "instruction:CB28",
+        "instruction:CB2B",
+        "instruction:CB2D",
+        "instruction:CB30",
+        "instruction:CB31",
+        "instruction:CB34",
+        "instruction:CB38",
+        "instruction:CB3B",
+        "instruction:CB3D",
+        "instruction:CB41",
+        "instruction:CB43",
+        "instruction:CB47",
+        "instruction:CB4A",
+        "instruction:CB4D",
+        "instruction:CB50",
+        "instruction:CB53",
+        "instruction:CB55",
+        "instruction:CB58",
+        "instruction:CB5A",
+        "instruction:CB5D",
+        "instruction:CB5F",
+        "instruction:CB62",
+        "instruction:CB66",
+        "instruction:CB69",
+        "instruction:CB6C",
+        "instruction:CB6E",
+        "instruction:CB71",
+        "instruction:CB74",
+        "instruction:CB78",
+        "instruction:CB7A",
+        "instruction:CB7D",
+        "instruction:CB80",
+        "instruction:CB82",
+        "instruction:CB83",
+        "instruction:CB86",
+        "instruction:CB8A",
+        "instruction:CB8C",
+        "instruction:CB8F",
+        "instruction:CB91",
+        "instruction:CB94",
+        "instruction:CB97",
+        "instruction:CB9A",
+        "instruction:CB9D",
+        "instruction:CB9F",
+        "instruction:CBA2",
+        "instruction:CBA5",
+        "instruction:CBA7",
+        "instruction:CBAA",
+        "instruction:CBAC",
+        "instruction:CBAD",
+        "instruction:CBAF",
+        "instruction:CBB2",
+        "instruction:CBB5",
+        "instruction:CBB8",
+        "instruction:CBBA",
+        "instruction:CBBD",
+        "instruction:CBC1",
+        "instruction:CBC4",
+        "instruction:CBC6",
+        "instruction:CBC8",
+        "instruction:CBCB",
+        "instruction:CBCF",
+        "instruction:CBD2",
+        "instruction:CBD6",
+        "instruction:CBD9",
+        "instruction:CBDB",
+        "instruction:CBDE",
+        "instruction:CBE2",
+        "instruction:CBE5",
+        "instruction:CBE8",
+        "instruction:CBEB",
+        "instruction:CBEE",
+        "instruction:CBF0",
+        "instruction:CBF3",
+        "instruction:CBF5",
+        "instruction:CBF6",
+        "instruction:CBF9",
+        "instruction:CBFC",
+        "instruction:CBFF",
+        "instruction:CC03",
+        "instruction:CC06",
+        "instruction:CC08",
+        "instruction:CC0A",
+        "instruction:CC0D",
+        "instruction:CC0F",
+        "instruction:CC12",
+        "instruction:CC15",
+        "instruction:CC17",
+        "instruction:CC18",
+        "instruction:CC1A",
+        "instruction:CC1D",
+        "instruction:CC21",
+        "instruction:CC24",
+        "instruction:CC27",
+        "instruction:CC2A",
+        "instruction:CC2C",
+        "instruction:CC2F",
+        "instruction:CC31",
+        "instruction:CC34"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/sensors/ac_switch_inputs.c",
+          "blob": "216c4a3c4dd8dc9c8c4270a4f8e6c7a8126fde3d"
+        },
+        {
+          "path": "pseudo-source/reference/scheduled_inputs_contract.md",
+          "blob": "884a66ce71f138535c1b32be4dbaae52d7106b8c"
+        }
+      ],
+      "findings": "Diagnostic prefix executes even when AC feature disabled. Literal SEI, clear0050 mask18, classify082F at 28/64 hex, then CLI. Timers have distinct strict/equality and wrap behavior; retained mirror controls separate thresholds. Native jumps share reload and guard paths.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "CE10",
+      "module_blob": "75cbbfc63268da9568df3aa6365b1b818a386c24",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "CE10..CE7B;43 rooted starts",
+      "targets": [
+        "instruction:CE10",
+        "instruction:CE12",
+        "instruction:CE14",
+        "instruction:CE16",
+        "instruction:CE19",
+        "instruction:CE1D",
+        "instruction:CE1F",
+        "instruction:CE22",
+        "instruction:CE24",
+        "instruction:CE27",
+        "instruction:CE2A",
+        "instruction:CE2C",
+        "instruction:CE2F",
+        "instruction:CE31",
+        "instruction:CE34",
+        "instruction:CE36",
+        "instruction:CE39",
+        "instruction:CE3C",
+        "instruction:CE3E",
+        "instruction:CE41",
+        "instruction:CE43",
+        "instruction:CE47",
+        "instruction:CE4A",
+        "instruction:CE4D",
+        "instruction:CE4F",
+        "instruction:CE52",
+        "instruction:CE54",
+        "instruction:CE56",
+        "instruction:CE58",
+        "instruction:CE5C",
+        "instruction:CE5F",
+        "instruction:CE62",
+        "instruction:CE64",
+        "instruction:CE67",
+        "instruction:CE69",
+        "instruction:CE6A",
+        "instruction:CE6D",
+        "instruction:CE70",
+        "instruction:CE71",
+        "instruction:CE73",
+        "instruction:CE76",
+        "instruction:CE78",
+        "instruction:CE7B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/low_octane_learn.c",
+          "blob": "d6419a93514def1e0de90dcb99850d9b36107adc"
+        },
+        {
+          "path": "pseudo-source/reference/adaptive_spark_contract.md",
+          "blob": "63acaca17ad907734668b3fcb8c75a91a3980d12"
+        }
+      ],
+      "findings": "Full phase byte must equal06. Old activity sampled before fault gate; fault decrements with zero floor but leaves latches. Decreasing load qualifies regardless of increase limit. Low threshold tested before high; first observation rescales retained activity, middle band clears both latches without stores.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "CEBB",
+      "module_blob": "81625db1bd98f60ebdd8058a213ce7033e9558e2",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "CEBB..CED8;14 rooted starts",
+      "targets": [
+        "instruction:CEBB",
+        "instruction:CEBF",
+        "instruction:CEC2",
+        "instruction:CEC4",
+        "instruction:CEC7",
+        "instruction:CECA",
+        "instruction:CECB",
+        "instruction:CECD",
+        "instruction:CECE",
+        "instruction:CED0",
+        "instruction:CED2",
+        "instruction:CED5",
+        "instruction:CED7",
+        "instruction:CED8"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/knock_decay.c",
+          "blob": "a6d78507d20197e9a64a38b27cfac0ef8e7a7631"
+        },
+        {
+          "path": "pseudo-source/reference/knock_control_contract.md",
+          "blob": "070973f58ee7af0a13c287f7116da75bc933b08b"
+        }
+      ],
+      "findings": "Phase bit4 skips decay but transfers to CEDB diagnostic. Rounded decrement uses NEGA, zero maps to FF, adds fresh020C, carry admits result else clears; minimum decrement one.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "CEDB",
+      "module_blob": "193b563b476f9a6f0c16c7667fb5e04ce8212453",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "CEDB..CF15;25 rooted starts",
+      "targets": [
+        "instruction:CEDB",
+        "instruction:CEDE",
+        "instruction:CEE0",
+        "instruction:CEE2",
+        "instruction:CEE5",
+        "instruction:CEE7",
+        "instruction:CEEA",
+        "instruction:CEEB",
+        "instruction:CEED",
+        "instruction:CEF0",
+        "instruction:CEF1",
+        "instruction:CEF3",
+        "instruction:CEF6",
+        "instruction:CEF8",
+        "instruction:CEFB",
+        "instruction:CEFD",
+        "instruction:CF00",
+        "instruction:CF03",
+        "instruction:CF05",
+        "instruction:CF08",
+        "instruction:CF0A",
+        "instruction:CF0D",
+        "instruction:CF0F",
+        "instruction:CF12",
+        "instruction:CF15"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/sensors/knock_sensor.c",
+          "blob": "fc9b41ea7f7af5b8ddf190f57c1e9d87cee1c865"
+        },
+        {
+          "path": "pseudo-source/reference/knock_control_contract.md",
+          "blob": "070973f58ee7af0a13c287f7116da75bc933b08b"
+        }
+      ],
+      "findings": "Diagnostic option gates external mux0, literal SEI/CLI around ADCTL01 conversion; ADR4 read even on timeout. Inclusive valid bounds clear fault and count; old count strictly above delay latches fault without increment. Out-of-range count increments as byte, can wrap.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "7B14",
+      "module_blob": "7b1baffbb8da45cab80d1984ec9adcf94726020e",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "7B14..7B1A;3 rooted starts",
+      "targets": [
+        "instruction:7B14",
+        "instruction:7B17",
+        "instruction:7B1A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_06.c",
+          "blob": "aed244b134e1b39ca233037ccdf5d83921cfcc9e"
+        },
+        {
+          "path": "pseudo-source/reference/adaptive_spark_contract.md",
+          "blob": "63acaca17ad907734668b3fcb8c75a91a3980d12"
+        }
+      ],
+      "findings": "Native JSR CB15 before CE10; first call may change diagnostic state before learning's phase and fault samples. RTS uses caller frame.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "7B1B",
+      "module_blob": "f265b554ba3cc84d06674cb9182fc127d3fb3161",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "7B1B..7B2A;6 rooted starts",
+      "targets": [
+        "instruction:7B1B",
+        "instruction:7B1E",
+        "instruction:7B21",
+        "instruction:7B24",
+        "instruction:7B27",
+        "instruction:7B2A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_07.c",
+          "blob": "6d6061af4f1b90bcc88edf164efbb798e00c71bd"
+        },
+        {
+          "path": "pseudo-source/reference/slot7_contract.md",
+          "blob": "451174b82720846671b0ccf455e8b3b3c6717360"
+        }
+      ],
+      "findings": "Five native calls C514/F5DC/9E99/CA6B/ACA7 in order; probe can alter profiling flag. Only CA6B callee currently scoped; other four targets explicit pending review, not external or no-op.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open; four resident callee bodies pending review",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "7B2B",
+      "module_blob": "abee817cb0e6aad0d64d670163deb347f3401d5a",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "7B2B..7B2E;2 rooted starts",
+      "targets": [
+        "instruction:7B2B",
+        "instruction:7B2E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_08.c",
+          "blob": "6d9fccd4cf9cedf559f4eb90d49b635e1a810c8c"
+        },
+        {
+          "path": "pseudo-source/reference/knock_control_contract.md",
+          "blob": "070973f58ee7af0a13c287f7116da75bc933b08b"
+        }
+      ],
+      "findings": "Single JSR CEBB; decay falls through to sensor body and shared RTS CF15. No second native diagnostic call.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
     }
   ]
 }
