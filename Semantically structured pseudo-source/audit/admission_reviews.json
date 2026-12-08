@@ -3371,6 +3371,377 @@
       "findings": "Legacy scalar and ordered hardware effects agree under stable state and calibration binding. Actual sample uses PSHB/PSHA and PULX; TSTA clips any nonzero delta high byte. Baseline STX precedes floor gate. RPM is reread for bias, and first carry bypasses old accumulator read. Explicit A/B/X, stack, CCR and RTI.",
       "open_scope": "Native entry/RTI ABI, ordered physical bus and device timing, interrupt admission histories, joined producer/consumer execution and independent fidelity certificate remain open",
       "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "74EA",
+      "module_blob": "a7743f99a5a9914d8431a664c7fd0cd68ddda70f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "74EA..7518;21 rooted starts",
+      "targets": [
+        "instruction:74EA",
+        "instruction:74EE",
+        "instruction:74F1",
+        "instruction:74F4",
+        "instruction:74F5",
+        "instruction:74F6",
+        "instruction:74F8",
+        "instruction:74F9",
+        "instruction:74FB",
+        "instruction:74FE",
+        "instruction:74FF",
+        "instruction:7500",
+        "instruction:7501",
+        "instruction:7503",
+        "instruction:7506",
+        "instruction:7509",
+        "instruction:750C",
+        "instruction:750F",
+        "instruction:7513",
+        "instruction:7516",
+        "instruction:7518"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/drivers/reference_prefix.c",
+          "blob": "9797b1c0d0c2be88516961e3ebb4ed6a9c017316"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Factory admission is a JMP FC11, not a host return. Preserve TCNT stack pair, direct RPM word offset, OC1 wrap, two fresh strobe RMWs and latch inhibition. Legacy logical transactions agree under stable bindings.",
+      "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "751B",
+      "module_blob": "3f04ddd0efaf1e1aeb7580df184c47fcbd375028",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "751B..7532;11 rooted starts",
+      "targets": [
+        "instruction:751B",
+        "instruction:751F",
+        "instruction:7521",
+        "instruction:7524",
+        "instruction:7525",
+        "instruction:7526",
+        "instruction:7527",
+        "instruction:7528",
+        "instruction:752B",
+        "instruction:752E",
+        "instruction:7532"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/reference_event.c",
+          "blob": "2082bd50a720b2411346536fcb15de23ab2b0ee9"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "ADC delay is literal ASLD and three MUL instructions with register/CCR effects, not merely a cycle callback. No polling. Live RAM 004F.4 selects run JMP7650 or crank fallthrough7535.",
+      "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "77C7",
+      "module_blob": "a80afa28afe94085cf55fd7d0db0921d9a74e6bb",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "77C7..77F6;77F7..7826;36 rooted starts",
+      "targets": [
+        "instruction:77C7",
+        "instruction:77CA",
+        "instruction:77CD",
+        "instruction:77D1",
+        "instruction:77D3",
+        "instruction:77D6",
+        "instruction:77D8",
+        "instruction:77DB",
+        "instruction:77DD",
+        "instruction:77DF",
+        "instruction:77E2",
+        "instruction:77E6",
+        "instruction:77E9",
+        "instruction:77EC",
+        "instruction:77EE",
+        "instruction:77F1",
+        "instruction:77F4",
+        "instruction:77F6",
+        "instruction:77F7",
+        "instruction:77FA",
+        "instruction:77FD",
+        "instruction:7801",
+        "instruction:7803",
+        "instruction:7806",
+        "instruction:7808",
+        "instruction:780B",
+        "instruction:780D",
+        "instruction:780F",
+        "instruction:7812",
+        "instruction:7816",
+        "instruction:7819",
+        "instruction:781C",
+        "instruction:781E",
+        "instruction:7821",
+        "instruction:7824",
+        "instruction:7826"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/drivers/reference_timer_arm.c",
+          "blob": "1909dd860adae5e252746d0b904e923139d88982"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Mirrored arm routines use min delay 6, wrapping TCNT addition, publish armed RAM before acknowledgment and enable. Actual D reload from armed RAM before CPD and again before STD; legacy caches candidate, equivalent only for stable owner values. N-only comparison and actual RTS.",
+      "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "7827",
+      "module_blob": "505bcd1c7490d604367d4f3c3a3c040f4931f70f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7827..7859;24 rooted starts",
+      "targets": [
+        "instruction:7827",
+        "instruction:7828",
+        "instruction:7829",
+        "instruction:782C",
+        "instruction:782E",
+        "instruction:7830",
+        "instruction:7832",
+        "instruction:7835",
+        "instruction:7837",
+        "instruction:783A",
+        "instruction:783E",
+        "instruction:7841",
+        "instruction:7843",
+        "instruction:7846",
+        "instruction:7848",
+        "instruction:784B",
+        "instruction:784C",
+        "instruction:784E",
+        "instruction:784F",
+        "instruction:7852",
+        "instruction:7853",
+        "instruction:7854",
+        "instruction:7856",
+        "instruction:7859"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/crank_event_gain.c",
+          "blob": "7a58c4c9ce98764126143f607949810d97d4f425"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Input word is live D, not an implicit global read. Age>23 selects repeat; otherwise hot/warm/cold in literal order. PSHB/PSHA and TSX pass saved word to F550; PULX loads original input word into X, not the entry X. ASLD carry saturates. Legacy scalar agrees under stable bindings.",
+      "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "785A",
+      "module_blob": "ce7351802b19d3d68c171115110561ea2bcf80c8",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "785A..7874;12 rooted starts",
+      "targets": [
+        "instruction:785A",
+        "instruction:785D",
+        "instruction:785F",
+        "instruction:7861",
+        "instruction:7864",
+        "instruction:7866",
+        "instruction:7868",
+        "instruction:7869",
+        "instruction:786C",
+        "instruction:786F",
+        "instruction:7871",
+        "instruction:7874"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/reference_bank_guard.c",
+          "blob": "d7b40f8c7c0bbc1179b40f78a407432b833cd132"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "ROM 5B03 bit6 gates observation; counter084E saturates without rewriting FF, compares strictly greater than 4E6F, latches 0019.6 without clearing it on other paths. Legacy scalar agrees; physical fault identity not inferred.",
+      "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "F550",
+      "module_blob": "7c246aaaeadecbdc8a0a73cf9ffcd91982f0e298",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F550..F563;15 rooted starts",
+      "targets": [
+        "instruction:F550",
+        "instruction:F551",
+        "instruction:F553",
+        "instruction:F554",
+        "instruction:F556",
+        "instruction:F557",
+        "instruction:F558",
+        "instruction:F55A",
+        "instruction:F55B",
+        "instruction:F55C",
+        "instruction:F55D",
+        "instruction:F55F",
+        "instruction:F561",
+        "instruction:F562",
+        "instruction:F563"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/math/gain_word.c",
+          "blob": "ffa12e3616ab543dd0d3ea3f22bd8575c49e368d"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "A supplies gain, X points to big-endian input word. Low-byte product is rounded by MUL carry and ADCA; high-byte product plus saved rounded term supplies D. X restored, Y untouched, stack scratch writes explicit. Legacy scalar agrees for stable nonaliased input.",
+      "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
     }
   ]
 }
