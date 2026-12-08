@@ -1,23 +1,18 @@
 {
   "schema": 1,
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-28",
   "branch": "work/pseudo-source-development",
   "inventory": {
-    "indexed": 413,
-    "implemented_outline": 235,
-    "implemented_algorithm": 169,
-    "dependency_boundary": 9
+    "indexed": 465,
+    "implemented_outline": 239,
+    "implemented_algorithm": 222,
+    "dependency_boundary": 4
   },
   "boundary_routines": [
     "pcm_spark_extension",
     "pcm_spark_output_extension",
     "pcm_reset_entry",
-    "pcm_current_control",
-    "pcm_pressure_tcc",
-    "pcm_shift_control",
-    "pcm_transmission_spark",
-    "pcm_connection_probe",
-    "pcm_transmission_input_prefix"
+    "pcm_connection_probe"
   ],
   "optional_hooks": {
     "1800": {
@@ -54,6 +49,8 @@
     }
   },
   "execution_policy": {
+    "factory_equivalence_scope": "full_factory_behavior_including_transmission_before_feature_removal",
+    "custom_ROM_trajectory": "separate_RevB_TS00_checkpoint_unchanged_by_factory_equivalence_work",
     "scheduled_fuel_default": "pcm_fuel_ignition -> pcm_fuel_inputs -> pcm_fuel_calculate -> pcm_fuel_schedule",
     "fuel_research_requires": [
       "enable_resident_fuel_cycle",
@@ -63,17 +60,32 @@
     "slot01_research_requires": [
       "enable_resident_slow_slots"
     ],
-    "hardware_output_authority": "not established"
+    "hardware_output_authority": "not established",
+    "transmission_input_research_requires": [
+      "enable_resident_transmission_input",
+      "coherent logical RAM and serial state provider"
+    ],
+    "pressure_tcc_research_requires": [
+      "enable_resident_pressure_tcc",
+      "coherent logical RAM and device provider"
+    ]
   },
   "gates": {
     "source_slow_slots": "resident_scoped_C",
-    "current_transmission_fast_groups": "open_low_priority",
+    "current_transmission_fast_groups": "resident_bodies_present; incomplete_transition_coverage_and_joined_provider_proof_open",
+    "partial_factory_entries": "7100_host_reset_to_runtime; AE85_joined_service_and_provider_proof; F5DC_enabled_module_ABI",
     "external_hooks": "open",
     "named_RAM_ALDL_aliases": "open",
     "ASIC_device_timing": "open",
-    "HC11_startup_vectors_ISR_ABI": "open",
+    "HC11_startup_vectors_ISR_ABI": "host_execution_lifecycle_and_ISR_stack_balance_contracts; native_C_image_link_and_WAI_open",
+    "OC4_OC5_resident_bodies": "implemented_and_factory_instruction_compared_under_logical_IO_fixture; native_stubs_device_edges_and_timing_open",
     "target_linker_and_flashable_BIN": "open",
-    "complete_combined_ROM_suite": "pending",
-    "physical_bench_validation": "not_started"
+    "complete_combined_ROM_suite": "54_ROM_and_70_other_CTests_passed_at_976ff5e250b1d74d44d94a8343c809700d381cd3; rerun_for_later_source_trees",
+    "physical_bench_validation": "not_started",
+    "physical_bus_host_interface": "implemented_scoped_verified_windows_only",
+    "canonical_ram_publication": "host_scoped_verified_critical_internal_only",
+    "factory_fuel_direct_ram_writers": "source_scoped_contract_gate",
+    "HC11_native_image": "native_C_cross_link_pipeline_and_ELF_ROM_RAM_validation_source_host_tested; actual_cross_compiler_and_native_link_unverified",
+    "HC11_native_reset_C_state": "ASM11_zeroing_hook_and_host_source_contract; zero_link_token_default; address_relocation_open"
   }
 }

@@ -176,7 +176,10 @@ def build(rom):
         fixed_loop_footprints(rom,result)
         reviewed_stack_footprints(rom,result)
         summaries[entry]=result
-    baseline={(int(r["scope"],16),int(r["pc"],16)) for r in csv.DictReader(io.StringIO((OUT/"factory_scheduler_callee_accesses.csv").read_text())) if not r["address"]}
+    # Keep the historical 262-row baseline distinct from current resolved addresses.
+    # PR #53 resolved the saved stack word at 7C63 in the scheduler inventory.
+    # This row belonged to the original unresolved population even after resolution.
+    baseline={(int(r["scope"],16),int(r["pc"],16)) for r in csv.DictReader(io.StringIO((OUT/"factory_scheduler_callee_accesses.csv").read_text())) if not r["address"] or (r["scope"]=="7C13" and r["pc"]=="7C63" and r["region"]=="stack_relative" and r["address"]=="entry_SP-1")}
     indexed,calls,effects,function_rows,clear_rows=[],[],[],[],[]
     baseline_counts=Counter(); all_instructions={p:i for ins in functions.values() for p,i in ins.items()}
     for entry,summary in sorted(summaries.items()):

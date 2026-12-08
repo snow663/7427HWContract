@@ -152,7 +152,7 @@ def access_row(scope, ins):
     # Other indexed accesses are deliberately retained unresolved.
     if ins.pc == 0x7B0C and ins.op == "BRSET" and ins.mode == "indexed_x" and ins.value == 0:
         address = 0x400F
-    return {"scope": scope, "pc": h(ins.pc), "bytes_hex": ins.data.hex(" ").upper(),
+    row = {"scope": scope, "pc": h(ins.pc), "bytes_hex": ins.data.hex(" ").upper(),
             "mnemonic": ins.op, "operand": ins.operand, "access": access["access"],
             "width_bits": access["width_bits"], "address": h(address),
             "byte_addresses": ";".join(h(address+i) for i in range(access["width_bits"]//8)) if address is not None else "",
@@ -160,6 +160,12 @@ def access_row(scope, ins):
             "index_offset": "" if access["offset"] is None else f"{access['offset']:02X}",
             "mask": "" if access["mask"] is None else f"{access['mask']:02X}",
             "scope_limit": "explicit_access_only;calls_and_implicit_stack_excluded"}
+    # PR #53: PSHB/PSHA at 7C34/35, TSX at 7C62, PULX at 7C76.
+    # The 16-bit operand is the saved word, not an unknown device address.
+    if scope == "7C13" and ins.pc == 0x7C63 and ins.data == bytes.fromhex("A3 00"):
+        row.update(address="entry_SP-1", region="stack_relative",
+                   scope_limit="resolved_stack_local;PSHB_7C34;PSHA_7C35;TSX_7C62;PULX_7C76")
+    return row
 
 
 def walk_callee(rom, entry, data_regions):

@@ -101,8 +101,63 @@ with tempfile.TemporaryDirectory(prefix='pcm-pseudo-') as directory:
                         '-I',str(ROOT/'include'),*[str(p) for p in selected],
                         str(ROOT/'tests'/f'{fixture}.c'),'-o',str(binary)],check=True)
         for arguments in contracts:subprocess.run([str(binary),*arguments],check=True)
+    # Small physical-bus bridge gate uses the same public RAM access drivers.
+    # Keep it outside the 413-routine indexed factory pseudo-source inventory.
+    bus_sources=[
+        ROOT/'platform/hc11_bus.c',ROOT/'platform/hc11_native_mmio.c',
+        ROOT/'platform/hc11_ram_sync.c',
+        ROOT/'src/drivers/read8.c',ROOT/'src/drivers/read16.c',
+        ROOT/'src/drivers/write8.c',ROOT/'src/drivers/write16.c',
+        ROOT/'src/drivers/update8.c',
+        ROOT/'src/drivers/mask_irq.c',
+        ROOT/'src/drivers/board_ports.c',
+        ROOT/'src/serial/serial_memory_read8.c',
+        ROOT/'src/serial/serial_memory_read16.c',
+        ROOT/'src/serial/serial_memory_write8.c',
+        *sorted((ROOT/'src/system').glob('fuel_ram_owner_*.c')),
+        ROOT/'tests/hc11_bus_test.c',
+    ]
+    bus_test=Path(directory)/'pcm_hc11_bus_test'
+    subprocess.run([*compiler,'-std=c11','-Wall','-Wextra','-Wpedantic','-Werror',
+                    '-I',str(ROOT/'include'),*[str(p) for p in bus_sources],
+                    '-o',str(bus_test)],check=True)
+    subprocess.run([str(bus_test)],check=True)
     subprocess.run([sys.executable,str(ROOT/'tests/check_provenance.py')],check=True)
     subprocess.run([sys.executable,str(ROOT/'tests/check_home_stretch.py')],check=True)
+    subprocess.run([sys.executable,str(ROOT/'tests/check_fuel_ram_literal_writers.py')],check=True)
+    subprocess.run([sys.executable,str(ROOT/'tests/check_hc11_native_vectors.py')],check=True)
+    native_vector=Path(directory)/'pcm_hc11_vector_tests'
+    subprocess.run([*compiler,'-std=c11','-Wall','-Wextra','-Wpedantic','-Werror',
+                    '-I',str(ROOT/'include'),*[str(p) for p in sources],
+                    str(ROOT/'platform/hc11_vector_contract.c'),
+                    str(ROOT/'tests/hc11_vector_test.c'),
+                    '-o',str(native_vector)],check=True)
+    subprocess.run([str(native_vector)],check=True)
+    mb_test=Path(directory)/'pcm_hc11_irq_mailbox_tests'
+    subprocess.run([*compiler,'-std=c11','-Wall','-Wextra','-Wpedantic','-Werror',
+                    '-I',str(ROOT/'include'),*[str(p) for p in sources],
+                    str(ROOT/'platform/hc11_vector_contract.c'),
+                    str(ROOT/'platform/hc11_irq_mailbox.c'),
+                    str(ROOT/'platform/hc11_c_entry.c'),
+                    str(ROOT/'tests/hc11_irq_mailbox_test.c'),
+                    '-o',str(mb_test)],check=True)
+    subprocess.run([str(mb_test)],check=True)
+    runtime_test=Path(directory)/'pcm_hc11_execution_tests'
+    subprocess.run([*compiler,'-std=c11','-Wall','-Wextra','-Wpedantic','-Werror',
+                    '-I',str(ROOT/'include'),*[str(p) for p in sources],
+                    str(ROOT/'platform/hc11_vector_contract.c'),
+                    str(ROOT/'platform/hc11_irq_mailbox.c'),
+                    str(ROOT/'platform/hc11_c_entry.c'),
+                    str(ROOT/'platform/hc11_execution.c'),
+                    str(ROOT/'tests/hc11_execution_test.c'),
+                    '-o',str(runtime_test)],check=True)
+    subprocess.run([str(runtime_test)],check=True)
+    subprocess.run([sys.executable,'-m','unittest','discover','-s',
+                    str(ROOT/'native/tests'),'-v'],check=True)
+    subprocess.run([sys.executable,
+                    str(ROOT/'tests/check_hc11_native_isr_gateway.py')],check=True)
+    subprocess.run([sys.executable,
+                    str(ROOT/'tests/check_hc11_native_c_startup.py')],check=True)
     if not args.contracts_only:
         for name,fixture,boundaries,contracts,suites in TARGETS:
             for suite in suites:

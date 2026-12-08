@@ -1,11 +1,20 @@
 # Git branch discipline
 
-Use `main` for the validated release baseline and
-`work/pseudo-source-development` for all cumulative pseudo-source work.
-Do not create new permanent feature branches for each routine, slot, or
-implementation batch. Preserve isolated historical experiments as Git
-archive tags. Open PR head branches are kept until their PRs are resolved.
-See [the branch consolidation policy](docs/BRANCH_CONSOLIDATION_2026-11-23.md).
+Use `main` as the sole canonical working branch for cumulative factory
+reconstruction, corrections, routine semantic admission, tests and documentation.
+Commit coherent verified batches directly to main; retain all existing evidence,
+semantic admission gates and frozen legacy source requirements. Use short-lived
+branches only for new features or genuine deviations from the established design;
+merge reviewed changes and delete the head branch. Archive unique abandoned work
+before deleting its ref. See the final policy in
+[the consolidation record](docs/audit/BRANCH_CONSOLIDATION_2026-12-06.md).
+
+# Firmware scope
+
+Use stock 7427/BMHM firmware and target hardware evidence for the factory
+reconstruction and hardware contract. Keep 7060-derived `$D8` port work in
+[`d8-port/`](d8-port/README.md), with its own image identities, definitions and
+validation records. Use the 7060 repository for donor firmware evidence.
 
 # Address-register maintenance
 

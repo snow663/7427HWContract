@@ -1,3 +1,65 @@
+## Strict native image joiner — simulation-only output
+
+A new [native HC11 image composition gate](../pseudo-source/native/README.md)
+will accept true ASM11 and native-compiled C S19 files, reject S-record
+and ROM address errors, verify the exact C callable symbol, preserve
+the original engine-off interrupt vectors, and emit a mapped 48-KiB
+simulation-only BIN with a reproducible SHA-256 report.
+Synthetic tests are now registered in the current host gates. This
+does **not** mean a native C image already exists: target compiler,
+linker map, RAM footprint and toolchain ABI remain open.
+
+## Pseudo-source HC11 execution lifecycle contract
+
+The development branch now includes a C-side HC11 execution driver
+for qualified post-reset admission, actual resident background pass,
+WAI boundary, C interrupt dispatch, requested native RTI, reset, halt
+and terminal fault transitions. This forms a **state-level oracle** for
+simulator/firmware comparison; it does not translate C to machine code.
+Native ASM11 ISR entry rechecks TSX saved-frame balance after C return.
+See [HC11 execution handoff](../pseudo-source/reference/home_stretch_readiness.md).
+
+## Native ASM11 ISR gateway / C mailbox — development only
+
+The ROM master now includes an actual HC11 ISR entry assembly envelope,
+including TSX saved-CCR capture, non-reentrant guard, vector mailbox,
+default reject-call target, two-part RTI permission check and RTI.
+A host-tested C mailbox adapter maps these to the resident C vector
+dispatch contract. The compiler-specific no-argument RTS C thunk and
+assembled S19/BIN ABI validation are **still missing**; all live
+non-reset vectors remain pointed at the original safe trap.
+See [native handoff](../pseudo-source/reference/home_stretch_readiness.md).
+
+## Native HC11 vector/entry contract — source complete, native ABI open
+
+The active branch now has the 21-vector source identity table checked
+against BMHM and both existing engine-off ASM11 vector tables, plus a
+host-tested C interrupt selection gate. It forbids unqualified saved
+frames, missing TOC3 stack qualification, and unresolved TOC4/5 output
+handlers. Reset and halt cases are native transfers rather than C
+functions. **No actual native C-call/RTI wrapper is installed yet.**
+See [native entry handoff](../pseudo-source/reference/home_stretch_readiness.md).
+
+## Source-scoped literal fuel RAM writer coverage gate
+
+The development branch now checks every factory fuel direct low-RAM WRITE
+site recorded in `maps/structure/factory_fuel_memory_accesses.csv` against
+the named read/write adapter, including overlapping word bytes. This is a
+scoped closure of those static operands, not of indirect/pointer writes or
+physical RAM backing. The guarded internal-RAM publisher remains opt-in
+and target critical-section dependent.
+
+## Direct named-state to internal RAM publication — development-only
+
+A new [guarded internal RAM publication interface](../pseudo-source/reference/physical_bus_contract.md)
+can push selected direct C-owner updates to already-granted
+**internal** $0000–$03FF backing, using explicit owned-bit masks and one
+raw byte/word transaction. It fails closed if the caller cannot prove
+an exclusive IRQ/writer critical section; it rejects external GEN, ROM,
+EEPROM and peripheral addresses and preserves successful failure
+prefixes. This is host validation only: no native HC11 critical-section
+shim or physical board evidence is claimed.
+
 # Working state
 
 This is the single live project-state index for 7427HWContract. Detailed
@@ -8,6 +70,22 @@ records the source inventory, all declared and conditional dependencies,
 remaining call graphs and verification limits at `1ecbc4e`. The
 [2026-11-17 development audit](../pseudo-source/reference/development_audit_2026-11-17.md)
 retains historical milestone evidence. Target validation remains separate.
+
+## Physical address-space provider — first implementation
+
+Development now contains a target-facing HC11 bus bridge with source-grounded
+resource partitions, immutable address-window grants, exact-width physical
+read/write callbacks and mandatory authorization for every non-internal-RAM
+write. This is tested with real `pcm_read/write` drivers and existing
+opt-in canonical RAM owners, including split words, masked flags, refused
+device writes and injected bus faults. Native MMIO primitives are host-disabled
+unless selected by an actual HC11 target build; unverified optional-module
+addresses are not granted by default. See
+[physical bus contract](../pseudo-source/reference/physical_bus_contract.md).
+This closes an interface **slice**, not the full RAM/ASIC target backend:
+native register semantics, complete owner/ALDL aliases, output interlock,
+interrupt/stack ABI, physical decode, timing, and flashable BIN remain open.
+All work stays on `work/pseudo-source-development`; `main` is unchanged.
 
 ## Home-stretch consolidation — 2026-11-23
 
@@ -75,6 +153,12 @@ publication, then the other slow-slot callers and target glue. Continue ordinary
 development on `work/pseudo-source-development` from merged main; accumulate
 updates and defer another full-suite/PR/merge cycle until the next explicit request.
 Custom-ROM TS00 truck validation remains active; this merge changes no BIN.
+
+## 7427 `$D8` port
+
+[The `$D8` port workstream](../d8-port/README.md) tracks the BAMW-derived
+image on the 7427 and its own target validation. The async-idle candidate has
+a verified byte diff and checksum. A matching warm-idle and tip-in log is pending.
 
 ## Active direction
 

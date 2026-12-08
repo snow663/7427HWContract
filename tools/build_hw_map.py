@@ -342,7 +342,15 @@ for p in parsed:
     # Special: PC 715B loop clears $3FC0-$3FF8 by STD 0,X with X initialized $3FC0 and increments twice until $3FFA.
     if include:
         effective = ''
-        if p['pc']==0x715B and mn=='STD':
+        if pc == 0x7C63 and mn == 'SUBD' and p['operand'].replace(' ', '') == '0,X':
+            # ROM-backed local stack-word resolution from PR #53.
+            effective='entry_SP-1'
+            addr_class='STACK_RELATIVE'
+            xb='X=entry_SP-1'
+            addr_status=''
+            notes.append('resolved_stack_local;PSHB_7C34;PSHA_7C35;TSX_7C62;PULX_7C76')
+            confidence='high_rom_backed_stack_relative'
+        elif p['pc']==0x715B and mn=='STD':
             effective='0x3FC0-0x3FF8'
             addr_class='ASIC_3FXX'
             notes.append('loop clears even ASIC words from $3FC0 through before $3FFA')

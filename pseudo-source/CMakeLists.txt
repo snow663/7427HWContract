@@ -19,10 +19,61 @@ if(BUILD_TESTING)
   find_package(Python3 COMPONENTS Interpreter REQUIRED)
   add_test(NAME source_provenance COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_provenance.py)
   add_test(NAME home_stretch_consistency COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_home_stretch.py)
+  add_test(NAME fuel_literal_ram_owner_coverage COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_fuel_ram_literal_writers.py)
+  add_test(NAME current_control_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_current_control_rom.py $<TARGET_FILE:pcm_kernel_tests>)
+  add_executable(pcm_transmission_group_tests tests/transmission_group_test.c)
+  target_link_libraries(pcm_transmission_group_tests PRIVATE pcm_pseudo_source)
+  add_test(NAME pressure_components_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_pressure_components_rom.py $<TARGET_FILE:pcm_transmission_group_tests>)
+  add_test(NAME shift_control_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_shift_control_rom.py $<TARGET_FILE:pcm_transmission_group_tests>)
+  add_test(NAME transmission_shift_observation_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_transmission_shift_observation_rom.py $<TARGET_FILE:pcm_transmission_group_tests>)
+  add_test(NAME transmission_spark_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_transmission_spark_rom.py $<TARGET_FILE:pcm_transmission_group_tests>)
+  add_test(NAME transmission_spark_coolant_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_transmission_spark_coolant_rom.py $<TARGET_FILE:pcm_kernel_tests>)
   add_test(NAME fuel_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_rom.py $<TARGET_FILE:pcm_kernel_tests>)
   add_executable(pcm_hardware_tests tests/hardware_test.c)
   target_link_libraries(pcm_hardware_tests PRIVATE pcm_pseudo_source)
   add_test(NAME hardware_contracts COMMAND pcm_hardware_tests)
+  # Physical-window provider lives outside src/ to avoid inventing another
+  # factory public routine. No target BIN is built by this host test.
+  add_executable(pcm_hc11_bus_tests
+      tests/hc11_bus_test.c platform/hc11_bus.c platform/hc11_native_mmio.c
+      platform/hc11_ram_sync.c)
+  target_link_libraries(pcm_hc11_bus_tests PRIVATE pcm_pseudo_source)
+  add_test(NAME hc11_bus_contracts COMMAND pcm_hc11_bus_tests)
+  add_executable(pcm_hc11_vector_tests
+      tests/hc11_vector_test.c platform/hc11_vector_contract.c)
+  add_executable(pcm_output_timer_tests
+      tests/output_timer_test.c platform/hc11_vector_contract.c)
+  target_link_libraries(pcm_output_timer_tests PRIVATE pcm_pseudo_source)
+  add_test(NAME output_timer_contracts COMMAND pcm_output_timer_tests --contracts)
+  add_test(NAME output_timer_rom_differential COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_output_timer_rom.py
+      $<TARGET_FILE:pcm_output_timer_tests>)
+  add_executable(pcm_hc11_irq_mailbox_tests
+      tests/hc11_irq_mailbox_test.c
+      platform/hc11_vector_contract.c platform/hc11_irq_mailbox.c
+      platform/hc11_c_entry.c)
+  target_link_libraries(pcm_hc11_irq_mailbox_tests PRIVATE pcm_pseudo_source)
+  add_test(NAME hc11_irq_mailbox_contracts COMMAND pcm_hc11_irq_mailbox_tests)
+  add_executable(pcm_hc11_execution_tests
+      tests/hc11_execution_test.c
+      platform/hc11_execution.c
+      platform/hc11_vector_contract.c
+      platform/hc11_irq_mailbox.c
+      platform/hc11_c_entry.c)
+  target_link_libraries(pcm_hc11_execution_tests PRIVATE pcm_pseudo_source)
+  add_test(NAME hc11_execution_lifecycle_contracts COMMAND pcm_hc11_execution_tests)
+  add_test(NAME hc11_native_rom_composition_contracts COMMAND
+      ${Python3_EXECUTABLE} -m unittest discover
+      -s ${CMAKE_CURRENT_SOURCE_DIR}/native/tests -v)
+  add_test(NAME hc11_native_c_startup_source_contract COMMAND
+      ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_hc11_native_c_startup.py)
+  add_test(NAME hc11_native_isr_gateway_source_contract
+      COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_hc11_native_isr_gateway.py)
+  target_link_libraries(pcm_hc11_vector_tests PRIVATE pcm_pseudo_source)
+  add_test(NAME hc11_vector_contracts COMMAND pcm_hc11_vector_tests)
+  add_test(NAME hc11_native_vector_source_contract COMMAND
+      ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/check_hc11_native_vectors.py)
   add_test(NAME hardware_rom_differential COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/compare_hardware_rom.py $<TARGET_FILE:pcm_hardware_tests>)
   add_executable(pcm_reference_event_tests tests/reference_event_test.c)
   target_link_libraries(pcm_reference_event_tests PRIVATE pcm_pseudo_source)

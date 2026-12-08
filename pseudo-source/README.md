@@ -1,9 +1,17 @@
 # Modular PCM pseudo-source
 
-This is the source outline for our replacement 16197427 firmware. Each logical
-routine has its own C file. The existing stock BMHM analysis supplies the
-hardware and scheduling reference; algorithms and calibration layout can evolve
-independently behind named interfaces.
+This is the disassembly-faithful C-style representation of the factory BMHM
+$31 firmware. It is the authoritative reconstruction target, not a replacement
+firmware design. Native compilation, ABI, memory relocation and system
+qualification follow source closure. See the
+[Phase 1 fidelity contract](../docs/analysis/PSEUDO_SOURCE_FIDELITY.md).
+Preserve factory algorithms, branches and side effects; do not redesign them
+to suit a target compiler. Existing host tests provide scoped evidence.
+
+Current baseline (5acbd852): 465 indexed routines, zero missing resident
+bodies in the functional inventory, three partial entries. Counts and progress
+narrative below are historical; neither indexed routines nor green tests
+constitute reviewed source fidelity.
 
 The current deliverable is host-compilable C with connected fuel, injector,
 spark/knock, idle, EGR and system bodies and scoped stock-ROM comparisons.
@@ -12,8 +20,17 @@ the gear selector, and slot 04 runs both diagnostic groups. Slot 05 now
 runs catalyst, manifold and electronic TCC qualification. Slot 0A calculates
 canister purge duty. Slot 0C refreshes the hardware registers. Slot 0D writes
 AIR and purge outputs, samples MAT and runs fault monitoring, logging and lamp
-control. Five fast current/transmission groups, native entry and vectors,
+control. Fast service runs the resident $7C13 current calculation. The $C4E5 transmission-spark path runs its five resident
+callees through the final $C40A adjustment. The $B32D shift observer runs through per-gear adaptive learning and
+long-shift diagnosis. Pressure/TCC and
+transmission inputs, native entry and vectors,
 target linker layout and the physical hardware backend remain open.
+
+The [physical HC11 bus bridge](reference/physical_bus_contract.md) now
+provides explicit address-window grants, raw word-width transactions,
+fail-closed device writes and a host-safe native MMIO primitive. Its
+scoped tests are not physical board/ASIC verification or a completed
+RAM-owner provider.
 
 The November 22 completeness audit records the earlier inventory and the
 remaining work groups. The slot contracts record the November 23 additions.
@@ -27,7 +44,7 @@ consistency check.
 | Location | Responsibility |
 |---|---|
 | `src/startup/` | Reset sequence and separate initialization stages |
-| `src/interrupts/` | Periodic, reference, OC1 and SCI entry-body interfaces |
+| `src/interrupts/` | Periodic, reference, OC1, OC4/OC5 and SCI entry-body interfaces |
 | `src/kernel/` | Phase advance, fast groups, slot dispatch, busy/pending catch-up and profiling |
 | `src/slots/` | One file per slow slot,00..0F |
 | `src/drivers/` | Explicit byte/word transactions, timer arm, watchdog and board-bit toggle |
@@ -50,8 +67,8 @@ No public routine shares its source file with another public routine.
 
 ## Implemented and still delegated
 
-The canonical `work/pseudo-source-development` branch contains 413 public routines, with 235 implemented outlines, 9 dependency
-boundaries and 169 implemented algorithms. The $7959..$7979 timer stack guard
+The canonical `work/pseudo-source-development` branch contains 436 public routines, with 235 implemented outlines, 6 dependency
+boundaries and 195 implemented algorithms. The $7959..$7979 timer stack guard
 now has a callable software/RMW body and an exhaustive threshold fixture;
 the entry SP capture, LDS and full interrupt ABI remain target work. Reset CPU/chip-select/board
 writes, output initialization and the REF timer/strobe/latch prefix now have
@@ -71,6 +88,14 @@ advances its baseline, applies both direct-index curves and accumulates the
 bounded observation. Its 261,632 numeric comparisons and 1,280 REF/OC1 sequences
 match the stock code. See the [OC1 contract](reference/oc1_knock_contract.md) for
 failure-prefix checks, coverage and the remaining knock-controller boundaries.
+
+The OC5/OC4 bodies at `$7875`/`$78D9` now dispatch through `$FFE0`/`$FFE2`
+in the C vector contract. Their 3,068 actual-ROM comparisons cover all 80
+instruction starts, all 28 conditional branch outcomes, ordered logical I/O,
+shared async consumption and retained sequences. The
+[output-timer contract](../docs/analysis/FACTORY_OUTPUT_TIMER_IMPLEMENTATION.md)
+also records executable before-fix failures. Native entry/RTI ABI, physical
+timer/pin behavior and timing remain separate open gates.
 
 Slot8 now directly calls implemented knock decay and sensor diagnostics.
 The normal-spark consumer atomically reads/clears pending observations and
@@ -393,3 +418,16 @@ suites**. Its own [focused integration CI](https://github.com/snow663/7427HWCont
 passes all **56 fast contracts and 15 selected source/ROM suites**.
 The remaining 34 ROM suites are reserved for the final full release gate.
 See [the reconciliation ledger](reference/reconciliation_2026-11-22.md).
+
+## Disassembly supplements and consolidated address inventory
+
+The [rooted supplement](reference/reference_gap_pseudocode.md) maps the original
+456 unreferenced PCs to existing C modules or literal machine-state leaves.
+The [alternate supplement](reference/alternate_instruction_pseudocode.md)
+represents all 44 unrooted decoded starts, including F564 and the three tail
+jumps. They are part of the authoritative disassembly-level source representation,
+not compiled or scheduled C routines. Keep their machine-specific side effects
+visible when reviewing the linked C modules. See the
+[alternate reconciliation audit](../docs/audit/ALTERNATE_RECONCILIATION_2026-12-03.md).
+Run `python tools/source_fidelity/baseline.py` for the unified PC/source context
+inventory. Reference coverage and independently reviewed semantics are distinct.
