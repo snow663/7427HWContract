@@ -55,6 +55,8 @@ jobs:
         run: python 'Semantically structured pseudo-source/tools/check_startup_joins.py'
       - name: Verify REF join connectivity
         run: python 'Semantically structured pseudo-source/tools/check_reference_joins.py'
+      - name: Replay joined reset to WAI and REF histories
+        run: python 'Semantically structured pseudo-source/tools/test_reset_ref_history.py' -v
       - name: Report semantic migration progress
         run: |
           python 'Semantically structured pseudo-source/tools/report_progress.py' > build/semantic-progress.md

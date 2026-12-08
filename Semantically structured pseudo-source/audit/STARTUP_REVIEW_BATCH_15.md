@@ -1,0 +1,9 @@
+# Batch 15 — Joined reset / REF history
+
+Baseline 6b224cd9b5a996bde493810624efb85b2b36ae4a. Prior final CI passed. Add a continuous stock-ROM execution witness from reset vector to first foreground wait, repeated REF wake/return and factory-test alternative. The fixture supplies CONFIG=0B, stationary timer samples, ADC-ready samples and interrupt arrivals, with flat low-memory storage and explicit timer flag W1C. COP selects the actual COP vector with reset-state inputs; no physical watchdog timing is simulated.
+
+Acceptance assertions: actual vector cause RMW and JMP7100; normal retained/controller path and phase0E; initial TOC3=123C for TCNT1234; actual WAI stacks CCR/B/A/X/Y/PC exactly once, wake does not stack again, RTI returns to74D1 with original machine state. Two REF wakes without running the scheduler consumer coalesce into 0050.5; fuel-running is not set by REF alone. Factory admission bypasses normal retained/controller seeds and REF dispatches FC11/FC19 without setting ordinary pending REF.
+
+The regression executes recorded ROM on the existing HC11 interpreter. It is not execution of the new C-like semantic notation, independent CPU qualification, electrical reset behavior, arbitrary interrupt schedules or proof of physical injector delivery. The new test is wired into source-fidelity CI. Its results must be checked on the committed revision before claiming the witness passes.
+
+The existing tests/test_factory_startup_est.py already covers the actual four selected REF/spark admissions and the pending-bit clear interleavings from preselected state. Do not duplicate or mislabel that evidence as new. Next: use admitted reset/REF state history to review upstream A4EC qualification and scheduler producer/consumer joins. No inventory migration claimed in this batch; no firmware or frozen legacy changes.
