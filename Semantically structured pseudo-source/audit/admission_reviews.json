@@ -3742,6 +3742,37 @@
       "findings": "A supplies gain, X points to big-endian input word. Low-byte product is rounded by MUL carry and ADCA; high-byte product plus saved rounded term supplies D. X restored, Y untouched, stack scratch writes explicit. Legacy scalar agrees for stable nonaliased input.",
       "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
       "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "7AA5",
+      "module_blob": "c97ca9b0a10ba588dae0e8244d2d0d8289a5800d",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (fresh literal opcode review against recorded ROM and frozen supplement)",
+      "scope": "7AA5;A5D8;FF90;FF93;FF96;5 alternate starts",
+      "targets": [
+        "alternate:7AA5",
+        "alternate:A5D8",
+        "alternate:FF90",
+        "alternate:FF93",
+        "alternate:FF96"
+      ],
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "blob": "6b1939fe504c79fbc348b5b71be5bf036035f578"
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "blob": "3dc41766e1a34da2d4c6fb3ff8c4d9c6f79aff3e"
+        },
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        }
+      ],
+      "findings": "Five previously unadmitted alternate control transfers are literal RTS/BRA/JMP; direct bytes and relative displacement checked. No additional call frame at jump stubs, no ordinary reachability inferred.",
+      "open_scope": "External caller reachability and downstream target behavior remain open; only the literal five instructions are reviewed",
+      "decision": "admit instruction effects only; do not certify target bodies or caller domain"
     }
   ]
 }

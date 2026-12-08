@@ -1,4 +1,140 @@
 {
   "schema": 1,
-  "reviews": []
+  "reviews": [
+    {
+      "reviewer": "ChatGPT (fresh literal instruction review, not external human certification)",
+      "rationale": "39 RTS pulls two bytes, high then low, advances SP twice, transfers to saved PC; other registers and CCR unchanged. No rooted caller assumed.",
+      "targets": {
+        "alternate:7AA5": "12dbff37f7355375ce6ec0cfa13fdd66bf96cfd1f66e1aea2558b9d2d1d0f5ba"
+      },
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "sha256": "d9dad1514e004f7842134f751bd6b70c6ff8ec5ceb4e5afb5dd1ed2881463fd9",
+          "first_line": 2,
+          "last_line": 2
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "sha256": "355b1d838bf0f651257484f7b3c6329fba9f5f5c031c9647f9032e3b85820e5b",
+          "first_line": 45,
+          "last_line": 45
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/7AA5_alternate_control_stubs.pseudo.c",
+          "sha256": "ace2454bb8b70ffeef5c59655d686ebf8709b65e48b862a5ed22626b41e36d9a",
+          "first_line": 9,
+          "last_line": 9
+        }
+      ]
+    },
+    {
+      "reviewer": "ChatGPT (fresh literal instruction review, not external human certification)",
+      "rationale": "20 FD BRA has signed displacement -3 from A5DA, targeting A5D7 (3F SWI). No stack or CCR change; subsequent SWI is separate.",
+      "targets": {
+        "alternate:A5D8": "ff12a4640773a1410a8790332fd11f51ce976553b4e979b4f177f13009fb1929"
+      },
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "sha256": "d9dad1514e004f7842134f751bd6b70c6ff8ec5ceb4e5afb5dd1ed2881463fd9",
+          "first_line": 3,
+          "last_line": 3
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "sha256": "355b1d838bf0f651257484f7b3c6329fba9f5f5c031c9647f9032e3b85820e5b",
+          "first_line": 51,
+          "last_line": 51
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/7AA5_alternate_control_stubs.pseudo.c",
+          "sha256": "ace2454bb8b70ffeef5c59655d686ebf8709b65e48b862a5ed22626b41e36d9a",
+          "first_line": 10,
+          "last_line": 10
+        }
+      ]
+    },
+    {
+      "reviewer": "ChatGPT (fresh literal instruction review, not external human certification)",
+      "rationale": "7E extended JMP to literal big-endian operand; no stack push or CCR change. Only instruction effects, not target body or invocation.",
+      "targets": {
+        "alternate:FF90": "1998d51d69f7337ae8bf7143e4b22153a7fced823ac2cc268980b29e19dd9f5c"
+      },
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "sha256": "d9dad1514e004f7842134f751bd6b70c6ff8ec5ceb4e5afb5dd1ed2881463fd9",
+          "first_line": 43,
+          "last_line": 43
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "sha256": "355b1d838bf0f651257484f7b3c6329fba9f5f5c031c9647f9032e3b85820e5b",
+          "first_line": 101,
+          "last_line": 101
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/7AA5_alternate_control_stubs.pseudo.c",
+          "sha256": "ace2454bb8b70ffeef5c59655d686ebf8709b65e48b862a5ed22626b41e36d9a",
+          "first_line": 11,
+          "last_line": 11
+        }
+      ]
+    },
+    {
+      "reviewer": "ChatGPT (fresh literal instruction review, not external human certification)",
+      "rationale": "7E extended JMP to literal big-endian operand; no stack push or CCR change. Only instruction effects, not target body or invocation.",
+      "targets": {
+        "alternate:FF93": "0d38f119643ccf855d2d17a0150c0ddc66f107ee95fe5900243781a3b340aed3"
+      },
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "sha256": "d9dad1514e004f7842134f751bd6b70c6ff8ec5ceb4e5afb5dd1ed2881463fd9",
+          "first_line": 44,
+          "last_line": 44
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "sha256": "355b1d838bf0f651257484f7b3c6329fba9f5f5c031c9647f9032e3b85820e5b",
+          "first_line": 102,
+          "last_line": 102
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/7AA5_alternate_control_stubs.pseudo.c",
+          "sha256": "ace2454bb8b70ffeef5c59655d686ebf8709b65e48b862a5ed22626b41e36d9a",
+          "first_line": 12,
+          "last_line": 12
+        }
+      ]
+    },
+    {
+      "reviewer": "ChatGPT (fresh literal instruction review, not external human certification)",
+      "rationale": "7E extended JMP to literal big-endian operand; no stack push or CCR change. Only instruction effects, not target body or invocation.",
+      "targets": {
+        "alternate:FF96": "ea2bc2e099425ab704d8ca81b1716ab7ca102b0c1883a225f052542a77049bdb"
+      },
+      "sources": [
+        {
+          "path": "maps/audit/unrooted_alternate_inventory.csv",
+          "sha256": "d9dad1514e004f7842134f751bd6b70c6ff8ec5ceb4e5afb5dd1ed2881463fd9",
+          "first_line": 45,
+          "last_line": 45
+        },
+        {
+          "path": "pseudo-source/reference/alternate_instruction_pseudocode.md",
+          "sha256": "355b1d838bf0f651257484f7b3c6329fba9f5f5c031c9647f9032e3b85820e5b",
+          "first_line": 103,
+          "last_line": 103
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/7AA5_alternate_control_stubs.pseudo.c",
+          "sha256": "ace2454bb8b70ffeef5c59655d686ebf8709b65e48b862a5ed22626b41e36d9a",
+          "first_line": 13,
+          "last_line": 13
+        }
+      ]
+    }
+  ]
 }

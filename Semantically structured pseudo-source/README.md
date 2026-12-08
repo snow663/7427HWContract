@@ -90,3 +90,9 @@ node tools/source_fidelity/render_findings.js docs/audit/significant_findings.tx
 The text uses explicit section separators (`===`), numbered finding headings
 (`# `) and evidence lines (`@ `). Add pages rather than overflowing existing
 ones. Update issue-date/footer text in the renderer for later issues.
+
+## Live verification and progress
+
+CI runs `tools/check_anchors.py`, `tools/check_startup_joins.py`, and `tools/report_progress.py` within the semantic tree. These check bytes, ownership and connectivity, not statement semantics. Job summary reports distinct instruction and inventory coverage.
+
+See [reviewed state joins](contracts/reviewed_state_joins.md), [external caller interfaces](contracts/reviewed_external_interfaces.md), and [maintenance batch 12](audit/MAINTENANCE_BATCH_12.md).

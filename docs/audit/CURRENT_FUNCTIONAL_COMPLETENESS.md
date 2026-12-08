@@ -1,3 +1,23 @@
+# Current factory implementation inventory — 2026-12-08
+
+The canonical generated [summary](../../maps/audit/equivalence_inventory_summary.json) and [entry inventory](../../maps/audit/factory_function_inventory.csv) supersede the historical November figures below. At audited revision 658aaeab6bfc21d4b89f5be2da90d84887e2007f:
+
+| Classification | Count |
+|---|---:|
+| Implemented, insufficiently behaviorally verified | 242 |
+| Partial | 3 |
+| Justified RTS replacements | 8 |
+| Entirely missing resident entries | 0 |
+| Independent whole-entry behavioral certificates | 0 |
+| Indexed legacy routines | 465 |
+| External execution frontiers | 9 |
+
+Partial entries: 7100 joined reset/runtime, AE85 coherent provider and joined prefix/tail, F5DC enabled external 180C and machine ABI. See [partial-entry inventory](../../maps/audit/missing_implementation_inventory.csv). Eight fixed external calls and the dynamic callback are not missing resident bodies.
+
+Live progress: `python "Semantically structured pseudo-source/tools/report_progress.py"`. Scoped, formal source review, resident implementation and behavioral equivalence are distinct. The following historical report is retained only as evidence; its 436-routine and 28-unresolved counts are superseded.
+
+---
+
 # Current factory-equivalence worklist — 2026-11-25
 
 ## Current finding and scope

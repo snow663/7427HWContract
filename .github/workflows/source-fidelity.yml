@@ -43,6 +43,17 @@ jobs:
         run: python 'Semantically structured pseudo-source/tools/test_admission.py' -v
       - name: Validate parallel semantic-source structure
         run: python 'Semantically structured pseudo-source/tools/check_structure.py'
+      - name: Test instruction-anchor validation
+        run: python 'Semantically structured pseudo-source/tools/test_anchors.py' -v
+      - name: Verify admitted instruction bytes and ownership
+        run: python 'Semantically structured pseudo-source/tools/check_anchors.py'
+      - name: Verify startup join connectivity
+        run: python 'Semantically structured pseudo-source/tools/check_startup_joins.py'
+      - name: Report semantic migration progress
+        run: |
+          python 'Semantically structured pseudo-source/tools/report_progress.py' > build/semantic-progress.md
+          cat build/semantic-progress.md
+          cat build/semantic-progress.md >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve instruction-level worklist
         uses: actions/upload-artifact@v4
         with:
