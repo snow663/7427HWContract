@@ -4709,6 +4709,268 @@
       "findings": "Alternate path stores raw period in 005F/01E8, multiplies calibration 4141 by 32 with low byte selection, optional F550 gain. Divisor doubled modulo 65536 before FDIV. Actual stack transfers preserve quotient X, independent coordinate transforms, SBCA incorporates carry from rounded add. Shared ACA0 request clear and ACA3 fresh clear then literal RTS; direct entry and tail entry use caller's frame.",
       "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
       "decision": "admit scoped instruction and dataflow representation; existing ROM history evidence not a new dynamic certificate"
+    },
+    {
+      "module_id": "A5E5",
+      "module_blob": "db67754af753cc0ff277556d148e3f31d25c59a0",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A5E5..A628;33 rooted starts",
+      "targets": [
+        "instruction:A5E5",
+        "instruction:A5E8",
+        "instruction:A5EA",
+        "instruction:A5ED",
+        "instruction:A5F0",
+        "instruction:A5F3",
+        "instruction:A5F5",
+        "instruction:A5F6",
+        "instruction:A5F7",
+        "instruction:A5F9",
+        "instruction:A5FC",
+        "instruction:A5FE",
+        "instruction:A600",
+        "instruction:A601",
+        "instruction:A602",
+        "instruction:A605",
+        "instruction:A606",
+        "instruction:A607",
+        "instruction:A60A",
+        "instruction:A60C",
+        "instruction:A60E",
+        "instruction:A611",
+        "instruction:A613",
+        "instruction:A615",
+        "instruction:A617",
+        "instruction:A618",
+        "instruction:A61B",
+        "instruction:A61D",
+        "instruction:A61E",
+        "instruction:A620",
+        "instruction:A623",
+        "instruction:A626",
+        "instruction:A628"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_period_sample.c",
+          "blob": "6da2ab340e327651bc34880382888423cb2bd3d0"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_coordinates.c",
+          "blob": "a3cc72b8aaa498bc9f346ff948f2638b7aa7afa3"
+        },
+        {
+          "path": "pseudo-source/reference/spark_period_contract.md",
+          "blob": "e9f32a9b6be999857d8ed812b1b525042c64db50"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_period_rom.py",
+          "blob": "351fd8824d863331aa57980ac631f94d733b3848"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/spark/AC51_alternate_rpm_and_shared_exit.pseudo.c",
+          "blob": "2478db94f1fa677c10202714d3e9953b6f574766"
+        }
+      ],
+      "findings": "Raw 3FC0 stored twice before optional scaling; stock 4141=08 yields zero low multiplier. Wrapped ASLD divisor, FDIV then XGDX publishes quotient083D. Separate low and rounded coordinates; reload083D before ADDD/SBCA, live A for A62A. Alternate AC71..AC9A already admitted.",
+      "open_scope": "Live alias and interrupt permutations, joined execution of semantic notation, physical output acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A62A",
+      "module_blob": "fbcaa95761f1544c662f01987301bc85569e896e",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A62A..A685;39 rooted starts",
+      "targets": [
+        "instruction:A62A",
+        "instruction:A62D",
+        "instruction:A630",
+        "instruction:A633",
+        "instruction:A636",
+        "instruction:A639",
+        "instruction:A63B",
+        "instruction:A63D",
+        "instruction:A63F",
+        "instruction:A641",
+        "instruction:A642",
+        "instruction:A645",
+        "instruction:A648",
+        "instruction:A64B",
+        "instruction:A64E",
+        "instruction:A64F",
+        "instruction:A651",
+        "instruction:A652",
+        "instruction:A654",
+        "instruction:A657",
+        "instruction:A659",
+        "instruction:A65B",
+        "instruction:A65D",
+        "instruction:A65E",
+        "instruction:A660",
+        "instruction:A662",
+        "instruction:A665",
+        "instruction:A669",
+        "instruction:A66C",
+        "instruction:A66E",
+        "instruction:A671",
+        "instruction:A672",
+        "instruction:A674",
+        "instruction:A677",
+        "instruction:A67A",
+        "instruction:A67C",
+        "instruction:A67E",
+        "instruction:A682",
+        "instruction:A685"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_rpm_filters.c",
+          "blob": "adac13da6a014dbed5f4a6eaa2495f6e61a27c88"
+        },
+        {
+          "path": "pseudo-source/reference/spark_period_contract.md",
+          "blob": "e9f32a9b6be999857d8ed812b1b525042c64db50"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_period_rom.py",
+          "blob": "351fd8824d863331aa57980ac631f94d733b3848"
+        }
+      ],
+      "findings": "Live A from A628 is F459 target; monitor rounding wraps without SBCA, phase gate samples0002. Two ASLD carry gates produce0067. F479 writes intermediate0068 and caller stores final; zero old state seeds directly regardless of gain. F436 modifies saved X; only caller stores final0063/0064. 083D reread for each producer.",
+      "open_scope": "Live alias and interrupt permutations, joined execution of semantic notation, physical output acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A687",
+      "module_blob": "b3f982e42115cbf4bbdbdf18286d56dc12dce1b6",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A687..A6FD;52 rooted starts",
+      "targets": [
+        "instruction:A687",
+        "instruction:A689",
+        "instruction:A68C",
+        "instruction:A68F",
+        "instruction:A691",
+        "instruction:A693",
+        "instruction:A695",
+        "instruction:A698",
+        "instruction:A69B",
+        "instruction:A69C",
+        "instruction:A69F",
+        "instruction:A6A1",
+        "instruction:A6A4",
+        "instruction:A6A7",
+        "instruction:A6AA",
+        "instruction:A6AB",
+        "instruction:A6AC",
+        "instruction:A6AD",
+        "instruction:A6B0",
+        "instruction:A6B2",
+        "instruction:A6B5",
+        "instruction:A6B8",
+        "instruction:A6BB",
+        "instruction:A6BE",
+        "instruction:A6BF",
+        "instruction:A6C2",
+        "instruction:A6C4",
+        "instruction:A6C7",
+        "instruction:A6C9",
+        "instruction:A6CA",
+        "instruction:A6CD",
+        "instruction:A6CF",
+        "instruction:A6D2",
+        "instruction:A6D4",
+        "instruction:A6D7",
+        "instruction:A6D8",
+        "instruction:A6D9",
+        "instruction:A6DC",
+        "instruction:A6DE",
+        "instruction:A6E0",
+        "instruction:A6E2",
+        "instruction:A6E3",
+        "instruction:A6E5",
+        "instruction:A6E6",
+        "instruction:A6E9",
+        "instruction:A6EC",
+        "instruction:A6EF",
+        "instruction:A6F2",
+        "instruction:A6F5",
+        "instruction:A6F8",
+        "instruction:A6FA",
+        "instruction:A6FD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_period_terms.c",
+          "blob": "f2537b3e4e2b5b0d6fceeec493221b1dc3bbcbfe"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_reference_term.c",
+          "blob": "1c1f528230ed687c606b3bd33152eee05db9e1ce"
+        },
+        {
+          "path": "pseudo-source/reference/spark_period_contract.md",
+          "blob": "e9f32a9b6be999857d8ed812b1b525042c64db50"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_period_rom.py",
+          "blob": "351fd8824d863331aa57980ac631f94d733b3848"
+        }
+      ],
+      "findings": "Adaptive adoption tests N alone on wrapped candidate minus old. Reread01EA on adoption and cap. Piecewise period uses exact sequential shifts/subtractions. 01EC store precedes fresh3FC0 read; limit subtracts39 modulo word and rereads current01EC on clamp path.",
+      "open_scope": "Live alias and interrupt permutations, joined execution of semantic notation, physical output acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
     }
   ]
 }
