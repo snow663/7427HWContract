@@ -4038,6 +4038,275 @@
       "findings": "Short-packet shaping uses original D on stack, offset lookup and subtraction clamp; additive offset always applied even to zero. Three real JSR F3ED/RTS pairs surround the literal packet/control sequence, omitted by legacy host driver. One control word read, same sample reused, no invented second read or IRQ unmask.",
       "open_scope": "Physical output acceptance and timing, complete interrupt histories, stack and live alias replay, independent full semantic review remain open",
       "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
+    },
+    {
+      "module_id": "7650",
+      "module_blob": "a67f09ab2970191094505d5f2e750b7081ac6ad1",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7650..7693;30 rooted starts",
+      "targets": [
+        "instruction:7650",
+        "instruction:7653",
+        "instruction:7655",
+        "instruction:7658",
+        "instruction:7659",
+        "instruction:765B",
+        "instruction:765E",
+        "instruction:7661",
+        "instruction:7663",
+        "instruction:7666",
+        "instruction:7667",
+        "instruction:766A",
+        "instruction:766D",
+        "instruction:766E",
+        "instruction:766F",
+        "instruction:7671",
+        "instruction:7673",
+        "instruction:7676",
+        "instruction:7677",
+        "instruction:767A",
+        "instruction:767C",
+        "instruction:767F",
+        "instruction:7682",
+        "instruction:7685",
+        "instruction:7687",
+        "instruction:768A",
+        "instruction:768D",
+        "instruction:7690",
+        "instruction:7692",
+        "instruction:7693"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/reference_decay.c",
+          "blob": "0e3c11b5e938f11b591610e6bc4cb8a0d1e23dcc"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Enrichment zero bypasses age update. Saturating age avoids FF rewrite, two ASLA instructions use only second carry for coordinate FF, F4C1 preserves B across second lookup. High product byte compared with live age; memory INC wraps and count reread precedes threshold; CLR and underflow clamp explicit.",
+      "open_scope": "Joined persistent state and live alias replay, actual interrupt entry/return histories, physical device acceptance and independent full review remain open",
+      "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
+    },
+    {
+      "module_id": "7696",
+      "module_blob": "671055130f22420aec7406d723379b2761a7d7df",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7696..7763;76 rooted starts",
+      "targets": [
+        "instruction:7696",
+        "instruction:7699",
+        "instruction:769B",
+        "instruction:769D",
+        "instruction:76A1",
+        "instruction:76A5",
+        "instruction:76A9",
+        "instruction:76AC",
+        "instruction:76AF",
+        "instruction:76B0",
+        "instruction:76B2",
+        "instruction:76B5",
+        "instruction:76B8",
+        "instruction:76BA",
+        "instruction:76BD",
+        "instruction:76C0",
+        "instruction:76C2",
+        "instruction:76C4",
+        "instruction:76C7",
+        "instruction:76CB",
+        "instruction:76CD",
+        "instruction:76D0",
+        "instruction:76D2",
+        "instruction:76D4",
+        "instruction:76D7",
+        "instruction:76D9",
+        "instruction:76DC",
+        "instruction:76DF",
+        "instruction:76E1",
+        "instruction:76E3",
+        "instruction:76E6",
+        "instruction:76EA",
+        "instruction:76EC",
+        "instruction:76EF",
+        "instruction:76F1",
+        "instruction:76F3",
+        "instruction:76F6",
+        "instruction:76F8",
+        "instruction:76FB",
+        "instruction:76FD",
+        "instruction:76FF",
+        "instruction:7702",
+        "instruction:7705",
+        "instruction:7708",
+        "instruction:770A",
+        "instruction:770C",
+        "instruction:770F",
+        "instruction:7712",
+        "instruction:7715",
+        "instruction:7716",
+        "instruction:7719",
+        "instruction:771C",
+        "instruction:7720",
+        "instruction:7725",
+        "instruction:7728",
+        "instruction:772B",
+        "instruction:772F",
+        "instruction:7731",
+        "instruction:7733",
+        "instruction:7736",
+        "instruction:773B",
+        "instruction:773E",
+        "instruction:7742",
+        "instruction:7745",
+        "instruction:7746",
+        "instruction:7747",
+        "instruction:774A",
+        "instruction:774C",
+        "instruction:774F",
+        "instruction:7754",
+        "instruction:7757",
+        "instruction:775B",
+        "instruction:775E",
+        "instruction:775F",
+        "instruction:7760",
+        "instruction:7763"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/reference_run.c",
+          "blob": "256cb0516c0eafc4bf9423008bc33983626a5b1a"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Split latch 0053.6, packet-updated 0051.0 and bank latch 0051.7 remain distinct. Explicit wrap increment and reread of split counter 0829, separate 082A clear, threshold reads on different paths and calibration rereads via live Y. Actual calls alternate through 773B/7754 with live bank-latch check; no abstract loop counter.",
+      "open_scope": "Joined persistent state and live alias replay, actual interrupt entry/return histories, physical device acceptance and independent full review remain open",
+      "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
+    },
+    {
+      "module_id": "7765",
+      "module_blob": "6a4f4ec251630de71d305b84b361d700a47aa6d2",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7765..77C6;37 rooted starts",
+      "targets": [
+        "instruction:7765",
+        "instruction:7768",
+        "instruction:776A",
+        "instruction:776D",
+        "instruction:776F",
+        "instruction:7771",
+        "instruction:7773",
+        "instruction:7776",
+        "instruction:7778",
+        "instruction:777B",
+        "instruction:777E",
+        "instruction:7780",
+        "instruction:7782",
+        "instruction:7785",
+        "instruction:7789",
+        "instruction:778C",
+        "instruction:778E",
+        "instruction:7790",
+        "instruction:7792",
+        "instruction:7795",
+        "instruction:7797",
+        "instruction:7799",
+        "instruction:779C",
+        "instruction:779E",
+        "instruction:77A0",
+        "instruction:77A4",
+        "instruction:77A8",
+        "instruction:77AC",
+        "instruction:77AF",
+        "instruction:77B3",
+        "instruction:77B5",
+        "instruction:77B8",
+        "instruction:77BB",
+        "instruction:77BE",
+        "instruction:77C1",
+        "instruction:77C3",
+        "instruction:77C6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/reference_common.c",
+          "blob": "bb221bc027c940c08be3d6f46f1a4f022933cb62"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Read 3FFA word once, ORAA live 0073 then clear 0073.6 before testing request; preserves distinction between saved A and cleared memory. F479 intermediate store then final STD006A. Extra guard 003F.4 independently gates two real JSRs, strict greater-than packet clear. Shared literal RTI at 77C6 owns all crank/run exits.",
+      "open_scope": "Joined persistent state and live alias replay, actual interrupt entry/return histories, physical device acceptance and independent full review remain open",
+      "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
     }
   ]
 }
