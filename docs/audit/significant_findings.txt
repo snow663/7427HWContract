@@ -148,3 +148,12 @@ Live D supplies crank gain input. PULX at 7852 loads original word into X, not o
 # SF-051 | $7AA5 / $A5D8 / $FF90-$FF96 - alternate stubs
 Five literal instruction effects reviewed: RTS, BRA to A5D7, JMP to 9899/A3FA/F326. No rooted caller or downstream equivalence inferred. All 44 alternate starts now scoped.
 @ Evidence: batch 11 and maintenance batch 12; alternate ROM map and frozen supplement. No native or whole-entry certificate.
+===
+15 | Cranking and asynchronous delivery
+# SF-052 | $7535-$764D - admission and age policy
+Rejected references acknowledge TFLG1 and jump directly to shared RTI. The incremented count must be strictly greater than the coolant skip curve. The admitted event increments age, substitutes F0 on wrap and conditionally caps age at low battery. Additive offset is a byte addition with carry into A, followed by a sign-bit clamp, not an unsigned saturated sum.
+# SF-053 | $7594-$7628 - alternate crank timer paths
+Bank A latch admits gain and age decrement; bank B acknowledges and clears guard count. Forced compare, timer reads and conditional deadline reloads retain order. These are branches inside the REF ISR, not native calls. The stock configuration instead selects async crank delivery.
+# SF-054 | $8548-$858A - literal asynchronous packet output
+Short-packet shaping saves the original D, uses F4BD with offset20, then subtracts the calibrated word with underflow clamp. Offset0256 is applied even to zero. Three actual JSR F3ED/RTS pairs surround the packet and control writes. Read3FFC once, clear0400 and write, then set0400 and write the same sampled word.
+@ Evidence: STARTUP_REVIEW_BATCH_13.md; 139 rooted starts. Prior REF comparator evidence retained, not rerun. Physical injector delivery and full machine histories remain open.
