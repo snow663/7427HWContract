@@ -3773,6 +3773,271 @@
       "findings": "Five previously unadmitted alternate control transfers are literal RTS/BRA/JMP; direct bytes and relative displacement checked. No additional call frame at jump stubs, no ordinary reachability inferred.",
       "open_scope": "External caller reachability and downstream target behavior remain open; only the literal five instructions are reviewed",
       "decision": "admit instruction effects only; do not certify target bodies or caller domain"
+    },
+    {
+      "module_id": "7535",
+      "module_blob": "d29923529e01a2a1475f8537af7716a7cea9f77a",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7535..7591;762A..764D;50 rooted starts",
+      "targets": [
+        "instruction:7535",
+        "instruction:7537",
+        "instruction:7539",
+        "instruction:753D",
+        "instruction:7540",
+        "instruction:7541",
+        "instruction:7543",
+        "instruction:7546",
+        "instruction:7548",
+        "instruction:754B",
+        "instruction:754D",
+        "instruction:754F",
+        "instruction:7552",
+        "instruction:7554",
+        "instruction:7557",
+        "instruction:755A",
+        "instruction:755D",
+        "instruction:755F",
+        "instruction:7562",
+        "instruction:7566",
+        "instruction:7569",
+        "instruction:756C",
+        "instruction:756F",
+        "instruction:7572",
+        "instruction:7576",
+        "instruction:7579",
+        "instruction:757C",
+        "instruction:7580",
+        "instruction:7581",
+        "instruction:7584",
+        "instruction:7587",
+        "instruction:758A",
+        "instruction:758C",
+        "instruction:758E",
+        "instruction:7591",
+        "instruction:762A",
+        "instruction:762D",
+        "instruction:7630",
+        "instruction:7633",
+        "instruction:7634",
+        "instruction:7636",
+        "instruction:7638",
+        "instruction:763B",
+        "instruction:763D",
+        "instruction:7640",
+        "instruction:7642",
+        "instruction:7645",
+        "instruction:7647",
+        "instruction:764A",
+        "instruction:764D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/reference_crank.c",
+          "blob": "5b662ce8489634285c6557bdebcd2c5d834b4edb"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Strict skip gate and no age update on rejected reference. Literal saturating reference count avoids FF rewrite. Delivered packet is reloaded before async call; bytewise additive offset wraps before N-only clamp. Event age wraps FF to F0, writes before low-battery cap. Exit JMP77C6, not RTS.",
+      "open_scope": "Physical output acceptance and timing, complete interrupt histories, stack and live alias replay, independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
+    },
+    {
+      "module_id": "7594",
+      "module_blob": "5ae79363e6cd32d604daee50c079f8e8bdf856b7",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7594..7628;60 rooted starts",
+      "targets": [
+        "instruction:7594",
+        "instruction:7597",
+        "instruction:759B",
+        "instruction:759E",
+        "instruction:75A0",
+        "instruction:75A2",
+        "instruction:75A5",
+        "instruction:75A7",
+        "instruction:75AB",
+        "instruction:75AC",
+        "instruction:75AF",
+        "instruction:75B2",
+        "instruction:75B5",
+        "instruction:75B6",
+        "instruction:75B7",
+        "instruction:75B9",
+        "instruction:75BC",
+        "instruction:75BF",
+        "instruction:75C2",
+        "instruction:75C3",
+        "instruction:75C5",
+        "instruction:75C7",
+        "instruction:75C8",
+        "instruction:75CB",
+        "instruction:75CE",
+        "instruction:75D1",
+        "instruction:75D4",
+        "instruction:75D7",
+        "instruction:75D8",
+        "instruction:75DA",
+        "instruction:75DD",
+        "instruction:75DF",
+        "instruction:75E2",
+        "instruction:75E5",
+        "instruction:75E7",
+        "instruction:75EA",
+        "instruction:75EE",
+        "instruction:75F0",
+        "instruction:75F3",
+        "instruction:75F5",
+        "instruction:75F7",
+        "instruction:75F9",
+        "instruction:75FB",
+        "instruction:75FE",
+        "instruction:7601",
+        "instruction:7604",
+        "instruction:7607",
+        "instruction:760A",
+        "instruction:760B",
+        "instruction:760D",
+        "instruction:7610",
+        "instruction:7612",
+        "instruction:7615",
+        "instruction:7618",
+        "instruction:761A",
+        "instruction:761D",
+        "instruction:7621",
+        "instruction:7623",
+        "instruction:7626",
+        "instruction:7628"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/drivers/reference_crank_timer.c",
+          "blob": "51ce6fddb0c48e876bc047ed1503d9df309ef18d"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Actual timer path is an in-ISR branch, not a native call. Bank A latch/gain/decrement path, bank B acknowledgment and count CLR, fresh timer reads, conditional deadline reload, force compare RMW and N-only selection retained. Two defensive overflow guards require direct-entry fixtures beyond ordinary caller range.",
+      "open_scope": "Physical output acceptance and timing, complete interrupt histories, stack and live alias replay, independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
+    },
+    {
+      "module_id": "8548",
+      "module_blob": "a4d463dd9f733987b5f290bd70610c5f77ef42e3",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "8548..858A;29 rooted starts",
+      "targets": [
+        "instruction:8548",
+        "instruction:854B",
+        "instruction:854F",
+        "instruction:8553",
+        "instruction:8555",
+        "instruction:8556",
+        "instruction:8557",
+        "instruction:8558",
+        "instruction:855A",
+        "instruction:855D",
+        "instruction:8560",
+        "instruction:8561",
+        "instruction:8562",
+        "instruction:8563",
+        "instruction:8564",
+        "instruction:8567",
+        "instruction:8569",
+        "instruction:856C",
+        "instruction:856F",
+        "instruction:8571",
+        "instruction:8574",
+        "instruction:8577",
+        "instruction:857A",
+        "instruction:857C",
+        "instruction:857F",
+        "instruction:8582",
+        "instruction:8584",
+        "instruction:8587",
+        "instruction:858A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_async.c",
+          "blob": "9599cd2a4c6833cd78a76a583681771d018e35b6"
+        },
+        {
+          "path": "pseudo-source/reference/ref_event_contract.md",
+          "blob": "7ed5a03feb69380a161c3893390de08e3a136a02"
+        },
+        {
+          "path": "pseudo-source/tests/compare_reference_event_rom.py",
+          "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        }
+      ],
+      "findings": "Short-packet shaping uses original D on stack, offset lookup and subtraction clamp; additive offset always applied even to zero. Three real JSR F3ED/RTS pairs surround the literal packet/control sequence, omitted by legacy host driver. One control word read, same sample reused, no invented second read or IRQ unmask.",
+      "open_scope": "Physical output acceptance and timing, complete interrupt histories, stack and live alias replay, independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
     }
   ]
 }
