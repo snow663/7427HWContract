@@ -83,3 +83,14 @@ Read $0283 separately for each lookup; read $0006 afresh for coolant load, condi
 # SF-029 | $CA4C - burst gain and shared return
 For coolant byte t, q=min(255,4*max(t-153,0)); the second ASLA carry sets $FF, then rounded q*153/256 feeds F499 at table $46E3. CA4C is a fall-through continuation of C9F7, not a new machine call; JMP $CB14 reaches the RTS also used by CA6B. No additional return frame. Legacy scalar agrees for stable inputs.
 @ Evidence: STARTUP_REVIEW_BATCH_04.md, main baseline 174b3b3; 55 ROM-matched starts, 256 burst scalar cases and 65,536 density coordinate cases. Static scope only; no new ROM execution, timing or IRQ certification.
+===
+08 | Spark inputs and 2D interpolation
+# SF-030 | $F4DE - sequential rounded interpolation
+Subtract header offsets from both coordinates, clamp underflows. Use only low byte of row-index times stride at F501 ABX; read stride again at F503 to reach second row. Interpolate second row first, first row next, then blend rows. Each stage rounds independently, unlike a single bilinear rounding. Preserve B/X/Y, live stack fractions and knot rereads.
+# SF-031 | $CA6B - MAT sign and zero magnitude
+ROM[$400B].6 enables MAT correction; raw $022F below $50 gives zero, upper coordinate clamped to $C0. ROM[$4439] selects RPM capped $B0 or vacuum minus $50 with clamp. Subtract bias ROM[$413F] from lookup byte; use wrapped N flag for $0041.1 and negate if negative. Disabled/cold writes zero to $01FA without changing sign bit. Never widen the subtraction before testing sign.
+# SF-032 | $CAB4 - PE spark qualification
+Zero unless coolant $0006 strictly exceeds ROM[$45DA], $0019.4 is clear and $003D.5 set. RPM lookup $44BF multiplied by $0278 and rounded at bit 7; result to $01FC. No host status branch into or out of knock gains.
+# SF-033 | $CAD5 - independent knock-gain inputs
+Read RPM $0062 separately for $45BE (half RPM) and $4594 (full RPM); publish $0841 and $0843. PE selects $4585 with half-RPM offset $10. Otherwise select $458D with half of $FF or vacuum $01C9 according to $006F mask $48, offset $20. Store $0844 and fall through to shared RTS $CB14.
+@ Evidence: STARTUP_REVIEW_BATCH_05.md; 147 ROM-matched starts, 65,536 coordinate and 65,536 MAT scalar checks. No dynamic ROM or interrupt certification.
