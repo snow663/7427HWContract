@@ -175,3 +175,14 @@ WAI74D0 stacks nine bytes with return PC74D1; an accepted wake must reuse that f
 # SF-060 | Bounded joined history regression
 New test starts at the actual reset vector and follows resident instructions to WAI, then exercises repeated REF wake and factory-mode FC11/FC19 return. COP vector selection, CONFIG0B, ADC values, stationary TCNT and interrupt arrivals are fixture inputs. CI run 48095088527 at ffb028b passed the joined regression: three histories, five REF wakes and exact frame restoration. No new semantic equivalence certificate.
 @ Evidence: STARTUP_REVIEW_BATCH_15.md; test_reset_ref_history.py; existing FACTORY_STARTUP_REF_EST_LIFECYCLE.md. The existing interpreter executes recorded ROM, not the semantic notation. Physical timing and arbitrary histories remain open.
+===
+18 | Engine-state admission and EST
+# SF-061 | $A4EC-$A59A - independent run admission
+Pending0050.5 is cleared before fresh0050.2 is set. First consumed REF establishes0044.3 without incrementing either run counter. Fuel and spark sample3FC0 separately: stock limits0CCC and0888, strict less-than, each count threshold2. Fuel may qualify before spark. Adaptive decay rereads01EA before the sign clamp.
+# SF-062 | $A59B-$A5E4 - missing-reference trap
+Age0260 saturates at calibrated limit; 306F clears on the already-limited path. At age>=00A0, SEI protects the crank age cap. CLI executes even when SEI was skipped. Old count0202>=17 hex takes SWI at A5D7 before the spark-running test. Clears run bits but preserves EST qualification; FC04/FC07 trap is not immediate reset.
+# SF-063 | $ABCB-$AC50 - initial EST qualification
+Original sample3FCA is retained in X before the delta test. Stock4E71=0 requires equal samples; two good observations qualify, but first good does not clear bad count. Already-qualified004F.6 bypasses lock and delta gates and enters AC25 without clearing022C or saving0205. F3ED call precedes 3FE4 publication.
+# SF-064 | $AC51-$ACA6 - alternate RPM and shared exit
+Alternate RPM doubles the divisor with wrap before FDIV. Coordinate transforms differ; rounded coordinate uses ADDD0080 then SBCA00. ACA0 clears output request, ACA3 clears fresh latch and RTS uses the existing caller frame.
+@ Evidence: STARTUP_REVIEW_BATCH_16.md; 188 rooted starts, 52 branch/jump edges, 5 calls. Existing lifecycle tests wired into source-fidelity CI. Normal spark path at A5E5 remains open. No whole-routine equivalence claim.
