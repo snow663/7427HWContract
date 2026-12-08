@@ -94,3 +94,19 @@ Zero unless coolant $0006 strictly exceeds ROM[$45DA], $0019.4 is clear and $003
 # SF-033 | $CAD5 - independent knock-gain inputs
 Read RPM $0062 separately for $45BE (half RPM) and $4594 (full RPM); publish $0841 and $0843. PE selects $4585 with half-RPM offset $10. Otherwise select $458D with half of $FF or vacuum $01C9 according to $006F mask $48, offset $20. Store $0844 and fall through to shared RTS $CB14.
 @ Evidence: STARTUP_REVIEW_BATCH_05.md; 147 ROM-matched starts, 65,536 coordinate and 65,536 MAT scalar checks. No dynamic ROM or interrupt certification.
+===
+09 | Startup idle and throttle learning
+# SF-034 | $925E - startup IAC admission
+Seed $0885 from ROM[$4EF2] shifted twice with byte wrap. $0046.6 admits lost-memory seeding; $0004.3 selects step-disable or restore. Kicker option ROM[$4E8F].2 gates evaluation: retained BARO <= ROM[$50CE] or coolant < ROM[$50C7] sets $0037.2; otherwise call $920E. Copy $0007 to $0008 and call $9240 to request output ring operation through $004C.4. Nested IAC bodies remain open.
+# SF-035 | $B1AC / $B116 - split TPS-zero learning
+Upward path admits raw TPS $00A6 strictly above $02F6 high byte, using gain ROM[$5B27]. Downward path admits <= using ROM[$5B25]. Both use target raw:80 and the retained word; upward path caps at ROM[$5B24] after writing filtered word, including equality, clearing fraction on the cap store. B0E4 also has conditional speed-delta high-byte increment, wrapping before comparison with the cap.
+# SF-036 | $B0E4 - ordered history and signed publication
+Copy word $01A8 to $01A9 before copying $01A6 to $01A7; overlapping destinations make order important. Second LDD high byte is the lag target. Re-bias $00B0 by subtracting $80, add $0101, saturate using V and live C, add $80 and publish $00B2. Kickdown reads $5D22 first, conditionally $5D21, clears $009C.4 then qualifies re-set. Diagnostic admission can bypass the filter or substitute a target.
+@ Evidence: STARTUP_REVIEW_BATCH_06.md; static review, lag helpers and IAC nested bodies open. Signed saturation checked for all 65,536 byte pairs.
+===
+10 | EGR feedback and zero tracking
+# SF-037 | $D14E - acquisition and disabled path
+ROM[$400D].1 enables feedback. Disabled branch clears only $01B9, then returns. Enabled path inlines mux 3 and ADC control 1 under SEI, polls at most 12 times, sets timeout flags and still captures ADR4 after CLI. The previous I mask is not restored. Raw sample is stored to $01B4.
+# SF-038 | $D18E - feedback zero and position
+When sample < zero high byte, lag toward sample with $48A7 gain and lower bound $48A6. Subtract zero word from sample:80, clamp negative high byte to zero, multiply by $48A4, cap product at $3FC0 and shift twice. Filter via $F436 with gain pointer $48A8. Store $01B7 word, add $0080 with 16-bit wrap and publish high byte $01B9. Values above $80 set $0041.0. If command $01AE is zero and flag set on low-position path, clear flag and increment zero high byte by 2, wrapping before upper cap $48A5.
+@ Evidence: STARTUP_REVIEW_BATCH_06.md; 185 original instruction starts across four modules; 65,536 EGR wrap-rounding word cases. Physical feedback and interrupt histories, nested lag ABI and full semantic certificates remain open.

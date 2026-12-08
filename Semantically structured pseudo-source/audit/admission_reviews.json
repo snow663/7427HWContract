@@ -2002,6 +2002,371 @@
       "findings": "Legacy scalar matches stable inputs. MAT disabled/cold leaves prior sign bit unchanged while storing zero magnitude; sign uses wrapped subtraction N, not widened signed comparison. PE spark is zero unless strict coolant threshold, no fault and PE flag; knock gains always run, with distinct RPM rereads and a conditional vacuum read. Shared CB14 RTS belongs to C9F7 module; no host status short circuit.",
       "open_scope": "physical temperature and load units, alias producers, live F4DE/F4BD stack and bus replay, interrupt and scheduler histories",
       "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "925E",
+      "module_blob": "4064fb8af91f2f0374d55b57a36dbdb027fc7e53",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "925E..92A3;28 rooted starts",
+      "targets": [
+        "instruction:925E",
+        "instruction:9261",
+        "instruction:9262",
+        "instruction:9263",
+        "instruction:9266",
+        "instruction:926A",
+        "instruction:926D",
+        "instruction:926F",
+        "instruction:9272",
+        "instruction:9276",
+        "instruction:9279",
+        "instruction:927B",
+        "instruction:927E",
+        "instruction:9281",
+        "instruction:9283",
+        "instruction:9285",
+        "instruction:9288",
+        "instruction:928B",
+        "instruction:928D",
+        "instruction:928F",
+        "instruction:9292",
+        "instruction:9294",
+        "instruction:9297",
+        "instruction:9299",
+        "instruction:929C",
+        "instruction:929E",
+        "instruction:92A0",
+        "instruction:92A3"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/environment_operations.md",
+          "blob": "036dac1ff8836c965ded5c0804d291b78cb71284"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_boot.c",
+          "blob": "f5cdd75f0efd6013a8c41c780b580114eb59dad1"
+        }
+      ],
+      "findings": "Legacy boot orchestration agrees for stable owner bindings. Two shifts wrap the 4EF2 seed into 0885; 0046.6 gates lost-memory seed. 0004.3 selects step-disable versus restore. Kicker enable requires ROM 4E8F.2 and BARO <= limit or coolant strictly below limit. Final 9240 call sets 004C.4 through X=004C, not an inline host update. Preserve call continuations and fresh reads.",
+      "open_scope": "callee bodies 92A4/92F1/93C5/920E/9240, RAM ownership, IAC electrical and IRQ histories",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "B1AC",
+      "module_blob": "ea3c518f9a2838bb8c7d28568e3978ecd069c1c0",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "B1AC..B1CE;14 rooted starts",
+      "targets": [
+        "instruction:B1AC",
+        "instruction:B1AE",
+        "instruction:B1B1",
+        "instruction:B1B3",
+        "instruction:B1B5",
+        "instruction:B1B8",
+        "instruction:B1BC",
+        "instruction:B1BF",
+        "instruction:B1C2",
+        "instruction:B1C5",
+        "instruction:B1C7",
+        "instruction:B1CA",
+        "instruction:B1CB",
+        "instruction:B1CE"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/environment_operations.md",
+          "blob": "036dac1ff8836c965ded5c0804d291b78cb71284"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/throttle_zero.c",
+          "blob": "24e7b263cacfca887f8bb0bbeec33f6a8e601c2c"
+        },
+        {
+          "path": "pseudo-source/src/math/lag16.c",
+          "blob": "7912bb4eeb2b184e2b1c8ffbed689d1165346f74"
+        }
+      ],
+      "findings": "Only raw TPS strictly above retained zero high byte admits this upward filter. Target word is raw:80, old word at 02F6, live gain pointer 5B27. Store full filtered word before comparing high byte against 5B24; equality also rereads the cap and writes cap:00. No cap is applied on the unadmitted path. Legacy scalar agrees for stable owner/calibration storage.",
+      "open_scope": "F436 nested live ABI and gain reads, retained TPS ownership and IRQ histories",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "B0E4",
+      "module_blob": "5dedccae6c8a7da5d2634660ff8115fb2fd86bcd",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "B0E4..B1AB;73 rooted starts",
+      "targets": [
+        "instruction:B0E4",
+        "instruction:B0E7",
+        "instruction:B0EB",
+        "instruction:B0EF",
+        "instruction:B0F3",
+        "instruction:B0F6",
+        "instruction:B0F8",
+        "instruction:B0FC",
+        "instruction:B100",
+        "instruction:B103",
+        "instruction:B105",
+        "instruction:B108",
+        "instruction:B10C",
+        "instruction:B10F",
+        "instruction:B111",
+        "instruction:B114",
+        "instruction:B116",
+        "instruction:B118",
+        "instruction:B11B",
+        "instruction:B11D",
+        "instruction:B11F",
+        "instruction:B122",
+        "instruction:B126",
+        "instruction:B129",
+        "instruction:B12C",
+        "instruction:B12E",
+        "instruction:B130",
+        "instruction:B132",
+        "instruction:B135",
+        "instruction:B137",
+        "instruction:B13B",
+        "instruction:B13F",
+        "instruction:B143",
+        "instruction:B147",
+        "instruction:B14A",
+        "instruction:B14C",
+        "instruction:B14F",
+        "instruction:B152",
+        "instruction:B155",
+        "instruction:B157",
+        "instruction:B15A",
+        "instruction:B15D",
+        "instruction:B160",
+        "instruction:B162",
+        "instruction:B164",
+        "instruction:B167",
+        "instruction:B16A",
+        "instruction:B16D",
+        "instruction:B170",
+        "instruction:B172",
+        "instruction:B175",
+        "instruction:B176",
+        "instruction:B178",
+        "instruction:B17A",
+        "instruction:B17D",
+        "instruction:B180",
+        "instruction:B182",
+        "instruction:B184",
+        "instruction:B186",
+        "instruction:B189",
+        "instruction:B18B",
+        "instruction:B18D",
+        "instruction:B18F",
+        "instruction:B191",
+        "instruction:B193",
+        "instruction:B196",
+        "instruction:B19A",
+        "instruction:B19D",
+        "instruction:B1A0",
+        "instruction:B1A2",
+        "instruction:B1A4",
+        "instruction:B1A8",
+        "instruction:B1AB"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/environment_operations.md",
+          "blob": "036dac1ff8836c965ded5c0804d291b78cb71284"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_throttle.c",
+          "blob": "a4b86ee6e4bab020e6a817a261ecd6948fbb6885"
+        },
+        {
+          "path": "pseudo-source/src/math/lag16.c",
+          "blob": "7912bb4eeb2b184e2b1c8ffbed689d1165346f74"
+        },
+        {
+          "path": "pseudo-source/src/math/lag8.c",
+          "blob": "58a44ae77ce1cea8b46ccd79ce45b3ef88ad6443"
+        }
+      ],
+      "findings": "Legacy ordered transactions largely agree. Diagnostic path selects default, existing filter state, or 01AA target; normal path admits downward TPS-zero filter including equality with different gain 5B25. Speed-delta learning can skip snapshot at B14A; increment wraps before cap and affects only high byte. Two overlapping word copies must occur in order. Signed publication clamps by V and live C, then re-biases. Kickdown threshold selection reads 5D22 first, then conditionally 5D21; clears flag before requalification.",
+      "open_scope": "F436/F459 exact nested ABI, diagnostic and TPS/speed alias ownership, asynchronous read changes and scheduler/IRQ histories",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "D14E",
+      "module_blob": "ba33195c060ed1e04729961cc9f9f7025154dc73",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "D14E..D1F5;70 rooted starts",
+      "targets": [
+        "instruction:D14E",
+        "instruction:D151",
+        "instruction:D153",
+        "instruction:D155",
+        "instruction:D156",
+        "instruction:D159",
+        "instruction:D15C",
+        "instruction:D15F",
+        "instruction:D160",
+        "instruction:D162",
+        "instruction:D165",
+        "instruction:D166",
+        "instruction:D167",
+        "instruction:D168",
+        "instruction:D16A",
+        "instruction:D16C",
+        "instruction:D16E",
+        "instruction:D171",
+        "instruction:D174",
+        "instruction:D176",
+        "instruction:D17A",
+        "instruction:D17B",
+        "instruction:D17D",
+        "instruction:D180",
+        "instruction:D183",
+        "instruction:D184",
+        "instruction:D186",
+        "instruction:D189",
+        "instruction:D18C",
+        "instruction:D18E",
+        "instruction:D191",
+        "instruction:D194",
+        "instruction:D197",
+        "instruction:D19A",
+        "instruction:D19C",
+        "instruction:D19F",
+        "instruction:D1A0",
+        "instruction:D1A3",
+        "instruction:D1A6",
+        "instruction:D1A8",
+        "instruction:D1AB",
+        "instruction:D1AD",
+        "instruction:D1AE",
+        "instruction:D1B1",
+        "instruction:D1B2",
+        "instruction:D1B6",
+        "instruction:D1B8",
+        "instruction:D1BB",
+        "instruction:D1BC",
+        "instruction:D1BD",
+        "instruction:D1C0",
+        "instruction:D1C4",
+        "instruction:D1C7",
+        "instruction:D1CA",
+        "instruction:D1CD",
+        "instruction:D1D0",
+        "instruction:D1D2",
+        "instruction:D1D4",
+        "instruction:D1D7",
+        "instruction:D1D9",
+        "instruction:D1DC",
+        "instruction:D1DE",
+        "instruction:D1E2",
+        "instruction:D1E5",
+        "instruction:D1E7",
+        "instruction:D1EA",
+        "instruction:D1ED",
+        "instruction:D1EF",
+        "instruction:D1F2",
+        "instruction:D1F5"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/environment_operations.md",
+          "blob": "036dac1ff8836c965ded5c0804d291b78cb71284"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/emissions/egr_feedback.c",
+          "blob": "e15ff84ac9359aacba791f5df14fc06f7dd7937f"
+        },
+        {
+          "path": "pseudo-source/src/math/lag16.c",
+          "blob": "7912bb4eeb2b184e2b1c8ffbed689d1165346f74"
+        },
+        {
+          "path": "pseudo-source/src/math/lag8.c",
+          "blob": "58a44ae77ce1cea8b46ccd79ce45b3ef88ad6443"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_mux.c",
+          "blob": "6f1ee5e906632fa624a5a07fbcc3a510faa9d4f4"
+        },
+        {
+          "path": "pseudo-source/src/drivers/adc_convert.c",
+          "blob": "34ee102b984ba5df28d3c790e90dd91a14162cbe"
+        }
+      ],
+      "findings": "Disabled path clears only 01B9 and jumps to RTS. Enabled body inlines mux and ADC operations under SEI, then CLI before ADR4 read; timeout still publishes sample. Closed-zero tracking uses F459 and lower bound; F436 target derives from high byte of sample:80 minus zero, with negative clamp and product cap 3FC0 before two shifts. Publication adds 0080 with word wrap. Position >80 sets 0041.0; when command zero and flag set, clear flag then add literal 2 to zero high byte with byte wrap before upper cap. Legacy scalar agrees; restore literal register and bus effects.",
+      "open_scope": "F436/F459 nested ABI, physical feedback sensor/ADC, RAM aliases, timing and interrupt histories",
+      "decision": "admit scoped representation; no full semantic certificate"
     }
   ]
 }
