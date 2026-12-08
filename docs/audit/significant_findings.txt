@@ -157,3 +157,12 @@ Bank A latch admits gain and age decrement; bank B acknowledges and clears guard
 # SF-054 | $8548-$858A - literal asynchronous packet output
 Short-packet shaping saves the original D, uses F4BD with offset20, then subtracts the calibrated word with underflow clamp. Offset0256 is applied even to zero. Three actual JSR F3ED/RTS pairs surround the packet and control writes. Read3FFC once, clear0400 and write, then set0400 and write the same sampled word.
 @ Evidence: STARTUP_REVIEW_BATCH_13.md; 139 rooted starts. Prior REF comparator evidence retained, not rerun. Physical injector delivery and full machine histories remain open.
+===
+16 | Running reference-event control
+# SF-055 | $7650-$7693 - enrichment decay
+Zero enrichment bypasses age update. The age saturates without rewriting FF; the second ASLA carry alone selects FF lookup coordinate. Compare high product byte against live age; decay interval count wraps and is reread before threshold. Decrement saturates at zero.
+# SF-056 | $7696-$7763 - separate split and bank latches
+Packet updated 0051.0, split latch 0053.6 and bank latch 0051.7 retain independent lifetimes. Split counter0829 wraps; count and calibration reads are live. Compare-arm calls alternate through 773B and 7754; bank-latch test follows each call. Delay081F clears only on the additional bank path.
+# SF-057 | $7765-$77C6 - request consumption and shared return
+ORAA samples0073 after word read3FFA; clear0073.6 before testing the combined A value. F479 writes an intermediate006A before the final STD. Extra guard003F.4 is separate from packet and bank latches. Both crank and running paths join literal RTI77C6.
+@ Evidence: STARTUP_REVIEW_BATCH_14.md; 143 new rooted starts. Static REF join check covers 357 contiguous starts, 89 branch/jump edges and 14 calls to eight admitted callees. Historical ROM/C comparisons retained, not rerun; runtime histories remain open.
