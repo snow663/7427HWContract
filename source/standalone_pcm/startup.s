@@ -103,7 +103,7 @@ service_cop:
 unexpected_vector:
         sei
         clr adc_valid
-        clr ref_valid
+        jsr invalidate_reference
         inc trap_seen
 trap:
         bra trap
@@ -120,6 +120,7 @@ raw_o2:      .space 1
 
 .section .text,"ax"
 .include "reference.inc"
+.include "sync_plan.inc"
 
 .section .vectors,"a"
         .rept 14               /* SCI (FFD6) through RTI timer (FFF0). */

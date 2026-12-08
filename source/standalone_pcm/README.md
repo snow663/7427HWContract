@@ -84,3 +84,28 @@ IAC commands. The IRQ uses the CPU's falling-edge latch and omits the stock
 On the bench, verify that a driven REF signal reaches IRQ and updates the
 ASIC period with this reduced initialization. Power hold and ALDL remain
 bring-up work.
+
+## Synchronous injection dry run
+
+The scheduler plans a fixed 66-count candidate on the first qualified REF edge
+and then every other qualified edge. This exercises a two-shots-per-revolution
+cadence under the BMHM V8 four-edges-per-revolution assumption. A skipped edge
+clears the candidate. Invalid REF or dropout clears the candidate and resets
+the divider. The fixed count is a simulator test value, approximately 1 ms
+using the inferred BMHM pulse-width scale.
+
+| Address | Symbol | Meaning |
+|---|---|---|
+| `$0010–$0011` | `sync_pw` | Candidate ASIC PW count for the latest REF edge |
+| `$0012–$0013` | `sync_plans` | Number of planned shots, wraps at 65536 |
+| `$0014–$0015` | `sync_plan_tcnt` | HC11 timer sampled when the latest shot was planned |
+
+The [BMHM PW handoff trace](../../docs/contracts/EFI_PW_3FCE_CONTRACT.md)
+identifies the final synchronous PW word store at `$8512` into `$3FCE`.
+It does not establish whether the ASIC latches the word for the current
+or following REF edge, or how its bank logic maps requests to physical
+pulses. This build records the schedule in RAM. The regression checks
+alternate-edge cadence, cut and restart behavior, and the absence of
+writes to the external board register window. Bench comparison should
+correlate REF, `$3FCE` writes and both injector outputs on the stock image
+before connecting this schedule to the driver.
