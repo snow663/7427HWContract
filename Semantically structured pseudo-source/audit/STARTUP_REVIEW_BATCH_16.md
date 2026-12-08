@@ -1,0 +1,15 @@
+# Batch 16 — reference consumption, run qualification and EST
+
+Baseline 8606c271398aa820ad28eeab00ac67b7969b2304; all three batch 15 final workflows passed. 188 new rooted starts; six routine and three entry migrations. A5D8 is an already admitted alternate and not double counted.
+
+- A4EC: Pending latch consumption is not atomic; live RMW clears 0050.5 then sets fresh 0050.2. Adaptive decay rereads 01EA after three LSRD and complements; sign clamp. Fuel and spark admission independent, first REF bypasses both counters. No-REF path uses old X at age limit, incremented X otherwise; literal CLI even if SEI skipped; missing count checked before spark-running gate. AC51 and A5E5 are transfers, not C returns.
+- A581: Fuel qualifier samples its own 3FC0 word and 4135 limit, increments byte 0211 with wrap, and sets 004F.4 at threshold 4143. Counter reset and literal RTS retained; no dependence on spark threshold or cached common period.
+- A5C6: Timeout clears only 004F bits 90 and 0044.3; preserves EST qualification. Sets 005F to FFFF, clears 3060.4 via RMW, executes SWI at A5D7. SWI creates a frame with PC A5D8 and vectors through FFF6; alternate A5D8 already owned separately. No immediate reset or host return.
+- ABCB: Initial qualification uses independent first-reference, fresh, already-qualified and lock flags. Original sample copied into X through stack before delta; high byte test and low threshold; good/bad histories separate. Qualified path preserves prior count/baseline when entering AC25 directly. F3ED real call precedes handoff store. Shared ACA0/ACA3 exits remain separate.
+- AC51: Alternate path stores raw period in 005F/01E8, multiplies calibration 4141 by 32 with low byte selection, optional F550 gain. Divisor doubled modulo 65536 before FDIV. Actual stack transfers preserve quotient X, independent coordinate transforms, SBCA incorporates carry from rounded add. Shared ACA0 request clear and ACA3 fresh clear then literal RTS; direct entry and tail entry use caller's frame.
+
+Static branch/jump check: 52 edges; 5 direct JSR sites and all local continuations resolved; remaining direct target A5E5 is the next normal spark-calculation scope. No claim of complete A4EC..ACA6 body because A5E5..ABCA is not yet admitted. Shared ACA0/ACA3 exits are included in AC51's module. Existing A4EC/REF/EST history tests are now mandatory source-fidelity CI (actual ROM, not new notation). Prior continuous reset/WAI witnesses retained.
+
+Stock thresholds: fuel period strictly below 0CCC; spark strictly below 0888; each count threshold two. First consumed REF establishes stage but does not increment either count. Multiple IRQ arrivals can coalesce. Stock initial EST delta must equal zero; later monitor is separate. No-reference timeout tests old count >=17 hex, before checking spark-running. SWI vectors FC04 and loops at FC07; watchdog recovery separate. No hardware, BIN, or frozen legacy changes; full equivalence remains open.
+
+Next: A5E5..A6FF normal period and RPM dataflow, then A700..ABCA spark command and conversion. Formal review ledger unchanged.

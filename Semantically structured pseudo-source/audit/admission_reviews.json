@@ -4307,6 +4307,408 @@
       "findings": "Read 3FFA word once, ORAA live 0073 then clear 0073.6 before testing request; preserves distinction between saved A and cleared memory. F479 intermediate store then final STD006A. Extra guard 003F.4 independently gates two real JSRs, strict greater-than packet clear. Shared literal RTI at 77C6 owns all crank/run exits.",
       "open_scope": "Joined persistent state and live alias replay, actual interrupt entry/return histories, physical device acceptance and independent full review remain open",
       "decision": "admit scoped instruction and dataflow representation; no new dynamic certificate"
+    },
+    {
+      "module_id": "A4EC",
+      "module_blob": "ae2e647db11d80091b90ab0a303ecabe7086a75f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A4EC..A57F;A59B..A5C4;A5DA..A5E2;80 rooted starts",
+      "targets": [
+        "instruction:A4EC",
+        "instruction:A4F0",
+        "instruction:A4F3",
+        "instruction:A4F6",
+        "instruction:A4F7",
+        "instruction:A4F8",
+        "instruction:A4FB",
+        "instruction:A4FE",
+        "instruction:A4FF",
+        "instruction:A500",
+        "instruction:A501",
+        "instruction:A502",
+        "instruction:A503",
+        "instruction:A506",
+        "instruction:A508",
+        "instruction:A509",
+        "instruction:A50A",
+        "instruction:A50D",
+        "instruction:A510",
+        "instruction:A514",
+        "instruction:A518",
+        "instruction:A51B",
+        "instruction:A51F",
+        "instruction:A523",
+        "instruction:A526",
+        "instruction:A529",
+        "instruction:A52C",
+        "instruction:A52E",
+        "instruction:A530",
+        "instruction:A533",
+        "instruction:A536",
+        "instruction:A538",
+        "instruction:A53B",
+        "instruction:A53D",
+        "instruction:A540",
+        "instruction:A544",
+        "instruction:A547",
+        "instruction:A54A",
+        "instruction:A54E",
+        "instruction:A551",
+        "instruction:A554",
+        "instruction:A558",
+        "instruction:A55A",
+        "instruction:A55D",
+        "instruction:A560",
+        "instruction:A563",
+        "instruction:A566",
+        "instruction:A569",
+        "instruction:A56B",
+        "instruction:A56E",
+        "instruction:A571",
+        "instruction:A574",
+        "instruction:A577",
+        "instruction:A57A",
+        "instruction:A57B",
+        "instruction:A57C",
+        "instruction:A57F",
+        "instruction:A59B",
+        "instruction:A59E",
+        "instruction:A5A1",
+        "instruction:A5A3",
+        "instruction:A5A4",
+        "instruction:A5A7",
+        "instruction:A5A9",
+        "instruction:A5AA",
+        "instruction:A5AD",
+        "instruction:A5B0",
+        "instruction:A5B2",
+        "instruction:A5B3",
+        "instruction:A5B6",
+        "instruction:A5B9",
+        "instruction:A5BB",
+        "instruction:A5BE",
+        "instruction:A5BF",
+        "instruction:A5C2",
+        "instruction:A5C4",
+        "instruction:A5DA",
+        "instruction:A5DE",
+        "instruction:A5E1",
+        "instruction:A5E2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_admit.c",
+          "blob": "0ca39e55d0d9305a412f3024c9c83fa54bebd632"
+        },
+        {
+          "path": "docs/analysis/FACTORY_STARTUP_REF_EST_LIFECYCLE.md",
+          "blob": "679c8378c33690c750c7384382035bc562431c80"
+        },
+        {
+          "path": "tests/test_factory_startup_est.py",
+          "blob": "52da71384840ad758830575f89b9f0e8c855db08"
+        }
+      ],
+      "findings": "Pending latch consumption is not atomic; live RMW clears 0050.5 then sets fresh 0050.2. Adaptive decay rereads 01EA after three LSRD and complements; sign clamp. Fuel and spark admission independent, first REF bypasses both counters. No-REF path uses old X at age limit, incremented X otherwise; literal CLI even if SEI skipped; missing count checked before spark-running gate. AC51 and A5E5 are transfers, not C returns.",
+      "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; existing ROM history evidence not a new dynamic certificate"
+    },
+    {
+      "module_id": "A581",
+      "module_blob": "2d7dc92a7d15a5107d888abc4f3aebc2ed4d1fd6",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A581..A59A;11 rooted starts",
+      "targets": [
+        "instruction:A581",
+        "instruction:A584",
+        "instruction:A588",
+        "instruction:A58A",
+        "instruction:A58D",
+        "instruction:A58E",
+        "instruction:A591",
+        "instruction:A593",
+        "instruction:A596",
+        "instruction:A597",
+        "instruction:A59A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_fuel_admit.c",
+          "blob": "48a1016ef02b4dbeb776c474d51c4e287efabec9"
+        },
+        {
+          "path": "docs/analysis/FACTORY_STARTUP_REF_EST_LIFECYCLE.md",
+          "blob": "679c8378c33690c750c7384382035bc562431c80"
+        },
+        {
+          "path": "tests/test_factory_startup_est.py",
+          "blob": "52da71384840ad758830575f89b9f0e8c855db08"
+        }
+      ],
+      "findings": "Fuel qualifier samples its own 3FC0 word and 4135 limit, increments byte 0211 with wrap, and sets 004F.4 at threshold 4143. Counter reset and literal RTS retained; no dependence on spark threshold or cached common period.",
+      "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; existing ROM history evidence not a new dynamic certificate"
+    },
+    {
+      "module_id": "A5C6",
+      "module_blob": "330f9fa0066e35b1621ecd0f2d4c629059e88f33",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A5C6..A5D7;7 rooted starts",
+      "targets": [
+        "instruction:A5C6",
+        "instruction:A5C9",
+        "instruction:A5CC",
+        "instruction:A5CF",
+        "instruction:A5D1",
+        "instruction:A5D4",
+        "instruction:A5D7"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_timeout.c",
+          "blob": "b091a914f578bf95aa692659aa20059a98925a8c"
+        },
+        {
+          "path": "docs/analysis/FACTORY_STARTUP_REF_EST_LIFECYCLE.md",
+          "blob": "679c8378c33690c750c7384382035bc562431c80"
+        },
+        {
+          "path": "tests/test_factory_startup_est.py",
+          "blob": "52da71384840ad758830575f89b9f0e8c855db08"
+        }
+      ],
+      "findings": "Timeout clears only 004F bits 90 and 0044.3; preserves EST qualification. Sets 005F to FFFF, clears 3060.4 via RMW, executes SWI at A5D7. SWI creates a frame with PC A5D8 and vectors through FFF6; alternate A5D8 already owned separately. No immediate reset or host return.",
+      "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; existing ROM history evidence not a new dynamic certificate"
+    },
+    {
+      "module_id": "ABCB",
+      "module_blob": "4ca2b6bfa5eea1e02db2396239fbd1199a42c0ec",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "ABCB..AC4F;47 rooted starts",
+      "targets": [
+        "instruction:ABCB",
+        "instruction:ABCF",
+        "instruction:ABD3",
+        "instruction:ABD6",
+        "instruction:ABD7",
+        "instruction:ABD8",
+        "instruction:ABD9",
+        "instruction:ABDD",
+        "instruction:ABE2",
+        "instruction:ABE6",
+        "instruction:ABEA",
+        "instruction:ABED",
+        "instruction:ABEE",
+        "instruction:ABF0",
+        "instruction:ABF3",
+        "instruction:ABF5",
+        "instruction:ABF9",
+        "instruction:ABFC",
+        "instruction:ABFE",
+        "instruction:AC01",
+        "instruction:AC04",
+        "instruction:AC06",
+        "instruction:AC07",
+        "instruction:AC0A",
+        "instruction:AC0D",
+        "instruction:AC10",
+        "instruction:AC13",
+        "instruction:AC16",
+        "instruction:AC19",
+        "instruction:AC1C",
+        "instruction:AC1F",
+        "instruction:AC22",
+        "instruction:AC25",
+        "instruction:AC28",
+        "instruction:AC2B",
+        "instruction:AC2E",
+        "instruction:AC31",
+        "instruction:AC34",
+        "instruction:AC38",
+        "instruction:AC3C",
+        "instruction:AC3F",
+        "instruction:AC41",
+        "instruction:AC45",
+        "instruction:AC48",
+        "instruction:AC4A",
+        "instruction:AC4C",
+        "instruction:AC4F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_monitor.c",
+          "blob": "591a1273f062e95c604d2b9dce42099aa45646cf"
+        },
+        {
+          "path": "docs/analysis/FACTORY_STARTUP_REF_EST_LIFECYCLE.md",
+          "blob": "679c8378c33690c750c7384382035bc562431c80"
+        },
+        {
+          "path": "tests/test_factory_startup_est.py",
+          "blob": "52da71384840ad758830575f89b9f0e8c855db08"
+        }
+      ],
+      "findings": "Initial qualification uses independent first-reference, fresh, already-qualified and lock flags. Original sample copied into X through stack before delta; high byte test and low threshold; good/bad histories separate. Qualified path preserves prior count/baseline when entering AC25 directly. F3ED real call precedes handoff store. Shared ACA0/ACA3 exits remain separate.",
+      "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; existing ROM history evidence not a new dynamic certificate"
+    },
+    {
+      "module_id": "AC51",
+      "module_blob": "2478db94f1fa677c10202714d3e9953b6f574766",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "AC51..ACA6;43 rooted starts",
+      "targets": [
+        "instruction:AC51",
+        "instruction:AC54",
+        "instruction:AC58",
+        "instruction:AC5B",
+        "instruction:AC5D",
+        "instruction:AC60",
+        "instruction:AC63",
+        "instruction:AC66",
+        "instruction:AC68",
+        "instruction:AC69",
+        "instruction:AC6A",
+        "instruction:AC6C",
+        "instruction:AC6F",
+        "instruction:AC71",
+        "instruction:AC73",
+        "instruction:AC74",
+        "instruction:AC75",
+        "instruction:AC78",
+        "instruction:AC79",
+        "instruction:AC7A",
+        "instruction:AC7B",
+        "instruction:AC7C",
+        "instruction:AC7E",
+        "instruction:AC80",
+        "instruction:AC83",
+        "instruction:AC85",
+        "instruction:AC87",
+        "instruction:AC89",
+        "instruction:AC8A",
+        "instruction:AC8D",
+        "instruction:AC8F",
+        "instruction:AC90",
+        "instruction:AC92",
+        "instruction:AC93",
+        "instruction:AC94",
+        "instruction:AC95",
+        "instruction:AC98",
+        "instruction:AC9A",
+        "instruction:AC9C",
+        "instruction:AC9E",
+        "instruction:ACA0",
+        "instruction:ACA3",
+        "instruction:ACA6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_alternate.c",
+          "blob": "aa6c05e89d7310a199df421ea656ccc687e5f7ff"
+        },
+        {
+          "path": "pseudo-source/src/spark/alternate_rpm.c",
+          "blob": "d81097a6c5d0fe7030cbb8b277f09138cbfe1463"
+        },
+        {
+          "path": "docs/analysis/FACTORY_STARTUP_REF_EST_LIFECYCLE.md",
+          "blob": "679c8378c33690c750c7384382035bc562431c80"
+        },
+        {
+          "path": "tests/test_factory_startup_est.py",
+          "blob": "52da71384840ad758830575f89b9f0e8c855db08"
+        }
+      ],
+      "findings": "Alternate path stores raw period in 005F/01E8, multiplies calibration 4141 by 32 with low byte selection, optional F550 gain. Divisor doubled modulo 65536 before FDIV. Actual stack transfers preserve quotient X, independent coordinate transforms, SBCA incorporates carry from rounded add. Shared ACA0 request clear and ACA3 fresh clear then literal RTS; direct entry and tail entry use caller's frame.",
+      "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; existing ROM history evidence not a new dynamic certificate"
     }
   ]
 }
