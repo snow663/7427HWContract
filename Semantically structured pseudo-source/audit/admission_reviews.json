@@ -2846,6 +2846,279 @@
       "findings": "Literal LDX 004C, indexed BSET mask10, RTS. Legacy boot inline update lacks X and machine call effects. Separate resident entry without duplicating boot routine migration.",
       "open_scope": "actual consumer, hardware timing and interrupt histories",
       "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "FC04",
+      "module_blob": "c581244e7abccf678c5f6dbabd264a501729551d",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "FC04..FC07;FC1A..FC1D;FC24..FC27;6 rooted starts",
+      "targets": [
+        "instruction:FC04",
+        "instruction:FC07",
+        "instruction:FC1A",
+        "instruction:FC1D",
+        "instruction:FC24",
+        "instruction:FC27"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "pseudo-source/reference/interrupt_leaves_contract.md",
+          "blob": "d1fe28c0483a452780b1261c0cb2dbb1d0d6a575"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/swi_irq.c",
+          "blob": "5ae8e1d68cb44588bc0d4a6cacf070c85395c226"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/illegal_trap.c",
+          "blob": "95245fffb5200747d4dfe044a89e031f53b70a69"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/clock_failure.c",
+          "blob": "97faf8fbe20bc03999a8bd53825b8ca9e4040ca4"
+        }
+      ],
+      "findings": "Three cause RMWs preserve unrelated bits and set NZV; each then executes its own literal BRA self-loop, not a host return or direct reset.",
+      "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "FC09",
+      "module_blob": "23bd83e80aae6078ab46a6401657ede95bf87da4",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "FC09..FC10;5 rooted starts",
+      "targets": [
+        "instruction:FC09",
+        "instruction:FC0C",
+        "instruction:FC0D",
+        "instruction:FC0F",
+        "instruction:FC10"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "pseudo-source/reference/interrupt_leaves_contract.md",
+          "blob": "d1fe28c0483a452780b1261c0cb2dbb1d0d6a575"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/xirq_irq.c",
+          "blob": "2d61f326922835f093c90e34fa7564c139f47076"
+        }
+      ],
+      "findings": "Cause write precedes real PULA/ORAA/PSHA; SP wraps, A and NZV change temporarily, saved CCR is written back and RTI restores complete frame with X-mask rule. Legacy logical byte edit agrees only with a valid supplied frame.",
+      "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "FC11",
+      "module_blob": "67702719735e5a9503b30ba17309290ee0f86c5b",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "FC11..FC19;4 rooted starts",
+      "targets": [
+        "instruction:FC11",
+        "instruction:FC14",
+        "instruction:FC16",
+        "instruction:FC19"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "pseudo-source/reference/interrupt_leaves_contract.md",
+          "blob": "d1fe28c0483a452780b1261c0cb2dbb1d0d6a575"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/factory_reference_irq.c",
+          "blob": "62a3c864692870fe33969d4361eaa61e1b002485"
+        }
+      ],
+      "findings": "Factory REF tail JMP74EE reaches cause RMW, A=01 and TFLG1 write01, then literal RTI. No fuel work, no invented TFLG1 read; acknowledgment is IC3 bit only.",
+      "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "FC1F",
+      "module_blob": "7573333a8cc01815cbc1038dda0d2e8db049fd05",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "FC1F..FC22;FC29..FC2C;4 rooted starts",
+      "targets": [
+        "instruction:FC1F",
+        "instruction:FC22",
+        "instruction:FC29",
+        "instruction:FC2C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "pseudo-source/reference/interrupt_leaves_contract.md",
+          "blob": "d1fe28c0483a452780b1261c0cb2dbb1d0d6a575"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/cop_reset.c",
+          "blob": "0a0769c40a136c8b9fd44ca0fe6762a9880d96f6"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/external_reset.c",
+          "blob": "d6c881a7737a98907880bbbd2bfbe7e34e92908f"
+        }
+      ],
+      "findings": "COP and external reset set distinct retained cause bits and join at FC2C JMP7100 without a JSR frame. CPU reset state is supplied by hardware, not fabricated here.",
+      "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "FC2F",
+      "module_blob": "9d6a7a9dbb15d93f02d8965df06640e7696f0c55",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "FC2F..FC39;5 rooted starts",
+      "targets": [
+        "instruction:FC2F",
+        "instruction:FC31",
+        "instruction:FC34",
+        "instruction:FC36",
+        "instruction:FC39"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "pseudo-source/reference/interrupt_leaves_contract.md",
+          "blob": "d1fe28c0483a452780b1261c0cb2dbb1d0d6a575"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/timer_fallback_irq.c",
+          "blob": "570adb4268847755195b9c7e3bebf242c2798974"
+        }
+      ],
+      "findings": "Five vector aliases share literal TMSK1=A0 then TFLG1=5F; no TFLG2 or invented source-specific acknowledgment. A/flags and RTI explicit.",
+      "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "FC3A",
+      "module_blob": "7051c4c52b0eb3f2aad966eda4290438ea2b7b88",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "FC3A..FC44;5 rooted starts;shared FC44 RTI",
+      "targets": [
+        "instruction:FC3A",
+        "instruction:FC3C",
+        "instruction:FC3F",
+        "instruction:FC41",
+        "instruction:FC44"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "pseudo-source/reference/interrupt_leaves_contract.md",
+          "blob": "d1fe28c0483a452780b1261c0cb2dbb1d0d6a575"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/overflow_fallback_irq.c",
+          "blob": "fb8678be57b05b50ef646c874afbe3727588aa66"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/spi_irq.c",
+          "blob": "523d47ccac6eea86b8b9204c16f90f0cb16bf2d2"
+        }
+      ],
+      "findings": "Three overflow/accumulator aliases write TMSK2=03 then TFLG2=FF and fall through to FC44; SPI vector enters that same RTI directly. No status/data read on SPI.",
+      "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
     }
   ]
 }
