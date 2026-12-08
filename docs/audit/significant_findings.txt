@@ -166,3 +166,12 @@ Packet updated 0051.0, split latch 0053.6 and bank latch 0051.7 retain independe
 # SF-057 | $7765-$77C6 - request consumption and shared return
 ORAA samples0073 after word read3FFA; clear0073.6 before testing the combined A value. F479 writes an intermediate006A before the final STD. Extra guard003F.4 is separate from packet and bank latches. Both crank and running paths join literal RTI77C6.
 @ Evidence: STARTUP_REVIEW_BATCH_14.md; 143 new rooted starts. Static REF join check covers 357 contiguous starts, 89 branch/jump edges and 14 calls to eight admitted callees. Historical ROM/C comparisons retained, not rerun; runtime histories remain open.
+===
+17 | Connected reset and reference history
+# SF-058 | Reset vector to foreground wait
+The external reset and COP paths set distinct cause bits and converge at FC2C without a subroutine frame. The normal path seeds phase0E and arms TOC3 at TCNT+8. Factory admission jumps71C0 to7459 and bypasses the normal retained and controller seed regions.
+# SF-059 | WAI wake and pending reference ownership
+WAI74D0 stacks nine bytes with return PC74D1; an accepted wake must reuse that frame. Ordinary REF sets0050.5 when ignition-off is clear, but does not itself set fuel-running004F.4. Multiple arrivals before the A4EC consumer can coalesce; the flag is not a queued event count.
+# SF-060 | Bounded joined history regression
+New test starts at the actual reset vector and follows resident instructions to WAI, then exercises repeated REF wake and factory-mode FC11/FC19 return. COP vector selection, CONFIG0B, ADC values, stationary TCNT and interrupt arrivals are fixture inputs. CI result pending at admission; no new semantic equivalence certificate.
+@ Evidence: STARTUP_REVIEW_BATCH_15.md; test_reset_ref_history.py; existing FACTORY_STARTUP_REF_EST_LIFECYCLE.md. The existing interpreter executes recorded ROM, not the semantic notation. Physical timing and arbitrary histories remain open.
