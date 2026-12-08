@@ -4971,6 +4971,442 @@
       "findings": "Adaptive adoption tests N alone on wrapped candidate minus old. Reread01EA on adoption and cap. Piecewise period uses exact sequential shifts/subtractions. 01EC store precedes fresh3FC0 read; limit subtracts39 modulo word and rereads current01EC on clamp path.",
       "open_scope": "Live alias and interrupt permutations, joined execution of semantic notation, physical output acceptance and independent full semantic review remain open",
       "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A700",
+      "module_blob": "ced4a8c7ba33b0613a60505ef590104290a0ed00",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A700..A72A;17 rooted starts",
+      "targets": [
+        "instruction:A700",
+        "instruction:A703",
+        "instruction:A706",
+        "instruction:A709",
+        "instruction:A70C",
+        "instruction:A70F",
+        "instruction:A713",
+        "instruction:A716",
+        "instruction:A719",
+        "instruction:A71B",
+        "instruction:A71D",
+        "instruction:A71F",
+        "instruction:A721",
+        "instruction:A723",
+        "instruction:A725",
+        "instruction:A727",
+        "instruction:A72A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_base.c",
+          "blob": "eb3f32cb5f17e6928d6c82c8a2f88af3da6d0758"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "Shift old load history before fresh load sample for table. Retained 0050.6 selects idle table before current idle modifier. Low RPM coordinate <=40 hex uses 0061; otherwise fresh0062+10 hex saturates.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A72D",
+      "module_blob": "93cb4c5e3458ed4764d9a3565212e65264d0915f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A72D..A761;25 rooted starts",
+      "targets": [
+        "instruction:A72D",
+        "instruction:A730",
+        "instruction:A733",
+        "instruction:A735",
+        "instruction:A737",
+        "instruction:A73A",
+        "instruction:A73B",
+        "instruction:A73C",
+        "instruction:A73E",
+        "instruction:A740",
+        "instruction:A742",
+        "instruction:A744",
+        "instruction:A746",
+        "instruction:A748",
+        "instruction:A74A",
+        "instruction:A74B",
+        "instruction:A74E",
+        "instruction:A750",
+        "instruction:A752",
+        "instruction:A754",
+        "instruction:A757",
+        "instruction:A759",
+        "instruction:A75C",
+        "instruction:A75E",
+        "instruction:A761"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_coolant.c",
+          "blob": "2c9d0cd708ee62a0b390d9a743d364914959fc63"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "Mode byte43AE sampled after vacuum; alternate load fresh read. INX advances to header43AF. Coolant transform and fresh cold-idle floor read; idle bit0050.7 tested by LDAB/BPL.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A764",
+      "module_blob": "244c5cdb8e041f5b640768e34f5985991afc2f5f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A764..A777;8 rooted starts",
+      "targets": [
+        "instruction:A764",
+        "instruction:A767",
+        "instruction:A769",
+        "instruction:A76B",
+        "instruction:A76E",
+        "instruction:A771",
+        "instruction:A774",
+        "instruction:A777"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_altitude.c",
+          "blob": "da62ba76d4a73c3a72218b1d6a49aea9116e7310"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "Disabled altitude retains previous 01FB. Enabled path samples barometer and vacuum, then literal lookup and store.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A77A",
+      "module_blob": "6555156b4f5f4848cdfae8b087302f6221c80f4e",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A77A..A78F;10 rooted starts",
+      "targets": [
+        "instruction:A77A",
+        "instruction:A77D",
+        "instruction:A780",
+        "instruction:A783",
+        "instruction:A786",
+        "instruction:A787",
+        "instruction:A789",
+        "instruction:A78C",
+        "instruction:A78D",
+        "instruction:A78F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/low_octane_retard.c",
+          "blob": "641327c3b389d1d24e201f70f80e2ac83b8b84df"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "F4C1 preserves input B (RPM factor). Two successive MUL/ADCA roundings with fresh activity020A in between, not combined product.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A792",
+      "module_blob": "13d90c9ae1340ad687523ddfd81fa1592a821e94",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A792..A7D4;33 rooted starts",
+      "targets": [
+        "instruction:A792",
+        "instruction:A795",
+        "instruction:A796",
+        "instruction:A79A",
+        "instruction:A79D",
+        "instruction:A7A0",
+        "instruction:A7A2",
+        "instruction:A7A3",
+        "instruction:A7A4",
+        "instruction:A7A6",
+        "instruction:A7A8",
+        "instruction:A7AB",
+        "instruction:A7AC",
+        "instruction:A7AE",
+        "instruction:A7B0",
+        "instruction:A7B1",
+        "instruction:A7B3",
+        "instruction:A7B5",
+        "instruction:A7B6",
+        "instruction:A7B8",
+        "instruction:A7BA",
+        "instruction:A7BC",
+        "instruction:A7BE",
+        "instruction:A7C0",
+        "instruction:A7C2",
+        "instruction:A7C4",
+        "instruction:A7C6",
+        "instruction:A7C7",
+        "instruction:A7C8",
+        "instruction:A7CB",
+        "instruction:A7CE",
+        "instruction:A7D1",
+        "instruction:A7D4"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_egr.c",
+          "blob": "4737d10d5df4b9854a1f8c87e3464966d4d0f673"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "Inactive path writes bias word. Active mode samples fraction before mode selection; vacuum mode uses byte NEG and piecewise capped column. F459 returns filtered word in D and STD preserves live D for A7D7.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A7D7",
+      "module_blob": "bebecf53448cf23c4ac225436e7e0e4a22d14cca",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A7D7..A81B;31 rooted starts",
+      "targets": [
+        "instruction:A7D7",
+        "instruction:A7DA",
+        "instruction:A7DB",
+        "instruction:A7DE",
+        "instruction:A7DF",
+        "instruction:A7E2",
+        "instruction:A7E3",
+        "instruction:A7E6",
+        "instruction:A7E7",
+        "instruction:A7EA",
+        "instruction:A7EB",
+        "instruction:A7EE",
+        "instruction:A7EF",
+        "instruction:A7F2",
+        "instruction:A7F3",
+        "instruction:A7F4",
+        "instruction:A7F7",
+        "instruction:A7F9",
+        "instruction:A7FC",
+        "instruction:A7FE",
+        "instruction:A801",
+        "instruction:A803",
+        "instruction:A806",
+        "instruction:A808",
+        "instruction:A80C",
+        "instruction:A80F",
+        "instruction:A811",
+        "instruction:A814",
+        "instruction:A816",
+        "instruction:A819",
+        "instruction:A81B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_sum.c",
+          "blob": "ede7e973c1eae3213fde6b864dfa4d29cbcbc18e"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "Incoming D is EGR producer's just-stored word, not reread01F4. ADDD0080 wraps; ABX builds sum without CCR effects; sequential SUBB/SBCA borrows subtract biases, conditional transmission bias and two retard terms.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A81E",
+      "module_blob": "e9c354e85be753378a3e51a9d02531006758466e",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "A81E..A84B;18 rooted starts",
+      "targets": [
+        "instruction:A81E",
+        "instruction:A821",
+        "instruction:A824",
+        "instruction:A828",
+        "instruction:A82B",
+        "instruction:A82E",
+        "instruction:A831",
+        "instruction:A832",
+        "instruction:A835",
+        "instruction:A839",
+        "instruction:A83C",
+        "instruction:A83F",
+        "instruction:A841",
+        "instruction:A844",
+        "instruction:A846",
+        "instruction:A847",
+        "instruction:A84A",
+        "instruction:A84B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_mat_effect.c",
+          "blob": "0ab12b95ab095d644248aa5e722b945f69132bd1"
+        },
+        {
+          "path": "pseudo-source/reference/spark_terms_contract.md",
+          "blob": "a720ff846ebe7d8a51e0310f62347354c7db4fdb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_rom.py",
+          "blob": "7da324ed9176fcd6818a4c7fa74eb2fe40b159c7"
+        }
+      ],
+      "findings": "Sign selects curve at first sample, then resampled after truncating MUL high byte store083C. Negative branch reloads effect from RAM; positive uses live A via TAB/ABX, not reread. Both wrap command; branch to A84E remains explicit.",
+      "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+      "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
     }
   ]
 }
