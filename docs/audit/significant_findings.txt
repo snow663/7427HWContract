@@ -206,3 +206,21 @@ Inactive EGR writes bias413E in the high byte; active path filters into01F4. A7D
 # SF-071 | $A81E-$A84D - MAT sign and product
 Select curve using0041.1, truncate MUL high byte into083C, then sample sign again. Negative path reloads083C; positive path uses live A through TAB/ABX. Both paths update01FD with word wrap before A84E.
 @ Evidence: STARTUP_REVIEW_BATCH_18.md; 142 rooted starts, 20 relative edges, seven calls. Historical 753,561 C/ROM comparisons retained, not rerun. Scalar rounding comparison is not CPU execution; idle/transient/decel continuation remains open.
+===
+21 | Dynamic spark modifiers
+# SF-072 | $A84E-$A905 - idle correction direction
+Unsigned SUBD borrow determines direction, not signed N. Target-byte carry disables correction but still executes an uncommitted SUBD. Curve pointer and signed amplitude use actual stack. The large-error coordinate formula matched literal shifts for all 65,536 unsigned differences. Positive correction capped; negative byte sign-extends.
+# SF-073 | $A906-$A979 - transient baseline order
+Disabled paths retain fields; idle reseeds word0838. Off-idle error083A is committed before the lag updates its baseline. Offset wraps before cap. A fresh sign read and correction amount select command addition or subtraction.
+# SF-074 | $A97A-$A9DF - shared recovery word
+DFCO clears shared01F2 and saves0208. Recovery clears its latch above FEF0 but still applies the correction in that call. Rounded gain product and fresh saved-retard read are distinct.
+@ Evidence: batch 19; historic modifier comparisons retained, not rerun.
+===
+22 | Spark limits, knock and service
+# SF-075 | $A9E0-$AA32 - override and signed ceiling
+0086.6 gates external JSR1812, body unknown. Disabled override retains latch; enabled gate uses entry or retained TPS. Reference bias commits01EE before signed BGT; equality path rereads command and writes.
+# SF-076 | $AA33-$AADB - burst and normal knock ordering
+Burst expiry still subtracts gain, then normal KR can execute. Literal SEI/read020D/CLR/CLI precedes admission. Low speed AND RPM retains old retard without subtraction; fault bypasses cap; ASLD carry bypasses old020C read. Actual stack byte and TSX/INS retained.
+# SF-077 | $AADC-$AB43 - signed floor and post-limit edits
+Transmission bit08 then mask17 precede recovery and normal floors. BLT uses N xor V; equality stores. Service edits after both limits can leave the earlier bounds; 01EE and01F0 always written without reclamp.
+@ Evidence: batch 19; 315 new starts. Historical command and knock tests retained, not rerun. Full semantic and physical equivalence remain open; AB44 output conversion next.

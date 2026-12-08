@@ -5407,6 +5407,701 @@
       "findings": "Sign selects curve at first sample, then resampled after truncating MUL high byte store083C. Negative branch reloads effect from RAM; positive uses live A via TAB/ABX, not reread. Both wrap command; branch to A84E remains explicit.",
       "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
       "decision": "admit scoped instruction and dataflow representation; historical comparator not rerun"
+    },
+    {
+      "module_id": "A84E",
+      "module_blob": "523f8315e6ca8941f96981c7b5da73b43f98624c",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A84E..A903;87 rooted starts",
+      "targets": [
+        "instruction:A84E",
+        "instruction:A850",
+        "instruction:A853",
+        "instruction:A855",
+        "instruction:A857",
+        "instruction:A85A",
+        "instruction:A85D",
+        "instruction:A860",
+        "instruction:A862",
+        "instruction:A865",
+        "instruction:A869",
+        "instruction:A86C",
+        "instruction:A86F",
+        "instruction:A871",
+        "instruction:A873",
+        "instruction:A875",
+        "instruction:A878",
+        "instruction:A87A",
+        "instruction:A87B",
+        "instruction:A87E",
+        "instruction:A882",
+        "instruction:A885",
+        "instruction:A887",
+        "instruction:A88A",
+        "instruction:A88C",
+        "instruction:A88E",
+        "instruction:A890",
+        "instruction:A892",
+        "instruction:A895",
+        "instruction:A897",
+        "instruction:A89A",
+        "instruction:A89B",
+        "instruction:A89C",
+        "instruction:A89E",
+        "instruction:A8A1",
+        "instruction:A8A2",
+        "instruction:A8A3",
+        "instruction:A8A5",
+        "instruction:A8A7",
+        "instruction:A8A9",
+        "instruction:A8AB",
+        "instruction:A8AD",
+        "instruction:A8AF",
+        "instruction:A8B1",
+        "instruction:A8B4",
+        "instruction:A8B7",
+        "instruction:A8B8",
+        "instruction:A8B9",
+        "instruction:A8BA",
+        "instruction:A8BD",
+        "instruction:A8BE",
+        "instruction:A8BF",
+        "instruction:A8C1",
+        "instruction:A8C2",
+        "instruction:A8C5",
+        "instruction:A8C8",
+        "instruction:A8C9",
+        "instruction:A8CA",
+        "instruction:A8CE",
+        "instruction:A8CF",
+        "instruction:A8D0",
+        "instruction:A8D3",
+        "instruction:A8D5",
+        "instruction:A8D7",
+        "instruction:A8D9",
+        "instruction:A8DA",
+        "instruction:A8DC",
+        "instruction:A8DE",
+        "instruction:A8E0",
+        "instruction:A8E2",
+        "instruction:A8E3",
+        "instruction:A8E4",
+        "instruction:A8E7",
+        "instruction:A8E8",
+        "instruction:A8E9",
+        "instruction:A8EC",
+        "instruction:A8EE",
+        "instruction:A8F1",
+        "instruction:A8F3",
+        "instruction:A8F6",
+        "instruction:A8F7",
+        "instruction:A8F8",
+        "instruction:A8FA",
+        "instruction:A8FB",
+        "instruction:A8FD",
+        "instruction:A900",
+        "instruction:A903"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_idle.c",
+          "blob": "bbbc570fb91e76950c3751abcc8a56e0ce47efc7"
+        },
+        {
+          "path": "pseudo-source/reference/spark_modifiers_contract.md",
+          "blob": "74eac6e5aa5f5300492bdff8de854fb92d0f4cae"
+        }
+      ],
+      "findings": "Idle direction uses unsigned SUBD borrow, not N; overflow path still executes the discarded subtraction. Actual stack holds curve pointer and amplitude; large-error coordinate uses carry and high-byte threshold; only positive correction capped.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "A906",
+      "module_blob": "8812a56027b392687a411f8f8a7d4ecd08eba421",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A906..A977;50 rooted starts",
+      "targets": [
+        "instruction:A906",
+        "instruction:A908",
+        "instruction:A90B",
+        "instruction:A90D",
+        "instruction:A910",
+        "instruction:A912",
+        "instruction:A915",
+        "instruction:A917",
+        "instruction:A919",
+        "instruction:A91D",
+        "instruction:A920",
+        "instruction:A921",
+        "instruction:A924",
+        "instruction:A926",
+        "instruction:A928",
+        "instruction:A92B",
+        "instruction:A92E",
+        "instruction:A931",
+        "instruction:A934",
+        "instruction:A935",
+        "instruction:A936",
+        "instruction:A939",
+        "instruction:A93A",
+        "instruction:A93D",
+        "instruction:A940",
+        "instruction:A943",
+        "instruction:A946",
+        "instruction:A949",
+        "instruction:A94C",
+        "instruction:A94E",
+        "instruction:A94F",
+        "instruction:A950",
+        "instruction:A951",
+        "instruction:A952",
+        "instruction:A954",
+        "instruction:A955",
+        "instruction:A957",
+        "instruction:A959",
+        "instruction:A95B",
+        "instruction:A95D",
+        "instruction:A960",
+        "instruction:A963",
+        "instruction:A965",
+        "instruction:A968",
+        "instruction:A96B",
+        "instruction:A96D",
+        "instruction:A96F",
+        "instruction:A972",
+        "instruction:A975",
+        "instruction:A977"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_transient.c",
+          "blob": "2a31454c583d90153edca6957f7c0e9be43f5ef8"
+        },
+        {
+          "path": "pseudo-source/reference/spark_modifiers_contract.md",
+          "blob": "74eac6e5aa5f5300492bdff8de854fb92d0f4cae"
+        }
+      ],
+      "findings": "Disabled paths retain state; idle seeds baseline. Off-idle error stored before lag; byte offset wraps before cap. Second sign read and fresh correction sample determine add/subtract.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "A97A",
+      "module_blob": "df33b5447f8e295a6b3ad2af4ee83caded3f53d7",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A97A..A9DD;41 rooted starts",
+      "targets": [
+        "instruction:A97A",
+        "instruction:A97D",
+        "instruction:A981",
+        "instruction:A984",
+        "instruction:A985",
+        "instruction:A986",
+        "instruction:A989",
+        "instruction:A98C",
+        "instruction:A98F",
+        "instruction:A992",
+        "instruction:A994",
+        "instruction:A995",
+        "instruction:A996",
+        "instruction:A999",
+        "instruction:A99C",
+        "instruction:A99F",
+        "instruction:A9A1",
+        "instruction:A9A3",
+        "instruction:A9A7",
+        "instruction:A9AA",
+        "instruction:A9AD",
+        "instruction:A9B0",
+        "instruction:A9B2",
+        "instruction:A9B5",
+        "instruction:A9B8",
+        "instruction:A9BB",
+        "instruction:A9BD",
+        "instruction:A9BF",
+        "instruction:A9C2",
+        "instruction:A9C5",
+        "instruction:A9C7",
+        "instruction:A9CA",
+        "instruction:A9CD",
+        "instruction:A9D0",
+        "instruction:A9D1",
+        "instruction:A9D3",
+        "instruction:A9D4",
+        "instruction:A9D5",
+        "instruction:A9D8",
+        "instruction:A9DB",
+        "instruction:A9DD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_decel.c",
+          "blob": "505d2d6bd8f7b1450a08a223b4238a86d86ac3da"
+        },
+        {
+          "path": "pseudo-source/reference/spark_modifiers_contract.md",
+          "blob": "74eac6e5aa5f5300492bdff8de854fb92d0f4cae"
+        }
+      ],
+      "findings": "Shared startup/recovery word01F2. DFCO saves and subtracts retard; expiration clears latch but still applies recovery in same call. Fresh0208 read after rounded product.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "A9E0",
+      "module_blob": "f741fe005b3f73db16502149b602b95a408deffb",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A9E0..A9E4;2 rooted starts",
+      "targets": [
+        "instruction:A9E0",
+        "instruction:A9E4"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_extension.c",
+          "blob": "7c1d2592778b42fd9520a2a599af4f9781c162c5"
+        },
+        {
+          "path": "pseudo-source/reference/spark_command_contract.md",
+          "blob": "50338a4911f39df81da8479c7646aed0c6eb8031"
+        }
+      ],
+      "findings": "Shared0086.6 gates genuine JSR1812; supplied module body and ABI unknown. Preserve external call and continuation, no invented successful return.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open; external 1812 body and ABI unknown",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "A9E7",
+      "module_blob": "26e889e4cf8e113ce8c217b74ed41edc3965a950",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A9E7..AA17;19 rooted starts",
+      "targets": [
+        "instruction:A9E7",
+        "instruction:A9EA",
+        "instruction:A9EC",
+        "instruction:A9EE",
+        "instruction:A9F2",
+        "instruction:A9F4",
+        "instruction:A9F7",
+        "instruction:A9F9",
+        "instruction:A9FC",
+        "instruction:AA00",
+        "instruction:AA03",
+        "instruction:AA05",
+        "instruction:AA07",
+        "instruction:AA0A",
+        "instruction:AA0C",
+        "instruction:AA0F",
+        "instruction:AA12",
+        "instruction:AA15",
+        "instruction:AA17"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_override.c",
+          "blob": "4862c90b0a7c86f2cae850f09495949662a8e501"
+        },
+        {
+          "path": "pseudo-source/reference/spark_command_contract.md",
+          "blob": "50338a4911f39df81da8479c7646aed0c6eb8031"
+        }
+      ],
+      "findings": "Disabled retains latch; enabled request, strict coolant and entry/retained TPS gates. Success replaces entire composite; failure clears latch.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "AA1A",
+      "module_blob": "b79af45b1f7ebed128a01ecad3c8f78e58e06087",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AA1A..AA30;9 rooted starts",
+      "targets": [
+        "instruction:AA1A",
+        "instruction:AA1D",
+        "instruction:AA20",
+        "instruction:AA22",
+        "instruction:AA25",
+        "instruction:AA28",
+        "instruction:AA2B",
+        "instruction:AA2D",
+        "instruction:AA30"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_upper_limit.c",
+          "blob": "d7463d9055f30107327093b7daba0b01b8fb140e"
+        },
+        {
+          "path": "pseudo-source/reference/spark_command_contract.md",
+          "blob": "50338a4911f39df81da8479c7646aed0c6eb8031"
+        }
+      ],
+      "findings": "Bias subtraction first commits01EE. True signed BGT uses Z and N xor V, not N alone. Equality takes ADDD recovery with live command reread and store.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "AA33",
+      "module_blob": "047956da1e7425f2ab58443d7af690ddee3dfb5f",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AA33..AA7E;29 rooted starts",
+      "targets": [
+        "instruction:AA33",
+        "instruction:AA36",
+        "instruction:AA38",
+        "instruction:AA3A",
+        "instruction:AA3E",
+        "instruction:AA40",
+        "instruction:AA43",
+        "instruction:AA45",
+        "instruction:AA49",
+        "instruction:AA4C",
+        "instruction:AA4E",
+        "instruction:AA51",
+        "instruction:AA54",
+        "instruction:AA57",
+        "instruction:AA59",
+        "instruction:AA5C",
+        "instruction:AA5E",
+        "instruction:AA61",
+        "instruction:AA64",
+        "instruction:AA66",
+        "instruction:AA69",
+        "instruction:AA6C",
+        "instruction:AA6E",
+        "instruction:AA71",
+        "instruction:AA73",
+        "instruction:AA76",
+        "instruction:AA78",
+        "instruction:AA7B",
+        "instruction:AA7E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/knock_burst.c",
+          "blob": "d6e095743e7c2fabb6d5fe858c904f546ee15945"
+        },
+        {
+          "path": "pseudo-source/reference/knock_control_contract.md",
+          "blob": "070973f58ee7af0a13c287f7116da75bc933b08b"
+        }
+      ],
+      "findings": "Burst expiry still subtracts gain even after clearing latch; following normal KR can execute on same pass. DEC memory wraps; arm path does not subtract.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "AA81",
+      "module_blob": "82964ef7af87cb82a767e54163745a468e311c94",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AA81..AADB;42 rooted starts",
+      "targets": [
+        "instruction:AA81",
+        "instruction:AA82",
+        "instruction:AA85",
+        "instruction:AA88",
+        "instruction:AA89",
+        "instruction:AA8D",
+        "instruction:AA91",
+        "instruction:AA93",
+        "instruction:AA95",
+        "instruction:AA98",
+        "instruction:AA9A",
+        "instruction:AA9B",
+        "instruction:AA9D",
+        "instruction:AAA0",
+        "instruction:AAA3",
+        "instruction:AAA5",
+        "instruction:AAA7",
+        "instruction:AAAA",
+        "instruction:AAAC",
+        "instruction:AAB0",
+        "instruction:AAB3",
+        "instruction:AAB5",
+        "instruction:AAB8",
+        "instruction:AAB9",
+        "instruction:AABA",
+        "instruction:AABC",
+        "instruction:AABF",
+        "instruction:AAC1",
+        "instruction:AAC3",
+        "instruction:AAC4",
+        "instruction:AAC7",
+        "instruction:AAC8",
+        "instruction:AACA",
+        "instruction:AACB",
+        "instruction:AACE",
+        "instruction:AACF",
+        "instruction:AAD0",
+        "instruction:AAD1",
+        "instruction:AAD4",
+        "instruction:AAD6",
+        "instruction:AAD8",
+        "instruction:AADB"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/knock_retard.c",
+          "blob": "b5543e1894f717a3569e748bb8b3f95715b8ff29"
+        },
+        {
+          "path": "pseudo-source/reference/knock_control_contract.md",
+          "blob": "070973f58ee7af0a13c287f7116da75bc933b08b"
+        }
+      ],
+      "findings": "Literal SEI/read/CLR/CLI; low speed AND RPM retains old020C without subtracting. Fault bypasses cap; ASLD carry bypasses old020C. TSX stack operand read and INS preserved.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "AADC",
+      "module_blob": "a343dbaa6a93ce5772015ef02eb12895cd3672c9",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AADC..AB17;21 rooted starts",
+      "targets": [
+        "instruction:AADC",
+        "instruction:AADF",
+        "instruction:AAE1",
+        "instruction:AAE4",
+        "instruction:AAE8",
+        "instruction:AAEC",
+        "instruction:AAEF",
+        "instruction:AAF3",
+        "instruction:AAF5",
+        "instruction:AAF7",
+        "instruction:AAFB",
+        "instruction:AAFE",
+        "instruction:AB01",
+        "instruction:AB03",
+        "instruction:AB06",
+        "instruction:AB0A",
+        "instruction:AB0C",
+        "instruction:AB0E",
+        "instruction:AB11",
+        "instruction:AB15",
+        "instruction:AB17"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_lower_limit.c",
+          "blob": "69e2d0f235bfc3af3767c3a5ef0a2504bb16871e"
+        },
+        {
+          "path": "pseudo-source/reference/spark_command_contract.md",
+          "blob": "50338a4911f39df81da8479c7646aed0c6eb8031"
+        }
+      ],
+      "findings": "Transmission precedence bit08 then mask17 with independent samples, recovery TPS gate otherwise normal. Signed BLT uses N xor V; equal stores; early414A read retained.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "AB1A",
+      "module_blob": "5d6107e35228fc5f976dd9422db9fb5efeea1d4b",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AB1A..AB41;15 rooted starts",
+      "targets": [
+        "instruction:AB1A",
+        "instruction:AB1D",
+        "instruction:AB21",
+        "instruction:AB24",
+        "instruction:AB28",
+        "instruction:AB2C",
+        "instruction:AB2D",
+        "instruction:AB2E",
+        "instruction:AB32",
+        "instruction:AB35",
+        "instruction:AB37",
+        "instruction:AB39",
+        "instruction:AB3C",
+        "instruction:AB3E",
+        "instruction:AB41"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_service.c",
+          "blob": "de319bd1e9d80121d2f7e828c1da7ef4110d6503"
+        },
+        {
+          "path": "pseudo-source/reference/spark_command_contract.md",
+          "blob": "50338a4911f39df81da8479c7646aed0c6eb8031"
+        }
+      ],
+      "findings": "Service edits follow signed limits; independent indexed flag reads, optional zero, wrapping byte adjustment. Both command stores unconditional; no final clamp.",
+      "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
     }
   ]
 }
