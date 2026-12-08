@@ -1628,6 +1628,145 @@
       "findings": "Legacy scalar interpolation matches stable unsigned knots. Factory F4BD subtracts B offset with underflow clamp then falls into F4C1; F4C1 preserves incoming B/X using stack, reads both adjacent knots as one word and rereads first knot after rounded product. A returns interpolated value with live CCR. F499/F49A cap wrapper remains separate.",
       "open_scope": "ordered bus/read replay for changing knots, live stack/CCR proof, other caller entries and interrupt histories; F499/F49A not migrated",
       "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "F499",
+      "module_blob": "f3b3bc93ec42c5c63d1cba8a1687099092d03c28",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "F499..F4A3;7 rooted starts",
+      "targets": [
+        "instruction:F499",
+        "instruction:F49A",
+        "instruction:F49C",
+        "instruction:F49E",
+        "instruction:F4A0",
+        "instruction:F4A1",
+        "instruction:F4A3"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/environment_operations.md",
+          "blob": "036dac1ff8836c965ded5c0804d291b78cb71284"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup_capped.c",
+          "blob": "4ad7cbc05f11f4d41357d8e453659556b82a1fe6"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup16.c",
+          "blob": "260cab208e3612569bf509f9b8be7a09110f8286"
+        }
+      ],
+      "findings": "Legacy capped scalar helper matches F499 with stable knots and zero offset. F49A is a distinct entry preserving incoming B, caps A before subtracting B in F4BD, rereads the cap only when exceeded, advances X past the cap, makes a literal BSR and returns. Legacy helper does not expose the nonzero-offset ABI.",
+      "open_scope": "live bus/read timing, actual nested F4BD stack and CCR replay, caller alias and interrupt histories",
+      "decision": "admit scoped representation; no full semantic certificate"
+    },
+    {
+      "module_id": "C9F7",
+      "module_blob": "99e1f251b1887a2f7173ebfc31ada026524d6c8d",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "C9F7..CA68 plus CB14;48 rooted starts",
+      "targets": [
+        "instruction:C9F7",
+        "instruction:C9FA",
+        "instruction:C9FD",
+        "instruction:CA00",
+        "instruction:CA03",
+        "instruction:CA06",
+        "instruction:CA07",
+        "instruction:CA0A",
+        "instruction:CA0D",
+        "instruction:CA10",
+        "instruction:CA13",
+        "instruction:CA15",
+        "instruction:CA17",
+        "instruction:CA19",
+        "instruction:CA1B",
+        "instruction:CA1E",
+        "instruction:CA22",
+        "instruction:CA24",
+        "instruction:CA27",
+        "instruction:CA29",
+        "instruction:CA2C",
+        "instruction:CA2E",
+        "instruction:CA30",
+        "instruction:CA33",
+        "instruction:CA36",
+        "instruction:CA39",
+        "instruction:CA3C",
+        "instruction:CA3F",
+        "instruction:CA42",
+        "instruction:CA44",
+        "instruction:CA46",
+        "instruction:CA49",
+        "instruction:CA4C",
+        "instruction:CA4E",
+        "instruction:CA50",
+        "instruction:CA52",
+        "instruction:CA54",
+        "instruction:CA55",
+        "instruction:CA56",
+        "instruction:CA58",
+        "instruction:CA5A",
+        "instruction:CA5C",
+        "instruction:CA5D",
+        "instruction:CA5F",
+        "instruction:CA62",
+        "instruction:CA65",
+        "instruction:CA68",
+        "instruction:CB14"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/environment_operations.md",
+          "blob": "036dac1ff8836c965ded5c0804d291b78cb71284"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/acquisition_operations.md",
+          "blob": "f3248a30ec6ee00ea6b5cebe1b5e191f01f99eb9"
+        },
+        {
+          "path": "pseudo-source/src/sensors/environment_inputs.c",
+          "blob": "4290144687211ec12175a7dc8a199213675155c2"
+        },
+        {
+          "path": "pseudo-source/src/spark/burst_gain.c",
+          "blob": "56dd7de789b697c54d0b468fa7c42f5edf06c94d"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup_capped.c",
+          "blob": "4ad7cbc05f11f4d41357d8e453659556b82a1fe6"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup16.c",
+          "blob": "260cab208e3612569bf509f9b8be7a09110f8286"
+        }
+      ],
+      "findings": "Legacy environmental and burst arithmetic agrees for stable storage. Preserve fresh reads of 0283 and 0006 for each consumer, 003F.6 short-circuit and unsigned low-coolant threshold, literal offset 50 at F49A, cap-before-offset, two ASLA operations and second-shift carry saturation. CA4C is an interior continuation, not a JSR. Tail JMP CB14 shares RTS with CA6B; no extra frame. Six stores are 01E5,0243,0272,01CB,01BB,0842.",
+      "open_scope": "named RAM/calibration aliases, varying read values, nested lookup live ABI and interrupt histories; CA6B spark producer not reviewed in this batch",
+      "decision": "admit scoped representation; no full semantic certificate"
     }
   ]
 }

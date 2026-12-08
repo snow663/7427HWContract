@@ -9,7 +9,7 @@ const txt=(s,x,y,size,bold,color)=>{stream+=`${color} rg BT /F${bold?2:1} ${size
 txt('7427 HARDWARE CONTRACT   /   SIGNIFICANT FINDINGS',43,767,9,true,'0.66 0.82 0.88');txt(head,43,739,20,true,'1 1 1');let y=700;
 for(let line of lines){if(!line.trim())continue;if(line.startsWith('# ')){y-=8;txt(line.slice(2),43,y,12,true,'0.09 0.30 0.40');y-=17}else if(line.startsWith('@ ')){y-=4;for(const s of wrap(line.slice(2),94)){txt(s,43,y,9,false,'0.32 0.38 0.43');y-=12}}else{for(const s of wrap(line,90)){txt(s,43,y,10.5,false,'0.13 0.18 0.22');y-=14}y-=4}}
 if(y<52)throw Error('Page overflow '+(i+1)+' y='+y);
-stream+='0.80 0.85 0.88 RG 43 43 m 569 43 l S\n';txt('BMHM $31  |  Initial issue 2026-12-06  |  Scoped evidence',43,28,9,false,'0.32 0.38 0.43');txt(`${i+1} / ${pages.length}`,535,28,9,true,'0.09 0.30 0.40');
+stream+='0.80 0.85 0.88 RG 43 43 m 569 43 l S\n';txt('BMHM $31  |  Updated 2026-12-08  |  Scoped evidence',43,28,9,false,'0.32 0.38 0.43');txt(`${i+1} / ${pages.length}`,535,28,9,true,'0.09 0.30 0.40');
 const p=objects.length;objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${p+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
 }
 objects[2]=`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_,i)=>`${5+i*2} 0 R`).join(' ')}] >>`;
