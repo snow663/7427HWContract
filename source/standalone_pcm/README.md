@@ -1,5 +1,8 @@
 # Standalone 7427 firmware bring-up
 
+The product architecture and hardware capability limits are defined in
+[ARCHITECTURE.md](ARCHITECTURE.md).
+
 This is a self-contained firmware starting point for the GM 16197427 PCM with
 MC68HC11F1-compatible hardware in normal expanded mode. It assembles and links
 without a stock ROM, resident routines, calibration, or C runtime.
@@ -34,8 +37,8 @@ CPU addresses must be mapped for the specific ROM or emulator setup.
   With the stock divide-by-16 prescaler, that is 8192 E-clock cycles.
   The watchdog service sequence runs once per completed loop.
 - The falling-edge REF IRQ at `$FFF2` reads the ASIC period at `$3FC0`
-  and returns with RTI. For the BMHM V8 scale, RPM is the integer quotient
-  `983040 / period`. The first edge after reset or dropout primes the
+  and returns with RTI. RPM conversion currently uses the BMHM V8 reference scale,
+  which must be supplied by a selected trigger profile in the configurable design. The first edge after reset or dropout primes the
   interval. Period words below 16 or equal to `$FFFF` clear RPM validity.
   After 128 heartbeat ticks without REF (about 262 ms at a 4 MHz E-clock),
   firmware clears validity and RPM while retaining the last raw period.
@@ -84,28 +87,3 @@ IAC commands. The IRQ uses the CPU's falling-edge latch and omits the stock
 On the bench, verify that a driven REF signal reaches IRQ and updates the
 ASIC period with this reduced initialization. Power hold and ALDL remain
 bring-up work.
-
-## Synchronous injection dry run
-
-The scheduler plans a fixed 66-count candidate on the first qualified REF edge
-and then every other qualified edge. This exercises a two-shots-per-revolution
-cadence under the BMHM V8 four-edges-per-revolution assumption. A skipped edge
-clears the candidate. Invalid REF or dropout clears the candidate and resets
-the divider. The fixed count is a simulator test value, approximately 1 ms
-using the inferred BMHM pulse-width scale.
-
-| Address | Symbol | Meaning |
-|---|---|---|
-| `$0010–$0011` | `sync_pw` | Candidate ASIC PW count for the latest REF edge |
-| `$0012–$0013` | `sync_plans` | Number of planned shots, wraps at 65536 |
-| `$0014–$0015` | `sync_plan_tcnt` | HC11 timer sampled when the latest shot was planned |
-
-The [BMHM PW handoff trace](../../docs/contracts/EFI_PW_3FCE_CONTRACT.md)
-identifies the final synchronous PW word store at `$8512` into `$3FCE`.
-It does not establish whether the ASIC latches the word for the current
-or following REF edge, or how its bank logic maps requests to physical
-pulses. This build records the schedule in RAM. The regression checks
-alternate-edge cadence, cut and restart behavior, and the absence of
-writes to the external board register window. Bench comparison should
-correlate REF, `$3FCE` writes and both injector outputs on the stock image
-before connecting this schedule to the driver.

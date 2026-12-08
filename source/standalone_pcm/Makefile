@@ -9,7 +9,7 @@ all: $(IMAGE).elf $(IMAGE).s19 $(IMAGE).bin $(IMAGE).lst
 $(BUILD):
 	mkdir -p $@
 
-$(BUILD)/startup.o: startup.s registers.inc reference.inc sync_plan.inc | $(BUILD)
+$(BUILD)/startup.o: startup.s registers.inc reference.inc | $(BUILD)
 	$(CROSS)as -m68hc11 --short-branches --fatal-warnings -o $@ $<
 
 $(IMAGE).elf: $(BUILD)/startup.o pcm7427.ld

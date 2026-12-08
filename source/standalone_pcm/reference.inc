@@ -18,7 +18,7 @@ invalidate_reference:
         clr ref_valid
         clr engine_rpm
         clr engine_rpm+1
-        jmp reset_sync_plan
+        rts
 
 /* OPTION.IRQE already selects the CPU's falling-edge IRQ latch. The CPU
    acknowledges that latch on entry and saves the complete register frame. */
@@ -43,7 +43,6 @@ reference_irq:
         stx engine_rpm
         ldaa #1
         staa ref_valid
-        jsr plan_sync_event
         rti
 
 invalid_period:

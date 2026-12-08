@@ -120,7 +120,6 @@ raw_o2:      .space 1
 
 .section .text,"ax"
 .include "reference.inc"
-.include "sync_plan.inc"
 
 .section .vectors,"a"
         .rept 14               /* SCI (FFD6) through RTI timer (FFF0). */
