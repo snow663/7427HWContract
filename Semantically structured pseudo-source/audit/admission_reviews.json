@@ -3119,6 +3119,258 @@
       "findings": "Three overflow/accumulator aliases write TMSK2=03 then TFLG2=FF and fall through to FC44; SPI vector enters that same RTI directly. No status/data read on SPI.",
       "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
       "decision": "admit scoped representation; retain existing comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "7875",
+      "module_blob": "d7d70aba735f746692c685f98d4efd0cbccf1437",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "7875..78D8;40 rooted starts",
+      "targets": [
+        "instruction:7875",
+        "instruction:7878",
+        "instruction:787A",
+        "instruction:787C",
+        "instruction:7880",
+        "instruction:7883",
+        "instruction:7886",
+        "instruction:788A",
+        "instruction:788D",
+        "instruction:7890",
+        "instruction:7892",
+        "instruction:7893",
+        "instruction:7895",
+        "instruction:7898",
+        "instruction:789A",
+        "instruction:789D",
+        "instruction:789E",
+        "instruction:789F",
+        "instruction:78A2",
+        "instruction:78A5",
+        "instruction:78A7",
+        "instruction:78AA",
+        "instruction:78AB",
+        "instruction:78AD",
+        "instruction:78B0",
+        "instruction:78B2",
+        "instruction:78B5",
+        "instruction:78B7",
+        "instruction:78BA",
+        "instruction:78BE",
+        "instruction:78C0",
+        "instruction:78C3",
+        "instruction:78C5",
+        "instruction:78C8",
+        "instruction:78CA",
+        "instruction:78CD",
+        "instruction:78D1",
+        "instruction:78D3",
+        "instruction:78D6",
+        "instruction:78D8"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/toc5_irq.c",
+          "blob": "a9d0b4fee838b0a0112e6d5742a062e272ed662a"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/output_timer_internal.h",
+          "blob": "8f422b816766e0cc42a75ae5bb3028dc73b48e39"
+        },
+        {
+          "path": "docs/analysis/FACTORY_OUTPUT_TIMER_IMPLEMENTATION.md",
+          "blob": "fbaa52a4d6bc17c969a95ac679352f1767ec9d0b"
+        },
+        {
+          "path": "maps/structure/factory_output_timer_validation.json",
+          "blob": "07e437c5bf658764a8580e5cee892ced81f9759e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_output_timer_rom.py",
+          "blob": "9b4e6fbff5f1712ce829f1a4c471652020fbea2f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        }
+      ],
+      "findings": "Legacy shared output_timer_irq agrees under stable owner binding. Restore literal X/A/B/D/CCR operations, flag-gated shared reservoir reads, separate ADDD and ASLD saturation, wrapping timer offset, conditional deadline reload and actual RTI. PORTA-clear path leaves TMSK1 and reservoir untouched. No invented calls or interrupt unmasking.",
+      "open_scope": "Native entry/RTI ABI, ordered physical bus and device timing, interrupt admission histories, joined producer/consumer execution and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "78D9",
+      "module_blob": "ecb1b7a0a8dab6a70d23b25d1468f551fbccbcc5",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "78D9..793C;40 rooted starts",
+      "targets": [
+        "instruction:78D9",
+        "instruction:78DC",
+        "instruction:78DE",
+        "instruction:78E0",
+        "instruction:78E4",
+        "instruction:78E7",
+        "instruction:78EA",
+        "instruction:78EE",
+        "instruction:78F1",
+        "instruction:78F4",
+        "instruction:78F6",
+        "instruction:78F7",
+        "instruction:78F9",
+        "instruction:78FC",
+        "instruction:78FE",
+        "instruction:7901",
+        "instruction:7902",
+        "instruction:7903",
+        "instruction:7906",
+        "instruction:7909",
+        "instruction:790B",
+        "instruction:790E",
+        "instruction:790F",
+        "instruction:7911",
+        "instruction:7914",
+        "instruction:7916",
+        "instruction:7919",
+        "instruction:791B",
+        "instruction:791E",
+        "instruction:7922",
+        "instruction:7924",
+        "instruction:7927",
+        "instruction:7929",
+        "instruction:792C",
+        "instruction:792E",
+        "instruction:7931",
+        "instruction:7935",
+        "instruction:7937",
+        "instruction:793A",
+        "instruction:793C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/toc4_irq.c",
+          "blob": "f5e6c79764756b7d694c3b996d5bcdc1aacb46d5"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/output_timer_internal.h",
+          "blob": "8f422b816766e0cc42a75ae5bb3028dc73b48e39"
+        },
+        {
+          "path": "docs/analysis/FACTORY_OUTPUT_TIMER_IMPLEMENTATION.md",
+          "blob": "fbaa52a4d6bc17c969a95ac679352f1767ec9d0b"
+        },
+        {
+          "path": "maps/structure/factory_output_timer_validation.json",
+          "blob": "07e437c5bf658764a8580e5cee892ced81f9759e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_output_timer_rom.py",
+          "blob": "9b4e6fbff5f1712ce829f1a4c471652020fbea2f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        }
+      ],
+      "findings": "Legacy shared output_timer_irq agrees under stable owner binding. Restore literal X/A/B/D/CCR operations, flag-gated shared reservoir reads, separate ADDD and ASLD saturation, wrapping timer offset, conditional deadline reload and actual RTI. PORTA-clear path leaves TMSK1 and reservoir untouched. No invented calls or interrupt unmasking.",
+      "open_scope": "Native entry/RTI ABI, ordered physical bus and device timing, interrupt admission histories, joined producer/consumer execution and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
+    },
+    {
+      "module_id": "CE7C",
+      "module_blob": "4957e936918774fa96d666b03d091929045b2c9e",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (static ROM and legacy source review)",
+      "scope": "CE7C..CEBA;34 rooted starts",
+      "targets": [
+        "instruction:CE7C",
+        "instruction:CE7E",
+        "instruction:CE81",
+        "instruction:CE84",
+        "instruction:CE85",
+        "instruction:CE86",
+        "instruction:CE89",
+        "instruction:CE8A",
+        "instruction:CE8C",
+        "instruction:CE8E",
+        "instruction:CE8F",
+        "instruction:CE92",
+        "instruction:CE93",
+        "instruction:CE96",
+        "instruction:CE98",
+        "instruction:CE99",
+        "instruction:CE9A",
+        "instruction:CE9B",
+        "instruction:CE9D",
+        "instruction:CE9F",
+        "instruction:CEA2",
+        "instruction:CEA4",
+        "instruction:CEA5",
+        "instruction:CEA6",
+        "instruction:CEA7",
+        "instruction:CEA9",
+        "instruction:CEAB",
+        "instruction:CEAD",
+        "instruction:CEAF",
+        "instruction:CEB0",
+        "instruction:CEB3",
+        "instruction:CEB5",
+        "instruction:CEB7",
+        "instruction:CEBA"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/oc1_irq.c",
+          "blob": "dfa3b4a579b9c5f875c7b301c3f8da91c4df33df"
+        },
+        {
+          "path": "pseudo-source/reference/oc1_knock_contract.md",
+          "blob": "b778217361d0853edc617221a72bb5adec30ec0a"
+        },
+        {
+          "path": "pseudo-source/tests/compare_oc1_rom.py",
+          "blob": "497bab0563cac371402d9889bf3b31be6343e06b"
+        }
+      ],
+      "findings": "Legacy scalar and ordered hardware effects agree under stable state and calibration binding. Actual sample uses PSHB/PSHA and PULX; TSTA clips any nonzero delta high byte. Baseline STX precedes floor gate. RPM is reread for bias, and first carry bypasses old accumulator read. Explicit A/B/X, stack, CCR and RTI.",
+      "open_scope": "Native entry/RTI ABI, ordered physical bus and device timing, interrupt admission histories, joined producer/consumer execution and independent fidelity certificate remain open",
+      "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
     }
   ]
 }
