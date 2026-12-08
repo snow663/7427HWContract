@@ -256,3 +256,10 @@ Slot6 calls CB15 then CE10. Slot7 calls C514,F5DC,9E99,CA6B,ACA7 in order; four 
 # SF-087 | Retained producer/consumer state
 CA6B publishes01FA/01FC and0841/0843/0844; CA4C publishes0842. CE10 owns learning0209/020A; AA81/CEBB share020C; CE7C produces020D consumed at AA81. CB15 produces diagnostic0050.4; CEDB produces0019.4. A700's older01C2 history feeds CE10. Preserve schedule and separate storage, not a synthetic combined update.
 @ Evidence: STARTUP_REVIEW_BATCH_21.md; 200 new starts, 66 direct edges, 11 calls. Prior MAT/PE and gain modules reused, no duplicate anchors. Physical timing and joined execution remain open.
+===
+27 | Slot 7 output and probe
+# SF-088 | $C514-$C56E - command comparison and publication
+The electronic TCC path clears $008B.0 before comparing the sampled 16-bit command at $0126 against $012B. Equality leaves the bit clear. When the command is greater, $008A.2 qualifies the set. The subsequent write to $306A uses $7F followed by the original command's high byte. Setting $400F.6 skips this entire path after the shared $004C shadow has been updated.
+# SF-089 | $F5DC-$F5E7 - optional connection probe
+Slot 7 samples the word at $1800 on each admission. An exact $7E18 match reaches $180C with X still holding the signature and Z set by CPX. The external call has its own return frame pointing to $F5E7. Reaching the slot's next resident call depends on the actual return through both frames.
+@ Evidence: recorded BMHM instruction bytes, slot7_contract.md and the content-bound C514/F5DC admission reviews. Of the five slot 7 resident targets, only $9E99 and $ACA7 still await migration review. The supplied-module ABI and physical TCC behavior remain open.

@@ -6816,7 +6816,7 @@
     },
     {
       "module_id": "7B1B",
-      "module_blob": "f265b554ba3cc84d06674cb9182fc127d3fb3161",
+      "module_blob": "339fa9b8611c2369d926b4fda2504292a0be133a",
       "status": "scoped_verified",
       "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
       "scope": "7B1B..7B2A;6 rooted starts",
@@ -6854,8 +6854,8 @@
           "blob": "451174b82720846671b0ccf455e8b3b3c6717360"
         }
       ],
-      "findings": "Five native calls C514/F5DC/9E99/CA6B/ACA7 in order; probe can alter profiling flag. Only CA6B callee currently scoped; other four targets explicit pending review, not external or no-op.",
-      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open; four resident callee bodies pending review",
+      "findings": "Five native calls in order. C514, F5DC and CA6B have scoped reviews. Background IAC 9E99 and shift lamp ACA7 remain pending.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open; two resident callee bodies pending review",
       "decision": "admit scoped machine-effect representation; no new full semantic certificate"
     },
     {
@@ -6896,6 +6896,119 @@
       ],
       "findings": "Single JSR CEBB; decay falls through to sensor body and shared RTS CF15. No second native diagnostic call.",
       "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "C514",
+      "module_blob": "a63889892d9c86833a8f4e2bc1d210d34ae2dbbe",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM instruction and legacy contract review)",
+      "scope": "C514..C56E;32 rooted starts",
+      "targets": [
+        "instruction:C514",
+        "instruction:C516",
+        "instruction:C519",
+        "instruction:C51A",
+        "instruction:C51C",
+        "instruction:C51F",
+        "instruction:C521",
+        "instruction:C522",
+        "instruction:C525",
+        "instruction:C528",
+        "instruction:C52C",
+        "instruction:C530",
+        "instruction:C532",
+        "instruction:C536",
+        "instruction:C53A",
+        "instruction:C53E",
+        "instruction:C542",
+        "instruction:C546",
+        "instruction:C549",
+        "instruction:C54B",
+        "instruction:C54E",
+        "instruction:C551",
+        "instruction:C555",
+        "instruction:C558",
+        "instruction:C55B",
+        "instruction:C55F",
+        "instruction:C561",
+        "instruction:C565",
+        "instruction:C568",
+        "instruction:C569",
+        "instruction:C56B",
+        "instruction:C56E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_outputs.c",
+          "blob": "22aae6799f0cc7b506d750daece37a41369f68de"
+        },
+        {
+          "path": "pseudo-source/reference/slot7_contract.md",
+          "blob": "451174b82720846671b0ccf455e8b3b3c6717360"
+        }
+      ],
+      "findings": "The raw gear byte indexes B319 without clamping. Current-enable selection follows the shadow addition. The TCC option can skip both the state RMW and publication. The full command qualifies state but only its sampled high byte reaches the peripheral.",
+      "open_scope": "Physical output, interrupt interleavings and independent full review remain open.",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "F5DC",
+      "module_blob": "cc627a8cd3ad8e1e58301fccd66cddc6535b8bfb",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM instruction and legacy contract review)",
+      "scope": "F5DC..F5E7;5 rooted starts",
+      "targets": [
+        "instruction:F5DC",
+        "instruction:F5DF",
+        "instruction:F5E2",
+        "instruction:F5E4",
+        "instruction:F5E7"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/serial/connection_probe.c",
+          "blob": "c65dbcceaa4e8d19ebfdea4444ee3d8e42519448"
+        },
+        {
+          "path": "pseudo-source/reference/slot7_contract.md",
+          "blob": "451174b82720846671b0ccf455e8b3b3c6717360"
+        }
+      ],
+      "findings": "Every call samples the signature regardless of profiling state. On equality X retains 7E18 and CPX flags survive to external entry. The nested return address is F5E7.",
+      "open_scope": "External 180C implementation, return behavior and machine ABI remain unknown. Independent full review remains open.",
       "decision": "admit scoped machine-effect representation; no new full semantic certificate"
     }
   ]
