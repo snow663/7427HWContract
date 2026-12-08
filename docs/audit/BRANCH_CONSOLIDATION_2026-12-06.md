@@ -85,3 +85,17 @@ owner/admin action). Keep findings PDF current in the same semantic PR.
 
 This is a maintenance record, not a semantic admission. Existing legacy
 pseudo-source tree hash remains 384f06f701f31720f50558b37a638b8a321659c3.
+
+## Superseding single-main policy (2026-12-07)
+
+Owner directive: after PR #69, use `main` for ordinary factory reconstruction,
+corrections, tests, documentation and semantic admission. Branch only for new
+features or actual deviations; delete merged heads. Preserve both pre-merge
+histories. The earlier branch policy and cleanup script above are historical,
+not instructions to recreate the retired development branch or rerun cleanup.
+The owner archived the four exact historical tips as `Archive/Audit`,
+`Archive/resident`, `Archive/replay`, and `Archive/empirical`; all four refs
+were verified before branch deletion. PRs #58, #60 and #62 are closed unmerged.
+Automatic head deletion and auto-merge are enabled. No claim of semantic
+completion is made by this consolidation. Continue exact evidence checks and
+findings PDF maintenance for each batch on main.

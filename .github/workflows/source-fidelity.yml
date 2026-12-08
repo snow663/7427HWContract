@@ -10,6 +10,18 @@ on:
       - 'maps/source_fidelity/**'
       - 'pseudo-source/**'
       - 'Semantically structured pseudo-source/**'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/source_fidelity/**'
+      - 'docs/audit/source_fidelity_reviews.json'
+      - 'docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
+      - 'maps/structure/**'
+      - 'maps/audit/**'
+      - 'maps/source_fidelity/**'
+      - 'pseudo-source/**'
+      - 'Semantically structured pseudo-source/**'
+      - '.github/workflows/source-fidelity.yml'
 permissions:
   contents: read
 jobs:

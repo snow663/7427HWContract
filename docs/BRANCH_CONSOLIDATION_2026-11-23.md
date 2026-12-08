@@ -1,5 +1,9 @@
 # Branch consolidation — 2026-11-23
 
+Historical record. The branch policy below is superseded by the single-main
+policy in [the December consolidation record](audit/BRANCH_CONSOLIDATION_2026-12-06.md).
+Do not recreate the retired development branch or rerun this cleanup procedure.
+
 **Branch policy:** `main` is the validated release baseline.
 `work/pseudo-source-development` is the **only cumulative active development
 branch**. All incremental source work, experiments destined for the same OS,
