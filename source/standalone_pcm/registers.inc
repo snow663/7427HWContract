@@ -26,3 +26,8 @@
 .equ ADC_PRIMARY,      0x14
 .equ ADC_COMPLETE,     0x80
 .equ ADC_POLL_LIMIT,   64
+
+/* Board period word and BMHM V8 RPM scale (RPM = 983040 / period). */
+.equ ASIC_REF_PERIOD,   0x3fc0
+.equ REF_TIMEOUT_TICKS, 128
+.equ RPM_SCALE_HIGH,    15       /* 983040 = 15 * 65536 for FDIV. */

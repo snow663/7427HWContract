@@ -3,13 +3,13 @@ BUILD := build
 IMAGE := $(BUILD)/7427-bringup
 
 .DELETE_ON_ERROR:
-.PHONY: all clean
+.PHONY: all check clean
 all: $(IMAGE).elf $(IMAGE).s19 $(IMAGE).bin $(IMAGE).lst
 
 $(BUILD):
 	mkdir -p $@
 
-$(BUILD)/startup.o: startup.s registers.inc | $(BUILD)
+$(BUILD)/startup.o: startup.s registers.inc reference.inc | $(BUILD)
 	$(CROSS)as -m68hc11 --short-branches --fatal-warnings -o $@ $<
 
 $(IMAGE).elf: $(BUILD)/startup.o pcm7427.ld
@@ -23,6 +23,9 @@ $(IMAGE).bin: $(IMAGE).elf
 
 $(IMAGE).lst: $(IMAGE).elf
 	$(CROSS)objdump -d -h -t $< > $@
+
+check: all
+	python3 check_reference.py
 
 clean:
 	rm -rf $(BUILD)

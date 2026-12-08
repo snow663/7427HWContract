@@ -41,9 +41,11 @@ clear_state:
         cpy #__bss_end
         bne clear_state
         stab reset_cause
-        bsr service_cop
+        ldaa #REF_TIMEOUT_TICKS
+        staa ref_age
+        jsr service_cop
 
-        /* OC3 sets a flag only. IRQ remains masked and no compare drives a pin. */
+        /* OC3 sets a flag only. The external REF IRQ has its own vector. */
         clr TCTL1,x
         clr TMSK1,x
         ldd TCNT,x
@@ -51,6 +53,7 @@ clear_state:
         std TOC3,x
         ldaa #OC3_FLAG
         staa TFLG1,x
+        cli
 
 wait_tick:
         brclr TFLG1,x,#OC3_FLAG,wait_tick
@@ -60,6 +63,7 @@ wait_tick:
         addd #TICK_COUNTS
         std TOC3,x
 
+        jsr age_reference
         bsr sample_primary
         ldd heartbeat
         addd #1
@@ -99,6 +103,7 @@ service_cop:
 unexpected_vector:
         sei
         clr adc_valid
+        clr ref_valid
         inc trap_seen
 trap:
         bra trap
@@ -113,8 +118,15 @@ raw_tps:     .space 1
 raw_map:     .space 1
 raw_o2:      .space 1
 
+.section .text,"ax"
+.include "reference.inc"
+
 .section .vectors,"a"
-        .rept 18               /* SCI (FFD6) through illegal opcode (FFF8). */
+        .rept 14               /* SCI (FFD6) through RTI timer (FFF0). */
+        .word unexpected_vector
+        .endr
+        .word reference_irq    /* FFF2 */
+        .rept 3                /* XIRQ through illegal opcode. */
         .word unexpected_vector
         .endr
         .word cop_reset        /* FFFA */
