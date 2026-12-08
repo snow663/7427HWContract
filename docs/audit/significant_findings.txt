@@ -224,3 +224,19 @@ Burst expiry still subtracts gain, then normal KR can execute. Literal SEI/read0
 # SF-077 | $AADC-$AB43 - signed floor and post-limit edits
 Transmission bit08 then mask17 precede recovery and normal floors. BLT uses N xor V; equality stores. Service edits after both limits can leave the earlier bounds; 01EE and01F0 always written without reclamp.
 @ Evidence: batch 19; 315 new starts. Historical command and knock tests retained, not rerun. Full semantic and physical equivalence remain open; AB44 output conversion next.
+===
+23 | Spark prelude and output conversion
+# SF-078 | $A466-$A4EB - distinct load coordinates
+Vacuum forces minimum positive delta and negates the scaled byte; fresh MAP sample produces a separate coordinate. Normalized load divides numerator0257 by divisor01CE high byte. MAP checks clear both indications first, then use old count strictly greater than limit for latching.
+# SF-079 | $AB44-$AB88 - byte coefficient and sign
+Sign comes from word bit15 but magnitude is only the low byte, negated if negative. Startup multiplier can wrap at FF80; truncate product then increment. Optional JSR180F returns coefficient A, unknown other effects. Stack preserves A across latency lookup; sign sampled again after hook.
+# SF-080 | $AB89-$ABCA - ordered timing publication
+Real stack word is replaced only if wrapped candidate-minus-saved has N clear. Two rolling3FF6 reads remain independent. Four literal JSR F3ED pairs and NOP ABB6 retained; second01EC sample held in X before3FE6 write. Four ordered writes3FE8,3FE6,3FDC,3FF6.
+@ Evidence: batch20; 119 new starts. Exhaustive scalar anchor check covers all 65,536 period words, including zero anchorF000.
+===
+24 | Resident spark root connectivity
+# SF-081 | $A466-$ACA6 - complete local instruction map
+All 888 rooted starts plus alternate A5D8 accounted for in scoped modules. 202 direct edges and 30 calls checked; 1812 and180F remain unknown supplied code. A581 is helper RTS; ACA6 shared return. SWI A5D7 is trap, not restart.
+# SF-082 | Normal and alternate completion
+Normal publication continues into ABCB monitor; alternate AC51 clears request/fresh and returns without entering monitor. Host wrapper calls do not imply extra native stack frames. Wrapper inventory remains open for joined semantic review.
+@ Evidence: check_spark_joins.py and STARTUP_REVIEW_BATCH_20.md. Prior 603,682 output and 468,978 controller comparisons retained, not rerun. Static connectivity is not complete machine or hardware equivalence.

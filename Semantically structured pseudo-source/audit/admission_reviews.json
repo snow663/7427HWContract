@@ -6102,6 +6102,335 @@
       "findings": "Service edits follow signed limits; independent indexed flag reads, optional zero, wrapping byte adjustment. Both command stores unconditional; no final clamp.",
       "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
       "decision": "admit scoped machine-effect representation; historical comparisons not rerun; no full semantic certificate"
+    },
+    {
+      "module_id": "A466",
+      "module_blob": "953a7022bfe3c7d86000995a4cc5cfd6f2365ef2",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A466..A4B0;37 rooted starts",
+      "targets": [
+        "instruction:A466",
+        "instruction:A468",
+        "instruction:A46B",
+        "instruction:A46E",
+        "instruction:A470",
+        "instruction:A472",
+        "instruction:A473",
+        "instruction:A476",
+        "instruction:A477",
+        "instruction:A479",
+        "instruction:A47C",
+        "instruction:A47D",
+        "instruction:A480",
+        "instruction:A482",
+        "instruction:A485",
+        "instruction:A487",
+        "instruction:A489",
+        "instruction:A48A",
+        "instruction:A48C",
+        "instruction:A48D",
+        "instruction:A490",
+        "instruction:A491",
+        "instruction:A493",
+        "instruction:A496",
+        "instruction:A499",
+        "instruction:A49C",
+        "instruction:A49D",
+        "instruction:A4A0",
+        "instruction:A4A1",
+        "instruction:A4A2",
+        "instruction:A4A3",
+        "instruction:A4A6",
+        "instruction:A4A8",
+        "instruction:A4AB",
+        "instruction:A4AC",
+        "instruction:A4AE",
+        "instruction:A4B0"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_load.c",
+          "blob": "692726948e3d4b0cfa7198096fab91f4c8dc6d20"
+        },
+        {
+          "path": "pseudo-source/reference/spark_admission_contract.md",
+          "blob": "c83238c62ca24cedc1845b1dcfa57699aac756a8"
+        },
+        {
+          "path": "pseudo-source/reference/spark_controller_contract.md",
+          "blob": "3b67d1ea14baeff763ef035e70e4bf11df7d90ef"
+        }
+      ],
+      "findings": "Vacuum calculation forces positive delta to at least one, negates the scaled byte, and rereads MAP for separate load coordinate. Normalized load uses numerator word0257 and divisor01CE high byte, FDIV overflow and literal shift/cap.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "A4B3",
+      "module_blob": "3e2834563c8f4ab122ca0e296a4300031826e1d0",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "A4B3..A4E9;21 rooted starts",
+      "targets": [
+        "instruction:A4B3",
+        "instruction:A4B6",
+        "instruction:A4B9",
+        "instruction:A4BD",
+        "instruction:A4C0",
+        "instruction:A4C3",
+        "instruction:A4C5",
+        "instruction:A4C8",
+        "instruction:A4CB",
+        "instruction:A4CD",
+        "instruction:A4CF",
+        "instruction:A4D2",
+        "instruction:A4D4",
+        "instruction:A4D7",
+        "instruction:A4DA",
+        "instruction:A4DC",
+        "instruction:A4DF",
+        "instruction:A4E1",
+        "instruction:A4E4",
+        "instruction:A4E6",
+        "instruction:A4E9"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_map_check.c",
+          "blob": "c324cf876f2c41e011ce0b531685592448120b40"
+        },
+        {
+          "path": "pseudo-source/reference/spark_admission_contract.md",
+          "blob": "c83238c62ca24cedc1845b1dcfa57699aac756a8"
+        },
+        {
+          "path": "pseudo-source/reference/spark_controller_contract.md",
+          "blob": "3b67d1ea14baeff763ef035e70e4bf11df7d90ef"
+        }
+      ],
+      "findings": "Clear paired MAP indications first. Old count strictly greater than limit sets both fault bits without increment; other conditions reset or wrap count. No cached samples across gates.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "AB44",
+      "module_blob": "809be5f3a7a9d5db11010c7436a722296b738229",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AB44..AB61;AB69..AB87;27 rooted starts",
+      "targets": [
+        "instruction:AB44",
+        "instruction:AB47",
+        "instruction:AB4A",
+        "instruction:AB4C",
+        "instruction:AB4F",
+        "instruction:AB50",
+        "instruction:AB51",
+        "instruction:AB55",
+        "instruction:AB58",
+        "instruction:AB5B",
+        "instruction:AB5F",
+        "instruction:AB60",
+        "instruction:AB61",
+        "instruction:AB69",
+        "instruction:AB6A",
+        "instruction:AB6C",
+        "instruction:AB6F",
+        "instruction:AB72",
+        "instruction:AB75",
+        "instruction:AB76",
+        "instruction:AB79",
+        "instruction:AB7C",
+        "instruction:AB80",
+        "instruction:AB81",
+        "instruction:AB82",
+        "instruction:AB84",
+        "instruction:AB87"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_convert.c",
+          "blob": "82d94dce154f5d1319f89130f12f4a39de67754f"
+        },
+        {
+          "path": "pseudo-source/reference/spark_output_contract.md",
+          "blob": "be9485db3a590403cb1922e9e49741d659f00824"
+        },
+        {
+          "path": "pseudo-source/reference/spark_controller_contract.md",
+          "blob": "3b67d1ea14baeff763ef035e70e4bf11df7d90ef"
+        }
+      ],
+      "findings": "Classify sign from bit15, use byte magnitude. Separate startup word high/low samples; rounded multiplier can wrap to zero; product truncates then increments. Actual stack preserves A across latency lookup. Resample sign after external hook; subtract live0201 with borrow.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "AB62",
+      "module_blob": "d93dc0b36689816e05535ce3a705a959c44fd2e2",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AB62..AB66;2 rooted starts",
+      "targets": [
+        "instruction:AB62",
+        "instruction:AB66"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_output_extension.c",
+          "blob": "a274decb6fc8e7d6417e4d3a8933c20950d5a488"
+        },
+        {
+          "path": "pseudo-source/reference/spark_output_contract.md",
+          "blob": "be9485db3a590403cb1922e9e49741d659f00824"
+        },
+        {
+          "path": "pseudo-source/reference/spark_controller_contract.md",
+          "blob": "3b67d1ea14baeff763ef035e70e4bf11df7d90ef"
+        }
+      ],
+      "findings": "Shared0086.6 gates genuine external JSR180F; A argument/result consumed, other supplied-code effects unknown. Do not substitute successful no-op.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open; external180F body/ABI unknown",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "AB89",
+      "module_blob": "a5aebc0c767fd3c0d47375448f0b129acd475fbf",
+      "status": "scoped_verified",
+      "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
+      "scope": "AB89..ABC8;32 rooted starts",
+      "targets": [
+        "instruction:AB89",
+        "instruction:AB8A",
+        "instruction:AB8B",
+        "instruction:AB8C",
+        "instruction:AB8D",
+        "instruction:AB8E",
+        "instruction:AB91",
+        "instruction:AB92",
+        "instruction:AB93",
+        "instruction:AB94",
+        "instruction:AB95",
+        "instruction:AB97",
+        "instruction:AB9A",
+        "instruction:AB9C",
+        "instruction:AB9E",
+        "instruction:ABA0",
+        "instruction:ABA2",
+        "instruction:ABA4",
+        "instruction:ABA7",
+        "instruction:ABAA",
+        "instruction:ABAD",
+        "instruction:ABB0",
+        "instruction:ABB3",
+        "instruction:ABB6",
+        "instruction:ABB7",
+        "instruction:ABBA",
+        "instruction:ABBD",
+        "instruction:ABC0",
+        "instruction:ABC3",
+        "instruction:ABC6",
+        "instruction:ABC7",
+        "instruction:ABC8"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_handoff.c",
+          "blob": "f56c7360e8b500fda5e61ae04e6e8e98df9bdb76"
+        },
+        {
+          "path": "pseudo-source/reference/spark_output_contract.md",
+          "blob": "be9485db3a590403cb1922e9e49741d659f00824"
+        },
+        {
+          "path": "pseudo-source/reference/spark_controller_contract.md",
+          "blob": "3b67d1ea14baeff763ef035e70e4bf11df7d90ef"
+        }
+      ],
+      "findings": "Real stack word saved/replaced by N-only branch; two independent3FF6 reads, four real F3ED calls, NOP ABB6, two separate01EC samples (second held in X before3FE6 write). Four ordered writes then actual stack pulls.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
     }
   ]
 }
