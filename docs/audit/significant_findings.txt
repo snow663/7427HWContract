@@ -110,3 +110,21 @@ ROM[$400D].1 enables feedback. Disabled branch clears only $01B9, then returns. 
 # SF-038 | $D18E - feedback zero and position
 When sample < zero high byte, lag toward sample with $48A7 gain and lower bound $48A6. Subtract zero word from sample:80, clamp negative high byte to zero, multiply by $48A4, cap product at $3FC0 and shift twice. Filter via $F436 with gain pointer $48A8. Store $01B7 word, add $0080 with 16-bit wrap and publish high byte $01B9. Values above $80 set $0041.0. If command $01AE is zero and flag set on low-position path, clear flag and increment zero high byte by 2, wrapping before upper cap $48A5.
 @ Evidence: STARTUP_REVIEW_BATCH_06.md; 185 original instruction starts across four modules; 65,536 EGR wrap-rounding word cases. Physical feedback and interrupt histories, nested lag ABI and full semantic certificates remain open.
+===
+11 | Fixed-point lag and intermediate state
+# SF-039 | $F436 / $F420 - word lag sign semantics
+F436 uses unsigned borrow; F420 uses signed N xor V. Both push X, point X to its saved word and join at $F447. For stable gain g, delta=u16(target-old), hi=(delta>>8)-256*negative; partial=u16(old+hi*g); result=u16(partial+round((delta&255)*g/256)). Negative is selected by the respective entry. Coefficient is reread twice on nonnegative and three times on negative path; do not cache for a live bus model.
+# SF-040 | $F479 - caller memory intermediate
+Unlike F436, F479 does not push X or set X to the stack. It subtracts word at X and writes partial back at $F48A before forming final rounded D. The memory write is the intermediate, not the final return word. This side effect matters for shared reference-event storage; callers must be traced before substituting a scalar filter.
+# SF-041 | $F459 - byte target, word state
+A=target byte, B=gain, X=old word. Stable result is u16(old+floor(((target*256-old)*gain+128)/256)). Gain zero bypasses fractional MUL; preserve old fraction. Negative products use borrow correction, low-byte carry feeds final high byte, X restored and Y unchanged. No signed truncation toward zero substitute.
+@ Evidence: STARTUP_REVIEW_BATCH_07.md; 2752512 byte, 2949120 unsigned and 2949120 signed word algebra cases. No dynamic bus or stack execution implied.
+===
+12 | IAC retained cells and helpers
+# SF-042 | $92A4 - seed high bytes only
+TPA saves coolant compare CCR, TAP restores it twice to select ROM[$4EB3] warm or [$4EB4] cold addition. Separate live reads per bank, saturation to FF, preserve fractions. Seed high bytes and snapshots in factory order, then ROM[$50D4] to $02B1. TAP has actual mask semantics, not a host Boolean restoration.
+# SF-043 | $92F1 - learned restoration
+Grow snapshots $02A9/$02AC when $0009 masks $10/$20 set; carry uses fallback $50C3/$50C4. Word restore only when snapshot exceeds old high byte, clearing fraction then. $9343 tests ROM[$4E8F] against live RAM[$0008]. Four A/C additions restore one saved coolant comparison, reread gain. On saturation only integral cells $02A0/$02AA also write fraction FF, before high byte. Snapshot writes remain byte-only.
+# SF-044 | $920E / $93C5 / $9240 - helper side effects
+Kicker: clear $0037 mask $18; clear timer $088D only if bit2 remains set, then clear bit2. Conditionally set $0036.6; always set $004B.7. Step-disable: if $0009.0 set, preserve whole $000A; otherwise retain mask $0C. Ring request loads X=$004C and sets bit4, then returns. Distinct calls preserve real stack effects.
+@ Evidence: STARTUP_REVIEW_BATCH_07.md; 209 new distinct rooted starts across seven modules. Nested startup representations now present; joined reset, IRQ and hardware histories not certified.
