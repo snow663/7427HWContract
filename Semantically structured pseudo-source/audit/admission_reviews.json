@@ -6816,7 +6816,7 @@
     },
     {
       "module_id": "7B1B",
-      "module_blob": "339fa9b8611c2369d926b4fda2504292a0be133a",
+      "module_blob": "2b345d670b9d833feb1adb4c79ee7c767e244011",
       "status": "scoped_verified",
       "reviewer": "ChatGPT (instruction-effect transcription and static legacy contract review)",
       "scope": "7B1B..7B2A;6 rooted starts",
@@ -6854,8 +6854,8 @@
           "blob": "451174b82720846671b0ccf455e8b3b3c6717360"
         }
       ],
-      "findings": "Five native calls in order. C514, F5DC and CA6B have scoped reviews. Background IAC 9E99 and shift lamp ACA7 remain pending.",
-      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open; two resident callee bodies pending review",
+      "findings": "Four resident callees have scoped reviews. The shift lamp at ACA7 remains pending.",
+      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open; one resident callee body pending review",
       "decision": "admit scoped machine-effect representation; no new full semantic certificate"
     },
     {
@@ -7010,6 +7010,937 @@
       "findings": "Every call samples the signature regardless of profiling state. On equality X retains 7E18 and CPX flags survive to external entry. The nested return address is F5E7.",
       "open_scope": "External 180C implementation, return behavior and machine ABI remain unknown. Independent full review remains open.",
       "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+    },
+    {
+      "module_id": "9226",
+      "module_blob": "537d3c179fd85e39cbe6392f23eef92f4f3662ec",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "9226..923F;9 rooted starts",
+      "targets": [
+        "instruction:9226",
+        "instruction:922A",
+        "instruction:922D",
+        "instruction:9230",
+        "instruction:9233",
+        "instruction:9236",
+        "instruction:9239",
+        "instruction:923C",
+        "instruction:923F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_kicker_enable.c",
+          "blob": "8df39ad8d8011eb50e95c9335dd43a35e4022f4e"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "An already active kicker skips the baseline and timer initialization. Every route clears the request at 004B.7. The TPS-zero update writes only the high byte.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "9250",
+      "module_blob": "bd7b757e8b0bf90109aef9dddfdd9d977e5fe049",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "9250..925D;9 rooted starts",
+      "targets": [
+        "instruction:9250",
+        "instruction:9251",
+        "instruction:9254",
+        "instruction:9256",
+        "instruction:9257",
+        "instruction:9259",
+        "instruction:925A",
+        "instruction:925C",
+        "instruction:925D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_desired.c",
+          "blob": "b0c89d1fb65eac65564f6c16bb7b0bac4e256a11"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Sample PORTD.2 once. PSHA/PULA preserve A across the read, PULA preserves BITA flags for BEQ, and SEC/CLC returns the switch in carry. B retains the threshold selected by the caller.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "989C",
+      "module_blob": "c87db594c9128bb11c4715628ad7bcc533cf5c1f",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "989C..99C4;125 rooted starts",
+      "targets": [
+        "instruction:989C",
+        "instruction:98A0",
+        "instruction:98A3",
+        "instruction:98A6",
+        "instruction:98A8",
+        "instruction:98AA",
+        "instruction:98AC",
+        "instruction:98AD",
+        "instruction:98AF",
+        "instruction:98B3",
+        "instruction:98B6",
+        "instruction:98BA",
+        "instruction:98BD",
+        "instruction:98BF",
+        "instruction:98C2",
+        "instruction:98C6",
+        "instruction:98C9",
+        "instruction:98CC",
+        "instruction:98CD",
+        "instruction:98D0",
+        "instruction:98D2",
+        "instruction:98D4",
+        "instruction:98D7",
+        "instruction:98D8",
+        "instruction:98DB",
+        "instruction:98DD",
+        "instruction:98E0",
+        "instruction:98E1",
+        "instruction:98E2",
+        "instruction:98E3",
+        "instruction:98E6",
+        "instruction:98E9",
+        "instruction:98EA",
+        "instruction:98ED",
+        "instruction:98EF",
+        "instruction:98F2",
+        "instruction:98F3",
+        "instruction:98F4",
+        "instruction:98F7",
+        "instruction:98F9",
+        "instruction:98FB",
+        "instruction:98FE",
+        "instruction:9901",
+        "instruction:9903",
+        "instruction:9905",
+        "instruction:9908",
+        "instruction:990A",
+        "instruction:990D",
+        "instruction:990F",
+        "instruction:9912",
+        "instruction:9915",
+        "instruction:9917",
+        "instruction:991B",
+        "instruction:991D",
+        "instruction:9920",
+        "instruction:9922",
+        "instruction:9926",
+        "instruction:9929",
+        "instruction:992D",
+        "instruction:9930",
+        "instruction:9932",
+        "instruction:9935",
+        "instruction:9939",
+        "instruction:993C",
+        "instruction:993D",
+        "instruction:993E",
+        "instruction:9941",
+        "instruction:9943",
+        "instruction:9947",
+        "instruction:9948",
+        "instruction:994B",
+        "instruction:994C",
+        "instruction:994E",
+        "instruction:994F",
+        "instruction:9950",
+        "instruction:9953",
+        "instruction:9955",
+        "instruction:9958",
+        "instruction:9959",
+        "instruction:995C",
+        "instruction:995F",
+        "instruction:9963",
+        "instruction:9966",
+        "instruction:996A",
+        "instruction:996D",
+        "instruction:996E",
+        "instruction:9970",
+        "instruction:9971",
+        "instruction:9973",
+        "instruction:9976",
+        "instruction:9978",
+        "instruction:997B",
+        "instruction:997D",
+        "instruction:9980",
+        "instruction:9982",
+        "instruction:9983",
+        "instruction:9986",
+        "instruction:9988",
+        "instruction:998B",
+        "instruction:998D",
+        "instruction:998E",
+        "instruction:9990",
+        "instruction:9993",
+        "instruction:9996",
+        "instruction:9998",
+        "instruction:9999",
+        "instruction:999B",
+        "instruction:999C",
+        "instruction:999F",
+        "instruction:99A2",
+        "instruction:99A5",
+        "instruction:99A8",
+        "instruction:99AB",
+        "instruction:99AE",
+        "instruction:99B0",
+        "instruction:99B2",
+        "instruction:99B3",
+        "instruction:99B6",
+        "instruction:99B8",
+        "instruction:99BA",
+        "instruction:99BC",
+        "instruction:99BE",
+        "instruction:99C0",
+        "instruction:99C1",
+        "instruction:99C4"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_desired.c",
+          "blob": "b0c89d1fb65eac65564f6c16bb7b0bac4e256a11"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Service override retains both published values. Four curve views feed an eight-bit sum. Battery and roughness truncate their products. The BLM count increment and adder are mutually exclusive on a given invocation.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "9E99",
+      "module_blob": "bfbd12cba4f314c6a2f1b22c1e6bdcd542a88f75",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "9E99..9EA0;3 rooted starts",
+      "targets": [
+        "instruction:9E99",
+        "instruction:9E9D",
+        "instruction:9EA0"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_background.c",
+          "blob": "e45e8ad964086a74197a3c2d69ba3467dc4ece26"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Stopped entries jump directly to A29A, bypassing both hold ages. Running entries call desired RPM and resume at movement even when the target producer took its service override.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "9EA3",
+      "module_blob": "966311041afec97dfe98c85de3f2b6db417c1347",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "9EA3..9EE7;25 rooted starts",
+      "targets": [
+        "instruction:9EA3",
+        "instruction:9EA7",
+        "instruction:9EAA",
+        "instruction:9EAD",
+        "instruction:9EAF",
+        "instruction:9EB2",
+        "instruction:9EB5",
+        "instruction:9EB8",
+        "instruction:9EBB",
+        "instruction:9EBE",
+        "instruction:9EC1",
+        "instruction:9EC4",
+        "instruction:9EC7",
+        "instruction:9ECA",
+        "instruction:9ECD",
+        "instruction:9ECF",
+        "instruction:9ED3",
+        "instruction:9ED6",
+        "instruction:9ED8",
+        "instruction:9EDB",
+        "instruction:9EDE",
+        "instruction:9EE1",
+        "instruction:9EE3",
+        "instruction:9EE4",
+        "instruction:9EE7"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_movement.c",
+          "blob": "c42c735b6ef6c90d8783e33113150956c301c007"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Speed must strictly exceed the byte threshold to scale both cold words. DFCO divider zero wraps on decrement. Exact decay to zero retains the flag that underflow clears.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "9EEA",
+      "module_blob": "f3b0edd441933c6da7f1375b97e330f4a661f7e9",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "9EEA..9FDB;90 rooted starts",
+      "targets": [
+        "instruction:9EEA",
+        "instruction:9EED",
+        "instruction:9EEF",
+        "instruction:9EF1",
+        "instruction:9EF3",
+        "instruction:9EF7",
+        "instruction:9EFA",
+        "instruction:9EFC",
+        "instruction:9EFE",
+        "instruction:9F00",
+        "instruction:9F04",
+        "instruction:9F07",
+        "instruction:9F0B",
+        "instruction:9F0D",
+        "instruction:9F10",
+        "instruction:9F13",
+        "instruction:9F16",
+        "instruction:9F1A",
+        "instruction:9F1C",
+        "instruction:9F1F",
+        "instruction:9F21",
+        "instruction:9F24",
+        "instruction:9F27",
+        "instruction:9F2A",
+        "instruction:9F2E",
+        "instruction:9F31",
+        "instruction:9F34",
+        "instruction:9F36",
+        "instruction:9F3A",
+        "instruction:9F3D",
+        "instruction:9F40",
+        "instruction:9F42",
+        "instruction:9F46",
+        "instruction:9F49",
+        "instruction:9F4C",
+        "instruction:9F50",
+        "instruction:9F53",
+        "instruction:9F56",
+        "instruction:9F58",
+        "instruction:9F5B",
+        "instruction:9F5F",
+        "instruction:9F62",
+        "instruction:9F64",
+        "instruction:9F67",
+        "instruction:9F6A",
+        "instruction:9F6C",
+        "instruction:9F6F",
+        "instruction:9F72",
+        "instruction:9F74",
+        "instruction:9F78",
+        "instruction:9F7B",
+        "instruction:9F7D",
+        "instruction:9F7F",
+        "instruction:9F81",
+        "instruction:9F83",
+        "instruction:9F84",
+        "instruction:9F87",
+        "instruction:9F89",
+        "instruction:9F8C",
+        "instruction:9F8E",
+        "instruction:9F90",
+        "instruction:9F94",
+        "instruction:9F96",
+        "instruction:9F99",
+        "instruction:9F9C",
+        "instruction:9F9F",
+        "instruction:9FA2",
+        "instruction:9FA5",
+        "instruction:9FA7",
+        "instruction:9FA9",
+        "instruction:9FAB",
+        "instruction:9FAD",
+        "instruction:9FAE",
+        "instruction:9FB1",
+        "instruction:9FB3",
+        "instruction:9FB6",
+        "instruction:9FB9",
+        "instruction:9FBB",
+        "instruction:9FBE",
+        "instruction:9FC1",
+        "instruction:9FC4",
+        "instruction:9FC6",
+        "instruction:9FC9",
+        "instruction:9FCB",
+        "instruction:9FCE",
+        "instruction:9FD1",
+        "instruction:9FD3",
+        "instruction:9FD6",
+        "instruction:9FD9",
+        "instruction:9FDB"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_kicker.c",
+          "blob": "dcb07de71597d3111e6edf2f93b09afe1f7c785d"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Feature and service gates precede active and inactive qualification. Both context bits in mask 0C must be set to capture either TPS baseline. Timer steps require the phase high nibble to be zero.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "9FDE",
+      "module_blob": "20dd2ab520d91acc68fc6077a10e7c598e8b6238",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "9FDE..A12A;137 rooted starts",
+      "targets": [
+        "instruction:9FDE",
+        "instruction:9FE1",
+        "instruction:9FE4",
+        "instruction:9FE6",
+        "instruction:9FE9",
+        "instruction:9FEC",
+        "instruction:9FEE",
+        "instruction:9FEF",
+        "instruction:9FF1",
+        "instruction:9FF4",
+        "instruction:9FF7",
+        "instruction:9FFA",
+        "instruction:9FFB",
+        "instruction:9FFD",
+        "instruction:9FFE",
+        "instruction:9FFF",
+        "instruction:A002",
+        "instruction:A004",
+        "instruction:A007",
+        "instruction:A00A",
+        "instruction:A00D",
+        "instruction:A011",
+        "instruction:A013",
+        "instruction:A016",
+        "instruction:A019",
+        "instruction:A01C",
+        "instruction:A01F",
+        "instruction:A022",
+        "instruction:A023",
+        "instruction:A025",
+        "instruction:A026",
+        "instruction:A027",
+        "instruction:A02A",
+        "instruction:A02C",
+        "instruction:A02F",
+        "instruction:A032",
+        "instruction:A035",
+        "instruction:A039",
+        "instruction:A03B",
+        "instruction:A03E",
+        "instruction:A041",
+        "instruction:A044",
+        "instruction:A047",
+        "instruction:A049",
+        "instruction:A04C",
+        "instruction:A04F",
+        "instruction:A052",
+        "instruction:A053",
+        "instruction:A056",
+        "instruction:A059",
+        "instruction:A05B",
+        "instruction:A05D",
+        "instruction:A05F",
+        "instruction:A062",
+        "instruction:A063",
+        "instruction:A064",
+        "instruction:A065",
+        "instruction:A067",
+        "instruction:A069",
+        "instruction:A06C",
+        "instruction:A070",
+        "instruction:A073",
+        "instruction:A075",
+        "instruction:A078",
+        "instruction:A07A",
+        "instruction:A07B",
+        "instruction:A07E",
+        "instruction:A080",
+        "instruction:A083",
+        "instruction:A085",
+        "instruction:A088",
+        "instruction:A08B",
+        "instruction:A08D",
+        "instruction:A08E",
+        "instruction:A090",
+        "instruction:A091",
+        "instruction:A094",
+        "instruction:A095",
+        "instruction:A098",
+        "instruction:A09A",
+        "instruction:A09B",
+        "instruction:A09E",
+        "instruction:A0A0",
+        "instruction:A0A3",
+        "instruction:A0A5",
+        "instruction:A0A8",
+        "instruction:A0AA",
+        "instruction:A0AB",
+        "instruction:A0AE",
+        "instruction:A0B0",
+        "instruction:A0B3",
+        "instruction:A0B5",
+        "instruction:A0B8",
+        "instruction:A0BB",
+        "instruction:A0BD",
+        "instruction:A0BE",
+        "instruction:A0C0",
+        "instruction:A0C1",
+        "instruction:A0C4",
+        "instruction:A0C5",
+        "instruction:A0C8",
+        "instruction:A0CA",
+        "instruction:A0CB",
+        "instruction:A0CE",
+        "instruction:A0D1",
+        "instruction:A0D3",
+        "instruction:A0D6",
+        "instruction:A0D8",
+        "instruction:A0DC",
+        "instruction:A0DE",
+        "instruction:A0E0",
+        "instruction:A0E3",
+        "instruction:A0E5",
+        "instruction:A0E8",
+        "instruction:A0EA",
+        "instruction:A0ED",
+        "instruction:A0F0",
+        "instruction:A0F2",
+        "instruction:A0F5",
+        "instruction:A0F8",
+        "instruction:A0FA",
+        "instruction:A0FD",
+        "instruction:A101",
+        "instruction:A105",
+        "instruction:A108",
+        "instruction:A10B",
+        "instruction:A10D",
+        "instruction:A110",
+        "instruction:A113",
+        "instruction:A115",
+        "instruction:A119",
+        "instruction:A11C",
+        "instruction:A11F",
+        "instruction:A122",
+        "instruction:A124",
+        "instruction:A127",
+        "instruction:A12A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_cold.c",
+          "blob": "5a3355818f435dc84ea43ed48c602e3091c678cd"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Cold admission tests only the bound high bytes. An old nonzero delay decrements without decaying either bound. The warm path writes a snapshot for the selected gear and AC context.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "A12D",
+      "module_blob": "ac9b817cf7858497595ea8efc68075941766a702",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "A12D..A151;15 rooted starts",
+      "targets": [
+        "instruction:A12D",
+        "instruction:A130",
+        "instruction:A132",
+        "instruction:A135",
+        "instruction:A137",
+        "instruction:A13B",
+        "instruction:A13E",
+        "instruction:A140",
+        "instruction:A143",
+        "instruction:A145",
+        "instruction:A148",
+        "instruction:A14B",
+        "instruction:A14E",
+        "instruction:A150",
+        "instruction:A151"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_transition_decay.c",
+          "blob": "417bfc2dd917f9480686089468b0887444501de9"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "A nonzero hold preserves the AC adder. With AC off it clears immediately after the hold gate. A zero divider decays immediately, unlike the DFCO divider.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "A154",
+      "module_blob": "f3c4c60c3c0c4ca1cae653a33d51c8d512a01b58",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "A154..A285;122 rooted starts",
+      "targets": [
+        "instruction:A154",
+        "instruction:A156",
+        "instruction:A158",
+        "instruction:A15A",
+        "instruction:A15C",
+        "instruction:A15E",
+        "instruction:A162",
+        "instruction:A165",
+        "instruction:A166",
+        "instruction:A16A",
+        "instruction:A16D",
+        "instruction:A171",
+        "instruction:A173",
+        "instruction:A176",
+        "instruction:A17A",
+        "instruction:A17C",
+        "instruction:A17E",
+        "instruction:A180",
+        "instruction:A183",
+        "instruction:A185",
+        "instruction:A189",
+        "instruction:A18B",
+        "instruction:A18E",
+        "instruction:A191",
+        "instruction:A193",
+        "instruction:A195",
+        "instruction:A198",
+        "instruction:A19B",
+        "instruction:A19D",
+        "instruction:A19E",
+        "instruction:A1A1",
+        "instruction:A1A3",
+        "instruction:A1A7",
+        "instruction:A1A9",
+        "instruction:A1AC",
+        "instruction:A1AF",
+        "instruction:A1B1",
+        "instruction:A1B3",
+        "instruction:A1B6",
+        "instruction:A1B9",
+        "instruction:A1BB",
+        "instruction:A1BF",
+        "instruction:A1C3",
+        "instruction:A1C6",
+        "instruction:A1C8",
+        "instruction:A1CB",
+        "instruction:A1CD",
+        "instruction:A1D1",
+        "instruction:A1D4",
+        "instruction:A1D6",
+        "instruction:A1D9",
+        "instruction:A1DB",
+        "instruction:A1DF",
+        "instruction:A1E3",
+        "instruction:A1E6",
+        "instruction:A1E8",
+        "instruction:A1EB",
+        "instruction:A1ED",
+        "instruction:A1F1",
+        "instruction:A1F4",
+        "instruction:A1F6",
+        "instruction:A1F9",
+        "instruction:A1FD",
+        "instruction:A200",
+        "instruction:A201",
+        "instruction:A204",
+        "instruction:A208",
+        "instruction:A20A",
+        "instruction:A20D",
+        "instruction:A20E",
+        "instruction:A211",
+        "instruction:A215",
+        "instruction:A218",
+        "instruction:A219",
+        "instruction:A21B",
+        "instruction:A21D",
+        "instruction:A21E",
+        "instruction:A220",
+        "instruction:A221",
+        "instruction:A223",
+        "instruction:A226",
+        "instruction:A227",
+        "instruction:A229",
+        "instruction:A22D",
+        "instruction:A22F",
+        "instruction:A230",
+        "instruction:A232",
+        "instruction:A235",
+        "instruction:A237",
+        "instruction:A238",
+        "instruction:A239",
+        "instruction:A23B",
+        "instruction:A23D",
+        "instruction:A23F",
+        "instruction:A240",
+        "instruction:A242",
+        "instruction:A243",
+        "instruction:A244",
+        "instruction:A245",
+        "instruction:A247",
+        "instruction:A249",
+        "instruction:A24A",
+        "instruction:A24E",
+        "instruction:A252",
+        "instruction:A255",
+        "instruction:A257",
+        "instruction:A25A",
+        "instruction:A25C",
+        "instruction:A260",
+        "instruction:A263",
+        "instruction:A265",
+        "instruction:A268",
+        "instruction:A26A",
+        "instruction:A26E",
+        "instruction:A272",
+        "instruction:A275",
+        "instruction:A277",
+        "instruction:A27A",
+        "instruction:A27C",
+        "instruction:A280",
+        "instruction:A283",
+        "instruction:A285"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_transfer.c",
+          "blob": "e1d237083330e665093e11fbfb8dbd83611a037a"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Gear proposals compare integral high bytes. AC proposals use the full word difference before testing its high byte against bounds. Both routes queue opposite-context work with separate pending bits.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
+    },
+    {
+      "module_id": "A288",
+      "module_blob": "cd9395012b7b4d58925c0a6e73c31e528c362279",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM branch, state and legacy implementation review)",
+      "scope": "A288..A2AF;16 rooted starts",
+      "targets": [
+        "instruction:A288",
+        "instruction:A28B",
+        "instruction:A28D",
+        "instruction:A28E",
+        "instruction:A291",
+        "instruction:A294",
+        "instruction:A296",
+        "instruction:A297",
+        "instruction:A29A",
+        "instruction:A29D",
+        "instruction:A2A1",
+        "instruction:A2A4",
+        "instruction:A2A6",
+        "instruction:A2AA",
+        "instruction:A2AC",
+        "instruction:A2AF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_publish.c",
+          "blob": "5a8ebe13d3a659437307c417e9518e215eecc231"
+        },
+        {
+          "path": "pseudo-source/reference/iac_background_contract.md",
+          "blob": "3d5ceb386bf5ebf3fcff8bc6a392afa060805eac"
+        }
+      ],
+      "findings": "Age the two nonzero holds separately. The alternate entry at A29A skips aging. Sample the gear and AC bits separately, reading the no-AC snapshot even when an AC snapshot replaces it.",
+      "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+      "decision": "Admit scoped machine effects and local joins."
     }
   ]
 }

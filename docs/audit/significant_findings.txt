@@ -263,3 +263,12 @@ The electronic TCC path clears $008B.0 before comparing the sampled 16-bit comma
 # SF-089 | $F5DC-$F5E7 - optional connection probe
 Slot 7 samples the word at $1800 on each admission. An exact $7E18 match reaches $180C with X still holding the signature and Z set by CPX. The external call has its own return frame pointing to $F5E7. Reaching the slot's next resident call depends on the actual return through both frames.
 @ Evidence: recorded BMHM instruction bytes, slot7_contract.md and the content-bound C514/F5DC admission reviews. Of the five slot 7 resident targets, only $9E99 and $ACA7 still await migration review. The supplied-module ABI and physical TCC behavior remain open.
+===
+28 | Background idle air and desired RPM
+# SF-090 | $9E99 and $A288 - stopped and running publication
+A clear $004F.7 jumps straight to $A29A. It skips desired RPM and both hold ages but still writes $086A. Gear selects the snapshot bank. The routine always reads its no-AC snapshot, then reads the AC bit again and can replace the value with the AC snapshot. Running calls reaching $A288 decrement each nonzero hold before this same selection.
+# SF-091 | $989C - desired-speed update order
+Service override $0038.6 retains desired speed and stall threshold while later background work continues. Qualifying BLM count expiry first increments the count; the adder starts on a subsequent qualifying call. The downward base limit is one count per call before optional PORTD switch compensation.
+# SF-092 | $A154 - opposite-context proposals
+Gear transfer compares the high bytes of two integral words. AC transfer first subtracts the full 16-bit words. PULB restores the saved lower bound while preserving the subtraction flags for BLS. The correction uses whichever limit is live in B. A positive addition overflow queues $FFFF. Proposal writes and their flag updates precede hold aging; learned cell application belongs to a separate path.
+@ Evidence: STARTUP_REVIEW_BATCH_23.md, recorded BMHM ROM, the legacy background-IAC comparison suite and the ordered-read publication regression.

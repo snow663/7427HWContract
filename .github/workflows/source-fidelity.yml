@@ -59,6 +59,8 @@ jobs:
         run: python 'Semantically structured pseudo-source/tools/test_reset_ref_history.py' -v
       - name: Replay reference consumption and EST qualification histories
         run: python -m unittest discover -s tests -p 'test_factory_startup_est.py' -v
+      - name: Replay background IAC hold aging and snapshot reads
+        run: python tests/test_factory_iac_publication.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress
