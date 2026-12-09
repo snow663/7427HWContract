@@ -281,3 +281,12 @@ The scaled delta is delta plus floor(delta/2), wrapped to 16 bits. The fractiona
 # SF-095 | $AD52-$ADA9 - qualification uses prior lamp state
 Gear and the old request bit select an RPM table view. The doubled throttle product rounds with $0080; the doubled RPM/barometric product uses carry saturation without that bias. On the normal delayed route, an old hold of one stores zero and clears the request. A following qualified call entering with zero sets it. A high-RPM override bypasses this delay.
 @ Evidence: STARTUP_REVIEW_BATCH_24.md, BMHM ROM and scheduled_inputs_contract.md. All five resident slot 7 targets now have scoped reviews. The optional $180C body and electrical lamp response remain open.
+===
+30 | Scheduler slot selection and interrupt return
+# SF-096 | $7A44-$7A50 - live phase selects a full address word
+Slot selection samples $0002 again after the fast groups. The low nibble becomes a two-byte table offset, and the table at $7A85-$7AA4 supplies the full big-endian target. The alternate RTS at $7AA5 lies beyond the table.
+# SF-097 | $7B2A to $7A51 - two nested slot 7 returns
+The lamp returns through $7B2A, where slot 7 returns through $7A51. The underlying IRQ frame survives both RTS instructions. The caller masks IRQs and clears busy before testing the profiling enable.
+# SF-098 | $7A51-$7A84 - profiling and catch-up use distinct gates
+Profiling uses a fresh phase read, adds $0333 once for pending, and writes only on an unsigned increase. At the fresh tail pending test, a set bit leads to clear, CLI and JMP to $7989 on the same IRQ frame. A maskable IRQ can enter at $7989 before busy is set again.
+@ Evidence: STARTUP_REVIEW_BATCH_25.md, BMHM ROM, FACTORY_SCHEDULER_MAP.md and FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md.

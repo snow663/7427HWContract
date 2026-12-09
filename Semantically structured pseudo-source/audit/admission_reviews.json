@@ -8096,6 +8096,180 @@
       "findings": "Feature-off retains all lamp state. Normal qualification advances the counter baseline before checking load. Four ratio misses leave gear 5. A qualifying hold of one expires with the lamp still off.",
       "open_scope": "Physical counter and lamp behavior, arbitrary interrupt interleavings and independent full review remain open.",
       "decision": "Admit resident shift-lamp behavior and both lookup continuations."
+    },
+    {
+      "module_id": "7989",
+      "module_blob": "852393cac037befca8d29a66e782a40c6e7e3f74",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM dispatcher control-flow, state and ROM replay review)",
+      "scope": "7989..7A84;100 rooted starts",
+      "targets": [
+        "instruction:7989",
+        "instruction:798C",
+        "instruction:7990",
+        "instruction:7993",
+        "instruction:7995",
+        "instruction:7997",
+        "instruction:799A",
+        "instruction:799D",
+        "instruction:799F",
+        "instruction:79A1",
+        "instruction:79A4",
+        "instruction:79A6",
+        "instruction:79A7",
+        "instruction:79A9",
+        "instruction:79AB",
+        "instruction:79AD",
+        "instruction:79AF",
+        "instruction:79B1",
+        "instruction:79B5",
+        "instruction:79B7",
+        "instruction:79B8",
+        "instruction:79BA",
+        "instruction:79BC",
+        "instruction:79BF",
+        "instruction:79C1",
+        "instruction:79C4",
+        "instruction:79C5",
+        "instruction:79C7",
+        "instruction:79C8",
+        "instruction:79CA",
+        "instruction:79CC",
+        "instruction:79D0",
+        "instruction:79D2",
+        "instruction:79D4",
+        "instruction:79D6",
+        "instruction:79D8",
+        "instruction:79D9",
+        "instruction:79DD",
+        "instruction:79E1",
+        "instruction:79E4",
+        "instruction:79E7",
+        "instruction:79EA",
+        "instruction:79ED",
+        "instruction:79F0",
+        "instruction:79F2",
+        "instruction:79F5",
+        "instruction:79F9",
+        "instruction:79FC",
+        "instruction:79FF",
+        "instruction:7A02",
+        "instruction:7A05",
+        "instruction:7A08",
+        "instruction:7A0C",
+        "instruction:7A0F",
+        "instruction:7A11",
+        "instruction:7A14",
+        "instruction:7A17",
+        "instruction:7A19",
+        "instruction:7A1C",
+        "instruction:7A1F",
+        "instruction:7A23",
+        "instruction:7A26",
+        "instruction:7A28",
+        "instruction:7A2A",
+        "instruction:7A2D",
+        "instruction:7A30",
+        "instruction:7A32",
+        "instruction:7A35",
+        "instruction:7A39",
+        "instruction:7A3C",
+        "instruction:7A3F",
+        "instruction:7A41",
+        "instruction:7A44",
+        "instruction:7A46",
+        "instruction:7A48",
+        "instruction:7A4B",
+        "instruction:7A4C",
+        "instruction:7A4D",
+        "instruction:7A4F",
+        "instruction:7A51",
+        "instruction:7A52",
+        "instruction:7A55",
+        "instruction:7A59",
+        "instruction:7A5B",
+        "instruction:7A5D",
+        "instruction:7A5E",
+        "instruction:7A61",
+        "instruction:7A62",
+        "instruction:7A65",
+        "instruction:7A68",
+        "instruction:7A6B",
+        "instruction:7A6F",
+        "instruction:7A72",
+        "instruction:7A75",
+        "instruction:7A77",
+        "instruction:7A79",
+        "instruction:7A7D",
+        "instruction:7A80",
+        "instruction:7A81",
+        "instruction:7A84"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "maps/structure/factory_scheduler_instructions.csv",
+          "blob": "d51a4f7fb26ef3b4051828d65e3158299bcd037e"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md",
+          "blob": "4f5ef52840b04f524355afd996b0f92f3d4eee7c"
+        },
+        {
+          "path": "pseudo-source/src/kernel/dispatcher.c",
+          "blob": "9e737f81c8987a8f13084fbf16bb4fc783f34ed5"
+        },
+        {
+          "path": "pseudo-source/src/kernel/main_pass.c",
+          "blob": "1ffa941b3ab5afa09642020db77c04df71590ce3"
+        },
+        {
+          "path": "pseudo-source/src/kernel/phase_advance.c",
+          "blob": "048bbdc816bbdbbabcd3535e05a339cccf72d4e8"
+        },
+        {
+          "path": "pseudo-source/src/kernel/dispatch_fast.c",
+          "blob": "3b32e6956ce687f27bb514e3f11526bb0313b3fa"
+        },
+        {
+          "path": "pseudo-source/src/kernel/dispatch_slot.c",
+          "blob": "1dad8ab494bfdaeabe392ef83f654adc6be80c22"
+        },
+        {
+          "path": "pseudo-source/src/kernel/profile_tail.c",
+          "blob": "140b13b6d3e8f5b0f5c38225add164638f55ee88"
+        },
+        {
+          "path": "tests/test_factory_scheduler_dispatch.py",
+          "blob": "b30f859f7b02f6c2074cfeda2ea4d5c9cdbbcd9d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_25.md",
+          "blob": "eb98bea60387ea70414577980166f0f8740cd72d"
+        }
+      ],
+      "findings": "Slot selection resamples phase, loads a big-endian address, and pushes 7A51. The tail resamples phase for profiling and either returns by RTI or catches up on the same IRQ frame.",
+      "open_scope": "Physical timer and bus timing, additional native callee and IRQ histories, and independent full review remain open.",
+      "decision": "Admit the dispatcher, fast-group boundaries, selector and interrupt tail as one scoped module."
     }
   ]
 }
