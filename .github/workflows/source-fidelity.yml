@@ -61,6 +61,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_factory_startup_est.py' -v
       - name: Replay background IAC hold aging and snapshot reads
         run: python tests/test_factory_iac_publication.py -v
+      - name: Replay slot 7 lamp gates and return frames
+        run: python tests/test_factory_slot7_shift_lamp.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

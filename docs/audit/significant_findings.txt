@@ -272,3 +272,12 @@ Service override $0038.6 retains desired speed and stall threshold while later b
 # SF-092 | $A154 - opposite-context proposals
 Gear transfer compares the high bytes of two integral words. AC transfer first subtracts the full 16-bit words. PULB restores the saved lower bound while preserving the subtraction flags for BLS. The correction uses whichever limit is live in B. A positive addition overflow queues $FFFF. Proposal writes and their flag updates precede hold aging; learned cell application belongs to a separate path.
 @ Evidence: STARTUP_REVIEW_BATCH_23.md, recorded BMHM ROM, the legacy background-IAC comparison suite and the ordered-read publication regression.
+===
+29 | Slot 7 shift-lamp request
+# SF-093 | $ACA7-$AD0F - admission and counter history
+With $400E.2 clear, the existing lamp request, hold, gear estimate and counter history survive. On the enabled route, a stopped diagnostic request precedes service override. Normal execution samples $3FE0 and publishes the wrapped delta and new baseline before coolant, throttle or speed can reject the sample. Throttle qualification uses the previous gear estimate.
+# SF-094 | $AD12-$AD50 - four thresholds and a fifth exit
+The scaled delta is delta plus floor(delta/2), wrapped to 16 bits. The fractional quotient from FDIV becomes the numerator of IDIV. Only the final low quotient byte is compared against four consecutive gear thresholds. Four misses leave $0845 equal to five, select the high-gear hold reload, and clear the request.
+# SF-095 | $AD52-$ADA9 - qualification uses prior lamp state
+Gear and the old request bit select an RPM table view. The doubled throttle product rounds with $0080; the doubled RPM/barometric product uses carry saturation without that bias. On the normal delayed route, an old hold of one stores zero and clears the request. A following qualified call entering with zero sets it. A high-RPM override bypasses this delay.
+@ Evidence: STARTUP_REVIEW_BATCH_24.md, BMHM ROM and scheduled_inputs_contract.md. All five resident slot 7 targets now have scoped reviews. The optional $180C body and electrical lamp response remain open.
