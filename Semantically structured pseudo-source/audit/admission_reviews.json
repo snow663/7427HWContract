@@ -13567,6 +13567,927 @@
       "findings": "The indexed write uses native counter, direction and deadband gates; sample publication also runs when learning is skipped.",
       "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
       "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "7D4B",
+      "module_blob": "b5e95b925bfe9900a6017e0be091a96271649a14",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "7D4B..7DB3;41 rooted starts",
+      "targets": [
+        "instruction:7D4B",
+        "instruction:7D4E",
+        "instruction:7D52",
+        "instruction:7D55",
+        "instruction:7D57",
+        "instruction:7D5A",
+        "instruction:7D5D",
+        "instruction:7D60",
+        "instruction:7D61",
+        "instruction:7D62",
+        "instruction:7D64",
+        "instruction:7D67",
+        "instruction:7D69",
+        "instruction:7D6C",
+        "instruction:7D6F",
+        "instruction:7D72",
+        "instruction:7D75",
+        "instruction:7D78",
+        "instruction:7D7B",
+        "instruction:7D7E",
+        "instruction:7D81",
+        "instruction:7D84",
+        "instruction:7D86",
+        "instruction:7D89",
+        "instruction:7D8C",
+        "instruction:7D8D",
+        "instruction:7D8E",
+        "instruction:7D90",
+        "instruction:7D94",
+        "instruction:7D97",
+        "instruction:7D9A",
+        "instruction:7D9D",
+        "instruction:7DA0",
+        "instruction:7DA1",
+        "instruction:7DA4",
+        "instruction:7DA7",
+        "instruction:7DAA",
+        "instruction:7DAD",
+        "instruction:7DAE",
+        "instruction:7DB1",
+        "instruction:7DB3"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_control.c",
+          "blob": "7d083ace4341273c5b2300a4c8c8ac080d1cbcd6"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_cycle.c",
+          "blob": "d97588d4bea6ce5044301974c07020b19e5febd2"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_input_prefix.c",
+          "blob": "2b78372cdf7bd046433b4a1bc2b7d3845f563c5f"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_ignition.c",
+          "blob": "8ddfa4e3599f2e74e3d0e4bb6d897e91047cc45b"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_ignition_precheck.c",
+          "blob": "0c2f73c8ecc8bd3ee7cba041a15f7b6e18804e39"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "docs/analysis/FACTORY_INTERRUPT_ADMISSION_AND_CURRENT_OUTPUT.md",
+          "blob": "999baabb289013bbb3d1fff8134c82c808d43200"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/lag_iac_operations.md",
+          "blob": "55c415e55e86cd9e3046f820a9be50422fc387ca"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/sensors/7DB6_map_transient.pseudo.c",
+          "blob": "8224c49c94874e138b0dafeedb91881110fde5bf"
+        }
+      ],
+      "findings": "Capture the ignition counter, preserve ordered flag clears and COP service, and represent the literal TAP/STOP continuation.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "8EB4",
+      "module_blob": "28c628ec66931e29300b90723c99ef7e7402faef",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "8EB4..8EC8;7 rooted starts",
+      "targets": [
+        "instruction:8EB4",
+        "instruction:8EB7",
+        "instruction:8EBB",
+        "instruction:8EBF",
+        "instruction:8EC3",
+        "instruction:8EC5",
+        "instruction:8EC8"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_target.c",
+          "blob": "da62af937555faec2730ccdce9a735f7b092bdff"
+        },
+        {
+          "path": "pseudo-source/src/fuel/governor_target.c",
+          "blob": "98a7c30b428e6afd6764ad279eec65c1d9b3535c"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "Default target FF is published on any failed option, spark-running or inhibit check.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "8EC9",
+      "module_blob": "18a21ca2de69dcee363bb67b63af8878819cc0f8",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "8EC9..8EE2;10 rooted starts",
+      "targets": [
+        "instruction:8EC9",
+        "instruction:8ECC",
+        "instruction:8ECF",
+        "instruction:8ED2",
+        "instruction:8ED4",
+        "instruction:8ED5",
+        "instruction:8ED8",
+        "instruction:8EDB",
+        "instruction:8EDF",
+        "instruction:8EE2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_error.c",
+          "blob": "633b3951c073a3c3193bd7fa182938c0a71c840e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "Store RPM error before the optional call. Carry from the call publishes the returned A.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "8EE4",
+      "module_blob": "556be61a74120c1b232badf85d9664b4473b4a35",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "8EE4..8F38;36 rooted starts",
+      "targets": [
+        "instruction:8EE4",
+        "instruction:8EE7",
+        "instruction:8EE9",
+        "instruction:8EEC",
+        "instruction:8EEF",
+        "instruction:8EF1",
+        "instruction:8EF2",
+        "instruction:8EF4",
+        "instruction:8EF5",
+        "instruction:8EF7",
+        "instruction:8EFA",
+        "instruction:8EFD",
+        "instruction:8F00",
+        "instruction:8F04",
+        "instruction:8F07",
+        "instruction:8F0A",
+        "instruction:8F0C",
+        "instruction:8F0F",
+        "instruction:8F12",
+        "instruction:8F15",
+        "instruction:8F17",
+        "instruction:8F18",
+        "instruction:8F19",
+        "instruction:8F1B",
+        "instruction:8F1C",
+        "instruction:8F1E",
+        "instruction:8F1F",
+        "instruction:8F21",
+        "instruction:8F24",
+        "instruction:8F27",
+        "instruction:8F2A",
+        "instruction:8F2E",
+        "instruction:8F31",
+        "instruction:8F33",
+        "instruction:8F36",
+        "instruction:8F38"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_vss_gate.c",
+          "blob": "562da58c501537a76aa462ba63a6b3b4f2278a9e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "Fractional speed contributes to VSS error. VSS entry retains the target fraction.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "8F3B",
+      "module_blob": "ab7296393089f8f3ab99fb8481ebfc40f198fb81",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "8F3B..8F5C;14 rooted starts",
+      "targets": [
+        "instruction:8F3B",
+        "instruction:8F3F",
+        "instruction:8F41",
+        "instruction:8F43",
+        "instruction:8F45",
+        "instruction:8F48",
+        "instruction:8F4B",
+        "instruction:8F4D",
+        "instruction:8F50",
+        "instruction:8F53",
+        "instruction:8F56",
+        "instruction:8F58",
+        "instruction:8F5A",
+        "instruction:8F5C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_tps_mode.c",
+          "blob": "44552f4301fe732059beb45662446e1924040d97"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "RPM baseline admission precedes active versus anticipation selection.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "8F5F",
+      "module_blob": "f6a293d794cd43da4b294c651a982382cb606ffd",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "8F5F..8FC9;48 rooted starts",
+      "targets": [
+        "instruction:8F5F",
+        "instruction:8F62",
+        "instruction:8F65",
+        "instruction:8F66",
+        "instruction:8F69",
+        "instruction:8F6C",
+        "instruction:8F6F",
+        "instruction:8F73",
+        "instruction:8F74",
+        "instruction:8F77",
+        "instruction:8F78",
+        "instruction:8F79",
+        "instruction:8F7B",
+        "instruction:8F7C",
+        "instruction:8F7E",
+        "instruction:8F7F",
+        "instruction:8F81",
+        "instruction:8F84",
+        "instruction:8F87",
+        "instruction:8F89",
+        "instruction:8F8C",
+        "instruction:8F8F",
+        "instruction:8F92",
+        "instruction:8F95",
+        "instruction:8F98",
+        "instruction:8F99",
+        "instruction:8F9A",
+        "instruction:8F9C",
+        "instruction:8F9D",
+        "instruction:8F9F",
+        "instruction:8FA2",
+        "instruction:8FA5",
+        "instruction:8FA8",
+        "instruction:8FAC",
+        "instruction:8FAF",
+        "instruction:8FB2",
+        "instruction:8FB3",
+        "instruction:8FB4",
+        "instruction:8FB6",
+        "instruction:8FB7",
+        "instruction:8FB9",
+        "instruction:8FBA",
+        "instruction:8FBC",
+        "instruction:8FBD",
+        "instruction:8FBF",
+        "instruction:8FC2",
+        "instruction:8FC5",
+        "instruction:8FC9"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_rate.c",
+          "blob": "8a4843a711314debc214abb79ad4e0820245536a"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_compute.c",
+          "blob": "90a7944920eb87499778c2700efb7c804f99deb5"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "Use the prior target for the interpolated coefficient and keep step, lead and speed correction distinct.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "8FCC",
+      "module_blob": "79f0325a6d4f73817ae5760a425b593a92091a36",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "8FCC..900D;26 rooted starts",
+      "targets": [
+        "instruction:8FCC",
+        "instruction:8FCE",
+        "instruction:8FD0",
+        "instruction:8FD2",
+        "instruction:8FD5",
+        "instruction:8FD8",
+        "instruction:8FDA",
+        "instruction:8FDD",
+        "instruction:8FDF",
+        "instruction:8FE2",
+        "instruction:8FE5",
+        "instruction:8FE8",
+        "instruction:8FEB",
+        "instruction:8FED",
+        "instruction:8FF0",
+        "instruction:8FF2",
+        "instruction:8FF5",
+        "instruction:8FF8",
+        "instruction:8FFB",
+        "instruction:8FFE",
+        "instruction:9000",
+        "instruction:9003",
+        "instruction:9006",
+        "instruction:9009",
+        "instruction:900B",
+        "instruction:900D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_ordinary.c",
+          "blob": "d2e604073fbe9c07bc2783e20af32633ac2827e7"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "The retained integral accumulator and immediate lead correction have distinct floors and writes.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "9010",
+      "module_blob": "d69cd6c6f8ac98262eccc4911d3125bc70f84da1",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "9010..9094;57 rooted starts",
+      "targets": [
+        "instruction:9010",
+        "instruction:9013",
+        "instruction:9017",
+        "instruction:901A",
+        "instruction:901C",
+        "instruction:901E",
+        "instruction:9020",
+        "instruction:9022",
+        "instruction:9025",
+        "instruction:9028",
+        "instruction:902B",
+        "instruction:902D",
+        "instruction:9030",
+        "instruction:9033",
+        "instruction:9036",
+        "instruction:9038",
+        "instruction:903B",
+        "instruction:903D",
+        "instruction:9041",
+        "instruction:9042",
+        "instruction:9045",
+        "instruction:9047",
+        "instruction:904A",
+        "instruction:904D",
+        "instruction:9050",
+        "instruction:9053",
+        "instruction:9055",
+        "instruction:9058",
+        "instruction:905B",
+        "instruction:905C",
+        "instruction:905F",
+        "instruction:9061",
+        "instruction:9063",
+        "instruction:9065",
+        "instruction:9068",
+        "instruction:906A",
+        "instruction:906C",
+        "instruction:906E",
+        "instruction:9070",
+        "instruction:9071",
+        "instruction:9074",
+        "instruction:9077",
+        "instruction:9078",
+        "instruction:9079",
+        "instruction:907B",
+        "instruction:907C",
+        "instruction:907E",
+        "instruction:9081",
+        "instruction:9082",
+        "instruction:9085",
+        "instruction:9086",
+        "instruction:9089",
+        "instruction:908B",
+        "instruction:908E",
+        "instruction:9090",
+        "instruction:9093",
+        "instruction:9094"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_lead.c",
+          "blob": "ae4e539635bafd7c76c2b32572ff2c0ba6110b54"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "Native signed BLT selects reduction. The reduced accumulator always clears its fraction.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
+    },
+    {
+      "module_id": "9097",
+      "module_blob": "79b27bc00b2021386863f92f2b41ed83df76d764",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM governor and fuel-entry machine-state review)",
+      "scope": "9097..90D2;24 rooted starts",
+      "targets": [
+        "instruction:9097",
+        "instruction:9099",
+        "instruction:909B",
+        "instruction:909D",
+        "instruction:90A1",
+        "instruction:90A4",
+        "instruction:90A6",
+        "instruction:90A8",
+        "instruction:90AA",
+        "instruction:90AD",
+        "instruction:90AF",
+        "instruction:90B2",
+        "instruction:90B4",
+        "instruction:90B7",
+        "instruction:90BA",
+        "instruction:90BC",
+        "instruction:90BE",
+        "instruction:90C1",
+        "instruction:90C3",
+        "instruction:90C7",
+        "instruction:90CA",
+        "instruction:90CD",
+        "instruction:90CF",
+        "instruction:90D2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_RPM_VSS_GOVERNOR.md",
+          "blob": "d730bd7fd3188fd08d7f22b2fe5a00c5d08e5d12"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_34.md",
+          "blob": "b639297bba77b2aa6f3d24e3dc9dc97b09e68f65"
+        },
+        {
+          "path": "tests/test_factory_governor_handoff.py",
+          "blob": "2feb3e0862e7150133fe7967af7957dd2353b547"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7DF1_fuel_input_prefix.pseudo.c",
+          "blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/90D3_governor_actuator.pseudo.c",
+          "blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_finish.c",
+          "blob": "faf8f41422974c0e7048596a76b440d0197e3374"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_controller_rom.py",
+          "blob": "deb68e061b8ecccb4e271c2a7a880b34e3689c20"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        },
+        {
+          "path": "maps/structure/bmhm_idle_governor_rom_evidence.json",
+          "blob": "9fffdbfef738a632a8a2bfb77cd479fe6847e8b4"
+        }
+      ],
+      "findings": "Store the final target before mode release, which uses only the high byte of the actuator integral.",
+      "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+      "decision": "Admit the instruction effects and native joins as scoped factory behavior."
     }
   ]
 }

@@ -375,3 +375,16 @@ Stopped fuel skips PE and the finish block, then still publishes AFR and runs BL
 # SF-128 | $8EA6-$8EB3 - sample history still advances without learning
 The tail stores engine speed at $0065 and raw oxygen at $01D4 even when no BLM cell is written. The later PE and oxygen-direction paths can consume those histories.
 @ Evidence: STARTUP_REVIEW_BATCH_33.md, BMHM ROM, feedback and mixture C/ROM sweeps and scheduled native return and state replay.
+===
+39 | Governor target and actuator handoff
+# SF-129 | $8EDF and $9163 - target and command run on separate passes
+The supplied $1809 fixture returns $60 with carry set. The target task stores $60 and returns. The later actuator call reads that target with TPS $C0 and writes $1F48 to $306C.
+# SF-130 | $8EE4-$8F38 - VSS entry uses the speed fraction
+Speed $3280 at high-byte reference $32 produces error $02. The VSS entry seed changes accumulator $9077 to $5077 and retains the low byte.
+# SF-131 | $9042-$9094 - signed anticipation and fraction clearing
+Derivative $01 takes the reducing route and clears the fraction. Derivative $80 takes recovery through N xor V and retains the fraction in the directed zero-gain case.
+# SF-132 | $90B7-$90D2 - release sees the integral high byte
+With an unchanged target, actuator integral $00F0 permits recovery release and $0100 retains recovery. The zero test reads the integral high byte only.
+# SF-133 | $7D78-$7D8E - ignition cleanup leads to native STOP
+Spark-running and fuel-running clear before STOP. TAP reaches $50 with X previously set and $10 with X previously clear. STOP and clock recovery remain outside the replay.
+@ Evidence: STARTUP_REVIEW_BATCH_34.md, BMHM ROM, governor and controller C/ROM comparisons, and directed native replay.
