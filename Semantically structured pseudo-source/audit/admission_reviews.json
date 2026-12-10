@@ -8717,6 +8717,241 @@
       "findings": "Preserve low-limit enable retention, live phase/direction/ring reads and register-held shadow merge. Nested TOC3 at 9202 can leave the newer count and mode with an older shadow; RTS rejoins 7B70 before ADC service.",
       "open_scope": "Physical IAC latch and motor response, additional feasible interrupt histories and independent full review remain open.",
       "decision": "Admit IAC step effects and bind the tick-service continuation without duplicating caller anchors."
+    },
+    {
+      "module_id": "7BA7",
+      "module_blob": "68e1500b0305d7f39fb0da6cff7d78392639bcc0",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM common-I/O machine state and native board publication review)",
+      "scope": "7BA7..7C12;47 rooted starts",
+      "targets": [
+        "instruction:7BA7",
+        "instruction:7BAA",
+        "instruction:7BAD",
+        "instruction:7BAF",
+        "instruction:7BB1",
+        "instruction:7BB3",
+        "instruction:7BB7",
+        "instruction:7BBA",
+        "instruction:7BBD",
+        "instruction:7BBE",
+        "instruction:7BBF",
+        "instruction:7BC1",
+        "instruction:7BC2",
+        "instruction:7BC4",
+        "instruction:7BC5",
+        "instruction:7BC7",
+        "instruction:7BC8",
+        "instruction:7BCB",
+        "instruction:7BCD",
+        "instruction:7BD0",
+        "instruction:7BD1",
+        "instruction:7BD2",
+        "instruction:7BD4",
+        "instruction:7BD7",
+        "instruction:7BD9",
+        "instruction:7BDC",
+        "instruction:7BDF",
+        "instruction:7BE3",
+        "instruction:7BE6",
+        "instruction:7BE9",
+        "instruction:7BEC",
+        "instruction:7BEF",
+        "instruction:7BF0",
+        "instruction:7BF2",
+        "instruction:7BF5",
+        "instruction:7BF6",
+        "instruction:7BF9",
+        "instruction:7BFB",
+        "instruction:7BFC",
+        "instruction:7BFE",
+        "instruction:7C00",
+        "instruction:7C03",
+        "instruction:7C07",
+        "instruction:7C09",
+        "instruction:7C0C",
+        "instruction:7C0F",
+        "instruction:7C12"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_io_rom.py",
+          "blob": "135565ac57fa39f0192a5706687830a882a4f65b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_29.md",
+          "blob": "57f6c856029c76c20ca6c1000e305cddfb583788"
+        },
+        {
+          "path": "tests/test_factory_common_io_handoff.py",
+          "blob": "1abf262f2279aaf97c7d6845e05f1b3d6581b7a7"
+        },
+        {
+          "path": "pseudo-source/src/sensors/common_io.c",
+          "blob": "59ff6d4aba3099f97d5e3dba22639907f4389c70"
+        },
+        {
+          "path": "pseudo-source/src/sensors/map_input.c",
+          "blob": "9759b2f53c4b947148190efbf67b91360304aa1e"
+        },
+        {
+          "path": "pseudo-source/src/sensors/vss_sample.c",
+          "blob": "1dfa5752073884a0e6c79374766556cd9754b307"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        }
+      ],
+      "findings": "Flush the board, preserve MAP overflow and wrapping output rounding, and use the captured status byte for VSS before brake handling.",
+      "open_scope": "Additional pending IRQ histories, physical VSS/MAP behavior, the separate brake and capped lookup bodies, and independent full review remain open.",
+      "decision": "Admit instruction effects and bind the native continuation without duplicating anchors."
+    },
+    {
+      "module_id": "F3EE",
+      "module_blob": "a71713e750d3dd9757f1647ea8e22e878cffceae",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM common-I/O machine state and native board publication review)",
+      "scope": "F3EE..F3FD;7 rooted starts",
+      "targets": [
+        "instruction:F3EE",
+        "instruction:F3EF",
+        "instruction:F3F2",
+        "instruction:F3F5",
+        "instruction:F3F7",
+        "instruction:F3FB",
+        "instruction:F3FD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_io_rom.py",
+          "blob": "135565ac57fa39f0192a5706687830a882a4f65b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_29.md",
+          "blob": "57f6c856029c76c20ca6c1000e305cddfb583788"
+        },
+        {
+          "path": "tests/test_factory_common_io_handoff.py",
+          "blob": "1abf262f2279aaf97c7d6845e05f1b3d6581b7a7"
+        },
+        {
+          "path": "pseudo-source/src/drivers/board_latch.c",
+          "blob": "f130cdc3b052f8d39b6a6c941b0a5781498414cf"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F3ED_delay_return.pseudo.c",
+          "blob": "1bf35c4791fbc29b948821bc41c3e086ffd65364"
+        },
+        {
+          "path": "docs/analysis/FACTORY_MASKED_INTERVAL_AND_IRQ_TIMING.md",
+          "blob": "ff7fff9317a073b6563a16d0117b00878dd0db74"
+        }
+      ],
+      "findings": "Read and update the whole control word with only active-low bit 0008 changed; preserve the 11-cycle native delay frame and fall-through.",
+      "open_scope": "Physical peripheral settling, other callers and independent full review remain open.",
+      "decision": "Admit instruction effects and bind the native continuation without duplicating anchors."
+    },
+    {
+      "module_id": "F400",
+      "module_blob": "0c17d620f66903ea4b92b72b6745d690c2812441",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM common-I/O machine state and native board publication review)",
+      "scope": "F400..F41F;15 rooted starts",
+      "targets": [
+        "instruction:F400",
+        "instruction:F403",
+        "instruction:F405",
+        "instruction:F407",
+        "instruction:F409",
+        "instruction:F40C",
+        "instruction:F40D",
+        "instruction:F40F",
+        "instruction:F411",
+        "instruction:F414",
+        "instruction:F417",
+        "instruction:F419",
+        "instruction:F41B",
+        "instruction:F41E",
+        "instruction:F41F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_io_rom.py",
+          "blob": "135565ac57fa39f0192a5706687830a882a4f65b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_29.md",
+          "blob": "57f6c856029c76c20ca6c1000e305cddfb583788"
+        },
+        {
+          "path": "tests/test_factory_common_io_handoff.py",
+          "blob": "1abf262f2279aaf97c7d6845e05f1b3d6581b7a7"
+        },
+        {
+          "path": "pseudo-source/src/drivers/board_ports.c",
+          "blob": "bb8178bda028ec81aee1074956fe13a6a3ed6906"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/91A3_iac_step.pseudo.c",
+          "blob": "d97ef3f79f7910c523dd074578be3c1edb51433b"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        }
+      ],
+      "findings": "Drive only the 3060 output field; retain the original input sample for 004B and publish the whole 004C byte at F411 before input and auxiliary service.",
+      "open_scope": "Physical pin behavior, IAC motion, other caller/IRQ histories and independent full review remain open.",
+      "decision": "Admit instruction effects and bind the native continuation without duplicating anchors."
     }
   ]
 }

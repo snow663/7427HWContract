@@ -317,3 +317,14 @@ A nested tick at $9202 can leave count seven and mode $1C, then let the restored
 # SF-107 | $920D-$7BA3 - IAC shadow precedes the current acquisition
 RTS returns to $7B70 after the CLI delay. The caller masks IRQs and starts ADC $07, then publishes the averaged sample and the separate current command at $3068. The directed busy path leaves the IAC phase in RAM without writing $3062.
 @ Evidence: STARTUP_REVIEW_BATCH_28.md, BMHM ROM, FACTORY_IAC_LEARNING_AND_OUTPUT.md, 376456 legacy C/ROM comparisons and directed native IAC/ADC/current replay.
+===
+34 | Common I/O and board publication
+# SF-108 | $F3EE-$F400 - active-low word update with native delay
+Update only $3FFC bit $0008 from the inverse of $0072.7. The $F3F2/$F3ED JSR/RTS takes 11 nominal E cycles and uses a temporary return word. The $F400 port tail inherits the $7BAA caller frame.
+# SF-109 | $920A-$F411 - current and IAC output order
+A directed fresh timer pass writes the IAC RAM shadow, then the current word at $3068, then the whole shadow at $3062. At $3060 the port gets only the $90 drive field, while $004B captures those bits plus the original $6F input sample.
+# SF-110 | $7BAA-$7BF4 - MAP fallback and byte rounding
+Either word-shift carry can select the fixed fallback. The final MAP word keeps its fractional byte; rounding the high byte can wrap, so $FF80 in the directed fixture produces rounded byte zero.
+# SF-111 | $7BF5-$7C0F - VSS gate uses the saved register value
+The read from $3FFA is copied to $0073/$0074. The gate after CLI tests the retained A value. A qualified changed timestamp increments the byte counter modulo 256; an equal word does not increment it.
+@ Evidence: STARTUP_REVIEW_BATCH_29.md, BMHM ROM, the board/I-O C/ROM suite and directed native common-I/O replay.
