@@ -11608,6 +11608,1965 @@
       "findings": "Async bypass retains previous synchronous telemetry. Synchronous shaping joins the existing publisher.",
       "open_scope": "Additional asynchronous histories, physical I/O and independent full review remain open.",
       "decision": "Admit the instruction effects and native joins as scoped running-fuel behavior."
+    },
+    {
+      "module_id": "863D",
+      "module_blob": "490f4f49cbcf85301ddefd921710ec1eadd3c307",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "863D..865F;14 rooted starts",
+      "targets": [
+        "instruction:863D",
+        "instruction:8641",
+        "instruction:8644",
+        "instruction:8648",
+        "instruction:864B",
+        "instruction:864F",
+        "instruction:8650",
+        "instruction:8651",
+        "instruction:8654",
+        "instruction:8656",
+        "instruction:8658",
+        "instruction:865A",
+        "instruction:865C",
+        "instruction:865F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_activity.c",
+          "blob": "29d2eced19e076a84f933c5a50ae3b26fa95dd73"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_control.c",
+          "blob": "fae23838844de20b9db4bf4d3413d0498fd5b448"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Raw oxygen activity thresholds depend on the entry mode.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8662",
+      "module_blob": "52db3325bee7e927d9959219b317ca1cce6a8ee8",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8662..86AD;36 rooted starts",
+      "targets": [
+        "instruction:8662",
+        "instruction:8665",
+        "instruction:8668",
+        "instruction:8669",
+        "instruction:866A",
+        "instruction:866C",
+        "instruction:866D",
+        "instruction:866F",
+        "instruction:8671",
+        "instruction:8673",
+        "instruction:8675",
+        "instruction:8678",
+        "instruction:867A",
+        "instruction:867E",
+        "instruction:8681",
+        "instruction:8684",
+        "instruction:8687",
+        "instruction:868A",
+        "instruction:868B",
+        "instruction:868C",
+        "instruction:868E",
+        "instruction:868F",
+        "instruction:8692",
+        "instruction:8693",
+        "instruction:8696",
+        "instruction:8699",
+        "instruction:869C",
+        "instruction:869D",
+        "instruction:869E",
+        "instruction:86A0",
+        "instruction:86A1",
+        "instruction:86A3",
+        "instruction:86A4",
+        "instruction:86A6",
+        "instruction:86AA",
+        "instruction:86AD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_thresholds.c",
+          "blob": "1d050198e80aab433daa81f0e573940fae063902"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Airflow cap retains the native lookup coordinate and idle interval override.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "86B0",
+      "module_blob": "45b34505e54b6aab7bcdedf86a16986ff226e610",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "86B0..86F0;28 rooted starts",
+      "targets": [
+        "instruction:86B0",
+        "instruction:86B2",
+        "instruction:86B5",
+        "instruction:86B8",
+        "instruction:86BA",
+        "instruction:86BD",
+        "instruction:86BF",
+        "instruction:86C2",
+        "instruction:86C5",
+        "instruction:86C7",
+        "instruction:86CA",
+        "instruction:86CC",
+        "instruction:86CF",
+        "instruction:86D2",
+        "instruction:86D4",
+        "instruction:86D6",
+        "instruction:86D8",
+        "instruction:86DA",
+        "instruction:86DC",
+        "instruction:86DE",
+        "instruction:86E1",
+        "instruction:86E4",
+        "instruction:86E5",
+        "instruction:86E7",
+        "instruction:86EA",
+        "instruction:86EB",
+        "instruction:86ED",
+        "instruction:86F0"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_direction.c",
+          "blob": "24489b18746cbc33d0943ce6ad59621d5435e465"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Direction uses the previous AFR-task sample inside the threshold window.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "86F2",
+      "module_blob": "c741785b384fcc5b6052bf636d1c760e85602c85",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "86F2..878D;52 rooted starts",
+      "targets": [
+        "instruction:86F2",
+        "instruction:86F6",
+        "instruction:86F9",
+        "instruction:86FD",
+        "instruction:8701",
+        "instruction:8703",
+        "instruction:8706",
+        "instruction:870A",
+        "instruction:870E",
+        "instruction:8712",
+        "instruction:8716",
+        "instruction:871A",
+        "instruction:871D",
+        "instruction:8721",
+        "instruction:8725",
+        "instruction:8728",
+        "instruction:872A",
+        "instruction:872D",
+        "instruction:8731",
+        "instruction:8735",
+        "instruction:8739",
+        "instruction:873D",
+        "instruction:8740",
+        "instruction:8742",
+        "instruction:8746",
+        "instruction:874A",
+        "instruction:874D",
+        "instruction:874F",
+        "instruction:8751",
+        "instruction:8754",
+        "instruction:8757",
+        "instruction:8759",
+        "instruction:875B",
+        "instruction:875E",
+        "instruction:8760",
+        "instruction:8763",
+        "instruction:8765",
+        "instruction:8768",
+        "instruction:876B",
+        "instruction:876D",
+        "instruction:8771",
+        "instruction:8774",
+        "instruction:8776",
+        "instruction:8779",
+        "instruction:877C",
+        "instruction:877E",
+        "instruction:8781",
+        "instruction:8783",
+        "instruction:8786",
+        "instruction:8787",
+        "instruction:878A",
+        "instruction:878D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_admit.c",
+          "blob": "d57c9e9dd5349488f3c76121a16922c4f14e5d31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_neutral.c",
+          "blob": "730531cc442f6b5a854bf1bd55252e15cc1fec69"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Local service polarity and inhibition enter distinct reset paths. Neutral retains the low filter byte.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8790",
+      "module_blob": "e0e2c1f8a976daf476e96c614a4440f75dd4d869",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8790..886C;96 rooted starts",
+      "targets": [
+        "instruction:8790",
+        "instruction:8793",
+        "instruction:8796",
+        "instruction:8798",
+        "instruction:879B",
+        "instruction:879D",
+        "instruction:879E",
+        "instruction:87A0",
+        "instruction:87A1",
+        "instruction:87A4",
+        "instruction:87A6",
+        "instruction:87A9",
+        "instruction:87AC",
+        "instruction:87AD",
+        "instruction:87B0",
+        "instruction:87B4",
+        "instruction:87B7",
+        "instruction:87B8",
+        "instruction:87BA",
+        "instruction:87BC",
+        "instruction:87BE",
+        "instruction:87C1",
+        "instruction:87C2",
+        "instruction:87C5",
+        "instruction:87C8",
+        "instruction:87CB",
+        "instruction:87CF",
+        "instruction:87D2",
+        "instruction:87D3",
+        "instruction:87D6",
+        "instruction:87DA",
+        "instruction:87DE",
+        "instruction:87DF",
+        "instruction:87E1",
+        "instruction:87E3",
+        "instruction:87E5",
+        "instruction:87E6",
+        "instruction:87EA",
+        "instruction:87EE",
+        "instruction:87F1",
+        "instruction:87F4",
+        "instruction:87F5",
+        "instruction:87F6",
+        "instruction:87F8",
+        "instruction:87FB",
+        "instruction:87FE",
+        "instruction:8802",
+        "instruction:8803",
+        "instruction:8805",
+        "instruction:8808",
+        "instruction:8809",
+        "instruction:880A",
+        "instruction:880C",
+        "instruction:880D",
+        "instruction:880F",
+        "instruction:8811",
+        "instruction:8813",
+        "instruction:8816",
+        "instruction:8819",
+        "instruction:881C",
+        "instruction:881D",
+        "instruction:881F",
+        "instruction:8821",
+        "instruction:8823",
+        "instruction:8825",
+        "instruction:8828",
+        "instruction:8829",
+        "instruction:882C",
+        "instruction:882F",
+        "instruction:8832",
+        "instruction:8833",
+        "instruction:8836",
+        "instruction:8837",
+        "instruction:8839",
+        "instruction:883C",
+        "instruction:883F",
+        "instruction:8842",
+        "instruction:8843",
+        "instruction:8846",
+        "instruction:8849",
+        "instruction:884A",
+        "instruction:884B",
+        "instruction:884D",
+        "instruction:884F",
+        "instruction:8850",
+        "instruction:8853",
+        "instruction:8854",
+        "instruction:8857",
+        "instruction:885A",
+        "instruction:885D",
+        "instruction:885E",
+        "instruction:8862",
+        "instruction:8865",
+        "instruction:8867",
+        "instruction:8869",
+        "instruction:886C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_proportional.c",
+          "blob": "4d39878ef1cb948d4fff4a8cbf006f3d33639bea"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Retain the P-window stack byte and the atomic idle context update.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "886F",
+      "module_blob": "881386d965062816f8f841ee4f9417f219bac775",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "886F..88CA;40 rooted starts",
+      "targets": [
+        "instruction:886F",
+        "instruction:8871",
+        "instruction:8873",
+        "instruction:8875",
+        "instruction:8877",
+        "instruction:8878",
+        "instruction:8879",
+        "instruction:887B",
+        "instruction:887D",
+        "instruction:887F",
+        "instruction:8882",
+        "instruction:8883",
+        "instruction:8886",
+        "instruction:8888",
+        "instruction:888B",
+        "instruction:888D",
+        "instruction:8890",
+        "instruction:8893",
+        "instruction:8895",
+        "instruction:8896",
+        "instruction:8898",
+        "instruction:8899",
+        "instruction:889C",
+        "instruction:889E",
+        "instruction:88A1",
+        "instruction:88A5",
+        "instruction:88A8",
+        "instruction:88AA",
+        "instruction:88AE",
+        "instruction:88B0",
+        "instruction:88B2",
+        "instruction:88B3",
+        "instruction:88B5",
+        "instruction:88B8",
+        "instruction:88BC",
+        "instruction:88C0",
+        "instruction:88C3",
+        "instruction:88C5",
+        "instruction:88C9",
+        "instruction:88CA"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_integrator.c",
+          "blob": "2ade65717e7e01386de2132d341affba04de61a2"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Restore the stack byte without changing comparison flags and preserve equality stops.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "88CD",
+      "module_blob": "c845dd7945d427d1998a4bb090131a5ec572d392",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "88CD..88E6;12 rooted starts",
+      "targets": [
+        "instruction:88CD",
+        "instruction:88D0",
+        "instruction:88D1",
+        "instruction:88D3",
+        "instruction:88D6",
+        "instruction:88D8",
+        "instruction:88DA",
+        "instruction:88DB",
+        "instruction:88DD",
+        "instruction:88E0",
+        "instruction:88E2",
+        "instruction:88E6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_window.c",
+          "blob": "b3a34aba45ec8b19dd45165a1730e94da997fced"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "P suppression preserves strict interval endpoints and the open-loop gate.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "88E9",
+      "module_blob": "61337d130e8ad2016b228f30f1d7289446b682c1",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "88E9..891D;20 rooted starts",
+      "targets": [
+        "instruction:88E9",
+        "instruction:88EC",
+        "instruction:88F0",
+        "instruction:88F3",
+        "instruction:88F7",
+        "instruction:88FB",
+        "instruction:88FE",
+        "instruction:8901",
+        "instruction:8903",
+        "instruction:8906",
+        "instruction:8909",
+        "instruction:890C",
+        "instruction:890E",
+        "instruction:890F",
+        "instruction:8911",
+        "instruction:8914",
+        "instruction:8916",
+        "instruction:8918",
+        "instruction:891A",
+        "instruction:891D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/oxygen_combine.c",
+          "blob": "27b365705dd4d590c632cd808b688625fd697c5d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Neutral enters the shared addition at 8911, yielding signed correction zero.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "891E",
+      "module_blob": "7a59b6488b84fb49039ca3b6c2b764c78691a644",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "891E..8998;53 rooted starts",
+      "targets": [
+        "instruction:891E",
+        "instruction:8921",
+        "instruction:8923",
+        "instruction:8925",
+        "instruction:8927",
+        "instruction:892A",
+        "instruction:892D",
+        "instruction:8931",
+        "instruction:8933",
+        "instruction:8936",
+        "instruction:8938",
+        "instruction:893B",
+        "instruction:893E",
+        "instruction:8940",
+        "instruction:8942",
+        "instruction:8945",
+        "instruction:8946",
+        "instruction:8947",
+        "instruction:8949",
+        "instruction:894B",
+        "instruction:894D",
+        "instruction:894F",
+        "instruction:8952",
+        "instruction:8955",
+        "instruction:8957",
+        "instruction:8958",
+        "instruction:895C",
+        "instruction:895F",
+        "instruction:8961",
+        "instruction:8964",
+        "instruction:8966",
+        "instruction:8969",
+        "instruction:896A",
+        "instruction:896D",
+        "instruction:896F",
+        "instruction:8972",
+        "instruction:8974",
+        "instruction:8975",
+        "instruction:8978",
+        "instruction:897B",
+        "instruction:897D",
+        "instruction:8980",
+        "instruction:8983",
+        "instruction:8986",
+        "instruction:8988",
+        "instruction:8989",
+        "instruction:898C",
+        "instruction:898E",
+        "instruction:8991",
+        "instruction:8992",
+        "instruction:8994",
+        "instruction:8996",
+        "instruction:8998"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_afr_base.c",
+          "blob": "95dbf6bd484dacd8a467cc22a6f57a397f6edcde"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_afr.c",
+          "blob": "3994dd4e8f004a82e7b0035394c76d424f83499c"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_afr_learning.c",
+          "blob": "a3fa29797a8cd4c6488d065c7fd58f5bf0e3cf44"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Use idle-entry state and preserve actual departure-filter arithmetic and rounding.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "899B",
+      "module_blob": "b4ee4d69134d85c1b3d6aecad5d312823805bff5",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "899B..8A1F;52 rooted starts",
+      "targets": [
+        "instruction:899B",
+        "instruction:899E",
+        "instruction:89A1",
+        "instruction:89A3",
+        "instruction:89A6",
+        "instruction:89A9",
+        "instruction:89AB",
+        "instruction:89AE",
+        "instruction:89B1",
+        "instruction:89B4",
+        "instruction:89B6",
+        "instruction:89B8",
+        "instruction:89BB",
+        "instruction:89BD",
+        "instruction:89C0",
+        "instruction:89C2",
+        "instruction:89C5",
+        "instruction:89C9",
+        "instruction:89CD",
+        "instruction:89D1",
+        "instruction:89D4",
+        "instruction:89D7",
+        "instruction:89D9",
+        "instruction:89DC",
+        "instruction:89DE",
+        "instruction:89E1",
+        "instruction:89E4",
+        "instruction:89E6",
+        "instruction:89E8",
+        "instruction:89EB",
+        "instruction:89ED",
+        "instruction:89EF",
+        "instruction:89F0",
+        "instruction:89F1",
+        "instruction:89F4",
+        "instruction:89F6",
+        "instruction:89F8",
+        "instruction:89FA",
+        "instruction:89FC",
+        "instruction:89FF",
+        "instruction:8A01",
+        "instruction:8A04",
+        "instruction:8A06",
+        "instruction:8A09",
+        "instruction:8A0B",
+        "instruction:8A0D",
+        "instruction:8A11",
+        "instruction:8A13",
+        "instruction:8A16",
+        "instruction:8A19",
+        "instruction:8A1C",
+        "instruction:8A1F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_afr_idle.c",
+          "blob": "08adeb8639f72911d712fb28b820f3586025d62b"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Idle stability and readiness use strict entry delay and complete phase comparisons.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8A22",
+      "module_blob": "c9dba62b75c5696321334723e8ffc59b26848c18",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8A22..8A8F;46 rooted starts",
+      "targets": [
+        "instruction:8A22",
+        "instruction:8A26",
+        "instruction:8A2A",
+        "instruction:8A2D",
+        "instruction:8A2F",
+        "instruction:8A30",
+        "instruction:8A32",
+        "instruction:8A35",
+        "instruction:8A37",
+        "instruction:8A3A",
+        "instruction:8A3C",
+        "instruction:8A40",
+        "instruction:8A43",
+        "instruction:8A46",
+        "instruction:8A48",
+        "instruction:8A49",
+        "instruction:8A4B",
+        "instruction:8A4E",
+        "instruction:8A51",
+        "instruction:8A53",
+        "instruction:8A54",
+        "instruction:8A56",
+        "instruction:8A59",
+        "instruction:8A5B",
+        "instruction:8A5C",
+        "instruction:8A5F",
+        "instruction:8A63",
+        "instruction:8A66",
+        "instruction:8A67",
+        "instruction:8A69",
+        "instruction:8A6A",
+        "instruction:8A6D",
+        "instruction:8A70",
+        "instruction:8A72",
+        "instruction:8A74",
+        "instruction:8A77",
+        "instruction:8A79",
+        "instruction:8A7C",
+        "instruction:8A7E",
+        "instruction:8A7F",
+        "instruction:8A81",
+        "instruction:8A84",
+        "instruction:8A86",
+        "instruction:8A88",
+        "instruction:8A8B",
+        "instruction:8A8F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_afr_bias.c",
+          "blob": "21e209d1bf43e5cd576492487690d73c2f59cef6"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "The REF-counted bias follows the upper cap. Stopped fuel jumps to shared publication.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8A92",
+      "module_blob": "28d49c8af93a84c270ae9615d9e4322f91c94955",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8A92..8C35;181 rooted starts",
+      "targets": [
+        "instruction:8A92",
+        "instruction:8A95",
+        "instruction:8A98",
+        "instruction:8A9A",
+        "instruction:8A9D",
+        "instruction:8AA0",
+        "instruction:8AA2",
+        "instruction:8AA5",
+        "instruction:8AA8",
+        "instruction:8AAA",
+        "instruction:8AAD",
+        "instruction:8AB0",
+        "instruction:8AB2",
+        "instruction:8AB3",
+        "instruction:8AB6",
+        "instruction:8AB9",
+        "instruction:8ABB",
+        "instruction:8ABE",
+        "instruction:8AC0",
+        "instruction:8AC3",
+        "instruction:8AC6",
+        "instruction:8AC9",
+        "instruction:8ACB",
+        "instruction:8ACE",
+        "instruction:8AD1",
+        "instruction:8AD4",
+        "instruction:8AD6",
+        "instruction:8AD9",
+        "instruction:8ADC",
+        "instruction:8ADD",
+        "instruction:8AE1",
+        "instruction:8AE4",
+        "instruction:8AE6",
+        "instruction:8AE7",
+        "instruction:8AEA",
+        "instruction:8AEC",
+        "instruction:8AEF",
+        "instruction:8AF3",
+        "instruction:8AF5",
+        "instruction:8AF7",
+        "instruction:8AF9",
+        "instruction:8AFA",
+        "instruction:8AFD",
+        "instruction:8AFF",
+        "instruction:8B02",
+        "instruction:8B05",
+        "instruction:8B07",
+        "instruction:8B0A",
+        "instruction:8B0C",
+        "instruction:8B0F",
+        "instruction:8B11",
+        "instruction:8B14",
+        "instruction:8B16",
+        "instruction:8B18",
+        "instruction:8B1B",
+        "instruction:8B1E",
+        "instruction:8B21",
+        "instruction:8B23",
+        "instruction:8B24",
+        "instruction:8B26",
+        "instruction:8B29",
+        "instruction:8B2B",
+        "instruction:8B2D",
+        "instruction:8B31",
+        "instruction:8B34",
+        "instruction:8B38",
+        "instruction:8B3B",
+        "instruction:8B3E",
+        "instruction:8B41",
+        "instruction:8B42",
+        "instruction:8B44",
+        "instruction:8B47",
+        "instruction:8B4A",
+        "instruction:8B4C",
+        "instruction:8B4E",
+        "instruction:8B51",
+        "instruction:8B53",
+        "instruction:8B56",
+        "instruction:8B57",
+        "instruction:8B5A",
+        "instruction:8B5D",
+        "instruction:8B60",
+        "instruction:8B62",
+        "instruction:8B65",
+        "instruction:8B66",
+        "instruction:8B69",
+        "instruction:8B6C",
+        "instruction:8B6E",
+        "instruction:8B70",
+        "instruction:8B72",
+        "instruction:8B74",
+        "instruction:8B77",
+        "instruction:8B79",
+        "instruction:8B7C",
+        "instruction:8B7E",
+        "instruction:8B80",
+        "instruction:8B83",
+        "instruction:8B85",
+        "instruction:8B88",
+        "instruction:8B8A",
+        "instruction:8B8D",
+        "instruction:8B90",
+        "instruction:8B92",
+        "instruction:8B95",
+        "instruction:8B97",
+        "instruction:8B99",
+        "instruction:8B9A",
+        "instruction:8B9B",
+        "instruction:8B9E",
+        "instruction:8BA1",
+        "instruction:8BA3",
+        "instruction:8BA5",
+        "instruction:8BA6",
+        "instruction:8BA7",
+        "instruction:8BA8",
+        "instruction:8BA9",
+        "instruction:8BAA",
+        "instruction:8BAB",
+        "instruction:8BAE",
+        "instruction:8BAF",
+        "instruction:8BB1",
+        "instruction:8BB2",
+        "instruction:8BB5",
+        "instruction:8BB6",
+        "instruction:8BB8",
+        "instruction:8BBA",
+        "instruction:8BBB",
+        "instruction:8BBC",
+        "instruction:8BBE",
+        "instruction:8BC0",
+        "instruction:8BC1",
+        "instruction:8BC3",
+        "instruction:8BC6",
+        "instruction:8BC8",
+        "instruction:8BCA",
+        "instruction:8BCD",
+        "instruction:8BCF",
+        "instruction:8BD2",
+        "instruction:8BD5",
+        "instruction:8BD7",
+        "instruction:8BDA",
+        "instruction:8BDC",
+        "instruction:8BDD",
+        "instruction:8BE0",
+        "instruction:8BE1",
+        "instruction:8BE3",
+        "instruction:8BE6",
+        "instruction:8BE7",
+        "instruction:8BE9",
+        "instruction:8BEA",
+        "instruction:8BED",
+        "instruction:8BEE",
+        "instruction:8BF1",
+        "instruction:8BF3",
+        "instruction:8BF6",
+        "instruction:8BFA",
+        "instruction:8BFC",
+        "instruction:8BFF",
+        "instruction:8C02",
+        "instruction:8C03",
+        "instruction:8C05",
+        "instruction:8C08",
+        "instruction:8C0B",
+        "instruction:8C0D",
+        "instruction:8C10",
+        "instruction:8C12",
+        "instruction:8C15",
+        "instruction:8C18",
+        "instruction:8C1B",
+        "instruction:8C1E",
+        "instruction:8C20",
+        "instruction:8C23",
+        "instruction:8C25",
+        "instruction:8C26",
+        "instruction:8C28",
+        "instruction:8C29",
+        "instruction:8C2B",
+        "instruction:8C2D",
+        "instruction:8C2F",
+        "instruction:8C32",
+        "instruction:8C35"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_pe.c",
+          "blob": "87508a6f6751d6abf231444e661e003f4dbf81e8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "PE reads the previously published speed magnitude before the BLM phase refresh.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8C38",
+      "module_blob": "76a586acfc61aef22d5dc9a74934b632a4b9254d",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8C38..8C70;20 rooted starts",
+      "targets": [
+        "instruction:8C38",
+        "instruction:8C3B",
+        "instruction:8C3E",
+        "instruction:8C42",
+        "instruction:8C45",
+        "instruction:8C48",
+        "instruction:8C4B",
+        "instruction:8C4E",
+        "instruction:8C50",
+        "instruction:8C53",
+        "instruction:8C57",
+        "instruction:8C5A",
+        "instruction:8C5C",
+        "instruction:8C5E",
+        "instruction:8C61",
+        "instruction:8C64",
+        "instruction:8C66",
+        "instruction:8C6A",
+        "instruction:8C6D",
+        "instruction:8C70"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_afr_finish.c",
+          "blob": "6d31b8997b9b2a1f9721615867fced0a88fcf815"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Service AFR wins over the optional native call. Publication joins BLM.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8C73",
+      "module_blob": "7c0794d5b61d6c6ff6d499ffdb146fd9cb6baaa6",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8C73..8D9B;127 rooted starts",
+      "targets": [
+        "instruction:8C73",
+        "instruction:8C75",
+        "instruction:8C77",
+        "instruction:8C79",
+        "instruction:8C7C",
+        "instruction:8C7F",
+        "instruction:8C81",
+        "instruction:8C82",
+        "instruction:8C83",
+        "instruction:8C85",
+        "instruction:8C88",
+        "instruction:8C8B",
+        "instruction:8C8E",
+        "instruction:8C91",
+        "instruction:8C94",
+        "instruction:8C96",
+        "instruction:8C98",
+        "instruction:8C9B",
+        "instruction:8C9E",
+        "instruction:8CA0",
+        "instruction:8CA3",
+        "instruction:8CA6",
+        "instruction:8CA8",
+        "instruction:8CAA",
+        "instruction:8CAC",
+        "instruction:8CAE",
+        "instruction:8CB2",
+        "instruction:8CB3",
+        "instruction:8CB5",
+        "instruction:8CB7",
+        "instruction:8CBB",
+        "instruction:8CBD",
+        "instruction:8CC1",
+        "instruction:8CC3",
+        "instruction:8CC6",
+        "instruction:8CC8",
+        "instruction:8CCB",
+        "instruction:8CCE",
+        "instruction:8CD0",
+        "instruction:8CD2",
+        "instruction:8CD4",
+        "instruction:8CD7",
+        "instruction:8CD8",
+        "instruction:8CD9",
+        "instruction:8CDA",
+        "instruction:8CDC",
+        "instruction:8CDE",
+        "instruction:8CE1",
+        "instruction:8CE3",
+        "instruction:8CE5",
+        "instruction:8CE7",
+        "instruction:8CE9",
+        "instruction:8CEB",
+        "instruction:8CED",
+        "instruction:8CF0",
+        "instruction:8CF2",
+        "instruction:8CF4",
+        "instruction:8CF6",
+        "instruction:8CF9",
+        "instruction:8CFB",
+        "instruction:8CFC",
+        "instruction:8CFD",
+        "instruction:8D00",
+        "instruction:8D01",
+        "instruction:8D02",
+        "instruction:8D03",
+        "instruction:8D05",
+        "instruction:8D07",
+        "instruction:8D0A",
+        "instruction:8D0C",
+        "instruction:8D10",
+        "instruction:8D13",
+        "instruction:8D18",
+        "instruction:8D1B",
+        "instruction:8D1D",
+        "instruction:8D1F",
+        "instruction:8D21",
+        "instruction:8D23",
+        "instruction:8D26",
+        "instruction:8D28",
+        "instruction:8D2B",
+        "instruction:8D2E",
+        "instruction:8D32",
+        "instruction:8D35",
+        "instruction:8D37",
+        "instruction:8D3A",
+        "instruction:8D3C",
+        "instruction:8D3D",
+        "instruction:8D3F",
+        "instruction:8D42",
+        "instruction:8D44",
+        "instruction:8D45",
+        "instruction:8D48",
+        "instruction:8D4A",
+        "instruction:8D4B",
+        "instruction:8D4E",
+        "instruction:8D50",
+        "instruction:8D51",
+        "instruction:8D54",
+        "instruction:8D57",
+        "instruction:8D5B",
+        "instruction:8D5E",
+        "instruction:8D61",
+        "instruction:8D63",
+        "instruction:8D65",
+        "instruction:8D68",
+        "instruction:8D6A",
+        "instruction:8D6C",
+        "instruction:8D6F",
+        "instruction:8D71",
+        "instruction:8D73",
+        "instruction:8D76",
+        "instruction:8D79",
+        "instruction:8D7C",
+        "instruction:8D7D",
+        "instruction:8D7F",
+        "instruction:8D82",
+        "instruction:8D84",
+        "instruction:8D86",
+        "instruction:8D88",
+        "instruction:8D8B",
+        "instruction:8D8D",
+        "instruction:8D90",
+        "instruction:8D92",
+        "instruction:8D95",
+        "instruction:8D98",
+        "instruction:8D9B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/blm_select.c",
+          "blob": "e2f6eb57d5781c63163b5f52fbb79204c7adde01"
+        },
+        {
+          "path": "pseudo-source/src/fuel/blm_control.c",
+          "blob": "916039b073becb967cbdf3468ed120397858a88f"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Update speed magnitude on full 9F equality and qualify retained cell selection and reset.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8D9E",
+      "module_blob": "91e5c4f41162f0079d6f253a80d08382802a377f",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8D9E..8DEC;30 rooted starts",
+      "targets": [
+        "instruction:8D9E",
+        "instruction:8DA1",
+        "instruction:8DA5",
+        "instruction:8DA8",
+        "instruction:8DAB",
+        "instruction:8DAD",
+        "instruction:8DB1",
+        "instruction:8DB4",
+        "instruction:8DB6",
+        "instruction:8DBA",
+        "instruction:8DBD",
+        "instruction:8DBF",
+        "instruction:8DC2",
+        "instruction:8DC5",
+        "instruction:8DC7",
+        "instruction:8DC9",
+        "instruction:8DCC",
+        "instruction:8DCE",
+        "instruction:8DD1",
+        "instruction:8DD4",
+        "instruction:8DD6",
+        "instruction:8DD8",
+        "instruction:8DD9",
+        "instruction:8DDC",
+        "instruction:8DDE",
+        "instruction:8DE1",
+        "instruction:8DE4",
+        "instruction:8DE6",
+        "instruction:8DE9",
+        "instruction:8DEC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/blm_transition.c",
+          "blob": "9561546607b4dd4347ba7b6ef20f8b91b318bc97"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "Use the wrapped byte sign and preserve the old selection on option bypass.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8DEF",
+      "module_blob": "5646aec20765054bea84ee5807122a77a6e59df4",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8DEF..8E1A;16 rooted starts",
+      "targets": [
+        "instruction:8DEF",
+        "instruction:8DF2",
+        "instruction:8DF4",
+        "instruction:8DF7",
+        "instruction:8DFA",
+        "instruction:8DFD",
+        "instruction:8E00",
+        "instruction:8E03",
+        "instruction:8E06",
+        "instruction:8E09",
+        "instruction:8E0C",
+        "instruction:8E0F",
+        "instruction:8E12",
+        "instruction:8E15",
+        "instruction:8E18",
+        "instruction:8E1A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_decel_history.c",
+          "blob": "c1b79a199cdba39e800c10c8144ea17c6ce0c4ae"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Entry-zero countdown refreshes both word histories before learning.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
+    },
+    {
+      "module_id": "8E1D",
+      "module_blob": "ab83874997e4950ba99610123735a3baee1beb1a",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled fuel-feedback machine-state review)",
+      "scope": "8E1D..8EB3;62 rooted starts",
+      "targets": [
+        "instruction:8E1D",
+        "instruction:8E21",
+        "instruction:8E25",
+        "instruction:8E28",
+        "instruction:8E2A",
+        "instruction:8E2C",
+        "instruction:8E2F",
+        "instruction:8E30",
+        "instruction:8E32",
+        "instruction:8E35",
+        "instruction:8E36",
+        "instruction:8E39",
+        "instruction:8E3B",
+        "instruction:8E3E",
+        "instruction:8E3F",
+        "instruction:8E41",
+        "instruction:8E44",
+        "instruction:8E47",
+        "instruction:8E49",
+        "instruction:8E4C",
+        "instruction:8E50",
+        "instruction:8E53",
+        "instruction:8E55",
+        "instruction:8E57",
+        "instruction:8E58",
+        "instruction:8E5A",
+        "instruction:8E5C",
+        "instruction:8E5E",
+        "instruction:8E60",
+        "instruction:8E62",
+        "instruction:8E66",
+        "instruction:8E68",
+        "instruction:8E6B",
+        "instruction:8E6C",
+        "instruction:8E6E",
+        "instruction:8E70",
+        "instruction:8E74",
+        "instruction:8E77",
+        "instruction:8E78",
+        "instruction:8E7A",
+        "instruction:8E7E",
+        "instruction:8E81",
+        "instruction:8E83",
+        "instruction:8E86",
+        "instruction:8E88",
+        "instruction:8E8B",
+        "instruction:8E8D",
+        "instruction:8E90",
+        "instruction:8E92",
+        "instruction:8E95",
+        "instruction:8E97",
+        "instruction:8E9A",
+        "instruction:8E9C",
+        "instruction:8E9F",
+        "instruction:8EA0",
+        "instruction:8EA3",
+        "instruction:8EA6",
+        "instruction:8EA9",
+        "instruction:8EAB",
+        "instruction:8EAD",
+        "instruction:8EB0",
+        "instruction:8EB3"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md",
+          "blob": "b0dffd09840397be04a05e090581aca53b52a252"
+        },
+        {
+          "path": "docs/analysis/FACTORY_CLOSED_LOOP_AND_LEARNING.md",
+          "blob": "71618bc70a1e8ddad4196124acc3eb47f7c5763e"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_33.md",
+          "blob": "fea846491572f023ada7d92b1827eabf76522e25"
+        },
+        {
+          "path": "tests/test_factory_scheduled_fuel_feedback.py",
+          "blob": "571b39f989513a140906b348f797d9ed153e0f0a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+          "blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416"
+        },
+        {
+          "path": "pseudo-source/src/fuel/blm_learn.c",
+          "blob": "816748d0fb3f1e019891fefd19a156bd62fa4e38"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_feedback_rom.py",
+          "blob": "0121d0a6a712517685be99f946274356128bdd39"
+        }
+      ],
+      "findings": "The indexed write uses native counter, direction and deadband gates; sample publication also runs when learning is skipped.",
+      "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+      "decision": "Admit the instruction effects and native joins as scoped factory fuel-feedback behavior."
     }
   ]
 }

@@ -364,3 +364,14 @@ Async routing clears the hardware word first, takes the real delay and samples t
 Equality with the minimum emits nothing. Above maximum, a borrow from the async word is debited from the reservoir before SEI and packet emission.
 Fuel equivalence ends at the CPU-to-ASIC frequency/duty command interface. Verify command values and command-affecting order. The ASIC schedules the electrical pulses.
 @ Evidence: STARTUP_REVIEW_BATCH_32.md, BMHM ROM, running-fuel C/ROM suites and directed native delivery joins.
+===
+38 | Oxygen feedback, AFR and BLM
+# SF-125 | $86F2-$891D - neutral feedback preserves the filter fraction
+A scheduled service reset changes $01D2 from $887D to $667D, restores INT to 128 and clears the signed correction at $026F. The service selector at $0392.0 has opposite local polarity at the slower closed-loop admission gate.
+# SF-126 | $8BF3 and $8C85 - PE reads the previous speed delta
+The phase-$9F trace reads the old $0818 in PE and later writes $0220 in BLM. Phase $1F reaches the same PE read and skips the delta refresh.
+# SF-127 | $8A8B and $8C38-$8C73 - AFR publication and extension priority
+Stopped fuel skips PE and the finish block, then still publishes AFR and runs BLM. On the running route the qualified service AFR takes priority over $1800. The native extension return address is $8C6D, before AFR publication.
+# SF-128 | $8EA6-$8EB3 - sample history still advances without learning
+The tail stores engine speed at $0065 and raw oxygen at $01D4 even when no BLM cell is written. The later PE and oxygen-direction paths can consume those histories.
+@ Evidence: STARTUP_REVIEW_BATCH_33.md, BMHM ROM, feedback and mixture C/ROM sweeps and scheduled native return and state replay.

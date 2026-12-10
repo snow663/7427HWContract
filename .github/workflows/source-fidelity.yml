@@ -79,6 +79,8 @@ jobs:
         run: python tests/test_factory_fuel_input_delivery_joins.py -v
       - name: Replay running fuel and synchronous/asynchronous joins
         run: python tests/test_factory_running_fuel_joins.py -v
+      - name: Replay scheduled oxygen feedback and AFR/BLM joins
+        run: python tests/test_factory_scheduled_fuel_feedback.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress
