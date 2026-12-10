@@ -328,3 +328,14 @@ Either word-shift carry can select the fixed fallback. The final MAP word keeps 
 # SF-111 | $7BF5-$7C0F - VSS gate uses the saved register value
 The read from $3FFA is copied to $0073/$0074. The gate after CLI tests the retained A value. A qualified changed timestamp increments the byte counter modulo 256; an equal word does not increment it.
 @ Evidence: STARTUP_REVIEW_BATCH_29.md, BMHM ROM, the board/I-O C/ROM suite and directed native common-I/O replay.
+===
+35 | Input qualification and shared arithmetic
+# SF-112 | $7D21 and $7DB6 - entry count controls publication
+Reaching the brake delay via increment does not change the output until a later mismatched call. Publication clears the state before a fresh input read. A qualifying MAP hold of one writes zero and still selects transient gain for that call.
+# SF-113 | $D4A3-$D4EA - VSS starts with a baseline
+The first observation after timeout refreshes the previous timestamp and age without calculating speed. Subsequent observations use the wrapped timestamp interval for fractional division. At zero interval or quotient overflow the raw word is $FFFF.
+# SF-114 | $F5A2-$F5CE - multiply returns both product words
+Four byte products yield the full unsigned unrounded product in D:X. The final PULX reads the low product word from overwritten stack bytes. The reviewed B001 and B250 call sites use the high word in D.
+# SF-115 | $F4A4 and $F4B6 - shared interpolation frame
+The offset/cap and direct scaled entries both save X and B before joining the same interpolation tail. The offset entry can sample the cap again and advances to the scale only after the floor and cap tests.
+@ Evidence: STARTUP_REVIEW_BATCH_30.md, BMHM ROM, focused scheduled-input differential and native input and arithmetic replay.

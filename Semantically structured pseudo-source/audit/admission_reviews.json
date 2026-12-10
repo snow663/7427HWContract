@@ -8952,6 +8952,493 @@
       "findings": "Drive only the 3060 output field; retain the original input sample for 004B and publish the whole 004C byte at F411 before input and auxiliary service.",
       "open_scope": "Physical pin behavior, IAC motion, other caller/IRQ histories and independent full review remain open.",
       "decision": "Admit instruction effects and bind the native continuation without duplicating anchors."
+    },
+    {
+      "module_id": "7D21",
+      "module_blob": "54d14c9630382cf1d46e353b11331f983f9ccbcf",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "7D21..7D4A;16 rooted starts",
+      "targets": [
+        "instruction:7D21",
+        "instruction:7D25",
+        "instruction:7D29",
+        "instruction:7D2B",
+        "instruction:7D2F",
+        "instruction:7D32",
+        "instruction:7D34",
+        "instruction:7D36",
+        "instruction:7D39",
+        "instruction:7D3B",
+        "instruction:7D3C",
+        "instruction:7D3E",
+        "instruction:7D40",
+        "instruction:7D43",
+        "instruction:7D47",
+        "instruction:7D4A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/sensors/brake_filter.c",
+          "blob": "de01ae3ba03772f8d907f4789d5e67a9471e1def"
+        },
+        {
+          "path": "pseudo-source/tests/compare_io_rom.py",
+          "blob": "135565ac57fa39f0192a5706687830a882a4f65b"
+        }
+      ],
+      "findings": "Agreement clears count. A preexisting qualified count clears the state and rereads the input.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "9167",
+      "module_blob": "aa66e569f6fb4aacc3fadd06e7b2af21f00020a5",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "9167..91A2;24 rooted starts",
+      "targets": [
+        "instruction:9167",
+        "instruction:9169",
+        "instruction:916C",
+        "instruction:916F",
+        "instruction:9171",
+        "instruction:9173",
+        "instruction:9177",
+        "instruction:917A",
+        "instruction:917D",
+        "instruction:917F",
+        "instruction:9182",
+        "instruction:9185",
+        "instruction:9188",
+        "instruction:918B",
+        "instruction:918F",
+        "instruction:9191",
+        "instruction:9193",
+        "instruction:9195",
+        "instruction:9197",
+        "instruction:9199",
+        "instruction:919B",
+        "instruction:919D",
+        "instruction:919F",
+        "instruction:91A2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/sensors/input_housekeeping.c",
+          "blob": "31cc11578a84d61201d8bf3429b193c397dfca1b"
+        },
+        {
+          "path": "pseudo-source/tests/compare_io_rom.py",
+          "blob": "135565ac57fa39f0192a5706687830a882a4f65b"
+        }
+      ],
+      "findings": "Watchdog prefix issues first. A/C retention and P/N decode sample their own option gates.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "7DB6",
+      "module_blob": "8224c49c94874e138b0dafeedb91881110fde5bf",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "7DB6..7DEF;27 rooted starts",
+      "targets": [
+        "instruction:7DB6",
+        "instruction:7DB8",
+        "instruction:7DBA",
+        "instruction:7DBD",
+        "instruction:7DBF",
+        "instruction:7DC1",
+        "instruction:7DC3",
+        "instruction:7DC4",
+        "instruction:7DC6",
+        "instruction:7DC8",
+        "instruction:7DC9",
+        "instruction:7DCB",
+        "instruction:7DCD",
+        "instruction:7DCF",
+        "instruction:7DD1",
+        "instruction:7DD2",
+        "instruction:7DD5",
+        "instruction:7DD7",
+        "instruction:7DDB",
+        "instruction:7DDF",
+        "instruction:7DE2",
+        "instruction:7DE4",
+        "instruction:7DE5",
+        "instruction:7DE7",
+        "instruction:7DEA",
+        "instruction:7DED",
+        "instruction:7DEF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/sensors/map_transient.c",
+          "blob": "a96ecd73ae570cbd351d425c3be367640913a0dc"
+        },
+        {
+          "path": "pseudo-source/tests/compare_inputs_rom.py",
+          "blob": "ba34a512a8efadefaef21d65fa88b375148a06a1"
+        },
+        {
+          "path": "docs/analysis/FACTORY_UPSTREAM_FUEL_CALCULATIONS.md",
+          "blob": "242e47563d2232d9f742abac04c3ccd56c4ef7b5"
+        }
+      ],
+      "findings": "Any selected coolant bit qualifies. An entry count of one ages to zero before transient selection can clear.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "F3E4",
+      "module_blob": "071c44faae4d5a593049f6273bae054860294e27",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "F3E4..F3EC;4 rooted starts",
+      "targets": [
+        "instruction:F3E4",
+        "instruction:F3E7",
+        "instruction:F3E9",
+        "instruction:F3EC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/drivers/heartbeat_toggle.c",
+          "blob": "1732fcc47ef4fe6e379bd79199c328ac724608a9"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        }
+      ],
+      "findings": "Read and toggle board bit 7 with literal register, CCR and return effects.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "F4A4",
+      "module_blob": "14efa896ca23382fb338c7252b2f313dfeba516f",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "F4A4..F4BB;16 rooted starts",
+      "targets": [
+        "instruction:F4A4",
+        "instruction:F4A5",
+        "instruction:F4A6",
+        "instruction:F4A8",
+        "instruction:F4AA",
+        "instruction:F4AB",
+        "instruction:F4AD",
+        "instruction:F4AF",
+        "instruction:F4B1",
+        "instruction:F4B3",
+        "instruction:F4B4",
+        "instruction:F4B6",
+        "instruction:F4B7",
+        "instruction:F4B8",
+        "instruction:F4BA",
+        "instruction:F4BB"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup_offset.c",
+          "blob": "b44936b65fd7eba071fa7a9a11101c054397f487"
+        },
+        {
+          "path": "pseudo-source/src/math/lookup_scaled.c",
+          "blob": "6421e75f9008bfebf467d43b6f667539f8ecb13a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Both prefixes push X and B and join the shared tail, with fresh cap and scale reads.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "D4A3",
+      "module_blob": "da2fc372be91d5010b1410c2eb8f55548c2eb8ff",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "D4A3..D4EA;32 rooted starts",
+      "targets": [
+        "instruction:D4A3",
+        "instruction:D4A6",
+        "instruction:D4A8",
+        "instruction:D4A9",
+        "instruction:D4AC",
+        "instruction:D4AE",
+        "instruction:D4AF",
+        "instruction:D4B1",
+        "instruction:D4B4",
+        "instruction:D4B6",
+        "instruction:D4B9",
+        "instruction:D4BB",
+        "instruction:D4BD",
+        "instruction:D4BE",
+        "instruction:D4BF",
+        "instruction:D4C0",
+        "instruction:D4C3",
+        "instruction:D4C6",
+        "instruction:D4C7",
+        "instruction:D4C8",
+        "instruction:D4CB",
+        "instruction:D4CE",
+        "instruction:D4D1",
+        "instruction:D4D4",
+        "instruction:D4D6",
+        "instruction:D4D9",
+        "instruction:D4DA",
+        "instruction:D4DD",
+        "instruction:D4E0",
+        "instruction:D4E4",
+        "instruction:D4E7",
+        "instruction:D4EA"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/sensors/vss_calculate.c",
+          "blob": "1ead07419f35b44a77beea269f0048f8f5607a53"
+        },
+        {
+          "path": "pseudo-source/src/sensors/vss_filter.c",
+          "blob": "e61deff46d5ee4e228fb9ef7930c4d596e5d37f4"
+        },
+        {
+          "path": "pseudo-source/tests/compare_inputs_rom.py",
+          "blob": "ba34a512a8efadefaef21d65fa88b375148a06a1"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F436_word_lag_and_shared_entries.pseudo.c",
+          "blob": "a51274eff6d1ecf99272c275f2c486cebf04b6c5"
+        }
+      ],
+      "findings": "Timeout seeding and wrapped FDIV calculation precede the independent lag and publication entry.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "F5A2",
+      "module_blob": "eab221fd8b341345e979e08b8cc250765a7a9e10",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM input and arithmetic machine-state review)",
+      "scope": "F5A2..F5CE;30 rooted starts",
+      "targets": [
+        "instruction:F5A2",
+        "instruction:F5A3",
+        "instruction:F5A4",
+        "instruction:F5A5",
+        "instruction:F5A6",
+        "instruction:F5A7",
+        "instruction:F5A8",
+        "instruction:F5AA",
+        "instruction:F5AB",
+        "instruction:F5AD",
+        "instruction:F5AF",
+        "instruction:F5B0",
+        "instruction:F5B2",
+        "instruction:F5B4",
+        "instruction:F5B6",
+        "instruction:F5B8",
+        "instruction:F5BA",
+        "instruction:F5BC",
+        "instruction:F5BD",
+        "instruction:F5BF",
+        "instruction:F5C1",
+        "instruction:F5C3",
+        "instruction:F5C5",
+        "instruction:F5C7",
+        "instruction:F5C8",
+        "instruction:F5CA",
+        "instruction:F5CB",
+        "instruction:F5CC",
+        "instruction:F5CD",
+        "instruction:F5CE"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_30.md",
+          "blob": "2724b88771dad56659a7a38652f3f97adf9c6097"
+        },
+        {
+          "path": "tests/test_factory_input_and_math_joins.py",
+          "blob": "5054a7e0cec49a774ce8854c5c5fe650bf86a9eb"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_mul_f5a2.c",
+          "blob": "f77d8b738db3b1da0e203e0753d74ca7b64db9d4"
+        },
+        {
+          "path": "maps/structure/factory_global_control_edges.csv",
+          "blob": "acfd4e43a1b91cc802bc971c5db02ab32464fb16"
+        }
+      ],
+      "findings": "D:X returns the full unrounded product. The scalar host helper exposes only the high half.",
+      "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+      "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
     }
   ]
 }
