@@ -9439,6 +9439,779 @@
       "findings": "D:X returns the full unrounded product. The scalar host helper exposes only the high half.",
       "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
       "decision": "Admit scoped instruction effects, caller joins and retained-state behavior."
+    },
+    {
+      "module_id": "7DF1",
+      "module_blob": "0f44207035890a02c39c208f4b2c0020c9b1a2d6",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "7DF1..7E4C;35 rooted starts",
+      "targets": [
+        "instruction:7DF1",
+        "instruction:7DF4",
+        "instruction:7DF7",
+        "instruction:7DFA",
+        "instruction:7DFE",
+        "instruction:7E01",
+        "instruction:7E03",
+        "instruction:7E06",
+        "instruction:7E09",
+        "instruction:7E0C",
+        "instruction:7E10",
+        "instruction:7E13",
+        "instruction:7E16",
+        "instruction:7E19",
+        "instruction:7E1A",
+        "instruction:7E1D",
+        "instruction:7E20",
+        "instruction:7E22",
+        "instruction:7E25",
+        "instruction:7E28",
+        "instruction:7E2A",
+        "instruction:7E2D",
+        "instruction:7E30",
+        "instruction:7E33",
+        "instruction:7E36",
+        "instruction:7E39",
+        "instruction:7E3B",
+        "instruction:7E3D",
+        "instruction:7E40",
+        "instruction:7E43",
+        "instruction:7E44",
+        "instruction:7E47",
+        "instruction:7E48",
+        "instruction:7E49",
+        "instruction:7E4C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_throttle.c",
+          "blob": "caf895e286aebf9ce6dd90cb0a87a7b7ee5d04a2"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_oxygen_filter.c",
+          "blob": "01a4f9e89c511b00232b4dd13615e457b980d3d7"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_density.c",
+          "blob": "a600564becbc379ff1ea77c1426d171fd5d06a75"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_inputs.c",
+          "blob": "b6c2d6edcec16ade6d82dcfc589d20cd86d68336"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_input_precalculate.c",
+          "blob": "e487c2320a3091f0e858c0f64b91686dc390e1eb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/sensors/7DB6_map_transient.pseudo.c",
+          "blob": "8224c49c94874e138b0dafeedb91881110fde5bf"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F459_byte_target_lag.pseudo.c",
+          "blob": "68085df204bea296827195104aaa462b474b39bc"
+        }
+      ],
+      "findings": "Live TPS and oxygen stores precede governor output and the fresh MAP density input.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "B1CF",
+      "module_blob": "5d0bcb54fbcf425f9ddfaf3f9c0b99b4c8c30039",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "B1CF..B1EF;17 rooted starts",
+      "targets": [
+        "instruction:B1CF",
+        "instruction:B1D2",
+        "instruction:B1D5",
+        "instruction:B1D6",
+        "instruction:B1D8",
+        "instruction:B1D9",
+        "instruction:B1DB",
+        "instruction:B1DC",
+        "instruction:B1DF",
+        "instruction:B1E0",
+        "instruction:B1E3",
+        "instruction:B1E4",
+        "instruction:B1E6",
+        "instruction:B1E7",
+        "instruction:B1E9",
+        "instruction:B1EC",
+        "instruction:B1EF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/sensors/throttle_normalize.c",
+          "blob": "a371bf14567924b513a92ca9c70f09cfee7b340e"
+        }
+      ],
+      "findings": "Normalized TPS is written even when the fuel caller takes its separate fault replacement.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "90D3",
+      "module_blob": "1d2b0e62f4baf9a64828ed691f27c03d48d6bf1d",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "90D3..9166;63 rooted starts",
+      "targets": [
+        "instruction:90D3",
+        "instruction:90D6",
+        "instruction:90D9",
+        "instruction:90DB",
+        "instruction:90DC",
+        "instruction:90DF",
+        "instruction:90E2",
+        "instruction:90E5",
+        "instruction:90E8",
+        "instruction:90EB",
+        "instruction:90EC",
+        "instruction:90ED",
+        "instruction:90EF",
+        "instruction:90F0",
+        "instruction:90F2",
+        "instruction:90F5",
+        "instruction:90F8",
+        "instruction:90FB",
+        "instruction:90FE",
+        "instruction:9101",
+        "instruction:9104",
+        "instruction:9105",
+        "instruction:9108",
+        "instruction:9109",
+        "instruction:910C",
+        "instruction:910F",
+        "instruction:9110",
+        "instruction:9112",
+        "instruction:9115",
+        "instruction:9117",
+        "instruction:911A",
+        "instruction:911D",
+        "instruction:9120",
+        "instruction:9122",
+        "instruction:9125",
+        "instruction:9127",
+        "instruction:9129",
+        "instruction:912B",
+        "instruction:912E",
+        "instruction:9131",
+        "instruction:9133",
+        "instruction:9134",
+        "instruction:9135",
+        "instruction:9138",
+        "instruction:913B",
+        "instruction:913D",
+        "instruction:913E",
+        "instruction:9141",
+        "instruction:9143",
+        "instruction:9145",
+        "instruction:9148",
+        "instruction:914B",
+        "instruction:914C",
+        "instruction:9150",
+        "instruction:9151",
+        "instruction:9153",
+        "instruction:9157",
+        "instruction:915A",
+        "instruction:915C",
+        "instruction:915E",
+        "instruction:9161",
+        "instruction:9163",
+        "instruction:9166"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_governor_drive.c",
+          "blob": "854fc3234c5f0b11e762986845dc398baa0ec35e"
+        },
+        {
+          "path": "pseudo-source/src/fuel/governor_actuator.c",
+          "blob": "909c3f7a659c0088726d1be284ad7f5d68e28276"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4A4_offset_scaled_lookup.pseudo.c",
+          "blob": "14efa896ca23382fb338c7252b2f313dfeba516f"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_governor_rom.py",
+          "blob": "06b041dc98a459980a555ae2ce14c5a567fcd901"
+        }
+      ],
+      "findings": "Separate sign reread, integral carry to FF00, late FF cleanup and hard inhibit before service duty.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "7E4F",
+      "module_blob": "c51c8bcfdc992d5c7203a702b8e5b896267d6093",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "7E4F..7EAF;36 rooted starts",
+      "targets": [
+        "instruction:7E4F",
+        "instruction:7E53",
+        "instruction:7E56",
+        "instruction:7E57",
+        "instruction:7E5A",
+        "instruction:7E5D",
+        "instruction:7E60",
+        "instruction:7E63",
+        "instruction:7E66",
+        "instruction:7E69",
+        "instruction:7E6A",
+        "instruction:7E6C",
+        "instruction:7E6F",
+        "instruction:7E72",
+        "instruction:7E75",
+        "instruction:7E77",
+        "instruction:7E7A",
+        "instruction:7E7D",
+        "instruction:7E80",
+        "instruction:7E83",
+        "instruction:7E86",
+        "instruction:7E89",
+        "instruction:7E8D",
+        "instruction:7E8F",
+        "instruction:7E92",
+        "instruction:7E95",
+        "instruction:7E98",
+        "instruction:7E9A",
+        "instruction:7E9D",
+        "instruction:7EA0",
+        "instruction:7EA3",
+        "instruction:7EA6",
+        "instruction:7EA9",
+        "instruction:7EAD",
+        "instruction:7EAE",
+        "instruction:7EAF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_admit.c",
+          "blob": "818775747479cff8feee04e4105a84bdb9adbee1"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_crank_prepare.c",
+          "blob": "cb217161bd8794642226e4d3eb2b9323291cce81"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/fuel/7827_crank_event_gain.pseudo.c",
+          "blob": "505bcd1c7490d604367d4f3c3a3c040f4931f70f"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Crank publishes history and seed before selecting delivery or schedule. Running uses the authorization latch.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "AE5C",
+      "module_blob": "dee1cbe04cab3f85bcf2772afbda0733fae3d531",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "AE5C..AE84;17 rooted starts",
+      "targets": [
+        "instruction:AE5C",
+        "instruction:AE5F",
+        "instruction:AE61",
+        "instruction:AE63",
+        "instruction:AE67",
+        "instruction:AE6A",
+        "instruction:AE6B",
+        "instruction:AE6C",
+        "instruction:AE6D",
+        "instruction:AE70",
+        "instruction:AE72",
+        "instruction:AE75",
+        "instruction:AE79",
+        "instruction:AE7B",
+        "instruction:AE7F",
+        "instruction:AE81",
+        "instruction:AE84"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_authorize.c",
+          "blob": "cfb775293b64fb9982cb0060230605ddd81ec725"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Capture baseline advances on a nonzero result before inclusive range checks.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "858B",
+      "module_blob": "40c3cbb64b8637cdb604ba374316b1f988ef9d94",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "858B..8612;67 rooted starts",
+      "targets": [
+        "instruction:858B",
+        "instruction:858E",
+        "instruction:8591",
+        "instruction:8593",
+        "instruction:8594",
+        "instruction:8595",
+        "instruction:8597",
+        "instruction:8598",
+        "instruction:8599",
+        "instruction:859C",
+        "instruction:859D",
+        "instruction:859E",
+        "instruction:85A1",
+        "instruction:85A3",
+        "instruction:85A4",
+        "instruction:85A6",
+        "instruction:85A9",
+        "instruction:85AA",
+        "instruction:85AB",
+        "instruction:85AD",
+        "instruction:85AF",
+        "instruction:85B1",
+        "instruction:85B2",
+        "instruction:85B4",
+        "instruction:85B7",
+        "instruction:85BA",
+        "instruction:85BD",
+        "instruction:85C0",
+        "instruction:85C1",
+        "instruction:85C2",
+        "instruction:85C5",
+        "instruction:85C8",
+        "instruction:85CA",
+        "instruction:85CD",
+        "instruction:85D0",
+        "instruction:85D4",
+        "instruction:85D7",
+        "instruction:85DA",
+        "instruction:85DB",
+        "instruction:85DE",
+        "instruction:85DF",
+        "instruction:85E0",
+        "instruction:85E1",
+        "instruction:85E4",
+        "instruction:85E6",
+        "instruction:85E9",
+        "instruction:85EC",
+        "instruction:85ED",
+        "instruction:85F0",
+        "instruction:85F1",
+        "instruction:85F2",
+        "instruction:85F4",
+        "instruction:85F7",
+        "instruction:85F9",
+        "instruction:85FA",
+        "instruction:85FB",
+        "instruction:85FE",
+        "instruction:8601",
+        "instruction:8604",
+        "instruction:8605",
+        "instruction:8608",
+        "instruction:8609",
+        "instruction:860A",
+        "instruction:860C",
+        "instruction:860D",
+        "instruction:860F",
+        "instruction:8612"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_crank_coordinate.c",
+          "blob": "c72204def7da4f7fcd3ed0f70060187da31a466b"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_crank_pulse.c",
+          "blob": "d875e02295fde0d6ab80349f63de8fc98cf4a351"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F550_gain_word.pseudo.c",
+          "blob": "7c246aaaeadecbdc8a0a73cf9ffcd91982f0e298"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_mixture_rom.py",
+          "blob": "98b2fd1163d6c4e32f85f3cc7c797ed5439e0088"
+        }
+      ],
+      "findings": "Low-byte period scaling and stack-held gains preserve the first doubling carry that bypasses the TPS path.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "84F5",
+      "module_blob": "230545dabc3f02a5554b5d7a345242fc2d9777bd",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "84F5..8529;21 rooted starts",
+      "targets": [
+        "instruction:84F5",
+        "instruction:84F8",
+        "instruction:84FA",
+        "instruction:84FD",
+        "instruction:84FF",
+        "instruction:8503",
+        "instruction:8505",
+        "instruction:8508",
+        "instruction:850B",
+        "instruction:850E",
+        "instruction:8512",
+        "instruction:8515",
+        "instruction:8517",
+        "instruction:851A",
+        "instruction:851D",
+        "instruction:8520",
+        "instruction:8521",
+        "instruction:8523",
+        "instruction:8524",
+        "instruction:8526",
+        "instruction:8529"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_publish.c",
+          "blob": "daba77d99c109dca65f3d5b9e92652341f9f70e4"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F550_gain_word.pseudo.c",
+          "blob": "7c246aaaeadecbdc8a0a73cf9ffcd91982f0e298"
+        }
+      ],
+      "findings": "Store raw and adjusted pulse separately, preserve offset wrap and select injector word or delay.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "8613",
+      "module_blob": "ed298b476fd205e82a68bbb2add91b600182b1c8",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "8613..863C;17 rooted starts",
+      "targets": [
+        "instruction:8613",
+        "instruction:8615",
+        "instruction:8617",
+        "instruction:8619",
+        "instruction:861B",
+        "instruction:861D",
+        "instruction:8620",
+        "instruction:8623",
+        "instruction:8625",
+        "instruction:8629",
+        "instruction:862C",
+        "instruction:862F",
+        "instruction:8632",
+        "instruction:8635",
+        "instruction:8637",
+        "instruction:8639",
+        "instruction:863C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_battery_state.c",
+          "blob": "82b4aaaa8f4804b8c2a9bdbe6d039e7ad2094c4a"
+        }
+      ],
+      "findings": "The low-voltage latch and upstream counter recovery have separate thresholds and ordered effects.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
+    },
+    {
+      "module_id": "852C",
+      "module_blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM fuel pipeline machine-state review)",
+      "scope": "852C..8547;10 rooted starts",
+      "targets": [
+        "instruction:852C",
+        "instruction:8530",
+        "instruction:8533",
+        "instruction:8536",
+        "instruction:8538",
+        "instruction:853B",
+        "instruction:853F",
+        "instruction:8542",
+        "instruction:8544",
+        "instruction:8547"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_31.md",
+          "blob": "89b42466d5dd45a7db8bc644c545d9c1ecbcbc11"
+        },
+        {
+          "path": "tests/test_factory_fuel_input_delivery_joins.py",
+          "blob": "e63b939434b38b525080eae17b72ae5802e94e31"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_scheduled_tail.c",
+          "blob": "9e94734af6e9a79caa4240817f51986d7844d5ca"
+        },
+        {
+          "path": "pseudo-source/src/fuel/fuel_schedule.c",
+          "blob": "9849db008be90d74ced01a67ac1b6a313de7963e"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/sensors/D4A3_vss_calculation_filter.pseudo.c",
+          "blob": "da2fc372be91d5010b1410c2eb8f55548c2eb8ff"
+        }
+      ],
+      "findings": "Reevaluate phase after battery recovery and keep the original scheduler frame through the tail.",
+      "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and preserve native joins to separately owned spans."
     }
   ]
 }
