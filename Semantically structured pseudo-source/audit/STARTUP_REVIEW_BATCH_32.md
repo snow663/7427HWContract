@@ -22,6 +22,6 @@ Baseline `9421775`. This batch covers 666 new rooted instruction starts in 13 mo
 
 ## Verification
 
-Reuse the existing fuel-cycle, mixture, air, delivery and feedback comparisons against recorded BMHM bytes. Directed native replay checks AE-to-base store order, the two shared scale entries, the async accumulator and stale synchronous word, and packet boundaries. The guarded $844F carry correction remains represented: after IDIV by 80, the remainder is at most 79 and its rounded fractional quotient cannot overflow a word. Target interrupt timing, injector electrical behavior and full independent equivalence remain open. The aggregate emulation uses fixture device state.
+Reuse the existing fuel-cycle, mixture, air, delivery and feedback comparisons against recorded BMHM bytes. Directed native replay checks AE-to-base store order, the two shared scale entries, the async accumulator and stale synchronous word, and packet boundaries. The guarded $844F carry correction remains represented: after IDIV by 80, the remainder is at most 79 and its rounded fractional quotient cannot overflow a word. The replay uses fixture device state and checks CPU command publication at the ASIC interface. Physical injector response and cycle-accurate interrupt timing belong to board validation. Independent full source equivalence remains open.
 
 **Checkpoint.** Continue with the scheduled oxygen-feedback, AFR and BLM producers and their joins into the now-reviewed running-fuel path.

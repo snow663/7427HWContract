@@ -362,4 +362,5 @@ BLM enters through a saturated double and its intermediate store. Decel enters a
 Async routing clears the hardware word first, takes the real delay and samples the period. The async finalizer updates raw pulse and leaves synchronous word $0250 at the previous value.
 # SF-124 | $8476-$84BB - threshold and debit precede emission
 Equality with the minimum emits nothing. Above maximum, a borrow from the async word is debited from the reservoir before SEI and packet emission.
+Fuel equivalence ends at the CPU-to-ASIC frequency/duty command interface. Verify command values and command-affecting order. The ASIC schedules the electrical pulses.
 @ Evidence: STARTUP_REVIEW_BATCH_32.md, BMHM ROM, running-fuel C/ROM suites and directed native delivery joins.

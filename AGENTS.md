@@ -16,6 +16,14 @@ reconstruction and hardware contract. Keep 7060-derived `$D8` port work in
 [`d8-port/`](d8-port/README.md), with its own image identities, definitions and
 validation records. Use the 7060 repository for donor firmware evidence.
 
+For stock fuel equivalence, the CPU boundary is the command interface to the
+injector ASIC. Verify the computation and publication of the frequency and duty
+commands, including pulse width or packet value, cadence selection, and
+command-affecting register and state order. The ASIC schedules and drives the
+physical pulses. Physical injector response and cycle-accurate IRQ timing are
+outside the firmware equivalence criteria. Include interrupt admission or
+ordering in tests when it changes CPU state or the published command.
+
 # Address-register maintenance
 
 Use the four root workbooks as address/role references alongside the ROM-backed

@@ -2,7 +2,7 @@
 
 This documents the factory running-fuel calculation from the normalized inputs at `$7FD8` through `$024E`, every intervening correction/mode branch, synchronous shaping, and the output boundary at `$852C`. It includes the asynchronous helper `$8548-$858A`, the INT/proportional combination `$88E9-$891D`, and the injector-offset producer `$E2FB-$E303`.
 
-The raw integer behavior and ordered RAM/device writes are established for this scope. The completed [upstream fuel](FACTORY_UPSTREAM_FUEL_CALCULATIONS.md) and [O2/BLM](FACTORY_CLOSED_LOOP_AND_LEARNING.md) contracts now supply the resident VE, AFR, density/temperature, AE, learning and crank calculations. Physical injector/ASIC response retains its own boundary. This is a factory-code contract; replacement firmware and simulator features are outside its completion assessment.
+The raw integer behavior and ordered RAM/device writes are established for this scope. The completed [upstream fuel](FACTORY_UPSTREAM_FUEL_CALCULATIONS.md) and [O2/BLM](FACTORY_CLOSED_LOOP_AND_LEARNING.md) contracts now supply the resident VE, AFR, density/temperature, AE, learning and crank calculations. For CPU equivalence, the endpoint is the command interface to the injector ASIC. Compare the CPU's frequency and duty decisions, the synchronous command at `$3FCE`, the asynchronous packet at `$3FF2` and its ordered control writes at `$3FFC`, and the mode-dependent delay at `$081F`. Preserve interrupt admission and write order where they change CPU state or the command. The ASIC schedules and drives the physical injector pulse. Electrical injector response and cycle-accurate interrupt timing belong to board validation.
 
 ## ROM authority and notation
 

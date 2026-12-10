@@ -5,6 +5,9 @@ modular replacement-firmware source, ROM simulation and tuning references.
 
 [Working state](docs/WORKING_STATE.md) is the single live project-state index.
 Older investigations and prototype build records retain their original scope.
+Stock fuel equivalence ends at the CPU's frequency and duty command interface
+to the injector ASIC. ASIC pulse timing and physical injector response belong
+to board validation. [Running-fuel command contract](docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md)
 
 [How the 7060 and 7427 use memory](docs/investigations/7060_7427_MEMORY_GUIDE.md) explains chip selects, I/O shadows and learned RAM with stock firmware examples.
 

@@ -25,6 +25,12 @@ Reorganize according to actual control/data flow, not merely existing filenames.
 All factory systems, including transmission, emissions and manufacturing
 modes, remain in scope. Shared tails and aliases must be mapped explicitly.
 
+Fuel reviews establish the CPU's frequency and duty decisions, command values,
+and register publication order at the injector ASIC. Include interrupt
+admission and ordering when they change CPU state or published commands.
+Cycle-accurate interrupt timing and physical injector response are outside the
+fuel equivalence criteria. [Running-fuel command contract](../docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md)
+
 ## Mandatory admission rule
 
 **Each routine shall enter the new tree through semantic review, so the new tree represents genuine progress rather than duplication.** The [binding admission policy](contracts/semantic_admission.md) governs every module. Unreviewed drafts are not admitted or counted as migrated.
