@@ -350,3 +350,16 @@ The raw pulse is stored first. Nonzero pulse plus offset wraps as a word before 
 # SF-119 | $90D3 and $852C - late state and phase decisions
 A target of FF clears the governor integral after duty calculation. The scheduled tail rereads phase after the battery call before selecting AFR learning or governor target.
 @ Evidence: STARTUP_REVIEW_BATCH_31.md, BMHM ROM, full-entry and governor differentials, focused mixture sweeps and directed native fuel joins.
+===
+37 | Running fuel from acceleration to delivery
+# SF-120 | $7F21-$7F85 - TPS history fraction affects entry
+For a one-count TPS rise, retained history fraction $80 consumes the rise before hysteresis. Fraction $7F allows the rise to continue to the entry test. Phase-gated history publication follows the enrichment store.
+# SF-121 | $7FD8-$8031 - separate period and AFR numerators
+The period path publishes $0232. AFR reloads $0234 and shifts it twice before the fractional divide. The preserved integer high-byte test controls saturation during each separate quotient assembly.
+# SF-122 | $80EE and $80FC - different entries to the scale tail
+BLM enters through a saturated double and its intermediate store. Decel enters at the gain application and avoids that pre-double. The common store is at $8102.
+# SF-123 | $8426-$84CB - stale synchronous telemetry on async route
+Async routing clears the hardware word first, takes the real delay and samples the period. The async finalizer updates raw pulse and leaves synchronous word $0250 at the previous value.
+# SF-124 | $8476-$84BB - threshold and debit precede emission
+Equality with the minimum emits nothing. Above maximum, a borrow from the async word is debited from the reservoir before SEI and packet emission.
+@ Evidence: STARTUP_REVIEW_BATCH_32.md, BMHM ROM, running-fuel C/ROM suites and directed native delivery joins.
