@@ -85,6 +85,8 @@ jobs:
         run: python tests/test_factory_governor_handoff.py -v
       - name: Replay slow fuel phase, startup and closed-loop admission
         run: python tests/test_factory_slow_fuel_handoff.py -v
+      - name: Replay Slot F diagnostics and fault reactions
+        run: python tests/test_factory_slot_f_diagnostics.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

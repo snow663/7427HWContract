@@ -401,3 +401,16 @@ With limit four, an admitted call can advance age from three to four and keep ac
 # SF-138 | $E49E and $86F2 - opposite service selector polarity
 Under the service gate, $0392.0 set enables slow closed-loop selection and resets the fast I/P loop. Clear selects the opposite routes.
 @ Evidence: STARTUP_REVIEW_BATCH_35.md, BMHM ROM, slow-fuel and focused C/ROM comparisons, and directed native replay.
+===
+41 | Slot F diagnostics and fault reactions
+# SF-139 | $EC71, $E62D and $E6E5 - same-pass fault reaction
+Slot F can set current fault $001C.1 and consume it in the same pass. The directed alternate-clear case sets $0099.4. The alternate-set case sets $0098.3. Both retain the unrelated output bits.
+# SF-140 | $C4F5 and $7B60 - freeze is local to the observations
+Freeze retains the current observation timer at $0176. An already-live fault still qualifies the later reaction, and the suffix still runs slow fuel and requests refresh.
+# SF-141 | $EC49-$EC61 - first-good recovery allowance can wrap
+With allowance counter $FE and limit $FF, admission increments twice and stores zero, then clears the live fault. The first-observation latch prevents repeating this recovery after the fault is reasserted.
+# SF-142 | $ECFF-$ED3E - temperature entry and recovery differ
+The sensor fault blocks entry to the hot fault. A sufficiently cool reading still clears a live hot fault with the sensor flag set when the native 16-bit timer reaches its threshold.
+# SF-143 | $E6BC-$E6E3 - scanner result keeps the native ABI
+The scan starts at X+9 and stops on the first masked match. It restores B and Y and then executes TSTA, publishing the match in A and the corresponding condition flags.
+@ Evidence: STARTUP_REVIEW_BATCH_36.md, BMHM ROM, Slot F and slow-fuel C/ROM comparisons, and native reaction replay.
