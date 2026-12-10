@@ -290,3 +290,12 @@ The lamp returns through $7B2A, where slot 7 returns through $7A51. The underlyi
 # SF-098 | $7A51-$7A84 - profiling and catch-up use distinct gates
 Profiling uses a fresh phase read, adds $0333 once for pending, and writes only on an unsigned increase. At the fresh tail pending test, a set bit leads to clear, CLI and JMP to $7989 on the same IRQ frame. A maskable IRQ can enter at $7989 before busy is set again.
 @ Evidence: STARTUP_REVIEW_BATCH_25.md, BMHM ROM, FACTORY_SCHEDULER_MAP.md and FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md.
+===
+31 | TOC3 entry, stack guard and busy service
+# SF-099 | $7958-$797A - busy changes the saved-stack ceiling
+The guard compares TSX (SP+1) after a real PSHX/PULX. The inclusive lower limit is $03B0. The upper limit is $03F7 idle or $03EE busy. Recovery sets $003A.3, clears $004F.2 and loads SP=$03F6 before the same $7B6D call.
+# SF-100 | $797A-$7988 - one pending latch follows per-entry service
+Busy is sampled after $7B6D. Each busy timer arrival still rearms TOC3 and runs current service, including the $3068 word write. The busy route then replaces the phase snapshot at $0003 and sets $003A.5 before RTI. The pending bit can represent several busy arrivals.
+# SF-101 | $7B70-$7BA6 - ADC wait, interrupt reopening and publication
+The first ADC wait has no local timeout and keeps I set through F245. CLI protects the following JSR, which stacks $7B9E before a pending maskable IRQ can enter $7C13. On return a fresh $014C read supplies the low byte of the $06xx command at $3068.
+@ Evidence: STARTUP_REVIEW_BATCH_26.md, BMHM ROM, FACTORY_SCHEDULER_MAP.md and FACTORY_INTERRUPT_ADMISSION_AND_CURRENT_OUTPUT.md.

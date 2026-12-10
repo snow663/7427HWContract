@@ -8270,6 +8270,173 @@
       "findings": "Slot selection resamples phase, loads a big-endian address, and pushes 7A51. The tail resamples phase for profiling and either returns by RTI or catches up on the same IRQ frame.",
       "open_scope": "Physical timer and bus timing, additional native callee and IRQ histories, and independent full review remain open.",
       "decision": "Admit the dispatcher, fast-group boundaries, selector and interrupt tail as one scoped module."
+    },
+    {
+      "module_id": "793D",
+      "module_blob": "877d940d0348882157c16aba07823f021e165b21",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM TOC3 byte, machine-state and directed replay review)",
+      "scope": "793D..7988;30 rooted starts",
+      "targets": [
+        "instruction:793D",
+        "instruction:7940",
+        "instruction:7943",
+        "instruction:7946",
+        "instruction:7948",
+        "instruction:794B",
+        "instruction:794E",
+        "instruction:7952",
+        "instruction:7955",
+        "instruction:7958",
+        "instruction:7959",
+        "instruction:795A",
+        "instruction:795B",
+        "instruction:795C",
+        "instruction:7960",
+        "instruction:7963",
+        "instruction:7965",
+        "instruction:7967",
+        "instruction:796A",
+        "instruction:796C",
+        "instruction:796F",
+        "instruction:7971",
+        "instruction:7974",
+        "instruction:7977",
+        "instruction:797A",
+        "instruction:797D",
+        "instruction:7981",
+        "instruction:7983",
+        "instruction:7985",
+        "instruction:7988"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_INTERRUPT_ADMISSION_AND_CURRENT_OUTPUT.md",
+          "blob": "999baabb289013bbb3d1fff8134c82c808d43200"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_26.md",
+          "blob": "0d73f7feefda863790bb5caeb4725e0ddd4c0500"
+        },
+        {
+          "path": "tests/test_factory_toc3_admission.py",
+          "blob": "69ea23b234593843bdc25be674616dbc1a3f12ee"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/periodic_irq.c",
+          "blob": "ae4f092263de304ca9f66fa380cc7859f2a84e31"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/periodic_irq_resume.c",
+          "blob": "49718b5eadefa2690300acfb30e513df02721c74"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/timer_stack_guard.c",
+          "blob": "09434cec45f55c5ee71082cabfedfc11c0530996"
+        }
+      ],
+      "findings": "Rearm and acknowledge before diversion. Guard checks TSX after a real stack round trip. Recovery clears busy before loading SP. The post-service busy read selects dispatch or snapshot/pending/RTI.",
+      "open_scope": "Complete factory-mode callee, physical timer behavior, additional entry and nested IRQ histories, and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and call continuations."
+    },
+    {
+      "module_id": "7B6D",
+      "module_blob": "347318fc70bd2b5b35f0a1c04c139cfe37644a54",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM TOC3 byte, machine-state and directed replay review)",
+      "scope": "7B6D..7BA6;25 rooted starts",
+      "targets": [
+        "instruction:7B6D",
+        "instruction:7B70",
+        "instruction:7B71",
+        "instruction:7B73",
+        "instruction:7B76",
+        "instruction:7B79",
+        "instruction:7B7D",
+        "instruction:7B7E",
+        "instruction:7B81",
+        "instruction:7B84",
+        "instruction:7B86",
+        "instruction:7B89",
+        "instruction:7B8B",
+        "instruction:7B8E",
+        "instruction:7B90",
+        "instruction:7B91",
+        "instruction:7B92",
+        "instruction:7B94",
+        "instruction:7B97",
+        "instruction:7B9A",
+        "instruction:7B9B",
+        "instruction:7B9E",
+        "instruction:7BA1",
+        "instruction:7BA3",
+        "instruction:7BA6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_INTERRUPT_ADMISSION_AND_CURRENT_OUTPUT.md",
+          "blob": "999baabb289013bbb3d1fff8134c82c808d43200"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_26.md",
+          "blob": "0d73f7feefda863790bb5caeb4725e0ddd4c0500"
+        },
+        {
+          "path": "tests/test_factory_toc3_admission.py",
+          "blob": "69ea23b234593843bdc25be674616dbc1a3f12ee"
+        },
+        {
+          "path": "pseudo-source/src/kernel/fast_service.c",
+          "blob": "132a2b75acb0fb17563113700ba128da005e1a48"
+        },
+        {
+          "path": "pseudo-source/src/sensors/adc_feedback.c",
+          "blob": "ab69c6ca57112861eac39928e5318089e1135777"
+        }
+      ],
+      "findings": "Mask through the no-timeout ADC wait and F245. Carry rounds the four-read average. The protected JSR installs the 7C13 frame before IRQ admission. Reload the command before the board write.",
+      "open_scope": "Callee semantics beyond the observed joins, physical ADC and current-output behavior, additional IRQ histories, and independent full review remain open.",
+      "decision": "Admit the reviewed instruction effects and call continuations."
     }
   ]
 }
