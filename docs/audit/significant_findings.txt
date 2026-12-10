@@ -299,3 +299,12 @@ Busy is sampled after $7B6D. Each busy timer arrival still rearms TOC3 and runs 
 # SF-101 | $7B70-$7BA6 - ADC wait, interrupt reopening and publication
 The first ADC wait has no local timeout and keeps I set through F245. CLI protects the following JSR, which stacks $7B9E before a pending maskable IRQ can enter $7C13. On return a fresh $014C read supplies the low byte of the $06xx command at $3068.
 @ Evidence: STARTUP_REVIEW_BATCH_26.md, BMHM ROM, FACTORY_SCHEDULER_MAP.md and FACTORY_INTERRUPT_ADMISSION_AND_CURRENT_OUTPUT.md.
+===
+32 | Current control and board-command publication
+# SF-102 | $7C34-$7C76 - TSX addresses a saved arithmetic word
+PSHB/PSHA save the signed prior weighted error. TSX at $7C62 points to that word for SUBD. PULX consumes it before the normal return, leaving the two caller return words intact.
+# SF-103 | $7CA8-$7D20 - battery observation equality is asymmetric
+On qualifying full-scale expiry, battery below the trip threshold sets inhibit. Equality can set the fault. Inhibit recovery counts only above the separate recovery threshold, so equality leaves the count unchanged. The observation tail can run when the current calculation is disabled.
+# SF-104 | $7B9E-$7BA3 - the output word can lag command RAM
+With the selected nested tick before the $014C load at $7B9E, $3068 receives $066A then $066A. Move that tick to $7BA1 after the load and the restored B supplies $0660 for the second write. Both runs end with accumulator 1489 and command 106 decimal. The arrivals are fixture inputs.
+@ Evidence: STARTUP_REVIEW_BATCH_27.md, BMHM ROM, 5400 legacy C/ROM comparisons and directed native stack and publication replay.
