@@ -184,7 +184,7 @@ Startup AFR decay follows this priority:
 2. If `$02C8` zero, skip it. A nonzero `$027D` hold decrements unless it equals `$4959`, coolant `<=$4957`, and `$0041 bit5` is set; that combination holds it unchanged. If decrement reaches zero, set `$003E bit3`; if it remains nonzero, skip reduction.
 3. If `$0270` nonzero, decrement it. Otherwise reload it with `K2(L1(coolant,$4C44),L1(min(hi(0232),64),$4C55))`, and replace `$02C8` by `hi(old02C8*C[$4928])`, **without rounding**. If `$003E bit3` is clear, this new value `<=$4958` and coolant `<=$4957`, also load `$027D=$4959`.
 
-Startup spark decay then executes separately. A nonzero `$02CC` decrements only at full phase `$0F` and prevents adder decay for that call. With `$02CC=0` and `$02CB!=0`, decrement nonzero `$0200`; otherwise reload `$0200=L1(min(hi(0232),64),$44D0)` and set `$02CB=hi(old02CB*byte01FF)`, again truncated.
+Startup spark decay then executes separately. A nonzero `$02CC` decrements only when the phase upper nibble is zero (full phase `$00` through `$0F`) and prevents adder decay for that call. With `$02CC=0` and `$02CB!=0`, decrement nonzero `$0200`; otherwise reload `$0200=L1(min(hi(0232),64),$44D0)` and set `$02CB=hi(old02CB*byte01FF)`, again truncated.
 
 Additional AFR magnitude `$02C9` decays on REF events at `$7650`, only while it is nonzero and fuel-running is set. Increment `$0268` up to255. Form `a=L1(coolant,$4CBF)` and `b=L1(transformed02CE,$4CD0)`; `transformed02CE` is two byte left shifts, forcing255 only if the **second** shift carries. Original bit7 is discarded; original bit6 forces255. If `hi(a*b)<$0268`, increment byte `$081E`; when it reaches `$4964`, clear it and set `$02C9=max(old02C9-$0267,0)`.
 

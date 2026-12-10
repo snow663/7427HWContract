@@ -388,3 +388,16 @@ With an unchanged target, actuator integral $00F0 permits recovery release and $
 # SF-133 | $7D78-$7D8E - ignition cleanup leads to native STOP
 Spark-running and fuel-running clear before STOP. TAP reaches $50 with X previously set and $10 with X previously clear. STOP and clock recovery remain outside the replay.
 @ Evidence: STARTUP_REVIEW_BATCH_34.md, BMHM ROM, governor and controller C/ROM comparisons, and directed native replay.
+===
+40 | Slow fuel and closed-loop admission
+# SF-134 | $E2F8-$E30A - two stores precede the phase gate
+Both directed phases $08 and $18 publish the charge denominator and injector offset. Only $08 reaches the transient gains, startup and closed-loop admission. The Slot F suffix requests refresh after either return.
+# SF-135 | $E3BB-$E447 - separate AFR and spark holds
+The spark hold tests the upper phase nibble. It decrements throughout $00-$0F, including when the startup AFR hold defers AFR decay.
+# SF-136 | $E340-$E38C - stopped-engine decay gains still refresh
+A retained inhibit bit skips five enrichment seed stores. The slow task still writes $0267 and $01FF before jumping to closed-loop admission.
+# SF-137 | $E4A4-$E4B5 - oxygen activity expires on entry equality
+With limit four, an admitted call can advance age from three to four and keep activity. The next call sees age four and clears activity.
+# SF-138 | $E49E and $86F2 - opposite service selector polarity
+Under the service gate, $0392.0 set enables slow closed-loop selection and resets the fast I/P loop. Clear selects the opposite routes.
+@ Evidence: STARTUP_REVIEW_BATCH_35.md, BMHM ROM, slow-fuel and focused C/ROM comparisons, and directed native replay.
