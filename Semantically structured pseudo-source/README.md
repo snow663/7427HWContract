@@ -26,10 +26,10 @@ All factory systems, including transmission, emissions and manufacturing
 modes, remain in scope. Shared tails and aliases must be mapped explicitly.
 
 Fuel reviews establish the CPU's frequency and duty decisions, command values,
-and register publication order at the injector ASIC. Include interrupt
-admission and ordering when they change CPU state or published commands.
-Cycle-accurate interrupt timing and physical injector response are outside the
-fuel equivalence criteria. [Running-fuel command contract](../docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md)
+and register publication order at the injector ASIC. Verify REF interrupt
+setup, vector entry, admission and handler effects, including state changes
+that affect synchronous bank/cadence decisions or async packet triggers.
+Cycle-exact latency and physical injector response belong to board validation. [Running-fuel command contract](../docs/analysis/FACTORY_FUEL_INTEGER_HANDOFF.md)
 
 ## Mandatory admission rule
 

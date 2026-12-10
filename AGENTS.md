@@ -19,10 +19,14 @@ validation records. Use the 7060 repository for donor firmware evidence.
 For stock fuel equivalence, the CPU boundary is the command interface to the
 injector ASIC. Verify the computation and publication of the frequency and duty
 commands, including pulse width or packet value, cadence selection, and
-command-affecting register and state order. The ASIC schedules and drives the
-physical pulses. Physical injector response and cycle-accurate IRQ timing are
-outside the firmware equivalence criteria. Include interrupt admission or
-ordering in tests when it changes CPU state or the published command.
+command-affecting register and state order. Include reference IRQ setup,
+vector binding, cause handling, and REF-driven CPU state and command effects.
+On the V8, REF marks 90 crank degrees per event. Synchronous delivery uses
+that reference cadence according to the mode and bank gates. Asynchronous
+delivery uses software packet accumulation and trigger admission. The ASIC
+schedules and drives the electrical pulses. Require functional IRQ behavior
+and command-affecting order. Treat cycle-exact latency and physical injector
+response as board-validation topics.
 
 # Address-register maintenance
 
