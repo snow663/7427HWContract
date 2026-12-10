@@ -414,3 +414,16 @@ The sensor fault blocks entry to the hot fault. A sufficiently cool reading stil
 # SF-143 | $E6BC-$E6E3 - scanner result keeps the native ABI
 The scan starts at X+9 and stops on the first masked match. It restores B and Y and then executes TSTA, publishing the match in A and the corresponding condition flags.
 @ Evidence: STARTUP_REVIEW_BATCH_36.md, BMHM ROM, Slot F and slow-fuel C/ROM comparisons, and native reaction replay.
+===
+42 | Scheduled input reactions and Slot 04
+# SF-144 | $7A14, $AE85 and $B089 - ordered reactions
+The normal scheduled transmission input pass calls $E6F5, $E5CF, $E60B and $E5F1 in that order. Native execution returns through $B0E3 and $AEA3 to $7A17 with the original stack pointer.
+# SF-145 | $E5F1-$E60A - supply fallback tests one byte
+With the explicit supply term zero and $0086.7 clear, $E5F1 reads byte $0100. A word of $0001 qualifies, while $0100 clears the fallback. The diagnostic analysis now identifies the byte access.
+# SF-146 | $B092-$B0BC - request override has priority
+A range reaction writes $88 to $00A2. With request $A4, the native toggle produces $A1. The enabled illegal-request override produces $A9 and retains the upper nibble.
+# SF-147 | $7AC7-$7AE5 - phase is read after common diagnostics
+A supplied phase change during the common observations redirects the later temperature group. Phase bit 4 clear selects coolant. Set selects the transmission temperature ADC pair.
+# SF-148 | $EB81-$EF87 - separate speed monitor recovery paths
+Output speed forms its magnitude from a wrapped subtraction and the N flag. Engine-speed and turbine-speed recovery use timed comparisons rather than the TPS first-good recovery latch.
+@ Evidence: STARTUP_REVIEW_BATCH_37.md, BMHM ROM, Slot 04 C/ROM comparisons and the scheduled input-reaction replay.

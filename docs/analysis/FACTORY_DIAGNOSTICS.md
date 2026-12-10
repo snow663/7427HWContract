@@ -304,7 +304,7 @@ polarity: any`Dj & Rj & Aj & maskE717[j]`sets 0098.3.
 E5CF sets 0098.0 from TPS code 21/22 filtered byR&~A. E60B sets 0098.1
 from 17.5 or 1C.2 with those masks. E6F5 sets 0098.2 from 17.1 or 1C.5.
 E5F1 sets 0099.3 when`001A & 5B2F &18`nonzero, or when 0086.7 clear
-and word 0100=0. E6E4 is a no-op. Reaction masks are not the log masks;
+and byte 0100=0. Byte 0101 is outside this predicate. E6E4 is a no-op. Reaction masks are not the log masks;
 disabling lamp/logging does not prove the controller ignores a live fault.
 
 ## Central log E132 and age DD14
