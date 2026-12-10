@@ -427,3 +427,16 @@ A supplied phase change during the common observations redirects the later tempe
 # SF-148 | $EB81-$EF87 - separate speed monitor recovery paths
 Output speed forms its magnitude from a wrapped subtraction and the N flag. Engine-speed and turbine-speed recovery use timed comparisons rather than the TPS first-good recovery latch.
 @ Evidence: STARTUP_REVIEW_BATCH_37.md, BMHM ROM, Slot 04 C/ROM comparisons and the scheduled input-reaction replay.
+===
+43 | Transmission input producers
+# SF-149 | $AF78-$AF8C - changed count uses original sample
+If the turbine count changes during capture, the factory repeats the capture read and stores the original count plus one. In the directed change from seven to twelve, the stored count is eight.
+# SF-150 | $E58C-$E5CE - a timeout can be the returned speed value
+An unchanged count with timeout two returns one and retains saved speed $1234. The next unchanged count expires the timeout, returns zero and clears the saved speed.
+# SF-151 | $B06E-$B080 - stable pattern age is tested on entry
+A stable candidate at age one and limit two increments to two while the old request remains published. The next call publishes the candidate.
+# SF-152 | $B2E4-$B2EA - zero numerator routes to FFFF
+When the shifted numerator is zero, XGDX sets the FDIV divisor to zero and the native quotient is $FFFF. The routine publishes it at $00F9.
+# SF-153 | $B2ED-$B318 - temperature gain class has history
+At temperature byte $20, initial classes zero and one are each retained. Class two falls to one. The final class selects gain bytes $0153 and $0154.
+@ Evidence: STARTUP_REVIEW_BATCH_38.md, BMHM ROM, ordered producer comparisons and Slot 04 replay.
