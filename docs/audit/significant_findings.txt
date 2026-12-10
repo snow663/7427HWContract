@@ -308,3 +308,12 @@ On qualifying full-scale expiry, battery below the trip threshold sets inhibit. 
 # SF-104 | $7B9E-$7BA3 - the output word can lag command RAM
 With the selected nested tick before the $014C load at $7B9E, $3068 receives $066A then $066A. Move that tick to $7BA1 after the load and the restored B supplies $0660 for the second write. Both runs end with accumulator 1489 and command 106 decimal. The arrivals are fixture inputs.
 @ Evidence: STARTUP_REVIEW_BATCH_27.md, BMHM ROM, 5400 legacy C/ROM comparisons and directed native stack and publication replay.
+===
+33 | IAC step and ADC/current handoff
+# SF-105 | $91A3-$91E6 - two voltage gates and direction retention
+Battery above $A9 clears enable even with the ignition-off bypass active. Low-limit rejection sets $003E.2 and retains the old enable. With the voltage gates passed, reversal updates direction before a later step; reset suppresses the step when both low bits of the live phase are set.
+# SF-106 | $9200-$920A - the mode can lead the output shadow
+A nested tick at $9202 can leave count seven and mode $1C, then let the restored outer B overwrite the shadow with $B7 after the nested $BF store. Enter at $7B70 instead and the shadow ends at $BF with the same count and mode. These are supplied interrupt arrivals.
+# SF-107 | $920D-$7BA3 - IAC shadow precedes the current acquisition
+RTS returns to $7B70 after the CLI delay. The caller masks IRQs and starts ADC $07, then publishes the averaged sample and the separate current command at $3068. The directed busy path leaves the IAC phase in RAM without writing $3062.
+@ Evidence: STARTUP_REVIEW_BATCH_28.md, BMHM ROM, FACTORY_IAC_LEARNING_AND_OUTPUT.md, 376456 legacy C/ROM comparisons and directed native IAC/ADC/current replay.

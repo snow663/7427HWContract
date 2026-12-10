@@ -69,6 +69,8 @@ jobs:
         run: python tests/test_factory_toc3_admission.py -v
       - name: Replay current-control stack operand and board publication
         run: python tests/test_factory_current_publication.py -v
+      - name: Replay IAC step and native ADC/current handoff
+        run: python tests/test_factory_iac_step_handoff.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

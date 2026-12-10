@@ -8611,6 +8611,112 @@
       "findings": "TSX addresses the saved weighted prior error. Preserve flag-based saturation and separate observation gates. Nested reentry after the 7B9E reload can leave command RAM newer than the issued word.",
       "open_scope": "Physical current and board response, additional feasible interrupt schedules and independent full review remain open.",
       "decision": "Admit the current-control body and bind its caller publication evidence without duplicating anchors."
+    },
+    {
+      "module_id": "91A3",
+      "module_blob": "d97ef3f79f7910c523dd074578be3c1edb51433b",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM IAC step machine state and native ADC/current handoff review)",
+      "scope": "91A3..920D;48 rooted starts",
+      "targets": [
+        "instruction:91A3",
+        "instruction:91A5",
+        "instruction:91A7",
+        "instruction:91A9",
+        "instruction:91AB",
+        "instruction:91AD",
+        "instruction:91AF",
+        "instruction:91B3",
+        "instruction:91B6",
+        "instruction:91B8",
+        "instruction:91BB",
+        "instruction:91BD",
+        "instruction:91C0",
+        "instruction:91C2",
+        "instruction:91C4",
+        "instruction:91C6",
+        "instruction:91C8",
+        "instruction:91CA",
+        "instruction:91CC",
+        "instruction:91D0",
+        "instruction:91D4",
+        "instruction:91D6",
+        "instruction:91D8",
+        "instruction:91DC",
+        "instruction:91DD",
+        "instruction:91DF",
+        "instruction:91E1",
+        "instruction:91E5",
+        "instruction:91E6",
+        "instruction:91E8",
+        "instruction:91EC",
+        "instruction:91F0",
+        "instruction:91F2",
+        "instruction:91F4",
+        "instruction:91F6",
+        "instruction:91F8",
+        "instruction:91FA",
+        "instruction:91FC",
+        "instruction:91FE",
+        "instruction:9200",
+        "instruction:9202",
+        "instruction:9203",
+        "instruction:9205",
+        "instruction:9207",
+        "instruction:9209",
+        "instruction:920A",
+        "instruction:920C",
+        "instruction:920D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7B6D_toc3_fast_service.pseudo.c",
+          "blob": "347318fc70bd2b5b35f0a1c04c139cfe37644a54"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "docs/contracts/IAC_PHASE_SEQUENCE_CONTRACT.md",
+          "blob": "0512aad44e2e09676922c662c825604d46611c3e"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_step.c",
+          "blob": "435f43237e524cf8656f8eced1da3ced2f278928"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_step_rom.py",
+          "blob": "e21ba86a605664d138140d9458fa2ec5f4bbf9bd"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_28.md",
+          "blob": "791eea15365e9afadf1aec5a59f9b4d77eee3f30"
+        },
+        {
+          "path": "tests/test_factory_iac_step_handoff.py",
+          "blob": "517e5642744a861b53f59abe5a4bfb76dd776aa4"
+        }
+      ],
+      "findings": "Preserve low-limit enable retention, live phase/direction/ring reads and register-held shadow merge. Nested TOC3 at 9202 can leave the newer count and mode with an older shadow; RTS rejoins 7B70 before ADC service.",
+      "open_scope": "Physical IAC latch and motor response, additional feasible interrupt histories and independent full review remain open.",
+      "decision": "Admit IAC step effects and bind the tick-service continuation without duplicating caller anchors."
     }
   ]
 }
