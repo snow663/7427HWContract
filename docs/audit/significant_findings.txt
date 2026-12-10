@@ -440,3 +440,16 @@ When the shifted numerator is zero, XGDX sets the FDIV divisor to zero and the n
 # SF-153 | $B2ED-$B318 - temperature gain class has history
 At temperature byte $20, initial classes zero and one are each retained. Class two falls to one. The final class selects gain bytes $0153 and $0154.
 @ Evidence: STARTUP_REVIEW_BATCH_38.md, BMHM ROM, ordered producer comparisons and Slot 04 replay.
+===
+44 | Serial lifetime and service status
+# SF-154 | $F781 and $F739 - idle expiry can repeat a clear
+Expiry clears the engine-clear edge latch while active engine service and its held request are still present. The next call runs the clear again before cleanup. The BLM reset stays skipped.
+# SF-155 | $F786-$F793 - wrapped age skips the zero store
+Receive age $FF wraps in A and enters expiry while the stored age stays $FF. An age of $C7 stores $C8 before taking the expiry path.
+# SF-156 | $F7C6 and $F7DC - exact duration and cooldown words
+The factory duration reaches $FFFF and requests cooldown one. The next inactive poll clears both words against stock $0000 and can admit the retained transmission request in the same service tail.
+# SF-157 | $F65C and $F674 - status uses two publications
+The routine stores $0130 before sampling the independent inputs for $0131. The injected change to $0093 reaches the later $0131 store.
+# SF-158 | $F333 and $F380 - different clear footprints
+The engine and transmission clears reset distinct counter groups. Both preserve the tested counter holes and refresh the retained checksum.
+@ Evidence: STARTUP_REVIEW_BATCH_39.md, BMHM ROM, service C/ROM comparisons and native lifetime/status replay.
