@@ -477,3 +477,16 @@ A live ID change during the heartbeat access leaves the captured decision intact
 # SF-167 | $FB39-$FB96 - disabled output uses a default row
 The default route publishes its row and fixed board words, then reaches the wait without starting the cycling acknowledgement.
 @ Evidence: STARTUP_REVIEW_BATCH_41.md, BMHM ROM, factory runtime C/ROM comparisons and native boundary replay.
+===
+47 | Scheduled transmission spark and coolant handoff
+# SF-168 | $C4E5-$C4F4 - the final stage can replace the retard byte
+The scheduler calls TPS, mode, range retard, shift retard and coolant/override in order. The native return is $7A3F. A nonzero $0119 replaces the previous $015A result.
+# SF-169 | $DA6F and $DAE2 - inhibit and range have different priorities
+Inhibit clears the request at $DA6F even while shift is active. The range-state mask bypasses shift cleanup at $DAE2, so a zero request can coexist with the active-shift bit.
+# SF-170 | $DAB7-$DAD6 - decay writes before decrement
+The routine stores the scaled request before decrementing $015E. Without the floor, entry at one expires decay. Entry at zero wraps to $FF and keeps decay active.
+# SF-171 | $DB31-$DBDF - ratio or age shapes the peak
+Gears 1 and 2 select indirect ratio knots. The timed path uses retained shift age. A quotient above one byte selects zero on the rising side or the peak on the falling side.
+# SF-172 | $C444 and $C47F - coolant scaling can run twice
+When both coolant windows qualify, the range window reads the shift window's publication. With nonzero fixture gains the observed request is 208, then 52, then 13.
+@ Evidence: STARTUP_REVIEW_BATCH_42.md, BMHM ROM, transmission spark and coolant C/ROM comparisons, and native scheduler replay.

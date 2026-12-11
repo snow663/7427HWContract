@@ -97,6 +97,12 @@ jobs:
         run: python tests/test_factory_sci_pipeline.py -v
       - name: Replay factory ADC admission, SWI and timer restart
         run: python tests/test_factory_cycle_dispatch.py -v
+      - name: Replay scheduled transmission spark and coolant handoff
+        run: |
+          python tests/test_factory_transmission_spark_handoff.py -v
+          cmake -S pseudo-source -B build/transmission-spark -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/transmission-spark --parallel --target pcm_transmission_group_tests pcm_kernel_tests
+          ctest --test-dir build/transmission-spark --output-on-failure -R '^transmission_spark(_coolant)?_rom_differential$'
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

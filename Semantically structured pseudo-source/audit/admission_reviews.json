@@ -23676,6 +23676,636 @@
       "findings": "Literal RTS shared by the board gaps. Preserve each call site and its native return PC.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "C4E5",
+      "module_blob": "d16bf6d2d37ad05a1a7d76c380f2968fcf151b55",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM transmission spark review)",
+      "scope": "C4E5..C4F4;6 rooted starts",
+      "targets": [
+        "instruction:C4E5",
+        "instruction:C4E8",
+        "instruction:C4EB",
+        "instruction:C4EE",
+        "instruction:C4F1",
+        "instruction:C4F4"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_rom.py",
+          "blob": "4d53586af554e96a4e3918a46bcf098b905c251e"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_coolant_rom.py",
+          "blob": "6fe5ce069631f4be27a4c84afe737ecd46945e9f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_42.md",
+          "blob": "4dd5092a8a3f5568848b8b7e3acfbd82cd2932dd"
+        },
+        {
+          "path": "tests/test_factory_transmission_spark_handoff.py",
+          "blob": "5bfd7bb7e53fbc51ebd558fdee8801a27a2db976"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_spark.c",
+          "blob": "58958ba998408174e5324af43137dd0314d9a7cf"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/B0E4_transmission_throttle.pseudo.c",
+          "blob": "5dedccae6c8a7da5d2634660ff8115fb2fd86bcd"
+        }
+      ],
+      "findings": "Call TPS, mode, range retard, shift retard, then coolant/override in order. Return through the original scheduler frame.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated transmission spark publications."
+    },
+    {
+      "module_id": "D9B7",
+      "module_blob": "40e25e81f416f45034809f15c9d0e8a981b0a904",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM transmission spark review)",
+      "scope": "D9B7..DA6E;67 rooted starts",
+      "targets": [
+        "instruction:D9B7",
+        "instruction:D9BB",
+        "instruction:D9BF",
+        "instruction:D9C3",
+        "instruction:D9C7",
+        "instruction:D9CA",
+        "instruction:D9CD",
+        "instruction:D9D0",
+        "instruction:D9D4",
+        "instruction:D9D7",
+        "instruction:D9DB",
+        "instruction:D9DD",
+        "instruction:D9DF",
+        "instruction:D9E1",
+        "instruction:D9E3",
+        "instruction:D9E5",
+        "instruction:D9E7",
+        "instruction:D9EA",
+        "instruction:D9EC",
+        "instruction:D9EF",
+        "instruction:D9F3",
+        "instruction:D9F6",
+        "instruction:D9F7",
+        "instruction:D9F9",
+        "instruction:D9FC",
+        "instruction:D9FF",
+        "instruction:DA03",
+        "instruction:DA05",
+        "instruction:DA07",
+        "instruction:DA0A",
+        "instruction:DA0C",
+        "instruction:DA0F",
+        "instruction:DA12",
+        "instruction:DA14",
+        "instruction:DA18",
+        "instruction:DA1A",
+        "instruction:DA1D",
+        "instruction:DA20",
+        "instruction:DA22",
+        "instruction:DA26",
+        "instruction:DA29",
+        "instruction:DA2C",
+        "instruction:DA2F",
+        "instruction:DA32",
+        "instruction:DA34",
+        "instruction:DA36",
+        "instruction:DA39",
+        "instruction:DA3B",
+        "instruction:DA3E",
+        "instruction:DA42",
+        "instruction:DA44",
+        "instruction:DA46",
+        "instruction:DA49",
+        "instruction:DA4B",
+        "instruction:DA4E",
+        "instruction:DA50",
+        "instruction:DA52",
+        "instruction:DA55",
+        "instruction:DA57",
+        "instruction:DA5A",
+        "instruction:DA5E",
+        "instruction:DA60",
+        "instruction:DA62",
+        "instruction:DA65",
+        "instruction:DA67",
+        "instruction:DA6B",
+        "instruction:DA6E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_rom.py",
+          "blob": "4d53586af554e96a4e3918a46bcf098b905c251e"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_coolant_rom.py",
+          "blob": "6fe5ce069631f4be27a4c84afe737ecd46945e9f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_42.md",
+          "blob": "4dd5092a8a3f5568848b8b7e3acfbd82cd2932dd"
+        },
+        {
+          "path": "tests/test_factory_transmission_spark_handoff.py",
+          "blob": "5bfd7bb7e53fbc51ebd558fdee8801a27a2db976"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_spark_mode.c",
+          "blob": "0089dbd411c9c1a299612b9bc35a3219d06c3669"
+        }
+      ],
+      "findings": "Detect range entry from live and saved range, then preserve separate entry/retention thresholds, saturating age, and decay initialization.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated transmission spark publications."
+    },
+    {
+      "module_id": "DA6F",
+      "module_blob": "8ff99e41df3c814219014373669fe60958f0c8ed",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM transmission spark review)",
+      "scope": "DA6F..DAE1;46 rooted starts",
+      "targets": [
+        "instruction:DA6F",
+        "instruction:DA73",
+        "instruction:DA77",
+        "instruction:DA7B",
+        "instruction:DA7F",
+        "instruction:DA83",
+        "instruction:DA87",
+        "instruction:DA88",
+        "instruction:DA8A",
+        "instruction:DA8D",
+        "instruction:DA90",
+        "instruction:DA92",
+        "instruction:DA94",
+        "instruction:DA96",
+        "instruction:DA98",
+        "instruction:DA9A",
+        "instruction:DA9C",
+        "instruction:DA9E",
+        "instruction:DAA1",
+        "instruction:DAA3",
+        "instruction:DAA6",
+        "instruction:DAA8",
+        "instruction:DAA9",
+        "instruction:DAAC",
+        "instruction:DAAD",
+        "instruction:DAAE",
+        "instruction:DAB1",
+        "instruction:DAB2",
+        "instruction:DAB3",
+        "instruction:DAB6",
+        "instruction:DAB7",
+        "instruction:DABA",
+        "instruction:DABD",
+        "instruction:DAC1",
+        "instruction:DAC4",
+        "instruction:DAC7",
+        "instruction:DAC9",
+        "instruction:DACC",
+        "instruction:DACF",
+        "instruction:DAD1",
+        "instruction:DAD4",
+        "instruction:DAD6",
+        "instruction:DAD9",
+        "instruction:DADB",
+        "instruction:DADE",
+        "instruction:DAE1"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_rom.py",
+          "blob": "4d53586af554e96a4e3918a46bcf098b905c251e"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_coolant_rom.py",
+          "blob": "6fe5ce069631f4be27a4c84afe737ecd46945e9f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_42.md",
+          "blob": "4dd5092a8a3f5568848b8b7e3acfbd82cd2932dd"
+        },
+        {
+          "path": "tests/test_factory_transmission_spark_handoff.py",
+          "blob": "5bfd7bb7e53fbc51ebd558fdee8801a27a2db976"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_range_retard.c",
+          "blob": "695d0f51e14f9d20a5e80c7caaaced9c8e8b2053"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4DE_two_dimensional_lookup.pseudo.c",
+          "blob": "75089e99a165d864a0c274ccedf47041be960e95"
+        }
+      ],
+      "findings": "Resolve fault before shift retention. Write the scaled decay before decrementing the timer, then apply the optional floor and clear decay.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated transmission spark publications."
+    },
+    {
+      "module_id": "DAE2",
+      "module_blob": "488bb6188735fdeefa714ece0741a539988e8341",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM transmission spark review)",
+      "scope": "DAE2..DBE2;117 rooted starts",
+      "targets": [
+        "instruction:DAE2",
+        "instruction:DAE6",
+        "instruction:DAE9",
+        "instruction:DAEA",
+        "instruction:DAEE",
+        "instruction:DAF0",
+        "instruction:DAF4",
+        "instruction:DAF7",
+        "instruction:DAFB",
+        "instruction:DAFE",
+        "instruction:DB01",
+        "instruction:DB04",
+        "instruction:DB08",
+        "instruction:DB0C",
+        "instruction:DB0E",
+        "instruction:DB0F",
+        "instruction:DB12",
+        "instruction:DB13",
+        "instruction:DB15",
+        "instruction:DB18",
+        "instruction:DB1A",
+        "instruction:DB1C",
+        "instruction:DB1E",
+        "instruction:DB20",
+        "instruction:DB22",
+        "instruction:DB24",
+        "instruction:DB26",
+        "instruction:DB29",
+        "instruction:DB2C",
+        "instruction:DB2E",
+        "instruction:DB31",
+        "instruction:DB33",
+        "instruction:DB35",
+        "instruction:DB37",
+        "instruction:DB39",
+        "instruction:DB3B",
+        "instruction:DB3C",
+        "instruction:DB3D",
+        "instruction:DB41",
+        "instruction:DB43",
+        "instruction:DB46",
+        "instruction:DB48",
+        "instruction:DB4A",
+        "instruction:DB4C",
+        "instruction:DB4F",
+        "instruction:DB52",
+        "instruction:DB54",
+        "instruction:DB55",
+        "instruction:DB58",
+        "instruction:DB5A",
+        "instruction:DB5B",
+        "instruction:DB5C",
+        "instruction:DB5D",
+        "instruction:DB5F",
+        "instruction:DB61",
+        "instruction:DB62",
+        "instruction:DB65",
+        "instruction:DB67",
+        "instruction:DB69",
+        "instruction:DB6C",
+        "instruction:DB6E",
+        "instruction:DB70",
+        "instruction:DB73",
+        "instruction:DB75",
+        "instruction:DB78",
+        "instruction:DB7A",
+        "instruction:DB7B",
+        "instruction:DB7C",
+        "instruction:DB7D",
+        "instruction:DB7F",
+        "instruction:DB81",
+        "instruction:DB82",
+        "instruction:DB84",
+        "instruction:DB87",
+        "instruction:DB88",
+        "instruction:DB8A",
+        "instruction:DB8D",
+        "instruction:DB90",
+        "instruction:DB92",
+        "instruction:DB95",
+        "instruction:DB98",
+        "instruction:DB9B",
+        "instruction:DB9C",
+        "instruction:DB9D",
+        "instruction:DBA0",
+        "instruction:DBA3",
+        "instruction:DBA5",
+        "instruction:DBA6",
+        "instruction:DBA8",
+        "instruction:DBAA",
+        "instruction:DBAD",
+        "instruction:DBAF",
+        "instruction:DBB2",
+        "instruction:DBB5",
+        "instruction:DBB6",
+        "instruction:DBB7",
+        "instruction:DBBA",
+        "instruction:DBBD",
+        "instruction:DBBF",
+        "instruction:DBC0",
+        "instruction:DBC2",
+        "instruction:DBC3",
+        "instruction:DBC4",
+        "instruction:DBC5",
+        "instruction:DBC6",
+        "instruction:DBC8",
+        "instruction:DBC9",
+        "instruction:DBCD",
+        "instruction:DBD0",
+        "instruction:DBD2",
+        "instruction:DBD5",
+        "instruction:DBD6",
+        "instruction:DBD9",
+        "instruction:DBDB",
+        "instruction:DBDE",
+        "instruction:DBDF",
+        "instruction:DBE2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_rom.py",
+          "blob": "4d53586af554e96a4e3918a46bcf098b905c251e"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_coolant_rom.py",
+          "blob": "6fe5ce069631f4be27a4c84afe737ecd46945e9f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_42.md",
+          "blob": "4dd5092a8a3f5568848b8b7e3acfbd82cd2932dd"
+        },
+        {
+          "path": "tests/test_factory_transmission_spark_handoff.py",
+          "blob": "5bfd7bb7e53fbc51ebd558fdee8801a27a2db976"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_shift_retard.c",
+          "blob": "f5e1405f49e1c2bddee8b1a72d5fa51aa91b8172"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4DE_two_dimensional_lookup.pseudo.c",
+          "blob": "75089e99a165d864a0c274ccedf47041be960e95"
+        }
+      ],
+      "findings": "Range requests bypass shift shaping and cleanup. Preserve gear-indexed peak and ratio reads, timed shaping, and direction-selected saturation.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated transmission spark publications."
+    },
+    {
+      "module_id": "C40A",
+      "module_blob": "90d41d952e633bc4f0807876eab1aa49048432ba",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM transmission spark review)",
+      "scope": "C40A..C482;64 rooted starts",
+      "targets": [
+        "instruction:C40A",
+        "instruction:C40D",
+        "instruction:C40F",
+        "instruction:C413",
+        "instruction:C416",
+        "instruction:C419",
+        "instruction:C41B",
+        "instruction:C41E",
+        "instruction:C41F",
+        "instruction:C420",
+        "instruction:C423",
+        "instruction:C425",
+        "instruction:C428",
+        "instruction:C42A",
+        "instruction:C42D",
+        "instruction:C42E",
+        "instruction:C42F",
+        "instruction:C430",
+        "instruction:C433",
+        "instruction:C434",
+        "instruction:C435",
+        "instruction:C436",
+        "instruction:C437",
+        "instruction:C438",
+        "instruction:C439",
+        "instruction:C43A",
+        "instruction:C43B",
+        "instruction:C43C",
+        "instruction:C43E",
+        "instruction:C441",
+        "instruction:C442",
+        "instruction:C444",
+        "instruction:C447",
+        "instruction:C44B",
+        "instruction:C44E",
+        "instruction:C451",
+        "instruction:C453",
+        "instruction:C456",
+        "instruction:C457",
+        "instruction:C458",
+        "instruction:C45B",
+        "instruction:C45D",
+        "instruction:C460",
+        "instruction:C463",
+        "instruction:C465",
+        "instruction:C468",
+        "instruction:C469",
+        "instruction:C46A",
+        "instruction:C46B",
+        "instruction:C46E",
+        "instruction:C46F",
+        "instruction:C470",
+        "instruction:C471",
+        "instruction:C472",
+        "instruction:C473",
+        "instruction:C474",
+        "instruction:C475",
+        "instruction:C476",
+        "instruction:C477",
+        "instruction:C479",
+        "instruction:C47C",
+        "instruction:C47D",
+        "instruction:C47F",
+        "instruction:C482"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_rom.py",
+          "blob": "4d53586af554e96a4e3918a46bcf098b905c251e"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_spark_coolant_rom.py",
+          "blob": "6fe5ce069631f4be27a4c84afe737ecd46945e9f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_42.md",
+          "blob": "4dd5092a8a3f5568848b8b7e3acfbd82cd2932dd"
+        },
+        {
+          "path": "tests/test_factory_transmission_spark_handoff.py",
+          "blob": "5bfd7bb7e53fbc51ebd558fdee8801a27a2db976"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_spark_coolant.c",
+          "blob": "3b16f21c34278ff0eb6d3c44a89ec70731c2585e"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/spark/A7D7_spark_sum.pseudo.c",
+          "blob": "bebecf53448cf23c4ac225436e7e0e4a22d14cca"
+        }
+      ],
+      "findings": "A nonzero override publishes immediately. Otherwise the shift window runs first and the independently gated range window can scale its result again.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated transmission spark publications."
     }
   ]
 }
