@@ -529,3 +529,16 @@ The checksum operand is sampled before SEI. The cell and checksum stores occur w
 # SF-187 | $F18C-$F20C - long-shift thresholds use different comparisons
 Duration must exceed its gear threshold. The sensor limits accept equality. Reaching the evidence limit sets the fault without storing the terminal count.
 @ Evidence: STARTUP_REVIEW_BATCH_45.md, BMHM ROM, shift-control C/ROM comparisons and native scheduler replay. Optional module bodies are outside stock reconstruction scope.
+===
+51 | Scheduled pressure/TCC and current reference
+# SF-188 | $B56B-$B586 - either option bit bypasses the group
+Bits 6 or 7 at $400F skip all six calls. When the group is enabled, $0111 can set pressure directly and the later current-reference and TCC stages still run.
+# SF-189 | $BEB3-$BEB8 - pressure history is sampled after reference
+The current reference is stored in $014D before the routine rereads $00E2 for $0147. The zero-reference fault route follows the same order.
+# SF-190 | $BC77-$BCC5 - the restored pressure leaves timer flags intact
+The branch after PULA tests the timer-store flags. A zero timer bypasses the reduction even with nonzero pressure restored to A.
+# SF-191 | $B845-$B850 - the switch correction uses subtraction carry
+A synthetic high-bit scalar exposes a legacy C mismatch. The factory overflow repair produces a negative byte and floors it to zero, changing the headroom writes.
+# SF-192 | $BFA8-$BFB8 - the increment gate excludes wrap
+The age byte can reach the increment only while below another unsigned byte. The wrap-to-zero branch at this increment has no stable input.
+@ Evidence: STARTUP_REVIEW_BATCH_46.md, BMHM ROM, pressure component and joined C/ROM replays, and native scheduler traces. The module-absent path is the stock baseline.

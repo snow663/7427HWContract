@@ -308,10 +308,10 @@ count or redesigning actuator drivers is not a prerequisite if the original
 transactions and representations are retained.
 
 The eight external entries and arbitrary factory callback/upload interfaces
-are extension points. Verify the stock resident path with the module absent.
-When a supplied extension is admitted, preserve the resident call interface
-and continuation on return. The supplied module body is outside stock
-reconstruction scope.
+are extension points. The module-absent resident path is the stock baseline.
+A reconstructed runtime may bypass optional execution. The ROM audit retains
+the original admission conditions and continuation addresses for extension
+compatibility. The supplied module body is outside stock reconstruction scope.
 
 The next ROM-only work is to extend EQ-11 through threshold/fault/recovery,
 ignition/learning and other shared-state combinations, retaining the actual

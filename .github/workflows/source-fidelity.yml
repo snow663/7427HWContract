@@ -102,7 +102,12 @@ jobs:
           python tests/test_factory_transmission_spark_handoff.py -v
           cmake -S pseudo-source -B build/scheduled-rom -DCMAKE_BUILD_TYPE=Release
           cmake --build build/scheduled-rom --parallel --target pcm_transmission_group_tests pcm_kernel_tests pcm_slots_05_0a_tests pcm_slow_slot_03_tests
-          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential|shift_control_rom_differential|transmission_shift_observation_rom_differential)$'
+          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential|shift_control_rom_differential|transmission_shift_observation_rom_differential|pressure_components_rom_differential)$'
+      - name: Replay scheduled pressure and current-reference publication
+        run: |
+          cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Ipseudo-source/include tests/factory_pressure_replay.c build/scheduled-rom/libpcm_pseudo_source.a -o build/pressure_replay
+          python tests/replay_factory_pressure_pipeline.py build/pressure_replay
+          python tests/test_factory_scheduled_pressure.py -v
       - name: Replay native TCC and purge scheduler joins
         run: python tests/test_factory_scheduled_tcc_purge.py -v
       - name: Replay native gear selection and output scheduler joins
