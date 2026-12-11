@@ -25343,6 +25343,1280 @@
       "findings": "Preserve the descriptor failure return, D94B native helper, frame-relative gain multiplication and saturating doubled word.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "7ABD",
+      "module_blob": "ffdadb14ca6edbeb152ae4394d7da7aeb5fce4b8",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "7ABD..7AC6;4 rooted starts",
+      "targets": [
+        "instruction:7ABD",
+        "instruction:7AC0",
+        "instruction:7AC3",
+        "instruction:7AC6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_03.c",
+          "blob": "3557c48c7d955a4db60a61400e6e0e9e4d65f09c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/C514_transmission_outputs.pseudo.c",
+          "blob": "a63889892d9c86833a8f4e2bc1d210d34ae2dbbe"
+        }
+      ],
+      "findings": "Run the optional-hook prefix, gear selection and output publication before returning to the dispatcher.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "7B3D",
+      "module_blob": "228f2c0dbf9144f56b41776e0a3cb2ddd5f64faa",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "7B3D..7B43;3 rooted starts",
+      "targets": [
+        "instruction:7B3D",
+        "instruction:7B40",
+        "instruction:7B43"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_0b.c",
+          "blob": "231582cc92e828136a5922fe78e44b769201d6f3"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/C514_transmission_outputs.pseudo.c",
+          "blob": "a63889892d9c86833a8f4e2bc1d210d34ae2dbbe"
+        }
+      ],
+      "findings": "Join the same gear selector and output writer without the slot 3 prefix.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "F5CF",
+      "module_blob": "81f5793955016e229cd0f87731d4bc27b4a7f318",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "F5CF..F5DB;5 rooted starts",
+      "targets": [
+        "instruction:F5CF",
+        "instruction:F5D3",
+        "instruction:F5D6",
+        "instruction:F5D8",
+        "instruction:F5DB"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_03.c",
+          "blob": "3557c48c7d955a4db60a61400e6e0e9e4d65f09c"
+        }
+      ],
+      "findings": "Sample the hook-enable latch, call supplied code if enabled and publish the marker after return.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D4EB",
+      "module_blob": "5608dc54307b4da75bbab4e159a95af3ca69cafe",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D4EB..D5B5;81 rooted starts",
+      "targets": [
+        "instruction:D4EB",
+        "instruction:D4EE",
+        "instruction:D4F1",
+        "instruction:D4F4",
+        "instruction:D4F5",
+        "instruction:D4F7",
+        "instruction:D4F9",
+        "instruction:D4FB",
+        "instruction:D4FD",
+        "instruction:D500",
+        "instruction:D503",
+        "instruction:D505",
+        "instruction:D508",
+        "instruction:D50A",
+        "instruction:D50D",
+        "instruction:D510",
+        "instruction:D512",
+        "instruction:D515",
+        "instruction:D517",
+        "instruction:D51B",
+        "instruction:D51F",
+        "instruction:D522",
+        "instruction:D524",
+        "instruction:D525",
+        "instruction:D529",
+        "instruction:D52C",
+        "instruction:D52D",
+        "instruction:D530",
+        "instruction:D532",
+        "instruction:D536",
+        "instruction:D539",
+        "instruction:D53B",
+        "instruction:D53E",
+        "instruction:D541",
+        "instruction:D543",
+        "instruction:D545",
+        "instruction:D547",
+        "instruction:D549",
+        "instruction:D54B",
+        "instruction:D54F",
+        "instruction:D552",
+        "instruction:D555",
+        "instruction:D557",
+        "instruction:D558",
+        "instruction:D55A",
+        "instruction:D55B",
+        "instruction:D55D",
+        "instruction:D560",
+        "instruction:D563",
+        "instruction:D565",
+        "instruction:D568",
+        "instruction:D56A",
+        "instruction:D56D",
+        "instruction:D570",
+        "instruction:D572",
+        "instruction:D575",
+        "instruction:D577",
+        "instruction:D57B",
+        "instruction:D57F",
+        "instruction:D582",
+        "instruction:D584",
+        "instruction:D587",
+        "instruction:D589",
+        "instruction:D58D",
+        "instruction:D590",
+        "instruction:D592",
+        "instruction:D595",
+        "instruction:D597",
+        "instruction:D599",
+        "instruction:D59B",
+        "instruction:D59D",
+        "instruction:D59F",
+        "instruction:D5A0",
+        "instruction:D5A2",
+        "instruction:D5A4",
+        "instruction:D5A6",
+        "instruction:D5A9",
+        "instruction:D5AD",
+        "instruction:D5B1",
+        "instruction:D5B3",
+        "instruction:D5B5"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_gear_select.c",
+          "blob": "e82545c2bf591a3732b19f620413a05e7d7058be"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_d4eb_prefix.c",
+          "blob": "4386745b8494983c14467318d76e65ef629e8149"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/service/E684_fault_gate_684.pseudo.c",
+          "blob": "722efaf4adf15eab985ac1e7ebbcdae2d01d0ea6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/service/E6AC_fault_gate_6ac.pseudo.c",
+          "blob": "873f5c5e6e43a5f9c27328f82ed34228b68cf950"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/service/E69C_fault_gate_69c.pseudo.c",
+          "blob": "e3b17341929c8ba56c14732f523d872eade0e633"
+        }
+      ],
+      "findings": "Rebuild diagnostic reactions, record the tried threshold sources, and compute the tentative gear with asymmetric equality and sentinel rules.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D5B7",
+      "module_blob": "9513c57175d67768fc5a2f9a5ace0daa7ba403d1",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D5B7..D69E;94 rooted starts",
+      "targets": [
+        "instruction:D5B7",
+        "instruction:D5BB",
+        "instruction:D5BD",
+        "instruction:D5C1",
+        "instruction:D5C3",
+        "instruction:D5C5",
+        "instruction:D5C7",
+        "instruction:D5C9",
+        "instruction:D5CB",
+        "instruction:D5CD",
+        "instruction:D5CF",
+        "instruction:D5D1",
+        "instruction:D5D3",
+        "instruction:D5D5",
+        "instruction:D5D9",
+        "instruction:D5DB",
+        "instruction:D5DD",
+        "instruction:D5DF",
+        "instruction:D5E2",
+        "instruction:D5E4",
+        "instruction:D5E6",
+        "instruction:D5EA",
+        "instruction:D5EE",
+        "instruction:D5F0",
+        "instruction:D5F3",
+        "instruction:D5F5",
+        "instruction:D5F7",
+        "instruction:D5F9",
+        "instruction:D5FC",
+        "instruction:D5FE",
+        "instruction:D601",
+        "instruction:D605",
+        "instruction:D607",
+        "instruction:D609",
+        "instruction:D60B",
+        "instruction:D60F",
+        "instruction:D612",
+        "instruction:D615",
+        "instruction:D617",
+        "instruction:D61A",
+        "instruction:D61D",
+        "instruction:D61E",
+        "instruction:D620",
+        "instruction:D623",
+        "instruction:D627",
+        "instruction:D62B",
+        "instruction:D62D",
+        "instruction:D62F",
+        "instruction:D631",
+        "instruction:D634",
+        "instruction:D638",
+        "instruction:D63B",
+        "instruction:D63E",
+        "instruction:D640",
+        "instruction:D643",
+        "instruction:D645",
+        "instruction:D648",
+        "instruction:D64A",
+        "instruction:D64D",
+        "instruction:D650",
+        "instruction:D652",
+        "instruction:D655",
+        "instruction:D658",
+        "instruction:D65A",
+        "instruction:D65C",
+        "instruction:D65D",
+        "instruction:D660",
+        "instruction:D664",
+        "instruction:D666",
+        "instruction:D668",
+        "instruction:D66B",
+        "instruction:D66D",
+        "instruction:D670",
+        "instruction:D673",
+        "instruction:D676",
+        "instruction:D679",
+        "instruction:D67B",
+        "instruction:D67C",
+        "instruction:D67E",
+        "instruction:D680",
+        "instruction:D682",
+        "instruction:D685",
+        "instruction:D686",
+        "instruction:D688",
+        "instruction:D68B",
+        "instruction:D68C",
+        "instruction:D68E",
+        "instruction:D690",
+        "instruction:D692",
+        "instruction:D694",
+        "instruction:D697",
+        "instruction:D699",
+        "instruction:D69C",
+        "instruction:D69E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_gear_finalize.c",
+          "blob": "94421d62654750060dff59d3b23adf18d1f0c998"
+        }
+      ],
+      "findings": "Preserve candidate overrides, downshift holds and the live reload, range cap, and late service path with distinct event publication.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D7E5",
+      "module_blob": "b7925eb7dc794dc280a8ff61e586df561d037c1b",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D7E5..D83F;56 rooted starts",
+      "targets": [
+        "instruction:D7E5",
+        "instruction:D7E6",
+        "instruction:D7E7",
+        "instruction:D7E8",
+        "instruction:D7E9",
+        "instruction:D7EA",
+        "instruction:D7ED",
+        "instruction:D7EE",
+        "instruction:D7EF",
+        "instruction:D7F1",
+        "instruction:D7F3",
+        "instruction:D7F5",
+        "instruction:D7F8",
+        "instruction:D7FA",
+        "instruction:D7FC",
+        "instruction:D7FE",
+        "instruction:D7FF",
+        "instruction:D801",
+        "instruction:D803",
+        "instruction:D805",
+        "instruction:D808",
+        "instruction:D80A",
+        "instruction:D80D",
+        "instruction:D80F",
+        "instruction:D811",
+        "instruction:D812",
+        "instruction:D813",
+        "instruction:D814",
+        "instruction:D816",
+        "instruction:D818",
+        "instruction:D81B",
+        "instruction:D81D",
+        "instruction:D81E",
+        "instruction:D820",
+        "instruction:D821",
+        "instruction:D822",
+        "instruction:D823",
+        "instruction:D824",
+        "instruction:D827",
+        "instruction:D82A",
+        "instruction:D82D",
+        "instruction:D82E",
+        "instruction:D82F",
+        "instruction:D830",
+        "instruction:D831",
+        "instruction:D832",
+        "instruction:D833",
+        "instruction:D834",
+        "instruction:D835",
+        "instruction:D838",
+        "instruction:D839",
+        "instruction:D83A",
+        "instruction:D83C",
+        "instruction:D83D",
+        "instruction:D83E",
+        "instruction:D83F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_normal_threshold.c",
+          "blob": "dee86a71b38b78524e1bbaa090f1bd4a0515e6f0"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D8FE_transmission_descriptor.pseudo.c",
+          "blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D92E_transmission_temperature_gain.pseudo.c",
+          "blob": "df267b3e718be9f5cc38cc2d42db1dc8c51b5a8f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Keep the frame-resident cold corrections, curve result and independently corrected first-knot floor.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D840",
+      "module_blob": "947090935fa378424e3fc5d4ebc68e7ab877c178",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D840..D8A6;63 rooted starts",
+      "targets": [
+        "instruction:D840",
+        "instruction:D841",
+        "instruction:D842",
+        "instruction:D843",
+        "instruction:D844",
+        "instruction:D845",
+        "instruction:D848",
+        "instruction:D849",
+        "instruction:D84A",
+        "instruction:D84C",
+        "instruction:D84E",
+        "instruction:D850",
+        "instruction:D852",
+        "instruction:D853",
+        "instruction:D855",
+        "instruction:D858",
+        "instruction:D859",
+        "instruction:D85A",
+        "instruction:D85C",
+        "instruction:D85E",
+        "instruction:D860",
+        "instruction:D862",
+        "instruction:D863",
+        "instruction:D865",
+        "instruction:D868",
+        "instruction:D86A",
+        "instruction:D86D",
+        "instruction:D86F",
+        "instruction:D871",
+        "instruction:D872",
+        "instruction:D874",
+        "instruction:D877",
+        "instruction:D879",
+        "instruction:D87C",
+        "instruction:D87E",
+        "instruction:D880",
+        "instruction:D881",
+        "instruction:D882",
+        "instruction:D883",
+        "instruction:D885",
+        "instruction:D887",
+        "instruction:D888",
+        "instruction:D889",
+        "instruction:D88A",
+        "instruction:D88B",
+        "instruction:D88E",
+        "instruction:D891",
+        "instruction:D894",
+        "instruction:D895",
+        "instruction:D896",
+        "instruction:D897",
+        "instruction:D898",
+        "instruction:D899",
+        "instruction:D89A",
+        "instruction:D89B",
+        "instruction:D89C",
+        "instruction:D89F",
+        "instruction:D8A0",
+        "instruction:D8A1",
+        "instruction:D8A3",
+        "instruction:D8A4",
+        "instruction:D8A5",
+        "instruction:D8A6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_kickdown_threshold.c",
+          "blob": "26c1f198ae4689f31cf9f2e7e88b3cbde4b24327"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D8FE_transmission_descriptor.pseudo.c",
+          "blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D92E_transmission_temperature_gain.pseudo.c",
+          "blob": "df267b3e718be9f5cc38cc2d42db1dc8c51b5a8f"
+        }
+      ],
+      "findings": "Keep the selected kickdown scalar, normal descriptor floor and separate cold corrections.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D8A7",
+      "module_blob": "e481885e4b356cb8c31c0f3c881db9157612971f",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D8A7..D8CD;21 rooted starts",
+      "targets": [
+        "instruction:D8A7",
+        "instruction:D8A8",
+        "instruction:D8AB",
+        "instruction:D8AC",
+        "instruction:D8AD",
+        "instruction:D8AF",
+        "instruction:D8B1",
+        "instruction:D8B3",
+        "instruction:D8B4",
+        "instruction:D8B7",
+        "instruction:D8B9",
+        "instruction:D8BC",
+        "instruction:D8BE",
+        "instruction:D8C0",
+        "instruction:D8C1",
+        "instruction:D8C2",
+        "instruction:D8C5",
+        "instruction:D8C8",
+        "instruction:D8CB",
+        "instruction:D8CC",
+        "instruction:D8CD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_kickdown_rpm.c",
+          "blob": "305bb9a8cf4316376318c3c25c47f8189cfc2b87"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D8FE_transmission_descriptor.pseudo.c",
+          "blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D92E_transmission_temperature_gain.pseudo.c",
+          "blob": "df267b3e718be9f5cc38cc2d42db1dc8c51b5a8f"
+        }
+      ],
+      "findings": "Apply the additive cold word and gain to the actual X returned by the descriptor path, including failure.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D8CE",
+      "module_blob": "da0c58de92ee38f3db6e182ac3af420d5e031919",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D8CE..D8EF;23 rooted starts",
+      "targets": [
+        "instruction:D8CE",
+        "instruction:D8CF",
+        "instruction:D8D3",
+        "instruction:D8D5",
+        "instruction:D8D7",
+        "instruction:D8D9",
+        "instruction:D8DA",
+        "instruction:D8DB",
+        "instruction:D8DD",
+        "instruction:D8DE",
+        "instruction:D8DF",
+        "instruction:D8E0",
+        "instruction:D8E1",
+        "instruction:D8E2",
+        "instruction:D8E3",
+        "instruction:D8E5",
+        "instruction:D8E7",
+        "instruction:D8E9",
+        "instruction:D8EA",
+        "instruction:D8EC",
+        "instruction:D8ED",
+        "instruction:D8EE",
+        "instruction:D8EF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_threshold_select.c",
+          "blob": "281b1581664e6071f2ae405b091d36558e6f5671"
+        }
+      ],
+      "findings": "Qualify the range override and use the original byte arithmetic for the pointer displacement.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D8F0",
+      "module_blob": "a5b1382fad76f5d95ec9e05c6eac141de0c94095",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D8F0..D8FD;9 rooted starts",
+      "targets": [
+        "instruction:D8F0",
+        "instruction:D8F1",
+        "instruction:D8F3",
+        "instruction:D8F5",
+        "instruction:D8F7",
+        "instruction:D8F8",
+        "instruction:D8FA",
+        "instruction:D8FC",
+        "instruction:D8FD"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_gear_select.c",
+          "blob": "e82545c2bf591a3732b19f620413a05e7d7058be"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D8FE_transmission_descriptor.pseudo.c",
+          "blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36"
+        }
+      ],
+      "findings": "Read the selected fault descriptor scalar or return literal zero after the carry-set exit.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "D980",
+      "module_blob": "677ca48a31f837256158b65e847d43cd64d6cd26",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "D980..D9B6;38 rooted starts",
+      "targets": [
+        "instruction:D980",
+        "instruction:D981",
+        "instruction:D982",
+        "instruction:D983",
+        "instruction:D985",
+        "instruction:D986",
+        "instruction:D987",
+        "instruction:D989",
+        "instruction:D98A",
+        "instruction:D98B",
+        "instruction:D98C",
+        "instruction:D98E",
+        "instruction:D991",
+        "instruction:D992",
+        "instruction:D993",
+        "instruction:D995",
+        "instruction:D997",
+        "instruction:D998",
+        "instruction:D999",
+        "instruction:D99B",
+        "instruction:D99C",
+        "instruction:D99D",
+        "instruction:D99F",
+        "instruction:D9A1",
+        "instruction:D9A2",
+        "instruction:D9A4",
+        "instruction:D9A5",
+        "instruction:D9A7",
+        "instruction:D9A8",
+        "instruction:D9A9",
+        "instruction:D9AB",
+        "instruction:D9AC",
+        "instruction:D9AE",
+        "instruction:D9AF",
+        "instruction:D9B1",
+        "instruction:D9B4",
+        "instruction:D9B5",
+        "instruction:D9B6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_cold_offset.c",
+          "blob": "24ed8cef8a2b9ffd51bc76a61d281b408d72f6a7"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F550_gain_word.pseudo.c",
+          "blob": "7c246aaaeadecbdc8a0a73cf9ffcd91982f0e298"
+        }
+      ],
+      "findings": "Scale signed magnitude including minimum negative, restore the sign, and saturate the mixed-sign sum while restoring X.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "E562",
+      "module_blob": "196c90f4e1aaf52618ee8a51c3edb76487c1a930",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled gear and shift review)",
+      "scope": "E562..E57B;17 rooted starts",
+      "targets": [
+        "instruction:E562",
+        "instruction:E564",
+        "instruction:E566",
+        "instruction:E568",
+        "instruction:E56A",
+        "instruction:E56B",
+        "instruction:E56C",
+        "instruction:E56E",
+        "instruction:E56F",
+        "instruction:E572",
+        "instruction:E573",
+        "instruction:E574",
+        "instruction:E575",
+        "instruction:E577",
+        "instruction:E578",
+        "instruction:E57A",
+        "instruction:E57B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/reference/transmission_d4eb_source_closure.md",
+          "blob": "168f587bc09f55be6ddb510af8ca1d2c0225f57d"
+        },
+        {
+          "path": "pseudo-source/tests/compare_gear_slots_rom.py",
+          "blob": "e000bcb5b3953ea9325fa5594d35bbeca3037be4"
+        },
+        {
+          "path": "pseudo-source/tests/slow_slot_03_test.c",
+          "blob": "7065851d11ff9b9d67297981bd03709232991a98"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_44.md",
+          "blob": "d2162481110e01b5ad12a797bfcd9401f81e2c48"
+        },
+        {
+          "path": "tests/test_factory_scheduled_gear_selection.py",
+          "blob": "4256c86c6828a0e1613e1fec82a7d45017ff41d8"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_gear_limit.c",
+          "blob": "cf722d27fa5d46c30dcc2b3f4c296f9343dff5b6"
+        }
+      ],
+      "findings": "Select the range table row, substituting six for zero range bits, and return the smaller gear.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated gear and output publications."
     }
   ]
 }

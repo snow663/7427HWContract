@@ -503,3 +503,16 @@ A failed kickdown search restores the normal row and tries it. The later gain fa
 # SF-177 | $D2B2-$D2D4 - purge phase hold precedes hot-start priority
 With phase bit 4 set, purge retains its state. Otherwise a qualifying hot start requests full duty before the DFCO gate and preserves the multiplier and delay.
 @ Evidence: STARTUP_REVIEW_BATCH_43.md, BMHM ROM, slot 5/slot A C/ROM comparisons and native dispatcher replay.
+===
+49 | Scheduled gear selection and output handoff
+# SF-178 | $7ABD and $F5CF - slot 3 runs its hook before the shared selector
+When enabled, $1806 stacks $F5D6. The marker $0F00=$F7 follows return, then $D4EB and $C514 run. Slot B enters the shared selector and output pair directly.
+# SF-179 | $D4F7-$D5A6 - source bits precede speed admission
+A rejected upshift and the following downshift search can both mark $0084. Upshift accepts speed and RPM equality. Downshift requires speed strictly below its threshold.
+# SF-180 | $D652-$D65C - a held downshift reloads gear
+After the off-age rejection, $D65A rereads live $00D9. The tentative downshift marker can stay set with both ordinary event bits clear.
+# SF-181 | $D670-$D69C - service gear is applied after the range cap
+The fixture caps normal gear at 1 and then supplies selector 5. Factory code clips the selector to 4, publishes gear 3 and $0187=$FF, and leaves normal event bits clear.
+# SF-182 | $D8A7 and $D980 - descriptor miss forms have different inputs
+Cold correction can receive either the stopped-search cursor or a selected null. Signed scaling preserves the minimum negative magnitude and saturates the unsigned sum.
+@ Evidence: STARTUP_REVIEW_BATCH_44.md, BMHM ROM, slot 3/slot B C/ROM comparisons and native scheduler replay.
