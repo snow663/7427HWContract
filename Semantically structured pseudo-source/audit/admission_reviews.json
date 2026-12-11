@@ -36467,6 +36467,470 @@
       "findings": "Use the native service-frame escape for reset, direct position or kicker. Desired-RPM override returns to the controller.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "7AA6",
+      "module_blob": "d60916de36f24229b4a50ab6fb97a5473b69bab5",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM adaptive banks and final slot review)",
+      "scope": "7AA6..7AAC;3 rooted starts",
+      "targets": [
+        "instruction:7AA6",
+        "instruction:7AA9",
+        "instruction:7AAC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slot_04_rom.py",
+          "blob": "1fad9cf9ca84a7882a9cb016a26c086d3da66367"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_output_rom.py",
+          "blob": "7689982ddb6a6cd88f015f325c0d21c4b98a522e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_background_rom.py",
+          "blob": "749cb792da7d523f05030b1516417c371bf37426"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_51.md",
+          "blob": "6c42f3f9095082e7e28d3ad55dc9dc8de6a475f4"
+        },
+        {
+          "path": "tests/test_factory_final_scheduler_slots.py",
+          "blob": "0e84d79d2487ece55cf9dc373a9540c086bae9bd"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_00.c",
+          "blob": "1e3f675a7dea8658762c61cb44a5f06a5f69c3e0"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/sensors/C56F_battery_acquisition.pseudo.c",
+          "blob": "f7b3aee65bc14156f08ff5976d1f07a3234e0214"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/sensors/CEDB_knock_sensor.pseudo.c",
+          "blob": "193b563b476f9a6f0c16c7667fb5e04ce8212453"
+        }
+      ],
+      "findings": "Acquire the battery sample, call the literal CF15 return, and restore the scheduler frame.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled returns, retained state and ordered checksum or ADC publication."
+    },
+    {
+      "module_id": "7AB7",
+      "module_blob": "96e7889bc5092c2826e38fc3f3bb7d5600150afe",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM adaptive banks and final slot review)",
+      "scope": "7AB7..7ABC;4 rooted starts",
+      "targets": [
+        "instruction:7AB7",
+        "instruction:7AB8",
+        "instruction:7ABB",
+        "instruction:7ABC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slot_04_rom.py",
+          "blob": "1fad9cf9ca84a7882a9cb016a26c086d3da66367"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_output_rom.py",
+          "blob": "7689982ddb6a6cd88f015f325c0d21c4b98a522e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_background_rom.py",
+          "blob": "749cb792da7d523f05030b1516417c371bf37426"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_51.md",
+          "blob": "6c42f3f9095082e7e28d3ad55dc9dc8de6a475f4"
+        },
+        {
+          "path": "tests/test_factory_final_scheduler_slots.py",
+          "blob": "0e84d79d2487ece55cf9dc373a9540c086bae9bd"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_02.c",
+          "blob": "bb6a600ea76f5a43190b412ff4c8502cee190ba8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/sensors/F20D_auxiliary_acquisition.pseudo.c",
+          "blob": "9db0c81d3361b1351bfff2a290860e9f791ec8c9"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F25F_adc_convert.pseudo.c",
+          "blob": "764be3953cdd3170ca30e750589a3410b60fd162"
+        }
+      ],
+      "findings": "Mask the complete auxiliary ADC scan. Clear I and finish the slot RTS before maskable interrupt admission.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled returns, retained state and ordered checksum or ADC publication."
+    },
+    {
+      "module_id": "7B52",
+      "module_blob": "3d6c621b052554db8ad395db684fc60fcfdb03b9",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM adaptive banks and final slot review)",
+      "scope": "7B52..7B59;3 rooted starts",
+      "targets": [
+        "instruction:7B52",
+        "instruction:7B56",
+        "instruction:7B59"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slot_04_rom.py",
+          "blob": "1fad9cf9ca84a7882a9cb016a26c086d3da66367"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_output_rom.py",
+          "blob": "7689982ddb6a6cd88f015f325c0d21c4b98a522e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_background_rom.py",
+          "blob": "749cb792da7d523f05030b1516417c371bf37426"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_51.md",
+          "blob": "6c42f3f9095082e7e28d3ad55dc9dc8de6a475f4"
+        },
+        {
+          "path": "tests/test_factory_final_scheduler_slots.py",
+          "blob": "0e84d79d2487ece55cf9dc373a9540c086bae9bd"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_0e.c",
+          "blob": "61ebd683b5ad91d2f19c079b4f2ace4d02ae214d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/746C_foreground_refresh_wait.pseudo.c",
+          "blob": "38144a620613f087ae0558a9e636bb8b4295ce20"
+        }
+      ],
+      "findings": "Set the late-refresh latch only while the request is live. Preserve it on the clear-request return.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled returns, retained state and ordered checksum or ADC publication."
+    },
+    {
+      "module_id": "B99F",
+      "module_blob": "450e52e44507db4a09eefdb3b05bee6149ae5b49",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM adaptive banks and final slot review)",
+      "scope": "B99F..B9ED;36 rooted starts",
+      "targets": [
+        "instruction:B99F",
+        "instruction:B9A2",
+        "instruction:B9A4",
+        "instruction:B9A6",
+        "instruction:B9A8",
+        "instruction:B9AB",
+        "instruction:B9AC",
+        "instruction:B9AF",
+        "instruction:B9B2",
+        "instruction:B9B4",
+        "instruction:B9B6",
+        "instruction:B9B9",
+        "instruction:B9BD",
+        "instruction:B9BE",
+        "instruction:B9BF",
+        "instruction:B9C1",
+        "instruction:B9C3",
+        "instruction:B9C6",
+        "instruction:B9C9",
+        "instruction:B9CC",
+        "instruction:B9CE",
+        "instruction:B9D0",
+        "instruction:B9D3",
+        "instruction:B9D5",
+        "instruction:B9D8",
+        "instruction:B9D9",
+        "instruction:B9DB",
+        "instruction:B9DC",
+        "instruction:B9DF",
+        "instruction:B9E0",
+        "instruction:B9E3",
+        "instruction:B9E4",
+        "instruction:B9E6",
+        "instruction:B9E8",
+        "instruction:B9EB",
+        "instruction:B9ED"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slot_04_rom.py",
+          "blob": "1fad9cf9ca84a7882a9cb016a26c086d3da66367"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_output_rom.py",
+          "blob": "7689982ddb6a6cd88f015f325c0d21c4b98a522e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_background_rom.py",
+          "blob": "749cb792da7d523f05030b1516417c371bf37426"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_51.md",
+          "blob": "6c42f3f9095082e7e28d3ad55dc9dc8de6a475f4"
+        },
+        {
+          "path": "tests/test_factory_final_scheduler_slots.py",
+          "blob": "0e84d79d2487ece55cf9dc373a9540c086bae9bd"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_adaptive_restore.c",
+          "blob": "631ca653001257b24819fadf3a3541acc722ccf9"
+        },
+        {
+          "path": "pseudo-source/src/transmission/adaptive_cells_internal.h",
+          "blob": "47bb2145f26eb0e018f241d2a92b27adea69688f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/slots/7AC7_slot_04.pseudo.c",
+          "blob": "899234ae54f82c57a6a1a85ebefd23989766e776"
+        }
+      ],
+      "findings": "Consume only the restore request. Use the live bank pointers and replace each cell and its wrapping checksum under one mask window.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open. Checksum and old-cell reads precede masking. The replay verifies ordered stores under stable input and bounded mutations.",
+      "decision": "Admit scoped instruction behavior and validated scheduled returns, retained state and ordered checksum or ADC publication."
+    },
+    {
+      "module_id": "B9EE",
+      "module_blob": "ddaac8ebce960982027ddcfb4bb8a77d3a17e678",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM adaptive banks and final slot review)",
+      "scope": "B9EE..BA31;32 rooted starts",
+      "targets": [
+        "instruction:B9EE",
+        "instruction:B9F1",
+        "instruction:B9F3",
+        "instruction:B9F5",
+        "instruction:B9F7",
+        "instruction:B9FA",
+        "instruction:B9FB",
+        "instruction:B9FE",
+        "instruction:BA01",
+        "instruction:BA03",
+        "instruction:BA05",
+        "instruction:BA08",
+        "instruction:BA09",
+        "instruction:BA0A",
+        "instruction:BA0C",
+        "instruction:BA0F",
+        "instruction:BA11",
+        "instruction:BA14",
+        "instruction:BA16",
+        "instruction:BA18",
+        "instruction:BA1B",
+        "instruction:BA1D",
+        "instruction:BA1F",
+        "instruction:BA20",
+        "instruction:BA22",
+        "instruction:BA25",
+        "instruction:BA26",
+        "instruction:BA29",
+        "instruction:BA2A",
+        "instruction:BA2C",
+        "instruction:BA2F",
+        "instruction:BA31"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slot_04_rom.py",
+          "blob": "1fad9cf9ca84a7882a9cb016a26c086d3da66367"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_output_rom.py",
+          "blob": "7689982ddb6a6cd88f015f325c0d21c4b98a522e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_background_rom.py",
+          "blob": "749cb792da7d523f05030b1516417c371bf37426"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_51.md",
+          "blob": "6c42f3f9095082e7e28d3ad55dc9dc8de6a475f4"
+        },
+        {
+          "path": "tests/test_factory_final_scheduler_slots.py",
+          "blob": "0e84d79d2487ece55cf9dc373a9540c086bae9bd"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_adaptive_reset.c",
+          "blob": "2edcde5fbea290bf9aa3e18e345a6f7ee51f806c"
+        },
+        {
+          "path": "pseudo-source/src/transmission/adaptive_cells_internal.h",
+          "blob": "47bb2145f26eb0e018f241d2a92b27adea69688f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/slots/7AC7_slot_04.pseudo.c",
+          "blob": "899234ae54f82c57a6a1a85ebefd23989766e776"
+        }
+      ],
+      "findings": "Consume only the reset request. Replace each of three 17-cell banks with neutral 80 and adjust the checksum one cell at a time.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open. Checksum and old-cell reads precede masking. The replay verifies ordered stores under stable input and bounded mutations.",
+      "decision": "Admit scoped instruction behavior and validated scheduled returns, retained state and ordered checksum or ADC publication."
     }
   ]
 }

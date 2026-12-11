@@ -604,3 +604,18 @@ The final interpolation uses an unsigned byte difference and byte addition. At t
 # SF-217 | $9752-$983A - enrichment precedes follower and DFCO
 The fuel contribution uses the change in the base composite word. A follower carry saturates flow and bypasses DFCO correction on that pass.
 @ Evidence: STARTUP_REVIEW_BATCH_50.md, BMHM ROM, main and slow IAC C/ROM replays, and native TOC3, service and output traces.
+===
+56 | Adaptive banks and final slots
+# SF-218 | $7ACE and $7AD1 - restore wins on a dual request
+Slot 4 resets all 51 cells before restoring them. Stock source bytes are all $80. Distinct test bytes and reordered pointers expose the actual priority.
+# SF-219 | $B99F-$BA31 - checksum follows each cell replacement
+Each checksum write uses old checksum plus old cell minus new cell, modulo 256. Both routines preserve the incoming checksum offset.
+# SF-220 | $B9D0 and $BA18 - the protected window covers the writes
+Both paths read checksum and old cell before SEI. They write the cell and checksum while masked, then CLI before incrementing the cell counter.
+# SF-221 | $7AA6-$7AAC - slot 0 calls the literal return at $CF15
+Battery acquisition publishes $0055 first. The literal return restores $7AAC, then the slot restores the dispatcher's $7A51 frame.
+# SF-222 | $7AB7-$7ABC - the slot 2 return follows CLI
+The auxiliary scan runs masked over mux inputs 7, 6 and 1. The slot RTS executes before the first maskable interrupt admission after CLI.
+# SF-223 | $7B52-$7B59 - slot E only sets the refresh-late latch
+A pending refresh sets $0004.2 without consuming the request. A clear request skips the write and leaves any earlier latch set.
+@ Evidence: STARTUP_REVIEW_BATCH_51.md, BMHM ROM, slot 4 and foreground C/ROM replays, and native scheduler, checksum and ADC slot traces.
