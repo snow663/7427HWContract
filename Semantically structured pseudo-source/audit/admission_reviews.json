@@ -24306,6 +24306,1043 @@
       "findings": "A nonzero override publishes immediately. Otherwise the shift window runs first and the independently gated range window can scale its result again.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated transmission spark publications."
+    },
+    {
+      "module_id": "7B03",
+      "module_blob": "c891196a2bd3f89180b457f281bddb1c5385c134",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "7B03..7B13;6 rooted starts",
+      "targets": [
+        "instruction:7B03",
+        "instruction:7B06",
+        "instruction:7B09",
+        "instruction:7B0C",
+        "instruction:7B10",
+        "instruction:7B13"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_05.c",
+          "blob": "68a3f576a8b1c7f4faf1f64ab3a1651a709f5309"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        }
+      ],
+      "findings": "Run catalyst and manifold before sampling the electronic TCC option. Return through the dispatcher frame.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "7B39",
+      "module_blob": "8e3af111abe1abbb6349906d024cfa213386f3b4",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "7B39..7B3C;2 rooted starts",
+      "targets": [
+        "instruction:7B39",
+        "instruction:7B3C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/slots/slot_0a.c",
+          "blob": "64e2c1d6062be35665a30024136e947d1a5a2158"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        }
+      ],
+      "findings": "Call purge with the full live phase available, then return through the dispatcher frame.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "C6BB",
+      "module_blob": "465028a3302b5e802ae0aea013540c1a8df2a425",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "C6BB..C8B0;187 rooted starts",
+      "targets": [
+        "instruction:C6BB",
+        "instruction:C6BE",
+        "instruction:C6C1",
+        "instruction:C6C3",
+        "instruction:C6C7",
+        "instruction:C6CB",
+        "instruction:C6CF",
+        "instruction:C6D2",
+        "instruction:C6D6",
+        "instruction:C6DA",
+        "instruction:C6DD",
+        "instruction:C6E1",
+        "instruction:C6E5",
+        "instruction:C6E8",
+        "instruction:C6EC",
+        "instruction:C6EE",
+        "instruction:C6F2",
+        "instruction:C6F4",
+        "instruction:C6F6",
+        "instruction:C6F8",
+        "instruction:C6FB",
+        "instruction:C6FF",
+        "instruction:C701",
+        "instruction:C705",
+        "instruction:C707",
+        "instruction:C709",
+        "instruction:C70B",
+        "instruction:C70E",
+        "instruction:C712",
+        "instruction:C715",
+        "instruction:C719",
+        "instruction:C71C",
+        "instruction:C71E",
+        "instruction:C722",
+        "instruction:C725",
+        "instruction:C728",
+        "instruction:C72C",
+        "instruction:C72F",
+        "instruction:C731",
+        "instruction:C734",
+        "instruction:C738",
+        "instruction:C73B",
+        "instruction:C73D",
+        "instruction:C740",
+        "instruction:C744",
+        "instruction:C748",
+        "instruction:C74C",
+        "instruction:C74E",
+        "instruction:C750",
+        "instruction:C751",
+        "instruction:C753",
+        "instruction:C757",
+        "instruction:C759",
+        "instruction:C75B",
+        "instruction:C75D",
+        "instruction:C760",
+        "instruction:C763",
+        "instruction:C767",
+        "instruction:C76B",
+        "instruction:C76E",
+        "instruction:C772",
+        "instruction:C776",
+        "instruction:C779",
+        "instruction:C77C",
+        "instruction:C780",
+        "instruction:C783",
+        "instruction:C787",
+        "instruction:C78A",
+        "instruction:C78E",
+        "instruction:C78F",
+        "instruction:C791",
+        "instruction:C793",
+        "instruction:C795",
+        "instruction:C798",
+        "instruction:C79B",
+        "instruction:C79D",
+        "instruction:C7A0",
+        "instruction:C7A4",
+        "instruction:C7A6",
+        "instruction:C7A8",
+        "instruction:C7AA",
+        "instruction:C7AD",
+        "instruction:C7B0",
+        "instruction:C7B2",
+        "instruction:C7B3",
+        "instruction:C7B5",
+        "instruction:C7B7",
+        "instruction:C7BA",
+        "instruction:C7BB",
+        "instruction:C7BE",
+        "instruction:C7C1",
+        "instruction:C7C3",
+        "instruction:C7C4",
+        "instruction:C7C6",
+        "instruction:C7C8",
+        "instruction:C7CB",
+        "instruction:C7CC",
+        "instruction:C7CF",
+        "instruction:C7D2",
+        "instruction:C7D4",
+        "instruction:C7D6",
+        "instruction:C7D8",
+        "instruction:C7DC",
+        "instruction:C7DF",
+        "instruction:C7E2",
+        "instruction:C7E4",
+        "instruction:C7E6",
+        "instruction:C7EA",
+        "instruction:C7ED",
+        "instruction:C7F0",
+        "instruction:C7F2",
+        "instruction:C7F3",
+        "instruction:C7F4",
+        "instruction:C7F5",
+        "instruction:C7F8",
+        "instruction:C7FB",
+        "instruction:C7FE",
+        "instruction:C802",
+        "instruction:C803",
+        "instruction:C804",
+        "instruction:C807",
+        "instruction:C80A",
+        "instruction:C80E",
+        "instruction:C811",
+        "instruction:C815",
+        "instruction:C819",
+        "instruction:C81D",
+        "instruction:C81F",
+        "instruction:C821",
+        "instruction:C823",
+        "instruction:C826",
+        "instruction:C828",
+        "instruction:C82A",
+        "instruction:C82D",
+        "instruction:C82F",
+        "instruction:C832",
+        "instruction:C836",
+        "instruction:C83A",
+        "instruction:C83D",
+        "instruction:C841",
+        "instruction:C844",
+        "instruction:C847",
+        "instruction:C849",
+        "instruction:C84C",
+        "instruction:C850",
+        "instruction:C852",
+        "instruction:C853",
+        "instruction:C854",
+        "instruction:C858",
+        "instruction:C85A",
+        "instruction:C85B",
+        "instruction:C85D",
+        "instruction:C85F",
+        "instruction:C862",
+        "instruction:C864",
+        "instruction:C866",
+        "instruction:C868",
+        "instruction:C86B",
+        "instruction:C86D",
+        "instruction:C86E",
+        "instruction:C870",
+        "instruction:C872",
+        "instruction:C875",
+        "instruction:C877",
+        "instruction:C879",
+        "instruction:C87C",
+        "instruction:C87E",
+        "instruction:C881",
+        "instruction:C884",
+        "instruction:C888",
+        "instruction:C88A",
+        "instruction:C88B",
+        "instruction:C88C",
+        "instruction:C88F",
+        "instruction:C892",
+        "instruction:C894",
+        "instruction:C897",
+        "instruction:C899",
+        "instruction:C89B",
+        "instruction:C89D",
+        "instruction:C8A0",
+        "instruction:C8A2",
+        "instruction:C8A5",
+        "instruction:C8A8",
+        "instruction:C8AA",
+        "instruction:C8AD",
+        "instruction:C8B0"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/transmission/tcc_qualification.c",
+          "blob": "789759ccb1e3292a6b42c7f6f5c34d2310c24b2e"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/service/E674_fault_gate_674.pseudo.c",
+          "blob": "5db6b90cb7392e7f7480fde27c13d908682d1ff2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Build both reason bytes and publish the limits before service dispatch. Preserve branch priority, descriptor fallback, and request-bit order.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "D2B2",
+      "module_blob": "809bc0329c89a0de5fb2151d20adcd8c158f3eff",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "D2B2..D3AF;99 rooted starts",
+      "targets": [
+        "instruction:D2B2",
+        "instruction:D2B6",
+        "instruction:D2B9",
+        "instruction:D2BC",
+        "instruction:D2BE",
+        "instruction:D2C0",
+        "instruction:D2C2",
+        "instruction:D2C5",
+        "instruction:D2C7",
+        "instruction:D2C9",
+        "instruction:D2CD",
+        "instruction:D2CF",
+        "instruction:D2D1",
+        "instruction:D2D4",
+        "instruction:D2D7",
+        "instruction:D2DB",
+        "instruction:D2DD",
+        "instruction:D2E0",
+        "instruction:D2E2",
+        "instruction:D2E5",
+        "instruction:D2E9",
+        "instruction:D2EC",
+        "instruction:D2EF",
+        "instruction:D2F1",
+        "instruction:D2F3",
+        "instruction:D2F6",
+        "instruction:D2F9",
+        "instruction:D2FC",
+        "instruction:D2FF",
+        "instruction:D301",
+        "instruction:D304",
+        "instruction:D307",
+        "instruction:D30A",
+        "instruction:D30C",
+        "instruction:D30E",
+        "instruction:D311",
+        "instruction:D313",
+        "instruction:D315",
+        "instruction:D318",
+        "instruction:D31B",
+        "instruction:D31C",
+        "instruction:D31E",
+        "instruction:D320",
+        "instruction:D324",
+        "instruction:D327",
+        "instruction:D32A",
+        "instruction:D32C",
+        "instruction:D32E",
+        "instruction:D330",
+        "instruction:D332",
+        "instruction:D335",
+        "instruction:D338",
+        "instruction:D33A",
+        "instruction:D33D",
+        "instruction:D33F",
+        "instruction:D342",
+        "instruction:D345",
+        "instruction:D348",
+        "instruction:D34A",
+        "instruction:D34D",
+        "instruction:D34F",
+        "instruction:D352",
+        "instruction:D354",
+        "instruction:D355",
+        "instruction:D357",
+        "instruction:D35A",
+        "instruction:D35C",
+        "instruction:D35E",
+        "instruction:D361",
+        "instruction:D364",
+        "instruction:D366",
+        "instruction:D369",
+        "instruction:D36C",
+        "instruction:D36F",
+        "instruction:D372",
+        "instruction:D373",
+        "instruction:D376",
+        "instruction:D377",
+        "instruction:D379",
+        "instruction:D37C",
+        "instruction:D37F",
+        "instruction:D381",
+        "instruction:D384",
+        "instruction:D387",
+        "instruction:D38A",
+        "instruction:D38D",
+        "instruction:D38E",
+        "instruction:D390",
+        "instruction:D393",
+        "instruction:D396",
+        "instruction:D399",
+        "instruction:D39C",
+        "instruction:D39F",
+        "instruction:D3A1",
+        "instruction:D3A4",
+        "instruction:D3A7",
+        "instruction:D3AA",
+        "instruction:D3AC",
+        "instruction:D3AF"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/emissions/canister_purge.c",
+          "blob": "fc19ad32731955169c45afd9f6f8951eaedb6ca1"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Use phase-bit early return and hot-start priority. Preserve the retained multiplier, delay, repeated load samples and duty publication.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "D3B0",
+      "module_blob": "788f6e2d0a5b53957a7f53e0eead6bba74d68e41",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "D3B0..D471;85 rooted starts",
+      "targets": [
+        "instruction:D3B0",
+        "instruction:D3B3",
+        "instruction:D3B7",
+        "instruction:D3BA",
+        "instruction:D3BC",
+        "instruction:D3BE",
+        "instruction:D3C0",
+        "instruction:D3C4",
+        "instruction:D3C7",
+        "instruction:D3CA",
+        "instruction:D3CD",
+        "instruction:D3CF",
+        "instruction:D3D2",
+        "instruction:D3D4",
+        "instruction:D3D6",
+        "instruction:D3D9",
+        "instruction:D3DB",
+        "instruction:D3DD",
+        "instruction:D3DE",
+        "instruction:D3E0",
+        "instruction:D3E2",
+        "instruction:D3E4",
+        "instruction:D3E7",
+        "instruction:D3E9",
+        "instruction:D3EC",
+        "instruction:D3EF",
+        "instruction:D3F0",
+        "instruction:D3F3",
+        "instruction:D3F6",
+        "instruction:D3F8",
+        "instruction:D3FA",
+        "instruction:D3FB",
+        "instruction:D3FE",
+        "instruction:D401",
+        "instruction:D403",
+        "instruction:D406",
+        "instruction:D408",
+        "instruction:D40A",
+        "instruction:D40C",
+        "instruction:D40E",
+        "instruction:D410",
+        "instruction:D411",
+        "instruction:D412",
+        "instruction:D415",
+        "instruction:D418",
+        "instruction:D41A",
+        "instruction:D41C",
+        "instruction:D41E",
+        "instruction:D420",
+        "instruction:D422",
+        "instruction:D424",
+        "instruction:D426",
+        "instruction:D428",
+        "instruction:D42A",
+        "instruction:D42B",
+        "instruction:D42D",
+        "instruction:D42F",
+        "instruction:D431",
+        "instruction:D433",
+        "instruction:D436",
+        "instruction:D438",
+        "instruction:D43C",
+        "instruction:D43E",
+        "instruction:D441",
+        "instruction:D443",
+        "instruction:D446",
+        "instruction:D447",
+        "instruction:D449",
+        "instruction:D44A",
+        "instruction:D44D",
+        "instruction:D450",
+        "instruction:D452",
+        "instruction:D454",
+        "instruction:D457",
+        "instruction:D459",
+        "instruction:D45A",
+        "instruction:D45D",
+        "instruction:D45F",
+        "instruction:D462",
+        "instruction:D464",
+        "instruction:D467",
+        "instruction:D469",
+        "instruction:D46C",
+        "instruction:D46E",
+        "instruction:D471"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/emissions/catalyst_estimate.c",
+          "blob": "1ace065f48a9e809201906828d54c6a6711178fd"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4DE_two_dimensional_lookup.pseudo.c",
+          "blob": "75089e99a165d864a0c274ccedf47041be960e95"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F459_byte_target_lag.pseudo.c",
+          "blob": "68085df204bea296827195104aaa462b474b39bc"
+        }
+      ],
+      "findings": "Use exact phase admission, saturating ages, signed AFR correction and retained rich-request hysteresis.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "D472",
+      "module_blob": "52f1510b13d44639dcb8ae60a425e050ef516f25",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "D472..D4A2;21 rooted starts",
+      "targets": [
+        "instruction:D472",
+        "instruction:D475",
+        "instruction:D479",
+        "instruction:D47B",
+        "instruction:D47E",
+        "instruction:D482",
+        "instruction:D484",
+        "instruction:D486",
+        "instruction:D488",
+        "instruction:D489",
+        "instruction:D48B",
+        "instruction:D48D",
+        "instruction:D48F",
+        "instruction:D491",
+        "instruction:D493",
+        "instruction:D496",
+        "instruction:D498",
+        "instruction:D49A",
+        "instruction:D49D",
+        "instruction:D49F",
+        "instruction:D4A2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/emissions/manifold_tuning.c",
+          "blob": "2edbbaba982bc67e96dc7f0b440cb46d53cc3c3b"
+        }
+      ],
+      "findings": "Select the comparison row from prior request state. Preserve strict low speed and TPS checks and inclusive high speed.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "D8FE",
+      "module_blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "D8FE..D92D;35 rooted starts",
+      "targets": [
+        "instruction:D8FE",
+        "instruction:D8FF",
+        "instruction:D900",
+        "instruction:D902",
+        "instruction:D903",
+        "instruction:D905",
+        "instruction:D906",
+        "instruction:D907",
+        "instruction:D908",
+        "instruction:D90A",
+        "instruction:D90B",
+        "instruction:D90C",
+        "instruction:D90D",
+        "instruction:D90E",
+        "instruction:D90F",
+        "instruction:D911",
+        "instruction:D913",
+        "instruction:D915",
+        "instruction:D917",
+        "instruction:D918",
+        "instruction:D91A",
+        "instruction:D91B",
+        "instruction:D91C",
+        "instruction:D91E",
+        "instruction:D91F",
+        "instruction:D921",
+        "instruction:D923",
+        "instruction:D925",
+        "instruction:D926",
+        "instruction:D927",
+        "instruction:D929",
+        "instruction:D92A",
+        "instruction:D92B",
+        "instruction:D92C",
+        "instruction:D92D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_descriptor.c",
+          "blob": "281014ac21f9e0d7718bead3104cf4ee622ff191"
+        }
+      ],
+      "findings": "Preserve the gear-column offset, selected-null and terminating masks, stack restoration and returned carry.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
+    },
+    {
+      "module_id": "D92E",
+      "module_blob": "df267b3e718be9f5cc38cc2d42db1dc8c51b5a8f",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled TCC and emissions review)",
+      "scope": "D92E..D968;38 rooted starts",
+      "targets": [
+        "instruction:D92E",
+        "instruction:D92F",
+        "instruction:D930",
+        "instruction:D932",
+        "instruction:D934",
+        "instruction:D937",
+        "instruction:D939",
+        "instruction:D93C",
+        "instruction:D93D",
+        "instruction:D940",
+        "instruction:D941",
+        "instruction:D943",
+        "instruction:D946",
+        "instruction:D947",
+        "instruction:D948",
+        "instruction:D949",
+        "instruction:D94A",
+        "instruction:D94B",
+        "instruction:D94C",
+        "instruction:D94E",
+        "instruction:D950",
+        "instruction:D951",
+        "instruction:D953",
+        "instruction:D954",
+        "instruction:D955",
+        "instruction:D956",
+        "instruction:D958",
+        "instruction:D959",
+        "instruction:D95A",
+        "instruction:D95B",
+        "instruction:D95D",
+        "instruction:D95F",
+        "instruction:D960",
+        "instruction:D961",
+        "instruction:D963",
+        "instruction:D965",
+        "instruction:D967",
+        "instruction:D968"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_EMISSIONS_CONTROL.md",
+          "blob": "b95be164ad9e3043ba5f55824eec4549451c4bea"
+        },
+        {
+          "path": "pseudo-source/reference/slots_05_0a_contract.md",
+          "blob": "7ed9a0636798054bc2e9b7f00676105ce3886ee8"
+        },
+        {
+          "path": "pseudo-source/tests/compare_slots_05_0a_rom.py",
+          "blob": "29043166341e879f6bce2af37d11ce1c3f006ac1"
+        },
+        {
+          "path": "pseudo-source/tests/slots_05_0a_test.c",
+          "blob": "517f882884bbf188a94de59a95f954fbdc6e21fe"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_43.md",
+          "blob": "a8dfad45811400596a737f06b1aac5550f6a0663"
+        },
+        {
+          "path": "tests/test_factory_scheduled_tcc_purge.py",
+          "blob": "a7683a1a2c2559b02bd02115849b80037aebab9b"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_temperature_gain.c",
+          "blob": "0603d7a4b4cc73b845d582b5ebcc444cc5fba364"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F550_gain_word.pseudo.c",
+          "blob": "7c246aaaeadecbdc8a0a73cf9ffcd91982f0e298"
+        }
+      ],
+      "findings": "Preserve the descriptor failure return, D94B native helper, frame-relative gain multiplication and saturating doubled word.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated scheduled TCC and emissions publications."
     }
   ]
 }

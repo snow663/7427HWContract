@@ -490,3 +490,16 @@ Gears 1 and 2 select indirect ratio knots. The timed path uses retained shift ag
 # SF-172 | $C444 and $C47F - coolant scaling can run twice
 When both coolant windows qualify, the range window reads the shift window's publication. With nonzero fixture gains the observed request is 208, then 52, then 13.
 @ Evidence: STARTUP_REVIEW_BATCH_42.md, BMHM ROM, transmission spark and coolant C/ROM comparisons, and native scheduler replay.
+===
+48 | Scheduled TCC qualification, catalyst and purge
+# SF-173 | $7B03 and $D3B0 - the slot and the task use different phase tests
+Phase $15 still enters slot 5 and can run electronic TCC. The catalyst update requires exact phase $05. Manifold runs before the TCC option is sampled.
+# SF-174 | $C7AD-$C823 - service dispatch follows both limit writes
+Service 1-100 writes an absolute command, 101-200 requests apply, and 201-255 requests release. Zero enters normal fault handling. The reasons and both limits are published first.
+# SF-175 | $C832 and $C836 - MAP bypass uses two different masks
+Either live fault bit qualifies the first test. Both reaction-mask bits must be set to bypass the MAP threshold.
+# SF-176 | $C85F-$C88C - kickdown can fall back to a normal descriptor
+A failed kickdown search restores the normal row and tries it. The later gain family still follows the live kickdown bit. A selected null ends its descriptor search.
+# SF-177 | $D2B2-$D2D4 - purge phase hold precedes hot-start priority
+With phase bit 4 set, purge retains its state. Otherwise a qualifying hot start requests full duty before the DFCO gate and preserves the multiplier and delay.
+@ Evidence: STARTUP_REVIEW_BATCH_43.md, BMHM ROM, slot 5/slot A C/ROM comparisons and native dispatcher replay.
