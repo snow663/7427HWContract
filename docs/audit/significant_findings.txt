@@ -572,3 +572,18 @@ Existing candidates are intersected with live enabled bits. New bits wait for an
 # SF-204 | $E1EC-$E285 - flash scans masked retained history
 Flash reporting starts at code 12. The continuous replay presents 12, 13 and 92 three times each and returns to code 12.
 @ Evidence: STARTUP_REVIEW_BATCH_48.md, BMHM ROM, slot 1 and slot C/D C/ROM replays, and native retained TCC output traces.
+===
+54 | Scheduled EGR and slot 9 slow IAC
+# SF-205 | $7A1C and $7B2F - the board write precedes slot 9 demand
+Odd phase 9 writes $F000 before slot 9. Even phase 10 produces duty $5A. Odd phase 11 writes $F05A. Phase 12 computes flow after the fresh duty.
+# SF-206 | $D022-$D03D - service can replace inhibited base demand
+Base demand is stored before the optional call site. A later service write can replace a zero base request. The board writer applies its own inhibit.
+# SF-207 | $D1F6-$D237 - response-test clear precedes mode selection
+Ordinary direct duty retains PI history. The response-test path clears the error byte, both PI words and duty while leaving the adjacent byte at $01BB intact.
+# SF-208 | $D114-$D14D - the zero divisor reaches native FDIV
+Zero airflow can produce a saturated raw quotient. Rounding, BARO correction and retained lag still run before the fraction word is stored.
+# SF-209 | $CDF7-$CE0F - inhibit outranks running and stopped force
+The publisher always writes an F0 high byte. Inhibit forces zero, running uses stored duty, and stopped diagnostic force selects FF.
+# SF-210 | $A2B0-$A406 - phase bit 5 gates the slow IAC tail
+Follower, decays, drive limit and kicker checks run before the phase gate. The gate can skip learning and reset while those earlier updates persist.
+@ Evidence: STARTUP_REVIEW_BATCH_49.md, BMHM ROM, EGR and slow IAC C/ROM replays, and native phase, stack and output histories.
