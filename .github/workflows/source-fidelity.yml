@@ -93,6 +93,8 @@ jobs:
         run: python tests/test_factory_transmission_producers.py -v
       - name: Replay serial lifetime and the AE85 service tail
         run: python tests/test_factory_service_tail.py -v
+      - name: Replay native SCI interrupt and serial continuations
+        run: python tests/test_factory_sci_pipeline.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

@@ -21856,6 +21856,1155 @@
       "findings": "Protect the idle expiry stores, then update the active duration or inactive cooldown using the exact comparison words.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated service publications."
+    },
+    {
+      "module_id": "F5E8",
+      "module_blob": "fc319dbceca15e9c86d63e1293128c61c904518f",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F5E8..F64D;47 rooted starts",
+      "targets": [
+        "instruction:F5E8",
+        "instruction:F5EA",
+        "instruction:F5EC",
+        "instruction:F5EE",
+        "instruction:F5F1",
+        "instruction:F5F3",
+        "instruction:F5F5",
+        "instruction:F5F6",
+        "instruction:F5F8",
+        "instruction:F5FA",
+        "instruction:F5FC",
+        "instruction:F5FE",
+        "instruction:F602",
+        "instruction:F605",
+        "instruction:F608",
+        "instruction:F60B",
+        "instruction:F60E",
+        "instruction:F611",
+        "instruction:F613",
+        "instruction:F616",
+        "instruction:F617",
+        "instruction:F619",
+        "instruction:F61B",
+        "instruction:F61D",
+        "instruction:F61F",
+        "instruction:F622",
+        "instruction:F623",
+        "instruction:F625",
+        "instruction:F627",
+        "instruction:F62A",
+        "instruction:F62C",
+        "instruction:F62D",
+        "instruction:F62E",
+        "instruction:F62F",
+        "instruction:F630",
+        "instruction:F632",
+        "instruction:F634",
+        "instruction:F637",
+        "instruction:F63A",
+        "instruction:F63D",
+        "instruction:F63F",
+        "instruction:F642",
+        "instruction:F643",
+        "instruction:F645",
+        "instruction:F648",
+        "instruction:F64A",
+        "instruction:F64D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_poll.c",
+          "blob": "809003168f8af9a7c6573bc5f5246480e3060425"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F3ED_delay_return.pseudo.c",
+          "blob": "1bf35c4791fbc29b948821bc41c3e086ffd65364"
+        }
+      ],
+      "findings": "Use the unscaled phase byte offset, honor an active session, and preserve the masked precopy and driver start order.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F7EA",
+      "module_blob": "74d41ecc5dacc805557b9fd214dc67816a660975",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F7EA..F821;19 rooted starts",
+      "targets": [
+        "instruction:F7EA",
+        "instruction:F7ED",
+        "instruction:F7F1",
+        "instruction:F7F5",
+        "instruction:F7F8",
+        "instruction:F7FA",
+        "instruction:F7FE",
+        "instruction:F802",
+        "instruction:F805",
+        "instruction:F807",
+        "instruction:F80B",
+        "instruction:F80F",
+        "instruction:F811",
+        "instruction:F813",
+        "instruction:F816",
+        "instruction:F819",
+        "instruction:F81B",
+        "instruction:F81E",
+        "instruction:F821"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/sci_irq.c",
+          "blob": "f1196fe5906fb655680b9b18403b90e8200fd38b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F3ED_delay_return.pseudo.c",
+          "blob": "1bf35c4791fbc29b948821bc41c3e086ffd65364"
+        }
+      ],
+      "findings": "Check enabled causes in RX, TX-empty, and TX-complete order. Each chosen enable gate can return immediately. RTI restores the hardware frame.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F822",
+      "module_blob": "dcca407ea1ecdbc76adb27c1bb872210b74ef578",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F822..F86C;33 rooted starts",
+      "targets": [
+        "instruction:F822",
+        "instruction:F825",
+        "instruction:F828",
+        "instruction:F829",
+        "instruction:F82B",
+        "instruction:F82D",
+        "instruction:F831",
+        "instruction:F832",
+        "instruction:F835",
+        "instruction:F838",
+        "instruction:F83A",
+        "instruction:F83C",
+        "instruction:F83F",
+        "instruction:F840",
+        "instruction:F842",
+        "instruction:F844",
+        "instruction:F847",
+        "instruction:F848",
+        "instruction:F849",
+        "instruction:F84A",
+        "instruction:F84D",
+        "instruction:F84F",
+        "instruction:F852",
+        "instruction:F853",
+        "instruction:F855",
+        "instruction:F859",
+        "instruction:F85C",
+        "instruction:F85F",
+        "instruction:F861",
+        "instruction:F863",
+        "instruction:F866",
+        "instruction:F869",
+        "instruction:F86C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_transmit.c",
+          "blob": "eb3c6a22cf3842570143a931eceab8321fb67219"
+        }
+      ],
+      "findings": "Preserve count wrap, the length/command phases and the payload-versus-checksum decision.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F86E",
+      "module_blob": "b5a93340954d99d1d22c4ddb328b4d93976315bb",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F86E..F8E5;58 rooted starts",
+      "targets": [
+        "instruction:F86E",
+        "instruction:F872",
+        "instruction:F876",
+        "instruction:F87A",
+        "instruction:F87C",
+        "instruction:F87D",
+        "instruction:F87F",
+        "instruction:F881",
+        "instruction:F885",
+        "instruction:F886",
+        "instruction:F887",
+        "instruction:F888",
+        "instruction:F88A",
+        "instruction:F88C",
+        "instruction:F88D",
+        "instruction:F88F",
+        "instruction:F890",
+        "instruction:F893",
+        "instruction:F896",
+        "instruction:F898",
+        "instruction:F89A",
+        "instruction:F89D",
+        "instruction:F89F",
+        "instruction:F8A1",
+        "instruction:F8A2",
+        "instruction:F8A3",
+        "instruction:F8A5",
+        "instruction:F8A7",
+        "instruction:F8A8",
+        "instruction:F8A9",
+        "instruction:F8AB",
+        "instruction:F8AD",
+        "instruction:F8AF",
+        "instruction:F8B0",
+        "instruction:F8B2",
+        "instruction:F8B4",
+        "instruction:F8B5",
+        "instruction:F8B7",
+        "instruction:F8B8",
+        "instruction:F8BB",
+        "instruction:F8BD",
+        "instruction:F8C0",
+        "instruction:F8C2",
+        "instruction:F8C3",
+        "instruction:F8C7",
+        "instruction:F8C9",
+        "instruction:F8CA",
+        "instruction:F8CC",
+        "instruction:F8CF",
+        "instruction:F8D2",
+        "instruction:F8D4",
+        "instruction:F8D7",
+        "instruction:F8DA",
+        "instruction:F8DC",
+        "instruction:F8DE",
+        "instruction:F8E0",
+        "instruction:F8E2",
+        "instruction:F8E5"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_next.c",
+          "blob": "c1fa8d7e2bcf343ebf5b246ff613dc44687e025d"
+        }
+      ],
+      "findings": "Give a pending companion its wire slot only within the payload window. Retain pointer format dispatch and captured word order.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F8E6",
+      "module_blob": "71addcc9e93811baf579bd0ee5f0ac7740420f79",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F8E6..F8F2;5 rooted starts",
+      "targets": [
+        "instruction:F8E6",
+        "instruction:F8E9",
+        "instruction:F8EC",
+        "instruction:F8EF",
+        "instruction:F8F2"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_send.c",
+          "blob": "35ed85047de9a60a41087388e21566b04b8e7fe2"
+        }
+      ],
+      "findings": "Write the data register before rereading checksum and updating count.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F8F4",
+      "module_blob": "31475060917cf66db80a291d37340a498ff70efb",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F8F4..F90A;10 rooted starts",
+      "targets": [
+        "instruction:F8F4",
+        "instruction:F8F5",
+        "instruction:F8F6",
+        "instruction:F8F9",
+        "instruction:F8FC",
+        "instruction:F8FF",
+        "instruction:F902",
+        "instruction:F905",
+        "instruction:F907",
+        "instruction:F90A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_finish.c",
+          "blob": "123391274bf0b9182008839fc3b750db77e31360"
+        }
+      ],
+      "findings": "Clear pending transmit state, read status and data, then enable transmit-complete service. Driver release is a later interrupt.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F90B",
+      "module_blob": "c6f95669b8a4e93d42763dea4dee0530dc12ed1b",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F90B..F925;11 rooted starts",
+      "targets": [
+        "instruction:F90B",
+        "instruction:F90E",
+        "instruction:F911",
+        "instruction:F914",
+        "instruction:F917",
+        "instruction:F919",
+        "instruction:F91B",
+        "instruction:F91C",
+        "instruction:F91F",
+        "instruction:F922",
+        "instruction:F925"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_receive.c",
+          "blob": "856d1dbc1589aa0596cfcbb86f6a364643f34844"
+        }
+      ],
+      "findings": "Capture status and data in order, clear receive age, and add only an admitted byte to the checksum.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F927",
+      "module_blob": "f984a4f0862783f40c5be0dcc553784dcadb2f59",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F927..F939;8 rooted starts",
+      "targets": [
+        "instruction:F927",
+        "instruction:F92A",
+        "instruction:F92E",
+        "instruction:F931",
+        "instruction:F933",
+        "instruction:F935",
+        "instruction:F937",
+        "instruction:F939"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_find.c",
+          "blob": "5e545feb1bc5816af1d8d7442c180e1c9d2cd1d8"
+        }
+      ],
+      "findings": "Follow stored descriptor links and use the first matching ID. An exhausted search takes the native abort continuation.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F93B",
+      "module_blob": "fe2fe16fba1465b7e529760505c3eec5a92c6f6c",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F93B..F969;22 rooted starts",
+      "targets": [
+        "instruction:F93B",
+        "instruction:F93D",
+        "instruction:F93F",
+        "instruction:F942",
+        "instruction:F944",
+        "instruction:F946",
+        "instruction:F948",
+        "instruction:F94B",
+        "instruction:F94E",
+        "instruction:F950",
+        "instruction:F953",
+        "instruction:F955",
+        "instruction:F956",
+        "instruction:F958",
+        "instruction:F95A",
+        "instruction:F95C",
+        "instruction:F95E",
+        "instruction:F960",
+        "instruction:F963",
+        "instruction:F965",
+        "instruction:F966",
+        "instruction:F969"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_receive.c",
+          "blob": "856d1dbc1589aa0596cfcbb86f6a364643f34844"
+        }
+      ],
+      "findings": "An addressed ID changes session ownership before length and checksum admission. Preserve the biased length bounds.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F96B",
+      "module_blob": "0d9c44cfa121100f16b1de17cbf126bbb03631f7",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F96B..F9B3;40 rooted starts",
+      "targets": [
+        "instruction:F96B",
+        "instruction:F96C",
+        "instruction:F96E",
+        "instruction:F972",
+        "instruction:F974",
+        "instruction:F976",
+        "instruction:F977",
+        "instruction:F978",
+        "instruction:F979",
+        "instruction:F97A",
+        "instruction:F97B",
+        "instruction:F97D",
+        "instruction:F97F",
+        "instruction:F982",
+        "instruction:F984",
+        "instruction:F988",
+        "instruction:F98A",
+        "instruction:F98D",
+        "instruction:F98F",
+        "instruction:F991",
+        "instruction:F993",
+        "instruction:F995",
+        "instruction:F997",
+        "instruction:F999",
+        "instruction:F99B",
+        "instruction:F99C",
+        "instruction:F99D",
+        "instruction:F99E",
+        "instruction:F9A1",
+        "instruction:F9A2",
+        "instruction:F9A3",
+        "instruction:F9A4",
+        "instruction:F9A5",
+        "instruction:F9A7",
+        "instruction:F9A8",
+        "instruction:F9AB",
+        "instruction:F9AD",
+        "instruction:F9AE",
+        "instruction:F9B0",
+        "instruction:F9B3"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_payload.c",
+          "blob": "7494f94a7c71d9d0f796ed9fcadb81896169f95b"
+        }
+      ],
+      "findings": "Select the command or page descriptor before the shared buffer write and count increment.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F9B6",
+      "module_blob": "fcc1886557748336cc9ad3a3bb3450a0c228e2eb",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F9B6..F9BC;3 rooted starts",
+      "targets": [
+        "instruction:F9B6",
+        "instruction:F9B9",
+        "instruction:F9BC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_receive.c",
+          "blob": "856d1dbc1589aa0596cfcbb86f6a364643f34844"
+        }
+      ],
+      "findings": "At the checksum position take the accepted path only with the accumulated checksum byte equal to zero.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "F9BE",
+      "module_blob": "33a586be5caa7a8f38cde10753296440f5ac4560",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "F9BE..FA24;44 rooted starts",
+      "targets": [
+        "instruction:F9BE",
+        "instruction:F9C0",
+        "instruction:F9C3",
+        "instruction:F9C7",
+        "instruction:F9CA",
+        "instruction:F9CE",
+        "instruction:F9D0",
+        "instruction:F9D2",
+        "instruction:F9D6",
+        "instruction:F9D9",
+        "instruction:F9DC",
+        "instruction:F9DF",
+        "instruction:F9E1",
+        "instruction:F9E3",
+        "instruction:F9E7",
+        "instruction:F9E9",
+        "instruction:F9EB",
+        "instruction:F9ED",
+        "instruction:F9EF",
+        "instruction:F9F1",
+        "instruction:F9F3",
+        "instruction:F9F5",
+        "instruction:F9F8",
+        "instruction:F9FA",
+        "instruction:F9FC",
+        "instruction:F9FF",
+        "instruction:FA01",
+        "instruction:FA04",
+        "instruction:FA06",
+        "instruction:FA08",
+        "instruction:FA0A",
+        "instruction:FA0C",
+        "instruction:FA0E",
+        "instruction:FA10",
+        "instruction:FA11",
+        "instruction:FA13",
+        "instruction:FA16",
+        "instruction:FA18",
+        "instruction:FA1B",
+        "instruction:FA1C",
+        "instruction:FA1E",
+        "instruction:FA1F",
+        "instruction:FA21",
+        "instruction:FA24"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_accept.c",
+          "blob": "829e1d84f1a797f4e24e20c2f5752f00fc644798"
+        }
+      ],
+      "findings": "Publish the accepted ID and qualified command effects, then test the descriptor no-reply flag.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "FA28",
+      "module_blob": "ee91dfa0cdee548cbf1b5a6f63eb12a55e49fd44",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "FA28..FA4B;14 rooted starts",
+      "targets": [
+        "instruction:FA28",
+        "instruction:FA2B",
+        "instruction:FA2E",
+        "instruction:FA30",
+        "instruction:FA33",
+        "instruction:FA36",
+        "instruction:FA38",
+        "instruction:FA3B",
+        "instruction:FA3E",
+        "instruction:FA41",
+        "instruction:FA43",
+        "instruction:FA46",
+        "instruction:FA48",
+        "instruction:FA4B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_start.c",
+          "blob": "87845066657b6ad51981b52ee2006f66d3194256"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_driver.c",
+          "blob": "545fa2d11a9dbd5e59bc1b2d3cee2d4f996858c9"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F3ED_delay_return.pseudo.c",
+          "blob": "1bf35c4791fbc29b948821bc41c3e086ffd65364"
+        }
+      ],
+      "findings": "Write the reply ID, initialize checksum and count, and assert the driver before enabling TX-empty.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "FA4D",
+      "module_blob": "55e7c34104aace04dc093e28096ef6e06b3a2ac8",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM resident SCI review)",
+      "scope": "FA4D..FA5A;7 rooted starts",
+      "targets": [
+        "instruction:FA4D",
+        "instruction:FA4E",
+        "instruction:FA4F",
+        "instruction:FA52",
+        "instruction:FA55",
+        "instruction:FA57",
+        "instruction:FA5A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_ALDL_PROTOCOL.md",
+          "blob": "aa3ed6aa985d63610b9b1a07481ef1584b2859ae"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERIAL_SERVICE_CLOSURE.md",
+          "blob": "2eb8dc2e26d33f2a81fda6ddd39bbfc2fe479a72"
+        },
+        {
+          "path": "pseudo-source/tests/compare_serial_rom.py",
+          "blob": "2ece0268035970fccfc3b375a9d42bebef60a63d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_40.md",
+          "blob": "bfc445e4794dd5d82fef1fbe06350f7ed90c9368"
+        },
+        {
+          "path": "tests/test_factory_sci_pipeline.py",
+          "blob": "264ab35bb1b98f19c74a12c522b157967544ddaa"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_abort.c",
+          "blob": "3b74181c49ebe5465281254fc0381f297b58fef8"
+        }
+      ],
+      "findings": "Reset the descriptor and count/checksum words. Keep prior buffer writes, session bits, and accepted ID.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
     }
   ]
 }

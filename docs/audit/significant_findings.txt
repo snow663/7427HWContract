@@ -453,3 +453,14 @@ The routine stores $0130 before sampling the independent inputs for $0131. The i
 # SF-158 | $F333 and $F380 - different clear footprints
 The engine and transmission clears reset distinct counter groups. Both preserve the tested counter holes and refresh the retained checksum.
 @ Evidence: STARTUP_REVIEW_BATCH_39.md, BMHM ROM, service C/ROM comparisons and native lifetime/status replay.
+===
+45 | Resident SCI receive and transmit
+# SF-159 | $F7EA-$F821 - enabled cause priority controls the exit
+With receiver enabled and its ready bit clear, SCI returns even with transmit ready. Transmit-empty similarly has priority over completion. The native RTI restores the interrupted state.
+# SF-160 | $F8E0 and $F807 - three interrupts finish transmission
+The checksum is sent first, ahead of any unused companion. The next transmit-empty interrupt selects SCCR2=$40. Only the subsequent completion interrupt releases the driver.
+# SF-161 | $F9B9 and $FA4D - checksum rejection retains earlier state
+A bad checksum resets count, checksum and descriptor while keeping the addressed session, prior buffer stores and preceding accepted ID. Receive age is refreshed on the byte.
+# SF-162 | $F5E8-$F64D - broadcast uses an unscaled phase offset
+The stock overlapping schedule words are zero. A supplied descriptor demonstrates the precopy before transmit enable. A busy poll sets the deferred bit without sending a new ID.
+@ Evidence: STARTUP_REVIEW_BATCH_40.md, BMHM ROM, serial C/ROM comparisons and native SCI vector replay.
