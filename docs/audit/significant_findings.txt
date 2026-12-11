@@ -464,3 +464,16 @@ A bad checksum resets count, checksum and descriptor while keeping the addressed
 # SF-162 | $F5E8-$F64D - broadcast uses an unscaled phase offset
 The stock overlapping schedule words are zero. A supplied descriptor demonstrates the precopy before transmit enable. A busy poll sets the deferred bit without sending a new ID.
 @ Evidence: STARTUP_REVIEW_BATCH_40.md, BMHM ROM, serial C/ROM comparisons and native SCI vector replay.
+===
+46 | Factory-cycle admission and dispatch
+# SF-163 | $FA5B-$FA82 - staged ADC admission
+Channel 1 must be in $28-$63 before the code requests channel 3. Channel 3 must exceed $1A. Rejection executes SWI. The native trap frame stores $FA83 as its resume PC.
+# SF-164 | $FBD4 and $FA5B - the next factory tick replaces the frame
+The terminal instruction branches to itself. The next manufacturing-mode timer entry creates a frame, then $FA5B reloads SP=$03FF and starts the ADC stages again.
+# SF-165 | $FAEE and $FB11 - early writes precede the phase check
+Phase $11 makes the early writes and skips the row and acknowledgement. Phase $10 reaches the row and starts SCI. Phase $50 first clamps to zero.
+# SF-166 | $FA8D-$FAA7 - the heartbeat preserves the captured action ID
+A live ID change during the heartbeat access leaves the captured decision intact. The supplied call uses the captured target and resumes at its native return when it returns.
+# SF-167 | $FB39-$FB96 - disabled output uses a default row
+The default route publishes its row and fixed board words, then reaches the wait without starting the cycling acknowledgement.
+@ Evidence: STARTUP_REVIEW_BATCH_41.md, BMHM ROM, factory runtime C/ROM comparisons and native boundary replay.

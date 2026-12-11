@@ -23005,6 +23005,677 @@
       "findings": "Reset the descriptor and count/checksum words. Keep prior buffer writes, session bits, and accepted ID.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
+    },
+    {
+      "module_id": "FA5B",
+      "module_blob": "6c5428639142135c88ad302ce8c5fb1a36785ec1",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FA5B..FA82;17 rooted starts",
+      "targets": [
+        "instruction:FA5B",
+        "instruction:FA5E",
+        "instruction:FA60",
+        "instruction:FA63",
+        "instruction:FA66",
+        "instruction:FA68",
+        "instruction:FA6B",
+        "instruction:FA6E",
+        "instruction:FA70",
+        "instruction:FA72",
+        "instruction:FA74",
+        "instruction:FA76",
+        "instruction:FA78",
+        "instruction:FA7B",
+        "instruction:FA7E",
+        "instruction:FA80",
+        "instruction:FA82"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_cycle.c",
+          "blob": "4b63baac1fd358e80bf46f627dba606373f8a621"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F25F_adc_convert.pseudo.c",
+          "blob": "764be3953cdd3170ca30e750589a3410b60fd162"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F275_adc_mux.pseudo.c",
+          "blob": "c69fbf623150ad6cf382b7e7abdb55f0a91eb8d3"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/interrupts/FC04_terminal_traps.pseudo.c",
+          "blob": "c581244e7abccf678c5f6dbabd264a501729551d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/interrupts/793D_toc3_irq_admission.pseudo.c",
+          "blob": "877d940d0348882157c16aba07823f021e165b21"
+        }
+      ],
+      "findings": "Replace SP and qualify two ADC channels in order. A rejected sample takes the native SWI trap.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FA83",
+      "module_blob": "b1aced4424f27ec73387efc034163b3ef66c92aa",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FA83..FA9B;11 rooted starts",
+      "targets": [
+        "instruction:FA83",
+        "instruction:FA84",
+        "instruction:FA87",
+        "instruction:FA8A",
+        "instruction:FA8D",
+        "instruction:FA90",
+        "instruction:FA92",
+        "instruction:FA94",
+        "instruction:FA97",
+        "instruction:FA99",
+        "instruction:FA9B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_cycle.c",
+          "blob": "4b63baac1fd358e80bf46f627dba606373f8a621"
+        }
+      ],
+      "findings": "Enable IRQs, service the watchdog, then capture the accepted ID in B. The heartbeat preserves that captured ID.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FA9F",
+      "module_blob": "0732fb6908a32fa52219ca57fe47d07af02a6aa4",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FA9F..FAA7;4 rooted starts",
+      "targets": [
+        "instruction:FA9F",
+        "instruction:FAA2",
+        "instruction:FAA5",
+        "instruction:FAA7"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_call.c",
+          "blob": "50bb87a767278f1a4f8221015c82905d443d1981"
+        }
+      ],
+      "findings": "Arm the supplied action, capture the full target word and perform the native indexed call. Resume only after its return.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FAA9",
+      "module_blob": "4be66e10e662c1a7169436277a117ee0b5a02adf",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FAA9..FAC7;14 rooted starts",
+      "targets": [
+        "instruction:FAA9",
+        "instruction:FAAB",
+        "instruction:FAAD",
+        "instruction:FAB0",
+        "instruction:FAB3",
+        "instruction:FAB7",
+        "instruction:FAB9",
+        "instruction:FABC",
+        "instruction:FABE",
+        "instruction:FAC0",
+        "instruction:FAC1",
+        "instruction:FAC2",
+        "instruction:FAC4",
+        "instruction:FAC7"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_upload.c",
+          "blob": "192f697f07171b4ef2dedb52d20b1dc63b0a7943"
+        }
+      ],
+      "findings": "Disarm the action, copy the fixed block using live reads, and complement the current ID after the loop.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FACA",
+      "module_blob": "3c16569cccc18e7ece5da8ad556484bd38e0dfdc",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FACA..FB47;55 rooted starts",
+      "targets": [
+        "instruction:FACA",
+        "instruction:FACD",
+        "instruction:FACE",
+        "instruction:FAD0",
+        "instruction:FAD4",
+        "instruction:FAD9",
+        "instruction:FADC",
+        "instruction:FADF",
+        "instruction:FAE2",
+        "instruction:FAE5",
+        "instruction:FAE8",
+        "instruction:FAEB",
+        "instruction:FAEE",
+        "instruction:FAF1",
+        "instruction:FAF4",
+        "instruction:FAF7",
+        "instruction:FAFA",
+        "instruction:FAFD",
+        "instruction:FB00",
+        "instruction:FB03",
+        "instruction:FB06",
+        "instruction:FB08",
+        "instruction:FB0A",
+        "instruction:FB0C",
+        "instruction:FB0D",
+        "instruction:FB0F",
+        "instruction:FB11",
+        "instruction:FB13",
+        "instruction:FB14",
+        "instruction:FB17",
+        "instruction:FB18",
+        "instruction:FB1A",
+        "instruction:FB1C",
+        "instruction:FB1E",
+        "instruction:FB20",
+        "instruction:FB22",
+        "instruction:FB24",
+        "instruction:FB26",
+        "instruction:FB28",
+        "instruction:FB2B",
+        "instruction:FB2C",
+        "instruction:FB2D",
+        "instruction:FB2E",
+        "instruction:FB2F",
+        "instruction:FB30",
+        "instruction:FB32",
+        "instruction:FB33",
+        "instruction:FB36",
+        "instruction:FB37",
+        "instruction:FB39",
+        "instruction:FB3C",
+        "instruction:FB3E",
+        "instruction:FB41",
+        "instruction:FB44",
+        "instruction:FB47"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_outputs.c",
+          "blob": "1ab89c23b4759d5406c31579793ee33f0775bdbc"
+        }
+      ],
+      "findings": "Qualify the cycling path, preserve the phase clamp and latch update, and select the cycling or default output row.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FB4A",
+      "module_blob": "6b33957e53f5f896c4dd4b8e60e025459632e215",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FB4A..FBD1;52 rooted starts",
+      "targets": [
+        "instruction:FB4A",
+        "instruction:FB4D",
+        "instruction:FB4F",
+        "instruction:FB51",
+        "instruction:FB54",
+        "instruction:FB57",
+        "instruction:FB59",
+        "instruction:FB5B",
+        "instruction:FB5E",
+        "instruction:FB5F",
+        "instruction:FB62",
+        "instruction:FB65",
+        "instruction:FB67",
+        "instruction:FB69",
+        "instruction:FB6C",
+        "instruction:FB6F",
+        "instruction:FB70",
+        "instruction:FB73",
+        "instruction:FB75",
+        "instruction:FB78",
+        "instruction:FB7B",
+        "instruction:FB7D",
+        "instruction:FB80",
+        "instruction:FB82",
+        "instruction:FB85",
+        "instruction:FB87",
+        "instruction:FB8A",
+        "instruction:FB8D",
+        "instruction:FB90",
+        "instruction:FB93",
+        "instruction:FB96",
+        "instruction:FB98",
+        "instruction:FB9B",
+        "instruction:FB9E",
+        "instruction:FBA0",
+        "instruction:FBA3",
+        "instruction:FBA6",
+        "instruction:FBA8",
+        "instruction:FBAB",
+        "instruction:FBAE",
+        "instruction:FBB0",
+        "instruction:FBB3",
+        "instruction:FBB6",
+        "instruction:FBB9",
+        "instruction:FBBC",
+        "instruction:FBBF",
+        "instruction:FBC2",
+        "instruction:FBC5",
+        "instruction:FBC8",
+        "instruction:FBCB",
+        "instruction:FBCE",
+        "instruction:FBD1"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_outputs.c",
+          "blob": "1ab89c23b4759d5406c31579793ee33f0775bdbc"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/serial/FA28_serial_start.pseudo.c",
+          "blob": "ee91dfa0cdee548cbf1b5a6f63eb12a55e49fd44"
+        }
+      ],
+      "findings": "Publish the selected row with its native gaps. Only a cycling row starts the SCI acknowledgement.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FBD4",
+      "module_blob": "fdd197f624d271e5ad72cba9338a5f3d24a15c2e",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FBD4..FBD4;1 rooted starts",
+      "targets": [
+        "instruction:FBD4"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_cycle.c",
+          "blob": "4b63baac1fd358e80bf46f627dba606373f8a621"
+        }
+      ],
+      "findings": "Literal nonreturning branch. A new factory timer entry can replace the frame and start another cycle.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
+    },
+    {
+      "module_id": "FBD6",
+      "module_blob": "93b09ffdf91314ca5d532399811771b9b2fd0747",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM manufacturing-cycle review)",
+      "scope": "FBD6..FBD6;1 rooted starts",
+      "targets": [
+        "instruction:FBD6"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SERVICE_AND_TEST.md",
+          "blob": "1332345556d553913d25414da639d02ea7c1acc2"
+        },
+        {
+          "path": "docs/analysis/FACTORY_JOINED_STATE_AND_OPTIONAL_BEHAVIOR.md",
+          "blob": "cf06cdbffc2248e86e598f4599b61e4ecfb6e307"
+        },
+        {
+          "path": "pseudo-source/tests/compare_factory_runtime_rom.py",
+          "blob": "79cde542a87de3d3ce5291a180833d2c927ec527"
+        },
+        {
+          "path": "tests/test_factory_joined_state_and_optional.py",
+          "blob": "43a173d98c57d80ecc4c6b27ef4314daf6ad1749"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_41.md",
+          "blob": "8be41dc8b8e51b62d251c1082d1ee8dafa00e951"
+        },
+        {
+          "path": "tests/test_factory_cycle_dispatch.py",
+          "blob": "b5415c0204985da1014a15e0e427581d90d07f12"
+        },
+        {
+          "path": "pseudo-source/src/system/factory_outputs.c",
+          "blob": "1ab89c23b4759d5406c31579793ee33f0775bdbc"
+        }
+      ],
+      "findings": "Literal RTS shared by the board gaps. Preserve each call site and its native return PC.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated factory-cycle publications."
     }
   ]
 }
