@@ -34738,6 +34738,1735 @@
       "findings": "Preserve follower and slow decay order. The later phase bit gates learning diagnostics and reset admission only.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated acquisition, retained state and output publications."
+    },
+    {
+      "module_id": "9247",
+      "module_blob": "238f1600185a97e8a111fbce3b244d0960532a68",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9247..924F;5 rooted starts",
+      "targets": [
+        "instruction:9247",
+        "instruction:924B",
+        "instruction:924C",
+        "instruction:924E",
+        "instruction:924F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_error.c",
+          "blob": "3c9c2a80a7118306dca26cb74fc2ac52d3c89567"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F400_board_ports.pseudo.c",
+          "blob": "0c17d620f66903ea4b92b72b6745d690c2812441"
+        }
+      ],
+      "findings": "Return carry set for a clear bit 7 in the sampled board-input shadow. Preserve the other flags.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "93D0",
+      "module_blob": "3dd53f7269e4e6fa87cf5049b56e53d802cbba43",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "93D0..940E;20 rooted starts",
+      "targets": [
+        "instruction:93D0",
+        "instruction:93D4",
+        "instruction:93D7",
+        "instruction:93DA",
+        "instruction:93DE",
+        "instruction:93E1",
+        "instruction:93E5",
+        "instruction:93E8",
+        "instruction:93EB",
+        "instruction:93ED",
+        "instruction:93F0",
+        "instruction:93F3",
+        "instruction:93F6",
+        "instruction:93F9",
+        "instruction:93FD",
+        "instruction:9401",
+        "instruction:9404",
+        "instruction:9407",
+        "instruction:940A",
+        "instruction:940E"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_control.c",
+          "blob": "0aac84e4cd2499db8d21b8298be88e9a0d161982"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/92A4_seed_integral_cells.pseudo.c",
+          "blob": "f23cc04d48981e19134b6a179fb5dd8ff35f4052"
+        }
+      ],
+      "findings": "Preserve the optional module admission, service call frame and reset/ignition/running decisions before startup or normal control.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open. Optional $1803 execution body remains external. The call at $93D4 and continuation $93D7 are recorded.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "9411",
+      "module_blob": "07234815720b4d17a7b4d26eac84337b95529299",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9411..9534;115 rooted starts",
+      "targets": [
+        "instruction:9411",
+        "instruction:9414",
+        "instruction:9417",
+        "instruction:941A",
+        "instruction:941D",
+        "instruction:9420",
+        "instruction:9423",
+        "instruction:9426",
+        "instruction:9429",
+        "instruction:942C",
+        "instruction:942F",
+        "instruction:9432",
+        "instruction:9435",
+        "instruction:9438",
+        "instruction:943A",
+        "instruction:943C",
+        "instruction:943E",
+        "instruction:943F",
+        "instruction:9441",
+        "instruction:9442",
+        "instruction:9445",
+        "instruction:9448",
+        "instruction:944A",
+        "instruction:944C",
+        "instruction:944F",
+        "instruction:9452",
+        "instruction:9453",
+        "instruction:9454",
+        "instruction:9455",
+        "instruction:9458",
+        "instruction:945B",
+        "instruction:945E",
+        "instruction:9461",
+        "instruction:9463",
+        "instruction:9465",
+        "instruction:9468",
+        "instruction:9469",
+        "instruction:946A",
+        "instruction:946C",
+        "instruction:946E",
+        "instruction:946F",
+        "instruction:9470",
+        "instruction:9473",
+        "instruction:9476",
+        "instruction:9479",
+        "instruction:947C",
+        "instruction:947F",
+        "instruction:9480",
+        "instruction:9483",
+        "instruction:9486",
+        "instruction:9489",
+        "instruction:948C",
+        "instruction:948F",
+        "instruction:9492",
+        "instruction:9495",
+        "instruction:9498",
+        "instruction:949A",
+        "instruction:949D",
+        "instruction:94A0",
+        "instruction:94A3",
+        "instruction:94A6",
+        "instruction:94A9",
+        "instruction:94AC",
+        "instruction:94AF",
+        "instruction:94B2",
+        "instruction:94B5",
+        "instruction:94B8",
+        "instruction:94BB",
+        "instruction:94BE",
+        "instruction:94BF",
+        "instruction:94C2",
+        "instruction:94C5",
+        "instruction:94C8",
+        "instruction:94CB",
+        "instruction:94CE",
+        "instruction:94CF",
+        "instruction:94D2",
+        "instruction:94D5",
+        "instruction:94D8",
+        "instruction:94DB",
+        "instruction:94DE",
+        "instruction:94E1",
+        "instruction:94E4",
+        "instruction:94E6",
+        "instruction:94E8",
+        "instruction:94E9",
+        "instruction:94EB",
+        "instruction:94ED",
+        "instruction:94F0",
+        "instruction:94F2",
+        "instruction:94F5",
+        "instruction:94F7",
+        "instruction:94F9",
+        "instruction:94FB",
+        "instruction:94FE",
+        "instruction:9500",
+        "instruction:9503",
+        "instruction:9506",
+        "instruction:9508",
+        "instruction:950B",
+        "instruction:950E",
+        "instruction:9511",
+        "instruction:9514",
+        "instruction:9517",
+        "instruction:9519",
+        "instruction:951C",
+        "instruction:951E",
+        "instruction:9521",
+        "instruction:9524",
+        "instruction:9526",
+        "instruction:9529",
+        "instruction:952B",
+        "instruction:952E",
+        "instruction:9531",
+        "instruction:9534"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_start.c",
+          "blob": "6422ce3a8ce0f235f4d7997edb19cbba000987b7"
+        }
+      ],
+      "findings": "Seed nonrunning airflow and timers, preserve low filter bytes, and select a direct park target or the common conversion tail.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "9537",
+      "module_blob": "6d09e3b0ab19e780ef5a1ecc32da1b897ca1e498",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9537..969B;146 rooted starts",
+      "targets": [
+        "instruction:9537",
+        "instruction:9539",
+        "instruction:953A",
+        "instruction:953D",
+        "instruction:953F",
+        "instruction:9541",
+        "instruction:9545",
+        "instruction:9547",
+        "instruction:954B",
+        "instruction:954F",
+        "instruction:9552",
+        "instruction:9554",
+        "instruction:9556",
+        "instruction:9559",
+        "instruction:955A",
+        "instruction:955D",
+        "instruction:9560",
+        "instruction:9561",
+        "instruction:9563",
+        "instruction:9566",
+        "instruction:9567",
+        "instruction:9569",
+        "instruction:956C",
+        "instruction:956F",
+        "instruction:9571",
+        "instruction:9574",
+        "instruction:9576",
+        "instruction:9578",
+        "instruction:957B",
+        "instruction:957C",
+        "instruction:957F",
+        "instruction:9582",
+        "instruction:9583",
+        "instruction:9585",
+        "instruction:9588",
+        "instruction:9589",
+        "instruction:958B",
+        "instruction:958E",
+        "instruction:9591",
+        "instruction:9594",
+        "instruction:9595",
+        "instruction:9596",
+        "instruction:9599",
+        "instruction:959C",
+        "instruction:959E",
+        "instruction:95A1",
+        "instruction:95A5",
+        "instruction:95A8",
+        "instruction:95AB",
+        "instruction:95AD",
+        "instruction:95B0",
+        "instruction:95B3",
+        "instruction:95B4",
+        "instruction:95B5",
+        "instruction:95B9",
+        "instruction:95BC",
+        "instruction:95BE",
+        "instruction:95C0",
+        "instruction:95C3",
+        "instruction:95C5",
+        "instruction:95C8",
+        "instruction:95C9",
+        "instruction:95CC",
+        "instruction:95CE",
+        "instruction:95D1",
+        "instruction:95D4",
+        "instruction:95D6",
+        "instruction:95D9",
+        "instruction:95DC",
+        "instruction:95DD",
+        "instruction:95E0",
+        "instruction:95E2",
+        "instruction:95E5",
+        "instruction:95E7",
+        "instruction:95E9",
+        "instruction:95EC",
+        "instruction:95EF",
+        "instruction:95F2",
+        "instruction:95F4",
+        "instruction:95F6",
+        "instruction:95F9",
+        "instruction:95FC",
+        "instruction:95FF",
+        "instruction:9601",
+        "instruction:9604",
+        "instruction:9605",
+        "instruction:9608",
+        "instruction:960A",
+        "instruction:960D",
+        "instruction:9610",
+        "instruction:9612",
+        "instruction:9615",
+        "instruction:9618",
+        "instruction:9619",
+        "instruction:961C",
+        "instruction:961F",
+        "instruction:9622",
+        "instruction:9623",
+        "instruction:9624",
+        "instruction:9627",
+        "instruction:9629",
+        "instruction:962C",
+        "instruction:962D",
+        "instruction:962E",
+        "instruction:9630",
+        "instruction:9632",
+        "instruction:9634",
+        "instruction:9635",
+        "instruction:9637",
+        "instruction:9639",
+        "instruction:963B",
+        "instruction:963D",
+        "instruction:963F",
+        "instruction:9641",
+        "instruction:9645",
+        "instruction:9648",
+        "instruction:964B",
+        "instruction:964D",
+        "instruction:9651",
+        "instruction:9654",
+        "instruction:9657",
+        "instruction:9659",
+        "instruction:965B",
+        "instruction:965D",
+        "instruction:9661",
+        "instruction:9664",
+        "instruction:9667",
+        "instruction:9669",
+        "instruction:966D",
+        "instruction:9670",
+        "instruction:9673",
+        "instruction:9674",
+        "instruction:9678",
+        "instruction:967B",
+        "instruction:967E",
+        "instruction:9680",
+        "instruction:9682",
+        "instruction:9684",
+        "instruction:9686",
+        "instruction:968A",
+        "instruction:968D",
+        "instruction:9690",
+        "instruction:9692",
+        "instruction:9695",
+        "instruction:9698",
+        "instruction:969B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_context.c",
+          "blob": "722f8d2623743b71447faa8fbce363353d7c2648"
+        }
+      ],
+      "findings": "Use live gear and AC conditions, byte-wrapped transition delays and selective retained-cell transfers.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "969E",
+      "module_blob": "b3c1ca6e72cdaa798de98a37ef43150cb25e145d",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "969E..9746;71 rooted starts",
+      "targets": [
+        "instruction:969E",
+        "instruction:96A1",
+        "instruction:96A3",
+        "instruction:96A5",
+        "instruction:96A8",
+        "instruction:96AA",
+        "instruction:96AD",
+        "instruction:96B0",
+        "instruction:96B3",
+        "instruction:96B6",
+        "instruction:96B9",
+        "instruction:96BC",
+        "instruction:96BF",
+        "instruction:96C2",
+        "instruction:96C5",
+        "instruction:96C7",
+        "instruction:96CA",
+        "instruction:96CC",
+        "instruction:96CD",
+        "instruction:96D0",
+        "instruction:96D3",
+        "instruction:96D5",
+        "instruction:96D6",
+        "instruction:96D9",
+        "instruction:96DC",
+        "instruction:96DE",
+        "instruction:96E1",
+        "instruction:96E3",
+        "instruction:96E4",
+        "instruction:96E7",
+        "instruction:96EA",
+        "instruction:96EC",
+        "instruction:96ED",
+        "instruction:96F0",
+        "instruction:96F2",
+        "instruction:96F5",
+        "instruction:96F8",
+        "instruction:96FA",
+        "instruction:96FB",
+        "instruction:96FE",
+        "instruction:9701",
+        "instruction:9702",
+        "instruction:9705",
+        "instruction:9707",
+        "instruction:970A",
+        "instruction:970D",
+        "instruction:970F",
+        "instruction:9712",
+        "instruction:9714",
+        "instruction:9717",
+        "instruction:971A",
+        "instruction:971C",
+        "instruction:971F",
+        "instruction:9721",
+        "instruction:9724",
+        "instruction:9725",
+        "instruction:9728",
+        "instruction:972B",
+        "instruction:972C",
+        "instruction:972E",
+        "instruction:9731",
+        "instruction:9733",
+        "instruction:9736",
+        "instruction:9737",
+        "instruction:9739",
+        "instruction:973A",
+        "instruction:973B",
+        "instruction:973D",
+        "instruction:9740",
+        "instruction:9743",
+        "instruction:9746"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_error.c",
+          "blob": "3c9c2a80a7118306dca26cb74fc2ac52d3c89567"
+        }
+      ],
+      "findings": "Age transition timers, latch RPM error polarity, select a forced deadband or filter the error.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "9749",
+      "module_blob": "5843669327467a247a9ec08e6fab60bf2837bbdb",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9749..974F;3 rooted starts",
+      "targets": [
+        "instruction:9749",
+        "instruction:974C",
+        "instruction:974F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_error.c",
+          "blob": "3c9c2a80a7118306dca26cb74fc2ac52d3c89567"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/9E99_iac_background.pseudo.c",
+          "blob": "bfbd12cba4f314c6a2f1b22c1e6bdcd542a88f75"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/A2B0_iac_slow.pseudo.c",
+          "blob": "9a1cedf388f4c27d2e3d8b5b601647a805948633"
+        }
+      ],
+      "findings": "Call integral, proportional and derivative stages in order before composing airflow.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "9752",
+      "module_blob": "cd87a19f90b989a095d9e1401d56081306534118",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9752..983A;99 rooted starts",
+      "targets": [
+        "instruction:9752",
+        "instruction:9755",
+        "instruction:9758",
+        "instruction:975A",
+        "instruction:975D",
+        "instruction:9761",
+        "instruction:9764",
+        "instruction:9766",
+        "instruction:9769",
+        "instruction:976B",
+        "instruction:976E",
+        "instruction:9770",
+        "instruction:9771",
+        "instruction:9772",
+        "instruction:9776",
+        "instruction:9779",
+        "instruction:977B",
+        "instruction:977E",
+        "instruction:9780",
+        "instruction:9783",
+        "instruction:9785",
+        "instruction:9786",
+        "instruction:9787",
+        "instruction:978A",
+        "instruction:978C",
+        "instruction:978F",
+        "instruction:9791",
+        "instruction:9794",
+        "instruction:9797",
+        "instruction:9799",
+        "instruction:979D",
+        "instruction:97A0",
+        "instruction:97A2",
+        "instruction:97A5",
+        "instruction:97A7",
+        "instruction:97AA",
+        "instruction:97AC",
+        "instruction:97AD",
+        "instruction:97AE",
+        "instruction:97B1",
+        "instruction:97B3",
+        "instruction:97B6",
+        "instruction:97B9",
+        "instruction:97BC",
+        "instruction:97BD",
+        "instruction:97C0",
+        "instruction:97C3",
+        "instruction:97C4",
+        "instruction:97C6",
+        "instruction:97C7",
+        "instruction:97C8",
+        "instruction:97CA",
+        "instruction:97CB",
+        "instruction:97CD",
+        "instruction:97D0",
+        "instruction:97D2",
+        "instruction:97D3",
+        "instruction:97D5",
+        "instruction:97D6",
+        "instruction:97D8",
+        "instruction:97D9",
+        "instruction:97DB",
+        "instruction:97DD",
+        "instruction:97E0",
+        "instruction:97E3",
+        "instruction:97E6",
+        "instruction:97E9",
+        "instruction:97EC",
+        "instruction:97EE",
+        "instruction:97F1",
+        "instruction:97F3",
+        "instruction:97F7",
+        "instruction:97F8",
+        "instruction:97F9",
+        "instruction:97FC",
+        "instruction:97FE",
+        "instruction:9801",
+        "instruction:9804",
+        "instruction:9806",
+        "instruction:9809",
+        "instruction:980B",
+        "instruction:980E",
+        "instruction:980F",
+        "instruction:9812",
+        "instruction:9815",
+        "instruction:9818",
+        "instruction:9819",
+        "instruction:981A",
+        "instruction:981E",
+        "instruction:9821",
+        "instruction:9823",
+        "instruction:9826",
+        "instruction:9828",
+        "instruction:982B",
+        "instruction:982D",
+        "instruction:9830",
+        "instruction:9834",
+        "instruction:9838",
+        "instruction:983A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_compose.c",
+          "blob": "444ed0a1c9a4125e2ae46d8fe4a690d67636f3dc"
+        }
+      ],
+      "findings": "Apply ordered limits and compute acceleration enrichment from the base composite before follower, DFCO and BARO.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "983D",
+      "module_blob": "26506875f216cbe45e67f90d4f836aa25a1a3c4e",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "983D..989B;49 rooted starts",
+      "targets": [
+        "instruction:983D",
+        "instruction:9840",
+        "instruction:9843",
+        "instruction:9846",
+        "instruction:9849",
+        "instruction:984C",
+        "instruction:984F",
+        "instruction:9850",
+        "instruction:9852",
+        "instruction:9855",
+        "instruction:9858",
+        "instruction:985C",
+        "instruction:9860",
+        "instruction:9863",
+        "instruction:9865",
+        "instruction:9868",
+        "instruction:9869",
+        "instruction:986A",
+        "instruction:986C",
+        "instruction:986D",
+        "instruction:986E",
+        "instruction:986F",
+        "instruction:9870",
+        "instruction:9873",
+        "instruction:9876",
+        "instruction:9877",
+        "instruction:9878",
+        "instruction:987A",
+        "instruction:987B",
+        "instruction:987D",
+        "instruction:9880",
+        "instruction:9883",
+        "instruction:9886",
+        "instruction:9887",
+        "instruction:9888",
+        "instruction:9889",
+        "instruction:988A",
+        "instruction:988C",
+        "instruction:988E",
+        "instruction:988F",
+        "instruction:9890",
+        "instruction:9891",
+        "instruction:9893",
+        "instruction:9894",
+        "instruction:9895",
+        "instruction:9896",
+        "instruction:9897",
+        "instruction:9899",
+        "instruction:989B"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_convert.c",
+          "blob": "4a495a381a1c3c42dc8b2bdf54f8ffecd14e1231"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/91A3_iac_step.pseudo.c",
+          "blob": "d97ef3f79f7910c523dd074578be3c1edb51433b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7B6D_toc3_fast_service.pseudo.c",
+          "blob": "347318fc70bd2b5b35f0a1c04c139cfe37644a54"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/drivers/F400_board_ports.pseudo.c",
+          "blob": "0c17d620f66903ea4b92b72b6745d690c2812441"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F550_gain_word.pseudo.c",
+          "blob": "7c246aaaeadecbdc8a0a73cf9ffcd91982f0e298"
+        }
+      ],
+      "findings": "Apply BARO and kicker scaling, then use the native byte-wrapped table delta to publish the target. Expose direct store and return entries.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "99C5",
+      "module_blob": "6e42904d2d53c8357dc3886e6b158ea67e210127",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "99C5..9C1F;246 rooted starts",
+      "targets": [
+        "instruction:99C5",
+        "instruction:99C8",
+        "instruction:99CC",
+        "instruction:99CF",
+        "instruction:99D1",
+        "instruction:99D5",
+        "instruction:99D7",
+        "instruction:99D8",
+        "instruction:99D9",
+        "instruction:99DB",
+        "instruction:99DC",
+        "instruction:99DD",
+        "instruction:99DE",
+        "instruction:99DF",
+        "instruction:99E0",
+        "instruction:99E2",
+        "instruction:99E5",
+        "instruction:99E8",
+        "instruction:99EA",
+        "instruction:99ED",
+        "instruction:99EF",
+        "instruction:99F2",
+        "instruction:99F5",
+        "instruction:99F8",
+        "instruction:99FA",
+        "instruction:99FD",
+        "instruction:9A00",
+        "instruction:9A03",
+        "instruction:9A05",
+        "instruction:9A08",
+        "instruction:9A0B",
+        "instruction:9A0E",
+        "instruction:9A10",
+        "instruction:9A13",
+        "instruction:9A15",
+        "instruction:9A16",
+        "instruction:9A19",
+        "instruction:9A1B",
+        "instruction:9A1F",
+        "instruction:9A22",
+        "instruction:9A24",
+        "instruction:9A26",
+        "instruction:9A29",
+        "instruction:9A2B",
+        "instruction:9A2D",
+        "instruction:9A31",
+        "instruction:9A34",
+        "instruction:9A37",
+        "instruction:9A3A",
+        "instruction:9A3C",
+        "instruction:9A40",
+        "instruction:9A43",
+        "instruction:9A45",
+        "instruction:9A47",
+        "instruction:9A4B",
+        "instruction:9A4F",
+        "instruction:9A52",
+        "instruction:9A54",
+        "instruction:9A58",
+        "instruction:9A5B",
+        "instruction:9A5E",
+        "instruction:9A61",
+        "instruction:9A65",
+        "instruction:9A69",
+        "instruction:9A6A",
+        "instruction:9A6B",
+        "instruction:9A6D",
+        "instruction:9A70",
+        "instruction:9A72",
+        "instruction:9A74",
+        "instruction:9A77",
+        "instruction:9A78",
+        "instruction:9A7B",
+        "instruction:9A7D",
+        "instruction:9A7F",
+        "instruction:9A80",
+        "instruction:9A82",
+        "instruction:9A83",
+        "instruction:9A86",
+        "instruction:9A8A",
+        "instruction:9A8D",
+        "instruction:9A90",
+        "instruction:9A91",
+        "instruction:9A94",
+        "instruction:9A96",
+        "instruction:9A99",
+        "instruction:9A9C",
+        "instruction:9A9F",
+        "instruction:9AA2",
+        "instruction:9AA4",
+        "instruction:9AA6",
+        "instruction:9AA8",
+        "instruction:9AAA",
+        "instruction:9AAB",
+        "instruction:9AAD",
+        "instruction:9AAF",
+        "instruction:9AB1",
+        "instruction:9AB3",
+        "instruction:9AB4",
+        "instruction:9AB6",
+        "instruction:9AB8",
+        "instruction:9ABA",
+        "instruction:9ABC",
+        "instruction:9ABD",
+        "instruction:9ABE",
+        "instruction:9ABF",
+        "instruction:9AC3",
+        "instruction:9AC6",
+        "instruction:9ACA",
+        "instruction:9ACD",
+        "instruction:9ACF",
+        "instruction:9AD2",
+        "instruction:9AD6",
+        "instruction:9AD9",
+        "instruction:9ADC",
+        "instruction:9ADD",
+        "instruction:9AE0",
+        "instruction:9AE1",
+        "instruction:9AE4",
+        "instruction:9AE8",
+        "instruction:9AEA",
+        "instruction:9AED",
+        "instruction:9AEF",
+        "instruction:9AF2",
+        "instruction:9AF6",
+        "instruction:9AF9",
+        "instruction:9AFC",
+        "instruction:9AFE",
+        "instruction:9B02",
+        "instruction:9B06",
+        "instruction:9B09",
+        "instruction:9B0B",
+        "instruction:9B0E",
+        "instruction:9B10",
+        "instruction:9B13",
+        "instruction:9B16",
+        "instruction:9B19",
+        "instruction:9B1D",
+        "instruction:9B1F",
+        "instruction:9B21",
+        "instruction:9B25",
+        "instruction:9B27",
+        "instruction:9B2A",
+        "instruction:9B2C",
+        "instruction:9B2E",
+        "instruction:9B31",
+        "instruction:9B33",
+        "instruction:9B36",
+        "instruction:9B38",
+        "instruction:9B3B",
+        "instruction:9B3E",
+        "instruction:9B40",
+        "instruction:9B43",
+        "instruction:9B46",
+        "instruction:9B48",
+        "instruction:9B4B",
+        "instruction:9B4E",
+        "instruction:9B51",
+        "instruction:9B53",
+        "instruction:9B56",
+        "instruction:9B58",
+        "instruction:9B59",
+        "instruction:9B5B",
+        "instruction:9B5E",
+        "instruction:9B60",
+        "instruction:9B61",
+        "instruction:9B64",
+        "instruction:9B66",
+        "instruction:9B69",
+        "instruction:9B6B",
+        "instruction:9B6E",
+        "instruction:9B70",
+        "instruction:9B71",
+        "instruction:9B73",
+        "instruction:9B76",
+        "instruction:9B78",
+        "instruction:9B79",
+        "instruction:9B7C",
+        "instruction:9B7F",
+        "instruction:9B82",
+        "instruction:9B85",
+        "instruction:9B87",
+        "instruction:9B8A",
+        "instruction:9B8E",
+        "instruction:9B8F",
+        "instruction:9B92",
+        "instruction:9B93",
+        "instruction:9B95",
+        "instruction:9B96",
+        "instruction:9B98",
+        "instruction:9B9C",
+        "instruction:9B9E",
+        "instruction:9B9F",
+        "instruction:9BA0",
+        "instruction:9BA2",
+        "instruction:9BA5",
+        "instruction:9BA8",
+        "instruction:9BAA",
+        "instruction:9BAB",
+        "instruction:9BAC",
+        "instruction:9BAF",
+        "instruction:9BB1",
+        "instruction:9BB5",
+        "instruction:9BB7",
+        "instruction:9BBB",
+        "instruction:9BBC",
+        "instruction:9BBF",
+        "instruction:9BC2",
+        "instruction:9BC4",
+        "instruction:9BC8",
+        "instruction:9BCC",
+        "instruction:9BCF",
+        "instruction:9BD1",
+        "instruction:9BD4",
+        "instruction:9BD6",
+        "instruction:9BD9",
+        "instruction:9BDA",
+        "instruction:9BDE",
+        "instruction:9BDF",
+        "instruction:9BE2",
+        "instruction:9BE6",
+        "instruction:9BE9",
+        "instruction:9BED",
+        "instruction:9BF0",
+        "instruction:9BF1",
+        "instruction:9BF3",
+        "instruction:9BF4",
+        "instruction:9BF6",
+        "instruction:9BF7",
+        "instruction:9BF8",
+        "instruction:9BF9",
+        "instruction:9BFC",
+        "instruction:9C00",
+        "instruction:9C02",
+        "instruction:9C04",
+        "instruction:9C06",
+        "instruction:9C09",
+        "instruction:9C0B",
+        "instruction:9C0E",
+        "instruction:9C10",
+        "instruction:9C13",
+        "instruction:9C16",
+        "instruction:9C19",
+        "instruction:9C1B",
+        "instruction:9C1D",
+        "instruction:9C1F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_integral.c",
+          "blob": "03f8e3a8a2026371b0fccbac455bcecce61d5bbc"
+        }
+      ],
+      "findings": "Keep the native six-byte local frame, delayed admission, cold allocation, retained cells and count-only reconciliation.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "9C20",
+      "module_blob": "2c7a358050cc230710a8203681ad6577a207b6f6",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9C20..9C95;49 rooted starts",
+      "targets": [
+        "instruction:9C20",
+        "instruction:9C24",
+        "instruction:9C27",
+        "instruction:9C2B",
+        "instruction:9C2E",
+        "instruction:9C30",
+        "instruction:9C31",
+        "instruction:9C35",
+        "instruction:9C37",
+        "instruction:9C3B",
+        "instruction:9C3D",
+        "instruction:9C41",
+        "instruction:9C43",
+        "instruction:9C46",
+        "instruction:9C47",
+        "instruction:9C49",
+        "instruction:9C4D",
+        "instruction:9C50",
+        "instruction:9C53",
+        "instruction:9C55",
+        "instruction:9C58",
+        "instruction:9C5A",
+        "instruction:9C5D",
+        "instruction:9C5F",
+        "instruction:9C62",
+        "instruction:9C64",
+        "instruction:9C68",
+        "instruction:9C6B",
+        "instruction:9C6E",
+        "instruction:9C70",
+        "instruction:9C73",
+        "instruction:9C75",
+        "instruction:9C77",
+        "instruction:9C79",
+        "instruction:9C7B",
+        "instruction:9C7C",
+        "instruction:9C7E",
+        "instruction:9C80",
+        "instruction:9C82",
+        "instruction:9C84",
+        "instruction:9C85",
+        "instruction:9C87",
+        "instruction:9C89",
+        "instruction:9C8B",
+        "instruction:9C8D",
+        "instruction:9C8E",
+        "instruction:9C8F",
+        "instruction:9C92",
+        "instruction:9C95"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_proportional.c",
+          "blob": "cdae2340e71da847a159b7a22b560ccd3f9d74f8"
+        }
+      ],
+      "findings": "Apply drive/overspeed VSS hysteresis and use the eight pointer words without decoding them as executable instructions.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "9CA6",
+      "module_blob": "881b81a2fd64f35b3afded741788a9272abd1907",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "9CA6..9CFC;39 rooted starts",
+      "targets": [
+        "instruction:9CA6",
+        "instruction:9CA9",
+        "instruction:9CAB",
+        "instruction:9CAD",
+        "instruction:9CAF",
+        "instruction:9CB0",
+        "instruction:9CB2",
+        "instruction:9CB4",
+        "instruction:9CB6",
+        "instruction:9CB8",
+        "instruction:9CBA",
+        "instruction:9CBB",
+        "instruction:9CBC",
+        "instruction:9CBF",
+        "instruction:9CC2",
+        "instruction:9CC3",
+        "instruction:9CC6",
+        "instruction:9CC8",
+        "instruction:9CCC",
+        "instruction:9CCE",
+        "instruction:9CD2",
+        "instruction:9CD4",
+        "instruction:9CD6",
+        "instruction:9CDA",
+        "instruction:9CDD",
+        "instruction:9CDF",
+        "instruction:9CE2",
+        "instruction:9CE5",
+        "instruction:9CE8",
+        "instruction:9CEA",
+        "instruction:9CEC",
+        "instruction:9CED",
+        "instruction:9CF0",
+        "instruction:9CF2",
+        "instruction:9CF5",
+        "instruction:9CF6",
+        "instruction:9CF7",
+        "instruction:9CF9",
+        "instruction:9CFC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_derivative.c",
+          "blob": "41961a0fe454fa5a380b8fa314c98b1fa570e631"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F459_byte_target_lag.pseudo.c",
+          "blob": "68085df204bea296827195104aaa462b474b39bc"
+        }
+      ],
+      "findings": "Select filtering by retained sign and RPM error. Equal target and prior high byte retain filter, sign and magnitude.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
+    },
+    {
+      "module_id": "A407",
+      "module_blob": "1c207b0bed0b6f10f7457d743c5e6f036bf024b0",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM main IAC and service review)",
+      "scope": "A407..A465;39 rooted starts",
+      "targets": [
+        "instruction:A407",
+        "instruction:A40B",
+        "instruction:A40F",
+        "instruction:A412",
+        "instruction:A414",
+        "instruction:A416",
+        "instruction:A417",
+        "instruction:A41A",
+        "instruction:A41D",
+        "instruction:A41F",
+        "instruction:A422",
+        "instruction:A424",
+        "instruction:A425",
+        "instruction:A427",
+        "instruction:A429",
+        "instruction:A42B",
+        "instruction:A42D",
+        "instruction:A42F",
+        "instruction:A432",
+        "instruction:A434",
+        "instruction:A436",
+        "instruction:A439",
+        "instruction:A43A",
+        "instruction:A43D",
+        "instruction:A440",
+        "instruction:A443",
+        "instruction:A446",
+        "instruction:A449",
+        "instruction:A44B",
+        "instruction:A44C",
+        "instruction:A44F",
+        "instruction:A451",
+        "instruction:A453",
+        "instruction:A456",
+        "instruction:A459",
+        "instruction:A45C",
+        "instruction:A45F",
+        "instruction:A462",
+        "instruction:A465"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_CONTROLLER.md",
+          "blob": "2ff656d0058fc1d7847905062d0ed12d188e6b9f"
+        },
+        {
+          "path": "docs/analysis/FACTORY_IAC_LEARNING_AND_OUTPUT.md",
+          "blob": "e1ba853d727e032b923cfc381e94652c956459ff"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_main_rom.py",
+          "blob": "62aa2b1e6e879622dbfc78609119be4624868317"
+        },
+        {
+          "path": "pseudo-source/tests/compare_iac_slow_rom.py",
+          "blob": "0ebee13e8a27d8614e58239dd7481935024c70f8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_50.md",
+          "blob": "d8e8837a352106c4c7d122f8bd250e47a88b0b4c"
+        },
+        {
+          "path": "tests/test_factory_main_iac_handoff.py",
+          "blob": "192c8e1d2865e272caa473a239a8ae07e7d4b622"
+        },
+        {
+          "path": "pseudo-source/src/idle/iac_service.c",
+          "blob": "eef95ba20f4870b24c550a733413433edabe4ec1"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/920E_kicker_disable.pseudo.c",
+          "blob": "dd854d0ee373804075c44097dd40430213dd99f2"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/9226_iac_kicker_enable.pseudo.c",
+          "blob": "537d3c179fd85e39cbe6392f23eef92f4f3662ec"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/A2B0_iac_slow.pseudo.c",
+          "blob": "9a1cedf388f4c27d2e3d8b5b601647a805948633"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/idle/989C_iac_desired.pseudo.c",
+          "blob": "c87db594c9128bb11c4715628ad7bcc533cf5c1f"
+        }
+      ],
+      "findings": "Use the native service-frame escape for reset, direct position or kicker. Desired-RPM override returns to the controller.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated controller arithmetic, retained state, service exits and output publications."
     }
   ]
 }

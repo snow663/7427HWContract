@@ -587,3 +587,20 @@ The publisher always writes an F0 high byte. Inhibit forces zero, running uses s
 # SF-210 | $A2B0-$A406 - phase bit 5 gates the slow IAC tail
 Follower, decays, drive limit and kicker checks run before the phase gate. The gate can skip learning and reset while those earlier updates persist.
 @ Evidence: STARTUP_REVIEW_BATCH_49.md, BMHM ROM, EGR and slow IAC C/ROM replays, and native phase, stack and output histories.
+===
+55 | Main IAC and phase publication
+# SF-211 | $91A3 and $93D0 - a new target reaches a later step
+Phase 3 writes $B3 to $3062 before publishing target 10. Phase 4 advances count 5 to 6 and writes $B5. The low bits include the intervening transmission merge.
+# SF-212 | $A407-$A465 - service can discard the inner return
+Direct position, reset and kicker skip the remainder of the main call. Desired-RPM override resumes at $93E1 and is retained by slot 7.
+# SF-213 | $9247 and $96BF - the switch adder outlives its flag
+The sampled switch helper changes carry alone. The enabled branch can seed the adder and delays before the common path clears the transient flag.
+# SF-214 | $9B10 and $9BD6 - count reconciliation can skip the phase
+Qualified integral branches change the software count without publishing a phase step. All exits release the six-byte integral frame.
+# SF-215 | $9CA6-$9CFC - equal derivative target preserves history
+Equality with the old filter high byte retains the complete filter word, derivative sign and last published magnitude.
+# SF-216 | $9883-$989B - falling position tables wrap the byte delta
+The final interpolation uses an unsigned byte difference and byte addition. At the upper flow endpoint the adjacent knot is read with zero fraction.
+# SF-217 | $9752-$983A - enrichment precedes follower and DFCO
+The fuel contribution uses the change in the base composite word. A follower carry saturates flow and bypasses DFCO correction on that pass.
+@ Evidence: STARTUP_REVIEW_BATCH_50.md, BMHM ROM, main and slow IAC C/ROM replays, and native TOC3, service and output traces.
