@@ -516,3 +516,16 @@ The fixture caps normal gear at 1 and then supplies selector 5. Factory code cli
 # SF-182 | $D8A7 and $D980 - descriptor miss forms have different inputs
 Cold correction can receive either the stopped-search cursor or a selected null. Signed scaling preserves the minimum negative magnitude and saturates the unsigned sum.
 @ Evidence: STARTUP_REVIEW_BATCH_44.md, BMHM ROM, slot 3/slot B C/ROM comparisons and native scheduler replay.
+===
+50 | Scheduled shift observation and adaptive learning
+# SF-183 | $B334-$B366 - movement delay uses the incremented byte
+Any word threshold equality qualifies as movement. Below all three thresholds, the latched delay increments before comparison. Equality holds the latch and $FF wraps to zero.
+# SF-184 | $B478-$B4AE - learning and diagnosis precede completion
+The normal upshift path publishes the ratio summary, applies learning, runs long-shift diagnosis and then clears active and snapshot state while marking completion.
+# SF-185 | $BB4D-$BB62 - step publication precedes reason admission
+The adaptive step reaches $00E1 first. The class is then sampled again, with a special route around the ordinary accumulated reason gate.
+# SF-186 | $BC23-$BC30 - each learned cell has a masked checksum pair
+The checksum operand is sampled before SEI. The cell and checksum stores occur while masked. Five adjacent writes in each directed bank preserved the modulo-256 sum.
+# SF-187 | $F18C-$F20C - long-shift thresholds use different comparisons
+Duration must exceed its gear threshold. The sensor limits accept equality. Reaching the evidence limit sets the fault without storing the terminal count.
+@ Evidence: STARTUP_REVIEW_BATCH_45.md, BMHM ROM, shift-control C/ROM comparisons and native scheduler replay. Optional module bodies are outside stock reconstruction scope.

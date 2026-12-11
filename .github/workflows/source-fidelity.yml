@@ -97,16 +97,18 @@ jobs:
         run: python tests/test_factory_sci_pipeline.py -v
       - name: Replay factory ADC admission, SWI and timer restart
         run: python tests/test_factory_cycle_dispatch.py -v
-      - name: Replay scheduled spark, gear selection, TCC, catalyst and purge against ROM
+      - name: Replay scheduled spark, transmission and emissions against ROM
         run: |
           python tests/test_factory_transmission_spark_handoff.py -v
           cmake -S pseudo-source -B build/scheduled-rom -DCMAKE_BUILD_TYPE=Release
           cmake --build build/scheduled-rom --parallel --target pcm_transmission_group_tests pcm_kernel_tests pcm_slots_05_0a_tests pcm_slow_slot_03_tests
-          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential)$'
+          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential|shift_control_rom_differential|transmission_shift_observation_rom_differential)$'
       - name: Replay native TCC and purge scheduler joins
         run: python tests/test_factory_scheduled_tcc_purge.py -v
       - name: Replay native gear selection and output scheduler joins
         run: python tests/test_factory_scheduled_gear_selection.py -v
+      - name: Replay native movement and shift observation scheduler joins
+        run: python tests/test_factory_scheduled_shift_observation.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

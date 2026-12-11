@@ -298,7 +298,7 @@ evidence packages:
 |EQ-11|Complete cross-controller state specification beyond the selected joined contracts|ROM value flow and event schedules. IAC/gear, current control and thirty service/mode/optional/callback transitions are specified; threshold/fault/recovery/ignition/learning combinations and timing-feasible preemption of other shared state remain.|
 |EQ-12|Proprietary device read coherency, latch/trigger semantics and permissible transaction timing|Targeted bus/register/output observations. Existing access order, byte operations and deliberate delays can be retained while this contract is refined.|
 |EQ-13|Actual board clock/wait behavior, reset retention and physical memory decode|CPU/board identification and targeted measurements. ROM gives programmed values and boot clears; it does not give every external power/reset effect.|
-|EQ-14|Full effects/ABI of actual optional code and intended external tail-entry callers|Actual module/caller bytes or runtime evidence. All eight resident caller channels and selected activation/precedence transitions now have synthetic test witnesses; a particular module's register/CCR/stack/hardware/return effects remain external.|
+|EQ-14|Compatibility with a particular supplied extension or external tail-entry caller|Requires that implementation's bytes or runtime evidence. Stock reconstruction covers the resident admission, module-absent path and continuation after a supplied implementation returns. All eight resident caller channels have synthetic test witnesses.|
 
 EQ-11 does not require a missing GM source file or new truck data.
 It requires joining information already encoded in the ROM.
@@ -307,9 +307,11 @@ ASIC's internal implementation, assigning engineering names to every raw
 count or redesigning actuator drivers is not a prerequisite if the original
 transactions and representations are retained.
 
-EQ-14 is not a missing resident fuel/spark algorithm. The eight external
-entries and arbitrary factory callback/upload interfaces are outside the
-supplied resident code. A particular module's internals must not be invented.
+The eight external entries and arbitrary factory callback/upload interfaces
+are extension points. Verify the stock resident path with the module absent.
+When a supplied extension is admitted, preserve the resident call interface
+and continuation on return. The supplied module body is outside stock
+reconstruction scope.
 
 The next ROM-only work is to extend EQ-11 through threshold/fault/recovery,
 ignition/learning and other shared-state combinations, retaining the actual

@@ -26617,6 +26617,1211 @@
       "findings": "Select the range table row, substituting six for zero range bits, and return the smaller gear.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated gear and output publications."
+    },
+    {
+      "module_id": "B32D",
+      "module_blob": "c95b861076554dfceb33368382a1397c034904b3",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "B32D..B333;3 rooted starts",
+      "targets": [
+        "instruction:B32D",
+        "instruction:B330",
+        "instruction:B333"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/shift_control.c",
+          "blob": "0a942866a934ef843f652c20885aa9f87259af8d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        }
+      ],
+      "findings": "Run movement then observation and return to the scheduler at $7A44.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "B334",
+      "module_blob": "a97a7a196980c89b87d9507854d11ae49b56a5f1",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "B334..B366;19 rooted starts",
+      "targets": [
+        "instruction:B334",
+        "instruction:B337",
+        "instruction:B33B",
+        "instruction:B33D",
+        "instruction:B33F",
+        "instruction:B343",
+        "instruction:B345",
+        "instruction:B347",
+        "instruction:B34B",
+        "instruction:B34D",
+        "instruction:B351",
+        "instruction:B354",
+        "instruction:B357",
+        "instruction:B359",
+        "instruction:B35B",
+        "instruction:B35E",
+        "instruction:B360",
+        "instruction:B363",
+        "instruction:B366"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_movement.c",
+          "blob": "428aebdf5033ca667b6cc86889434439f20e8264"
+        }
+      ],
+      "findings": "Treat any of three word threshold equalities as movement. With all below and entry latch set, wrap the delay byte before comparison.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "B367",
+      "module_blob": "de81856b861e774a32b23a41a822111bc65e4d71",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "B367..B4B1;148 rooted starts",
+      "targets": [
+        "instruction:B367",
+        "instruction:B369",
+        "instruction:B36A",
+        "instruction:B36C",
+        "instruction:B36E",
+        "instruction:B372",
+        "instruction:B376",
+        "instruction:B378",
+        "instruction:B37B",
+        "instruction:B37E",
+        "instruction:B382",
+        "instruction:B386",
+        "instruction:B389",
+        "instruction:B38C",
+        "instruction:B38F",
+        "instruction:B392",
+        "instruction:B396",
+        "instruction:B399",
+        "instruction:B39D",
+        "instruction:B3A0",
+        "instruction:B3A3",
+        "instruction:B3A5",
+        "instruction:B3A7",
+        "instruction:B3AA",
+        "instruction:B3AC",
+        "instruction:B3AF",
+        "instruction:B3B0",
+        "instruction:B3B1",
+        "instruction:B3B3",
+        "instruction:B3B5",
+        "instruction:B3B8",
+        "instruction:B3BA",
+        "instruction:B3BC",
+        "instruction:B3BE",
+        "instruction:B3BF",
+        "instruction:B3C1",
+        "instruction:B3C3",
+        "instruction:B3C5",
+        "instruction:B3C7",
+        "instruction:B3C9",
+        "instruction:B3CB",
+        "instruction:B3CC",
+        "instruction:B3CE",
+        "instruction:B3D0",
+        "instruction:B3D2",
+        "instruction:B3D5",
+        "instruction:B3D9",
+        "instruction:B3DD",
+        "instruction:B3E0",
+        "instruction:B3E2",
+        "instruction:B3E6",
+        "instruction:B3E7",
+        "instruction:B3EB",
+        "instruction:B3EE",
+        "instruction:B3F0",
+        "instruction:B3F2",
+        "instruction:B3F4",
+        "instruction:B3F7",
+        "instruction:B3F8",
+        "instruction:B3F9",
+        "instruction:B3FB",
+        "instruction:B3FE",
+        "instruction:B400",
+        "instruction:B404",
+        "instruction:B407",
+        "instruction:B40B",
+        "instruction:B40E",
+        "instruction:B411",
+        "instruction:B414",
+        "instruction:B417",
+        "instruction:B41A",
+        "instruction:B41C",
+        "instruction:B41D",
+        "instruction:B41E",
+        "instruction:B421",
+        "instruction:B424",
+        "instruction:B426",
+        "instruction:B428",
+        "instruction:B42B",
+        "instruction:B42D",
+        "instruction:B42E",
+        "instruction:B42F",
+        "instruction:B431",
+        "instruction:B433",
+        "instruction:B435",
+        "instruction:B437",
+        "instruction:B439",
+        "instruction:B43A",
+        "instruction:B43B",
+        "instruction:B43C",
+        "instruction:B43D",
+        "instruction:B43E",
+        "instruction:B441",
+        "instruction:B443",
+        "instruction:B446",
+        "instruction:B449",
+        "instruction:B44C",
+        "instruction:B44F",
+        "instruction:B451",
+        "instruction:B452",
+        "instruction:B454",
+        "instruction:B456",
+        "instruction:B457",
+        "instruction:B458",
+        "instruction:B45B",
+        "instruction:B45F",
+        "instruction:B461",
+        "instruction:B462",
+        "instruction:B463",
+        "instruction:B464",
+        "instruction:B466",
+        "instruction:B467",
+        "instruction:B469",
+        "instruction:B46A",
+        "instruction:B46C",
+        "instruction:B46D",
+        "instruction:B46F",
+        "instruction:B470",
+        "instruction:B472",
+        "instruction:B475",
+        "instruction:B478",
+        "instruction:B47B",
+        "instruction:B47D",
+        "instruction:B47E",
+        "instruction:B47F",
+        "instruction:B481",
+        "instruction:B484",
+        "instruction:B486",
+        "instruction:B487",
+        "instruction:B488",
+        "instruction:B48A",
+        "instruction:B48C",
+        "instruction:B48E",
+        "instruction:B490",
+        "instruction:B492",
+        "instruction:B494",
+        "instruction:B497",
+        "instruction:B49A",
+        "instruction:B49C",
+        "instruction:B49E",
+        "instruction:B4A1",
+        "instruction:B4A3",
+        "instruction:B4A4",
+        "instruction:B4A6",
+        "instruction:B4A8",
+        "instruction:B4AB",
+        "instruction:B4AE",
+        "instruction:B4B1"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/shift_observation.c",
+          "blob": "24028b97f671f92e4ad1528050d07bccfab4aaf1"
+        }
+      ],
+      "findings": "Preserve event snapshots, the saturating observation age, ratio accumulation, and completion order through adaptation and long-shift diagnosis.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "B4B2",
+      "module_blob": "8476f3a309737acdc80f46e590924cfff6920a7a",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "B4B2..B56A;82 rooted starts",
+      "targets": [
+        "instruction:B4B2",
+        "instruction:B4B4",
+        "instruction:B4B7",
+        "instruction:B4B9",
+        "instruction:B4BA",
+        "instruction:B4BB",
+        "instruction:B4BF",
+        "instruction:B4C1",
+        "instruction:B4C5",
+        "instruction:B4CA",
+        "instruction:B4CC",
+        "instruction:B4CE",
+        "instruction:B4D0",
+        "instruction:B4D3",
+        "instruction:B4D5",
+        "instruction:B4D7",
+        "instruction:B4D9",
+        "instruction:B4DB",
+        "instruction:B4DD",
+        "instruction:B4DF",
+        "instruction:B4E1",
+        "instruction:B4E3",
+        "instruction:B4E5",
+        "instruction:B4E7",
+        "instruction:B4EA",
+        "instruction:B4ED",
+        "instruction:B4EF",
+        "instruction:B4F0",
+        "instruction:B4F2",
+        "instruction:B4F4",
+        "instruction:B4F6",
+        "instruction:B4FA",
+        "instruction:B4FE",
+        "instruction:B503",
+        "instruction:B507",
+        "instruction:B509",
+        "instruction:B50B",
+        "instruction:B50D",
+        "instruction:B50F",
+        "instruction:B511",
+        "instruction:B513",
+        "instruction:B515",
+        "instruction:B519",
+        "instruction:B51B",
+        "instruction:B51D",
+        "instruction:B51F",
+        "instruction:B521",
+        "instruction:B523",
+        "instruction:B525",
+        "instruction:B527",
+        "instruction:B529",
+        "instruction:B52A",
+        "instruction:B52D",
+        "instruction:B52E",
+        "instruction:B530",
+        "instruction:B534",
+        "instruction:B536",
+        "instruction:B538",
+        "instruction:B539",
+        "instruction:B53A",
+        "instruction:B53D",
+        "instruction:B53F",
+        "instruction:B541",
+        "instruction:B543",
+        "instruction:B545",
+        "instruction:B547",
+        "instruction:B549",
+        "instruction:B54B",
+        "instruction:B54D",
+        "instruction:B550",
+        "instruction:B552",
+        "instruction:B553",
+        "instruction:B555",
+        "instruction:B557",
+        "instruction:B559",
+        "instruction:B55B",
+        "instruction:B55C",
+        "instruction:B560",
+        "instruction:B562",
+        "instruction:B566",
+        "instruction:B568",
+        "instruction:B56A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/shift_learning_reasons.c",
+          "blob": "dc0fa0a4d3794ac7e9f5905ce6b211b69e4e50e8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/service/E654_fault_gate_654.pseudo.c",
+          "blob": "b1ad20f6203989277c234af3e8a9ad24a0b5c4b5"
+        }
+      ],
+      "findings": "Accumulate qualifier reasons in existing flags, including the separate reaction call and the reverse/hot reasons.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "BA65",
+      "module_blob": "4f69b1dc64134c055641e605968acf738953ae10",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "BA65..BAC1;42 rooted starts",
+      "targets": [
+        "instruction:BA65",
+        "instruction:BA68",
+        "instruction:BA6A",
+        "instruction:BA6D",
+        "instruction:BA6F",
+        "instruction:BA72",
+        "instruction:BA74",
+        "instruction:BA77",
+        "instruction:BA79",
+        "instruction:BA7C",
+        "instruction:BA80",
+        "instruction:BA83",
+        "instruction:BA87",
+        "instruction:BA8A",
+        "instruction:BA8C",
+        "instruction:BA8F",
+        "instruction:BA93",
+        "instruction:BA96",
+        "instruction:BA99",
+        "instruction:BA9B",
+        "instruction:BA9D",
+        "instruction:BA9E",
+        "instruction:BA9F",
+        "instruction:BAA0",
+        "instruction:BAA2",
+        "instruction:BAA4",
+        "instruction:BAA7",
+        "instruction:BAAA",
+        "instruction:BAAC",
+        "instruction:BAAD",
+        "instruction:BAAE",
+        "instruction:BAB0",
+        "instruction:BAB2",
+        "instruction:BAB4",
+        "instruction:BAB6",
+        "instruction:BAB7",
+        "instruction:BAB8",
+        "instruction:BAB9",
+        "instruction:BABB",
+        "instruction:BABD",
+        "instruction:BABF",
+        "instruction:BAC1"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/shift_adaptive_learning.c",
+          "blob": "b50d14330cb22b70c56ecfd7034b83afd0ff4cda"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Choose time target, record wrapped elapsed and publish the signed-saturated error.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "BAC3",
+      "module_blob": "ffb7ef9e808a71415fc8e2c7e07364dbda59269e",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "BAC3..BB5F;76 rooted starts",
+      "targets": [
+        "instruction:BAC3",
+        "instruction:BAC7",
+        "instruction:BACC",
+        "instruction:BACF",
+        "instruction:BAD1",
+        "instruction:BAD2",
+        "instruction:BAD3",
+        "instruction:BAD4",
+        "instruction:BAD6",
+        "instruction:BAD8",
+        "instruction:BADB",
+        "instruction:BADE",
+        "instruction:BAE0",
+        "instruction:BAE1",
+        "instruction:BAE2",
+        "instruction:BAE4",
+        "instruction:BAE6",
+        "instruction:BAE8",
+        "instruction:BAE9",
+        "instruction:BAEB",
+        "instruction:BAEE",
+        "instruction:BAF1",
+        "instruction:BAF3",
+        "instruction:BAF4",
+        "instruction:BAF5",
+        "instruction:BAF7",
+        "instruction:BAF9",
+        "instruction:BAFC",
+        "instruction:BAFE",
+        "instruction:BAFF",
+        "instruction:BB00",
+        "instruction:BB03",
+        "instruction:BB05",
+        "instruction:BB07",
+        "instruction:BB09",
+        "instruction:BB0B",
+        "instruction:BB0D",
+        "instruction:BB0F",
+        "instruction:BB12",
+        "instruction:BB14",
+        "instruction:BB16",
+        "instruction:BB19",
+        "instruction:BB1B",
+        "instruction:BB1E",
+        "instruction:BB20",
+        "instruction:BB22",
+        "instruction:BB24",
+        "instruction:BB26",
+        "instruction:BB28",
+        "instruction:BB2B",
+        "instruction:BB2D",
+        "instruction:BB2F",
+        "instruction:BB32",
+        "instruction:BB35",
+        "instruction:BB37",
+        "instruction:BB38",
+        "instruction:BB39",
+        "instruction:BB3A",
+        "instruction:BB3C",
+        "instruction:BB3E",
+        "instruction:BB40",
+        "instruction:BB42",
+        "instruction:BB43",
+        "instruction:BB45",
+        "instruction:BB47",
+        "instruction:BB49",
+        "instruction:BB4A",
+        "instruction:BB4B",
+        "instruction:BB4D",
+        "instruction:BB4F",
+        "instruction:BB53",
+        "instruction:BB57",
+        "instruction:BB59",
+        "instruction:BB5B",
+        "instruction:BB5D",
+        "instruction:BB5F"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/shift_adaptive_learning.c",
+          "blob": "b50d14330cb22b70c56ecfd7034b83afd0ff4cda"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Classify the step, publish E1 before rereading the class, and preserve the special branch around the ordinary reason gate.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "BB62",
+      "module_blob": "7ccd666c81806cb7317e68e8f8f629caa67b41f8",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "BB62..BC3A;116 rooted starts",
+      "targets": [
+        "instruction:BB62",
+        "instruction:BB65",
+        "instruction:BB69",
+        "instruction:BB6B",
+        "instruction:BB6C",
+        "instruction:BB6D",
+        "instruction:BB6F",
+        "instruction:BB72",
+        "instruction:BB73",
+        "instruction:BB76",
+        "instruction:BB79",
+        "instruction:BB7B",
+        "instruction:BB7D",
+        "instruction:BB80",
+        "instruction:BB82",
+        "instruction:BB84",
+        "instruction:BB87",
+        "instruction:BB89",
+        "instruction:BB8B",
+        "instruction:BB8D",
+        "instruction:BB90",
+        "instruction:BB92",
+        "instruction:BB93",
+        "instruction:BB95",
+        "instruction:BB97",
+        "instruction:BB99",
+        "instruction:BB9B",
+        "instruction:BB9D",
+        "instruction:BB9E",
+        "instruction:BBA1",
+        "instruction:BBA4",
+        "instruction:BBA5",
+        "instruction:BBA7",
+        "instruction:BBA8",
+        "instruction:BBAA",
+        "instruction:BBAC",
+        "instruction:BBAE",
+        "instruction:BBAF",
+        "instruction:BBB0",
+        "instruction:BBB2",
+        "instruction:BBB3",
+        "instruction:BBB5",
+        "instruction:BBB7",
+        "instruction:BBB8",
+        "instruction:BBBA",
+        "instruction:BBBC",
+        "instruction:BBBE",
+        "instruction:BBC0",
+        "instruction:BBC1",
+        "instruction:BBC3",
+        "instruction:BBC5",
+        "instruction:BBC7",
+        "instruction:BBC8",
+        "instruction:BBC9",
+        "instruction:BBCA",
+        "instruction:BBCB",
+        "instruction:BBCD",
+        "instruction:BBCF",
+        "instruction:BBD1",
+        "instruction:BBD2",
+        "instruction:BBD4",
+        "instruction:BBD5",
+        "instruction:BBD7",
+        "instruction:BBD9",
+        "instruction:BBDB",
+        "instruction:BBDC",
+        "instruction:BBDE",
+        "instruction:BBE0",
+        "instruction:BBE2",
+        "instruction:BBE3",
+        "instruction:BBE4",
+        "instruction:BBE5",
+        "instruction:BBE7",
+        "instruction:BBE8",
+        "instruction:BBEA",
+        "instruction:BBEB",
+        "instruction:BBED",
+        "instruction:BBEF",
+        "instruction:BBF0",
+        "instruction:BBF2",
+        "instruction:BBF4",
+        "instruction:BBF6",
+        "instruction:BBF7",
+        "instruction:BBF8",
+        "instruction:BBFB",
+        "instruction:BBFD",
+        "instruction:BC00",
+        "instruction:BC02",
+        "instruction:BC03",
+        "instruction:BC04",
+        "instruction:BC06",
+        "instruction:BC07",
+        "instruction:BC0A",
+        "instruction:BC0C",
+        "instruction:BC0F",
+        "instruction:BC11",
+        "instruction:BC12",
+        "instruction:BC14",
+        "instruction:BC15",
+        "instruction:BC16",
+        "instruction:BC19",
+        "instruction:BC1B",
+        "instruction:BC1F",
+        "instruction:BC20",
+        "instruction:BC21",
+        "instruction:BC23",
+        "instruction:BC26",
+        "instruction:BC28",
+        "instruction:BC2A",
+        "instruction:BC2B",
+        "instruction:BC2D",
+        "instruction:BC30",
+        "instruction:BC31",
+        "instruction:BC34",
+        "instruction:BC37",
+        "instruction:BC3A"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/shift_adaptive_learning.c",
+          "blob": "b50d14330cb22b70c56ecfd7034b83afd0ff4cda"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Preserve the bounded neighbor walk, headroom and signed clamping, then publish cell and checksum in the native masked store pair.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "F131",
+      "module_blob": "555ce72eb28eac8d862f710051eda15f762a7802",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "F131..F1DC;82 rooted starts",
+      "targets": [
+        "instruction:F131",
+        "instruction:F135",
+        "instruction:F138",
+        "instruction:F13C",
+        "instruction:F140",
+        "instruction:F143",
+        "instruction:F147",
+        "instruction:F149",
+        "instruction:F14B",
+        "instruction:F14D",
+        "instruction:F14E",
+        "instruction:F14F",
+        "instruction:F151",
+        "instruction:F154",
+        "instruction:F156",
+        "instruction:F15A",
+        "instruction:F15D",
+        "instruction:F15E",
+        "instruction:F160",
+        "instruction:F161",
+        "instruction:F163",
+        "instruction:F164",
+        "instruction:F166",
+        "instruction:F168",
+        "instruction:F16C",
+        "instruction:F16E",
+        "instruction:F16F",
+        "instruction:F171",
+        "instruction:F172",
+        "instruction:F174",
+        "instruction:F175",
+        "instruction:F178",
+        "instruction:F179",
+        "instruction:F17B",
+        "instruction:F17E",
+        "instruction:F180",
+        "instruction:F181",
+        "instruction:F182",
+        "instruction:F183",
+        "instruction:F185",
+        "instruction:F187",
+        "instruction:F188",
+        "instruction:F18A",
+        "instruction:F18C",
+        "instruction:F18F",
+        "instruction:F191",
+        "instruction:F193",
+        "instruction:F196",
+        "instruction:F198",
+        "instruction:F19A",
+        "instruction:F19B",
+        "instruction:F19D",
+        "instruction:F19F",
+        "instruction:F1A1",
+        "instruction:F1A3",
+        "instruction:F1A5",
+        "instruction:F1A7",
+        "instruction:F1AA",
+        "instruction:F1AC",
+        "instruction:F1AE",
+        "instruction:F1B1",
+        "instruction:F1B3",
+        "instruction:F1B5",
+        "instruction:F1B6",
+        "instruction:F1B8",
+        "instruction:F1BA",
+        "instruction:F1BC",
+        "instruction:F1BE",
+        "instruction:F1C0",
+        "instruction:F1C2",
+        "instruction:F1C5",
+        "instruction:F1C7",
+        "instruction:F1C9",
+        "instruction:F1CC",
+        "instruction:F1CE",
+        "instruction:F1D0",
+        "instruction:F1D1",
+        "instruction:F1D3",
+        "instruction:F1D5",
+        "instruction:F1D7",
+        "instruction:F1D9",
+        "instruction:F1DC"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/long_shift_diagnostic.c",
+          "blob": "39c479e48bc0765005ca58e1eef853c53e6cb75f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Preserve first-use initialization, per-gear duration checks and evidence counters, and the fault write at the configured count.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
+    },
+    {
+      "module_id": "F1DD",
+      "module_blob": "a173cc1693060d51a4101ba0106677b233b1edc3",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM scheduled shift observation review)",
+      "scope": "F1DD..F20C;19 rooted starts",
+      "targets": [
+        "instruction:F1DD",
+        "instruction:F1DE",
+        "instruction:F1E2",
+        "instruction:F1E6",
+        "instruction:F1E8",
+        "instruction:F1EA",
+        "instruction:F1EC",
+        "instruction:F1ED",
+        "instruction:F1F1",
+        "instruction:F1F5",
+        "instruction:F1F7",
+        "instruction:F1F9",
+        "instruction:F1FB",
+        "instruction:F1FC",
+        "instruction:F200",
+        "instruction:F204",
+        "instruction:F208",
+        "instruction:F20A",
+        "instruction:F20C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/compare_shift_control_rom.py",
+          "blob": "936c6744ffbfd6f8e60be2b00ba03f7d0ff69702"
+        },
+        {
+          "path": "pseudo-source/tests/compare_transmission_shift_observation_rom.py",
+          "blob": "2e7a6c105ec3b461a1a92358976a1f031b78a825"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_45.md",
+          "blob": "645019c0401abee25c65c01e57732281d1143739"
+        },
+        {
+          "path": "tests/test_factory_scheduled_shift_observation.py",
+          "blob": "f85b70b5c55f1aad58ed0bd73ad62cbd04dd3b83"
+        },
+        {
+          "path": "pseudo-source/src/transmission/long_shift_qualification.c",
+          "blob": "55056ae2900168c4ae8d229006b9268ed573851d"
+        }
+      ],
+      "findings": "Return carry from the ordered fault, temperature, TPS and speed gates; equality at the three sensor limits qualifies.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated observation, learning and diagnosis publications."
     }
   ]
 }

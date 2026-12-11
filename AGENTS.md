@@ -28,6 +28,12 @@ schedules and drives the electrical pulses. Require functional IRQ behavior
 and command-affecting order. Treat cycle-exact latency and physical injector
 response as board-validation topics.
 
+Optional external modules are extension points. Stock reconstruction must
+continue through the resident path with the module absent. Verify the
+resident admission and bypass conditions, and preserve the call interface
+and continuation when an enabled extension is supplied and returns. A
+supplied module body is outside stock reconstruction scope.
+
 # Address-register maintenance
 
 Use the four root workbooks as address/role references alongside the ROM-backed
