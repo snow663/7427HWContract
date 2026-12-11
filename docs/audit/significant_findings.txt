@@ -555,3 +555,20 @@ Crossing the slip threshold saves the release age in $E5. Age equality continues
 # SF-197 | $C02B-$C039 - the hold increment excludes overflow
 The increment requires the old unsigned counter to be below its unsigned limit. The old value is at most $FFFE, so adding one cannot take the overflow fallback.
 @ Evidence: STARTUP_REVIEW_BATCH_47.md, BMHM ROM, retained C/ROM transition comparisons, and native register and publication traces.
+===
+53 | Nonelectronic TCC, outputs and diagnostics
+# SF-198 | $ADAA-$AE5B - zero on entry admits lock
+A delay that decrements to zero still leaves the request released. The next qualifying call sets it. Low load uses its own reload, while upper speed equality can lock early.
+# SF-199 | $AE0C and $AE1F - selectors reread the live lock bit
+A changed request between reads can select a locked lower-speed row and an unlocked curve/RPM pair in one call.
+# SF-200 | $7AAD and $CDE2-$CDF6 - slot D publishes the retained request
+Slot 1 updates the lock bit. Later slot D passes publish $7F00, $7FFF and $7F00 in the native history. The electronic publisher skips its TCC word in this mode.
+# SF-201 | $CC59-$CC7C - board update precedes register refresh
+Slot C samples and commits $3FFC while masked. The register refresh follows and runs in both stopped and running states.
+# SF-202 | $7B48-$7B51 - shared outputs precede fresh MAT diagnosis
+Slot D writes the shared outputs, acquires and publishes MAT, then admits diagnostics that can consume the new fault state on the same pass.
+# SF-203 | $E11A-$E1EB - pending faults intersect until a new seed
+Existing candidates are intersected with live enabled bits. New bits wait for an empty-bank seed. Qualified history commit updates checksum before the separate lamp selection.
+# SF-204 | $E1EC-$E285 - flash scans masked retained history
+Flash reporting starts at code 12. The continuous replay presents 12, 13 and 92 three times each and returns to code 12.
+@ Evidence: STARTUP_REVIEW_BATCH_48.md, BMHM ROM, slot 1 and slot C/D C/ROM replays, and native retained TCC output traces.

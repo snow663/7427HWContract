@@ -101,8 +101,8 @@ jobs:
         run: |
           python tests/test_factory_transmission_spark_handoff.py -v
           cmake -S pseudo-source -B build/scheduled-rom -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/scheduled-rom --parallel --target pcm_transmission_group_tests pcm_kernel_tests pcm_slots_05_0a_tests pcm_slow_slot_03_tests
-          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential|shift_control_rom_differential|transmission_shift_observation_rom_differential|pressure_components_rom_differential)$'
+          cmake --build build/scheduled-rom --parallel --target pcm_transmission_group_tests pcm_kernel_tests pcm_slots_05_0a_tests pcm_slow_slot_03_tests pcm_tcc_non_electronic_rom_tests pcm_speed_source_rom_tests pcm_slots_0c_0d_tests
+          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential|shift_control_rom_differential|transmission_shift_observation_rom_differential|pressure_components_rom_differential|tcc_non_electronic_rom_differential|speed_source_rom_differential|slots_0c_0d_rom_differential)$'
       - name: Replay scheduled pressure and current-reference publication
         run: |
           cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Ipseudo-source/include tests/factory_pressure_replay.c build/scheduled-rom/libpcm_pseudo_source.a -o build/pressure_replay
@@ -118,6 +118,8 @@ jobs:
         run: python tests/test_factory_scheduled_gear_selection.py -v
       - name: Replay native movement and shift observation scheduler joins
         run: python tests/test_factory_scheduled_shift_observation.py -v
+      - name: Replay native nonelectronic TCC through slots 1 and D
+        run: python tests/test_factory_nonelectronic_tcc_handoff.py -v
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress
