@@ -29758,6 +29758,1106 @@
       "findings": "Preserve absolute override and the extended intermediate, rounding, signed high-byte adjustment and fractional byte behavior.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior and validated pressure and current-reference publications."
+    },
+    {
+      "module_id": "BCC6",
+      "module_blob": "dfb65dfd2693d7ebf26dbb98d64a676861333418",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "BCC6..BD07;25 rooted starts",
+      "targets": [
+        "instruction:BCC6",
+        "instruction:BCCA",
+        "instruction:BCCE",
+        "instruction:BCD1",
+        "instruction:BCD2",
+        "instruction:BCD3",
+        "instruction:BCD6",
+        "instruction:BCDA",
+        "instruction:BCDE",
+        "instruction:BCE1",
+        "instruction:BCE4",
+        "instruction:BCE7",
+        "instruction:BCEA",
+        "instruction:BCED",
+        "instruction:BCF0",
+        "instruction:BCF3",
+        "instruction:BCF7",
+        "instruction:BCFA",
+        "instruction:BCFC",
+        "instruction:BCFD",
+        "instruction:BCFF",
+        "instruction:BD02",
+        "instruction:BD03",
+        "instruction:BD05",
+        "instruction:BD07"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_pressure_shape.c",
+          "blob": "eab3dd11ec44db51059b940ab74f839d29652a40"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/B680_pressure_shape_and_modifiers.pseudo.c",
+          "blob": "bde95be0a38a5fbed8e1fd4b420c410e886e3f00"
+        }
+      ],
+      "findings": "Respect range/fault priority and native up-event reset. Qualify retained shaping by gear and observation age.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "BD09",
+      "module_blob": "1ff392d9717e887a399b81cfb505290e0507c719",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "BD09..BD77;50 rooted starts",
+      "targets": [
+        "instruction:BD09",
+        "instruction:BD0B",
+        "instruction:BD0D",
+        "instruction:BD10",
+        "instruction:BD11",
+        "instruction:BD12",
+        "instruction:BD14",
+        "instruction:BD16",
+        "instruction:BD18",
+        "instruction:BD1B",
+        "instruction:BD1E",
+        "instruction:BD22",
+        "instruction:BD26",
+        "instruction:BD29",
+        "instruction:BD2A",
+        "instruction:BD2B",
+        "instruction:BD2D",
+        "instruction:BD2F",
+        "instruction:BD32",
+        "instruction:BD34",
+        "instruction:BD35",
+        "instruction:BD38",
+        "instruction:BD3B",
+        "instruction:BD3E",
+        "instruction:BD40",
+        "instruction:BD41",
+        "instruction:BD42",
+        "instruction:BD43",
+        "instruction:BD45",
+        "instruction:BD47",
+        "instruction:BD4A",
+        "instruction:BD4C",
+        "instruction:BD4E",
+        "instruction:BD51",
+        "instruction:BD54",
+        "instruction:BD57",
+        "instruction:BD58",
+        "instruction:BD5A",
+        "instruction:BD5C",
+        "instruction:BD5E",
+        "instruction:BD61",
+        "instruction:BD64",
+        "instruction:BD65",
+        "instruction:BD67",
+        "instruction:BD69",
+        "instruction:BD6C",
+        "instruction:BD6F",
+        "instruction:BD71",
+        "instruction:BD74",
+        "instruction:BD77"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_pressure_shape.c",
+          "blob": "eab3dd11ec44db51059b940ab74f839d29652a40"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Use the two ratio boundaries in gears 1/2, seed once and use separate timed rate paths.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "BD7A",
+      "module_blob": "94dc49036ab1588dbc4994b3dd1bb5f9352564bb",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "BD7A..BE17;75 rooted starts",
+      "targets": [
+        "instruction:BD7A",
+        "instruction:BD7D",
+        "instruction:BD7F",
+        "instruction:BD82",
+        "instruction:BD85",
+        "instruction:BD87",
+        "instruction:BD89",
+        "instruction:BD8C",
+        "instruction:BD8D",
+        "instruction:BD8E",
+        "instruction:BD91",
+        "instruction:BD94",
+        "instruction:BD96",
+        "instruction:BD99",
+        "instruction:BD9C",
+        "instruction:BD9E",
+        "instruction:BDA0",
+        "instruction:BDA2",
+        "instruction:BDA4",
+        "instruction:BDA8",
+        "instruction:BDAB",
+        "instruction:BDAD",
+        "instruction:BDAE",
+        "instruction:BDB0",
+        "instruction:BDB2",
+        "instruction:BDB5",
+        "instruction:BDB7",
+        "instruction:BDB8",
+        "instruction:BDBB",
+        "instruction:BDBE",
+        "instruction:BDC1",
+        "instruction:BDC3",
+        "instruction:BDC4",
+        "instruction:BDC6",
+        "instruction:BDC8",
+        "instruction:BDCB",
+        "instruction:BDCC",
+        "instruction:BDCD",
+        "instruction:BDCF",
+        "instruction:BDD1",
+        "instruction:BDD2",
+        "instruction:BDD3",
+        "instruction:BDD4",
+        "instruction:BDD7",
+        "instruction:BDD9",
+        "instruction:BDDC",
+        "instruction:BDDE",
+        "instruction:BDE0",
+        "instruction:BDE2",
+        "instruction:BDE5",
+        "instruction:BDE7",
+        "instruction:BDE8",
+        "instruction:BDEA",
+        "instruction:BDEC",
+        "instruction:BDEF",
+        "instruction:BDF2",
+        "instruction:BDF4",
+        "instruction:BDF7",
+        "instruction:BDFA",
+        "instruction:BDFB",
+        "instruction:BDFD",
+        "instruction:BDFF",
+        "instruction:BE02",
+        "instruction:BE03",
+        "instruction:BE04",
+        "instruction:BE06",
+        "instruction:BE08",
+        "instruction:BE09",
+        "instruction:BE0A",
+        "instruction:BE0B",
+        "instruction:BE0E",
+        "instruction:BE10",
+        "instruction:BE13",
+        "instruction:BE15",
+        "instruction:BE17"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_pressure_shape.c",
+          "blob": "eab3dd11ec44db51059b940ab74f839d29652a40"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Use the gear-3 timing paths and shared signed word rate updates, including the literal saturating operations.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "BE19",
+      "module_blob": "89868af8db3ef6f37c89b6abb52379cb45e1608e",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "BE19..BE36;16 rooted starts",
+      "targets": [
+        "instruction:BE19",
+        "instruction:BE1C",
+        "instruction:BE1E",
+        "instruction:BE20",
+        "instruction:BE21",
+        "instruction:BE23",
+        "instruction:BE24",
+        "instruction:BE26",
+        "instruction:BE27",
+        "instruction:BE2A",
+        "instruction:BE2B",
+        "instruction:BE2D",
+        "instruction:BE30",
+        "instruction:BE32",
+        "instruction:BE33",
+        "instruction:BE36"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_pressure_shape.c",
+          "blob": "eab3dd11ec44db51059b940ab74f839d29652a40"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Clear the active latch, derive the steady high byte from the gear-indexed curve, and publish the full retained word.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "C00B",
+      "module_blob": "0ac1342ed968db240d387ea9a36ce91b77f5d948",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "C00B..C067;32 rooted starts",
+      "targets": [
+        "instruction:C00B",
+        "instruction:C00F",
+        "instruction:C013",
+        "instruction:C017",
+        "instruction:C01A",
+        "instruction:C01D",
+        "instruction:C020",
+        "instruction:C024",
+        "instruction:C028",
+        "instruction:C02B",
+        "instruction:C02F",
+        "instruction:C031",
+        "instruction:C034",
+        "instruction:C037",
+        "instruction:C039",
+        "instruction:C03C",
+        "instruction:C03F",
+        "instruction:C042",
+        "instruction:C045",
+        "instruction:C046",
+        "instruction:C047",
+        "instruction:C04A",
+        "instruction:C04D",
+        "instruction:C051",
+        "instruction:C054",
+        "instruction:C057",
+        "instruction:C05A",
+        "instruction:C05B",
+        "instruction:C05E",
+        "instruction:C061",
+        "instruction:C064",
+        "instruction:C067"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_tcc_command.c",
+          "blob": "fd84b2bfca9693d0285c9fa4776711f6935362bc"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/B56B_resident_pressure_group.pseudo.c",
+          "blob": "eddb1d48a2401e19b238d039f00fc8ad835057f1"
+        }
+      ],
+      "findings": "Return immediately during absolute service, give apply priority, and preserve the hold counter and retained flags across clearing.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open. The rooted C039 hold fallback is excluded by the predecessor compare and nonwrapping increment.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "C069",
+      "module_blob": "cfb28f49303679232d42db9a576d5b3f997a5a72",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "C069..C100;62 rooted starts",
+      "targets": [
+        "instruction:C069",
+        "instruction:C06D",
+        "instruction:C070",
+        "instruction:C072",
+        "instruction:C074",
+        "instruction:C077",
+        "instruction:C079",
+        "instruction:C07C",
+        "instruction:C080",
+        "instruction:C083",
+        "instruction:C086",
+        "instruction:C088",
+        "instruction:C08B",
+        "instruction:C08D",
+        "instruction:C08F",
+        "instruction:C092",
+        "instruction:C094",
+        "instruction:C097",
+        "instruction:C099",
+        "instruction:C09C",
+        "instruction:C09E",
+        "instruction:C09F",
+        "instruction:C0A2",
+        "instruction:C0A5",
+        "instruction:C0A8",
+        "instruction:C0AA",
+        "instruction:C0AB",
+        "instruction:C0AE",
+        "instruction:C0B0",
+        "instruction:C0B3",
+        "instruction:C0B6",
+        "instruction:C0B8",
+        "instruction:C0BA",
+        "instruction:C0BC",
+        "instruction:C0BE",
+        "instruction:C0C1",
+        "instruction:C0C3",
+        "instruction:C0C5",
+        "instruction:C0C7",
+        "instruction:C0C9",
+        "instruction:C0CC",
+        "instruction:C0CE",
+        "instruction:C0D1",
+        "instruction:C0D3",
+        "instruction:C0D5",
+        "instruction:C0D9",
+        "instruction:C0DB",
+        "instruction:C0DE",
+        "instruction:C0E0",
+        "instruction:C0E3",
+        "instruction:C0E5",
+        "instruction:C0E8",
+        "instruction:C0EB",
+        "instruction:C0EF",
+        "instruction:C0F2",
+        "instruction:C0F3",
+        "instruction:C0F5",
+        "instruction:C0F8",
+        "instruction:C0FA",
+        "instruction:C0FC",
+        "instruction:C0FE",
+        "instruction:C100"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_tcc_command.c",
+          "blob": "fd84b2bfca9693d0285c9fa4776711f6935362bc"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D8FE_transmission_descriptor.pseudo.c",
+          "blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/C271_tcc_base_curve.pseudo.c",
+          "blob": "aa2ad3f8c92badbe842ae6fd019993be5fddca64"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Choose the base and rate, preserve the extra low-byte step, and admit convergence by slip timer or upper limit.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "C103",
+      "module_blob": "08141b3c628003b26abeedbd2c97335ba83ccfab",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "C103..C17D;58 rooted starts",
+      "targets": [
+        "instruction:C103",
+        "instruction:C107",
+        "instruction:C10B",
+        "instruction:C10D",
+        "instruction:C10F",
+        "instruction:C111",
+        "instruction:C114",
+        "instruction:C117",
+        "instruction:C11A",
+        "instruction:C11E",
+        "instruction:C121",
+        "instruction:C123",
+        "instruction:C125",
+        "instruction:C126",
+        "instruction:C128",
+        "instruction:C12A",
+        "instruction:C12C",
+        "instruction:C12E",
+        "instruction:C130",
+        "instruction:C132",
+        "instruction:C134",
+        "instruction:C136",
+        "instruction:C138",
+        "instruction:C13A",
+        "instruction:C13D",
+        "instruction:C13F",
+        "instruction:C141",
+        "instruction:C142",
+        "instruction:C144",
+        "instruction:C147",
+        "instruction:C149",
+        "instruction:C14B",
+        "instruction:C14D",
+        "instruction:C14F",
+        "instruction:C151",
+        "instruction:C153",
+        "instruction:C155",
+        "instruction:C157",
+        "instruction:C159",
+        "instruction:C15B",
+        "instruction:C15C",
+        "instruction:C15F",
+        "instruction:C161",
+        "instruction:C162",
+        "instruction:C164",
+        "instruction:C166",
+        "instruction:C167",
+        "instruction:C169",
+        "instruction:C16B",
+        "instruction:C16D",
+        "instruction:C16F",
+        "instruction:C171",
+        "instruction:C173",
+        "instruction:C174",
+        "instruction:C176",
+        "instruction:C178",
+        "instruction:C17B",
+        "instruction:C17D"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_tcc_command.c",
+          "blob": "fd84b2bfca9693d0285c9fa4776711f6935362bc"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/C271_tcc_base_curve.pseudo.c",
+          "blob": "aa2ad3f8c92badbe842ae6fd019993be5fddca64"
+        }
+      ],
+      "findings": "Preserve the upper-limit shortcut, timer updates, live F6 participation in the candidate and restoration of F2.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "C180",
+      "module_blob": "bd58ff42a782aa99d0bff81a644c7fb518c3b3c7",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "C180..C23C;76 rooted starts",
+      "targets": [
+        "instruction:C180",
+        "instruction:C184",
+        "instruction:C188",
+        "instruction:C18B",
+        "instruction:C18E",
+        "instruction:C191",
+        "instruction:C194",
+        "instruction:C195",
+        "instruction:C196",
+        "instruction:C199",
+        "instruction:C19C",
+        "instruction:C19F",
+        "instruction:C1A2",
+        "instruction:C1A4",
+        "instruction:C1A6",
+        "instruction:C1A9",
+        "instruction:C1AB",
+        "instruction:C1AE",
+        "instruction:C1B2",
+        "instruction:C1B5",
+        "instruction:C1B8",
+        "instruction:C1BA",
+        "instruction:C1BD",
+        "instruction:C1BF",
+        "instruction:C1C2",
+        "instruction:C1C4",
+        "instruction:C1C7",
+        "instruction:C1C9",
+        "instruction:C1CB",
+        "instruction:C1CE",
+        "instruction:C1D0",
+        "instruction:C1D3",
+        "instruction:C1D5",
+        "instruction:C1D8",
+        "instruction:C1DA",
+        "instruction:C1DB",
+        "instruction:C1DE",
+        "instruction:C1E1",
+        "instruction:C1E4",
+        "instruction:C1E6",
+        "instruction:C1E7",
+        "instruction:C1EA",
+        "instruction:C1EC",
+        "instruction:C1ED",
+        "instruction:C1EE",
+        "instruction:C1F0",
+        "instruction:C1F3",
+        "instruction:C1F5",
+        "instruction:C1F7",
+        "instruction:C1F9",
+        "instruction:C1FC",
+        "instruction:C1FF",
+        "instruction:C201",
+        "instruction:C205",
+        "instruction:C207",
+        "instruction:C20A",
+        "instruction:C20C",
+        "instruction:C20F",
+        "instruction:C211",
+        "instruction:C214",
+        "instruction:C216",
+        "instruction:C219",
+        "instruction:C21C",
+        "instruction:C21E",
+        "instruction:C220",
+        "instruction:C223",
+        "instruction:C225",
+        "instruction:C228",
+        "instruction:C22B",
+        "instruction:C22D",
+        "instruction:C230",
+        "instruction:C232",
+        "instruction:C235",
+        "instruction:C238",
+        "instruction:C23A",
+        "instruction:C23C"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_tcc_command.c",
+          "blob": "fd84b2bfca9693d0285c9fa4776711f6935362bc"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/D8FE_transmission_descriptor.pseudo.c",
+          "blob": "555dde4dd56bd0c093f83f9a88828bb2270dca36"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/C271_tcc_base_curve.pseudo.c",
+          "blob": "aa2ad3f8c92badbe842ae6fd019993be5fddca64"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+          "blob": "8038579244821f4111a51996c64ebc6cacc3a84c"
+        }
+      ],
+      "findings": "Preserve release seeding, rate priority, the extra low-byte decrement on borrow and the early/late slip-age exits.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
+    },
+    {
+      "module_id": "C23F",
+      "module_blob": "3bbca845bf3d9a875c45138542c791c75635ae24",
+      "status": "scoped_verified",
+      "reviewer": "Codex (BMHM retained pressure and TCC transition review)",
+      "scope": "C23F..C270;24 rooted starts",
+      "targets": [
+        "instruction:C23F",
+        "instruction:C242",
+        "instruction:C245",
+        "instruction:C247",
+        "instruction:C24A",
+        "instruction:C24D",
+        "instruction:C24F",
+        "instruction:C251",
+        "instruction:C254",
+        "instruction:C256",
+        "instruction:C257",
+        "instruction:C259",
+        "instruction:C25B",
+        "instruction:C25C",
+        "instruction:C25E",
+        "instruction:C260",
+        "instruction:C261",
+        "instruction:C262",
+        "instruction:C265",
+        "instruction:C268",
+        "instruction:C26B",
+        "instruction:C26C",
+        "instruction:C26D",
+        "instruction:C270"
+      ],
+      "sources": [
+        {
+          "path": "maps/structure/bmhm_global_structure_rom_evidence.json",
+          "blob": "75e16f7eb24a8673703e7821b83434d4993568af"
+        },
+        {
+          "path": "maps/structure/factory_global_instructions.csv",
+          "blob": "51d15097ca19a43b7f61dfd3d88a09486b715a2d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/machine_state.md",
+          "blob": "4f4b7d6fe987d7d1e508f5b0634b31ae22c230c8"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/startup_operations.md",
+          "blob": "bb965020a0627e0bfc61467b0ceac17e5b9154bb"
+        },
+        {
+          "path": "Semantically structured pseudo-source/contracts/retained_operations.md",
+          "blob": "89b8d6a3e1cb833876b057239f559eb7a65a5e45"
+        },
+        {
+          "path": "docs/analysis/FACTORY_TRANSMISSION_CONTROL.md",
+          "blob": "e91be4f95efaf27bfdb875f4d9eca32248676777"
+        },
+        {
+          "path": "docs/analysis/FACTORY_SCHEDULER_MAP.md",
+          "blob": "5fbc47a04e78e2ca28d8d5ef3bac1a9c5eeac675"
+        },
+        {
+          "path": "pseudo-source/tests/transmission_group_replay.py",
+          "blob": "f36181c9257258931a2cc0acc9a75a591b9d72c5"
+        },
+        {
+          "path": "tests/replay_factory_pressure_pipeline.py",
+          "blob": "34038762f0287a1b9e9ab5c7d95c0ce8008a3822"
+        },
+        {
+          "path": "tests/replay_factory_pressure_tcc_transitions.py",
+          "blob": "c5e6a9f3c21c85d93c344bfbc62b3a69cbb250fe"
+        },
+        {
+          "path": "tests/factory_pressure_replay.c",
+          "blob": "6a00366cad099f048e1e56f4d3a5b5ec19c6f73c"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_47.md",
+          "blob": "19c5e291febdd812a1ecaf8b0ff596060195b305"
+        },
+        {
+          "path": "tests/test_factory_pressure_tcc_transitions.py",
+          "blob": "288e29241aa9d4327e2d1db23dac29d7df6b28ad"
+        },
+        {
+          "path": "pseudo-source/src/transmission/resident_tcc_command.c",
+          "blob": "fd84b2bfca9693d0285c9fa4776711f6935362bc"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/transmission/C514_transmission_outputs.pseudo.c",
+          "blob": "a63889892d9c86833a8f4e2bc1d210d34ae2dbbe"
+        }
+      ],
+      "findings": "Preserve the ordered lower/upper limit comparisons, command publication and E9 reconstruction or clear path.",
+      "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+      "decision": "Admit scoped instruction behavior and validated retained shape and command publications."
     }
   ]
 }

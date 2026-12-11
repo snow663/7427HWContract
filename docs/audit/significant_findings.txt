@@ -542,3 +542,16 @@ A synthetic high-bit scalar exposes a legacy C mismatch. The factory overflow re
 # SF-192 | $BFA8-$BFB8 - the increment gate excludes wrap
 The age byte can reach the increment only while below another unsigned byte. The wrap-to-zero branch at this increment has no stable input.
 @ Evidence: STARTUP_REVIEW_BATCH_46.md, BMHM ROM, pressure component and joined C/ROM replays, and native scheduler traces. The module-absent path is the stock baseline.
+===
+52 | Retained pressure shaping and TCC apply/release
+# SF-193 | $BCC6-$BE36 - pressure shape seeds once and accumulates
+The up-event clears shape age and seed state. In the directed ratio history, later calls publish $1008 and $1010 after one seed. A down event returns to the steady word.
+# SF-194 | $C00B-$C067 - apply holds until the counter reaches its limit
+Apply wins when both requests are set. Below the hold limit the counter advances while the command clears. Equality ends the hold and permits apply.
+# SF-195 | $C159-$C17D - converged apply reloads the fractional byte
+Updated $F6 participates in the intermediate word. Before storing the candidate, the routine reloads $F2. The native fixture observes $615B, $615A, then $6161.
+# SF-196 | $C220-$C238 - slip selects a second release age window
+Crossing the slip threshold saves the release age in $E5. Age equality continues release. A greater age clears the command and the release-phase latch.
+# SF-197 | $C02B-$C039 - the hold increment excludes overflow
+The increment requires the old unsigned counter to be below its unsigned limit. The old value is at most $FFFE, so adding one cannot take the overflow fallback.
+@ Evidence: STARTUP_REVIEW_BATCH_47.md, BMHM ROM, retained C/ROM transition comparisons, and native register and publication traces.

@@ -108,6 +108,10 @@ jobs:
           cc -std=c11 -Wall -Wextra -Wpedantic -Werror -Ipseudo-source/include tests/factory_pressure_replay.c build/scheduled-rom/libpcm_pseudo_source.a -o build/pressure_replay
           python tests/replay_factory_pressure_pipeline.py build/pressure_replay
           python tests/test_factory_scheduled_pressure.py -v
+      - name: Replay retained pressure shaping and TCC apply/release
+        run: |
+          python tests/replay_factory_pressure_tcc_transitions.py build/pressure_replay
+          python tests/test_factory_pressure_tcc_transitions.py -v
       - name: Replay native TCC and purge scheduler joins
         run: python tests/test_factory_scheduled_tcc_purge.py -v
       - name: Replay native gear selection and output scheduler joins
