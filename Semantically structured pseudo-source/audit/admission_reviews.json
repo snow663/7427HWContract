@@ -113,11 +113,51 @@
         {
           "path": "pseudo-source/src/startup/reset_cpu.c",
           "blob": "a8e12a9c289d904cb7e8f3bc115fe6932fc6e977"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_52.md",
+          "blob": "5dcdf384c3447bed66850c8b4422556cd254dac0"
+        },
+        {
+          "path": "tests/test_factory_reset_to_spark.py",
+          "blob": "a28f9e1b82c63ae470f3e3cc329c6233b794f414"
+        },
+        {
+          "path": "Semantically structured pseudo-source/tools/test_reset_ref_history.py",
+          "blob": "b76a269b6c99e52da49b876d1cf36c645a30c30e"
+        },
+        {
+          "path": "pseudo-source/tests/compare_boot_system_rom.py",
+          "blob": "377745a8e8bafa9fe8d31d4355aeb8c347be5841"
+        },
+        {
+          "path": "pseudo-source/src/startup/reset_sequence.c",
+          "blob": "e1bb3840c5425dc26c9428fd2c7b2d9de0e2f4a5"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/startup/7459_initial_timer_arm.pseudo.c",
+          "blob": "57b678dba6a36fabb1bd52d027f087c2c75899c6"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/system/746C_foreground_refresh_wait.pseudo.c",
+          "blob": "38144a620613f087ae0558a9e636bb8b4295ce20"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/interrupts/74EA_reference_prefix.pseudo.c",
+          "blob": "a7743f99a5a9914d8431a664c7fd0cd68ddda70f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/interrupts/793D_toc3_irq_admission.pseudo.c",
+          "blob": "877d940d0348882157c16aba07823f021e165b21"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
         }
       ],
-      "findings": "Legacy reset-entry delegates to a host task. Factory explicitly sets SP, relocates register base and performs ordered OPTION/TMSK2/OPT2/BPROT operations; CC7C call and port/board stores follow. No invented whole-CCR software reset.",
-      "open_scope": "reset electrical admission and timed register restrictions; interrupt histories; remaining reset entry; downstream callee review",
-      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate"
+      "findings": "Legacy reset-entry delegates to a host task. Factory explicitly sets SP, relocates register base and performs ordered OPTION/TMSK2/OPT2/BPROT operations; CC7C call and port/board stores follow. No invented whole-CCR software reset. Native reset reaches WAI, takes first REF and TOC3 in either order and restores the WAI frame.",
+      "open_scope": "Target reset electrical behavior, exact interrupt interleavings and legacy reset-sequence orchestration remain open.",
+      "decision": "admit scoped instruction/dataflow representation; no full semantic certificate. Batch 52 validates the scoped resident-entry joins within the stock module-absent baseline."
     },
     {
       "module_id": "CC7C",
@@ -6176,11 +6216,95 @@
         {
           "path": "pseudo-source/reference/spark_controller_contract.md",
           "blob": "3b67d1ea14baeff763ef035e70e4bf11df7d90ef"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_52.md",
+          "blob": "5dcdf384c3447bed66850c8b4422556cd254dac0"
+        },
+        {
+          "path": "tests/test_factory_reset_to_spark.py",
+          "blob": "a28f9e1b82c63ae470f3e3cc329c6233b794f414"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_controller_rom.py",
+          "blob": "b7a8b58d6d54b860bd00c49b072ff16cf1320378"
+        },
+        {
+          "path": "pseudo-source/tests/compare_spark_output_rom.py",
+          "blob": "2799004632f945557287aad4fec1963b9a9405ab"
+        },
+        {
+          "path": "pseudo-source/src/spark/knock_corrections.c",
+          "blob": "b66009be320942cbca1eec4d81b736fe72210668"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_build.c",
+          "blob": "02071fc3109a491c8812120403ee0546e94fac28"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_calculate.c",
+          "blob": "c081bd7f35085c3ff1ed91a630f4c8c04d9a8e8a"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_command.c",
+          "blob": "ffc52d821d8693494ecd73cdb841455a07c53e0d"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_composite.c",
+          "blob": "544652005c0c52e0ee85b2323ba0a76c9d969dd7"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_control.c",
+          "blob": "fc410a03a2f41c01bb5bf813ca94376aae0909b3"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_modifiers.c",
+          "blob": "0e59be53c4e0a24093751b1b70d9153192ceaed3"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_output.c",
+          "blob": "e40db04d539b4d15053a8767b7876a60bd7a28a0"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_precompute.c",
+          "blob": "9befd029bab7220bcff5221888e797c8670356a7"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_prepare.c",
+          "blob": "d68c2594d4c7dbe5b0bf22414b06413a73f47ba5"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_publish.c",
+          "blob": "e74c226a0c55a24c3f539674acb7dcd99e03debf"
+        },
+        {
+          "path": "pseudo-source/src/spark/spark_terms.c",
+          "blob": "6db9f80684b8eb4de75066508d4052f38b48c67a"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/kernel/7989_scheduler_dispatch.pseudo.c",
+          "blob": "852393cac037befca8d29a66e782a40c6e7e3f74"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/spark/A4EC_reference_run_admission.pseudo.c",
+          "blob": "ae2e647db11d80091b90ab0a303ecabe7086a75f"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/spark/AB89_spark_handoff.pseudo.c",
+          "blob": "a5aebc0c767fd3c0d47375448f0b129acd475fbf"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/spark/ABCB_est_qualification_monitor.pseudo.c",
+          "blob": "4ca2b6bfa5eea1e02db2396239fbd1199a42c0ec"
+        },
+        {
+          "path": "Semantically structured pseudo-source/modules/spark/AC51_alternate_rpm_and_shared_exit.pseudo.c",
+          "blob": "2478db94f1fa677c10202714d3e9953b6f574766"
         }
       ],
-      "findings": "Vacuum calculation forces positive delta to at least one, negates the scaled byte, and rereads MAP for separate load coordinate. Normalized load uses numerator word0257 and divisor01CE high byte, FDIV overflow and literal shift/cap.",
-      "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
-      "decision": "admit scoped machine-effect representation; no new full semantic certificate"
+      "findings": "Vacuum calculation forces positive delta to at least one, negates the scaled byte, and rereads MAP for separate load coordinate. Normalized load uses numerator word0257 and divisor01CE high byte, FDIV overflow and literal shift/cap. Even scheduler passes reach alternate and normal spark. In normal running the four command words precede the EST monitor, with the original 79FF return.",
+      "open_scope": "Physical EST response, optional supplied module bodies, remaining interrupt histories and independent equivalence remain open.",
+      "decision": "admit scoped machine-effect representation; no new full semantic certificate. Batch 52 validates the scoped resident-entry joins within the stock module-absent baseline."
     },
     {
       "module_id": "A4B3",

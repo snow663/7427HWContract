@@ -101,7 +101,7 @@ jobs:
         run: |
           python tests/test_factory_transmission_spark_handoff.py -v
           cmake -S pseudo-source -B build/scheduled-rom -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/scheduled-rom --parallel --target pcm_transmission_group_tests pcm_kernel_tests pcm_slots_05_0a_tests pcm_slow_slot_03_tests pcm_tcc_non_electronic_rom_tests pcm_speed_source_rom_tests pcm_slots_0c_0d_tests pcm_egr_control_tests pcm_egr_producers_tests pcm_iac_slow_tests pcm_iac_main_tests pcm_slot_04_tests pcm_background_tests pcm_fuel_output_tests
+          cmake --build build/scheduled-rom --parallel --target pcm_transmission_group_tests pcm_kernel_tests pcm_slots_05_0a_tests pcm_slow_slot_03_tests pcm_tcc_non_electronic_rom_tests pcm_speed_source_rom_tests pcm_slots_0c_0d_tests pcm_egr_control_tests pcm_egr_producers_tests pcm_iac_slow_tests pcm_iac_main_tests pcm_slot_04_tests pcm_background_tests pcm_fuel_output_tests pcm_boot_system_tests pcm_spark_controller_tests
           ctest --test-dir build/scheduled-rom --output-on-failure -R '^(transmission_spark(_coolant)?_rom_differential|slots_05_0a_(contracts|rom_differential)|slow_slot_03_contracts|gear_slots_rom_differential|shift_control_rom_differential|transmission_shift_observation_rom_differential|pressure_components_rom_differential|tcc_non_electronic_rom_differential|speed_source_rom_differential|slots_0c_0d_rom_differential|(egr_control|egr_producers|iac_slow|iac_main|slot_04|background)_(contracts|rom_differential)|fuel_output_contracts)$'
       - name: Replay scheduled pressure and current-reference publication
         run: |
@@ -128,6 +128,10 @@ jobs:
         run: |
           python tests/test_factory_final_scheduler_slots.py -v
           python pseudo-source/tests/compare_fuel_output_rom.py build/scheduled-rom/pcm_fuel_output_tests --quick
+      - name: Replay reset through WAI, REF and normal spark publication
+        run: |
+          python tests/test_factory_reset_to_spark.py -v
+          ctest --test-dir build/scheduled-rom --output-on-failure -R '^(boot_system|spark_controller)_(contracts|rom_differential)$'
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress

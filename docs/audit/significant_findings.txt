@@ -619,3 +619,16 @@ The auxiliary scan runs masked over mux inputs 7, 6 and 1. The slot RTS executes
 # SF-223 | $7B52-$7B59 - slot E only sets the refresh-late latch
 A pending refresh sets $0004.2 without consuming the request. A clear request skips the write and leaves any earlier latch set.
 @ Evidence: STARTUP_REVIEW_BATCH_51.md, BMHM ROM, slot 4 and foreground C/ROM replays, and native scheduler, checksum and ADC slot traces.
+===
+57 | Joined reset and spark publication
+# SF-224 | $7459-$74D1 - the first compares advance from the boot arm
+With TCNT $1234 the ROM arms TOC3 at $123C and enters WAI at phase $0E. The first TOC3 pass selects slot F at phase $0F and rearms at $156F.
+# SF-225 | $74D0 and $74EA - REF and TOC3 reuse the WAI frame
+Separate wakeups in both orders use the frame already stacked by WAI. RTI restores the same SP, registers and CCR before foreground resumes at $74D1.
+# SF-226 | $A4EC and $AC51 - the first even pass consumes REF
+At phase $10 the stopped path consumes pending REF, records the first reference, takes the alternate branch and returns without issuing a normal timing command.
+# SF-227 | $A551-$A57F - a short period needs running qualification
+Supplied period $0500 is below the stock $0888 threshold. After the first-reference pass, even phases $12 and $14 qualify the two-count spark-running gate.
+# SF-228 | $AB89-$ABCB - all four words precede the EST monitor
+The phase-$14 replay writes $3FE8, $3FE6, $3FDC and $3FF6 in order. Four literal F3ED returns separate the handoff operations before the EST monitor.
+@ Evidence: STARTUP_REVIEW_BATCH_52.md, BMHM ROM, native reset/TOC3/REF/spark histories, and retained boot and spark C/ROM comparisons.
