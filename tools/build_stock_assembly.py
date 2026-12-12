@@ -131,24 +131,35 @@ def verify(image: bytes, expected: bytes) -> None:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, required=True)
+    operation = parser.add_mutually_exclusive_group(required=True)
+    operation.add_argument("--out-dir", type=Path)
+    operation.add_argument("--check-source", type=Path,
+                           help="Check this assembly against the audited maps without binutils")
     parser.add_argument("--rom", type=Path, help="Optional original, hash-identified BMHM.BIN")
     parser.add_argument("--source", type=Path,
                         help="Assemble this existing source instead of generating it from the ROM maps")
     parser.add_argument("--tool-prefix", default="m68hc11-",
                         help="Prefix for GNU as, ld and objcopy, optionally including a directory")
     args = parser.parse_args()
+    if args.check_source and args.source:
+        parser.error("--source is only used with --out-dir")
 
     try:
         rom = full_rom(args.rom) if args.rom else recorded_rom(json.loads(EVIDENCE.read_text()))
         expected = b"\xff" * IMAGE_START + rom.read(IMAGE_START, IMAGE_END - IMAGE_START)
         if sha256(expected).hexdigest() != EXPECTED_SHA256:
             raise ValueError("Stock build inputs do not match the known BMHM SHA-256")
+        if args.source is None:
+            assembly, main_count, alternate_count = consolidated_source(rom)
+        if args.check_source:
+            if args.check_source.read_text(encoding="ascii") != assembly:
+                raise ValueError(f"Assembly source differs from the audited maps: {args.check_source}")
+            print(f"Assembly source matches {main_count:,} rooted and {alternate_count:,} alternate instructions.")
+            return
         with TemporaryDirectory() as temp:
             work = Path(temp)
             source = args.source
             if source is None:
-                assembly, main_count, alternate_count = consolidated_source(rom)
                 source = work / "bmhm-stock.s"
                 source.write_text(assembly, encoding="ascii")
             image = assemble(source, args.tool_prefix, work)

@@ -50,6 +50,9 @@ DEFAULT_REPORT_PATH = Path("maps/tests/static_artifact_builder_verification.csv"
 BUILDER_INVOCATION_MANIFEST: dict[str, list[str]] = {
     "tools/build_factory_scheduler.py": ["--check-recorded"],
     "tools/build_factory_state_flow.py": ["--check-recorded"],
+    "tools/build_stock_assembly.py": [
+        "--check-source", "source/stock_assembly/bmhm-stock.s",
+    ],
     "tools/build_math_helper_contract.py": [
         "--start-pc", "0xF550", "--end-pc", "0xF563",
         "--out-md", "build/verification/math-helper.md",
