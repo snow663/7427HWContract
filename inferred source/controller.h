@@ -13,7 +13,15 @@ struct bmhm_machine {
     void (*set_stack_pointer)(uint16_t address);
     void (*mask_interrupts)(bool masked);
     void (*call_resident)(uint16_t address);
+    uint16_t (*stack_pointer)(void);
 };
+
+/* A nonzero result names the native transfer at the current model boundary. */
+uint16_t bmhm_recover_retained(const struct bmhm_machine *machine);
+uint16_t bmhm_boot_to_wait(const struct bmhm_machine *machine);
+void bmhm_prepare_foreground_wait(const struct bmhm_machine *machine);
+uint16_t bmhm_admit_toc3(const struct bmhm_machine *machine);
+uint16_t bmhm_first_reference(const struct bmhm_machine *machine);
 
 enum bmhm_dispatch_exit {
     BMHM_RETURN_FROM_INTERRUPT,

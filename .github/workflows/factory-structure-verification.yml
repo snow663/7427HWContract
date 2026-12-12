@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - "inferred source/**"
       - "tools/factory_structure.py"
       - "tools/factory_rom_overlay.py"
       - "tools/factory_indexed_targets.py"
@@ -97,6 +98,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "inferred source/**"
       - "tools/factory_structure.py"
       - "tools/factory_rom_overlay.py"
       - "tools/factory_indexed_targets.py"
@@ -190,6 +192,8 @@ jobs:
           python-version: "3.11"
       - name: Test factory structure and bounded ROM scheduler execution
         run: python -m unittest discover -s tests -p 'test_factory_*.py' -v
+      - name: Compare inferred source with factory ROM replays
+        run: python 'inferred source/verify.py' -v
       - name: Check generated structural indexes
         run: python tools/build_factory_structure.py --check
       - name: Check recorded ROM evidence consistency

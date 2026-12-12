@@ -10,7 +10,9 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "tests"))
+sys.path.insert(0, str(HERE.parent / "Semantically structured pseudo-source/tools"))
 from test_factory_interrupt_contracts import BoundaryReplay, EVIDENCE, recorded_rom
+from test_reset_ref_history import History
 
 READ_BYTE = ct.CFUNCTYPE(ct.c_uint8, ct.c_uint16)
 READ_WORD = ct.CFUNCTYPE(ct.c_uint16, ct.c_uint16)
@@ -18,6 +20,7 @@ WRITE_BYTE = ct.CFUNCTYPE(None, ct.c_uint16, ct.c_uint8)
 WRITE_WORD = ct.CFUNCTYPE(None, ct.c_uint16, ct.c_uint16)
 ADDRESS = ct.CFUNCTYPE(None, ct.c_uint16)
 MASK = ct.CFUNCTYPE(None, ct.c_bool)
+STACK = ct.CFUNCTYPE(ct.c_uint16)
 
 
 class Machine(ct.Structure):
@@ -26,6 +29,7 @@ class Machine(ct.Structure):
         ("write_byte", WRITE_BYTE), ("write_word", WRITE_WORD),
         ("set_stack_pointer", ADDRESS), ("mask_interrupts", MASK),
         ("call_resident", ADDRESS),
+        ("stack_pointer", STACK),
     ]
 
 
@@ -35,7 +39,7 @@ def adapter(replay, call, masks):
         READ_BYTE(memory.read8), READ_WORD(memory.read16),
         WRITE_BYTE(memory.write8), WRITE_WORD(memory.write16),
         ADDRESS(lambda address: setattr(replay.cpu.s, "sp", address)),
-        MASK(masks.append), ADDRESS(call),
+        MASK(masks.append), ADDRESS(call), STACK(lambda: replay.cpu.s.sp),
     )
 
 
@@ -48,7 +52,8 @@ class InferredSourceTests(unittest.TestCase):
         library = Path(temporary.name) / "inferred.so"
         subprocess.run(
             ["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
-             "-fPIC", "-shared", HERE / "startup.c", HERE / "scheduler.c", "-o", library],
+             "-fPIC", "-shared", HERE / "startup.c", HERE / "scheduler.c",
+             HERE / "interrupts.c", "-o", library],
             check=True,
         )
         cls.recovered = ct.CDLL(str(library))
@@ -57,6 +62,13 @@ class InferredSourceTests(unittest.TestCase):
         cls.recovered.bmhm_external_reset.restype = None
         cls.recovered.bmhm_arm_first_tick.restype = None
         cls.recovered.bmhm_dispatch_slot.restype = ct.c_int
+        for routine in ("bmhm_boot_to_wait", "bmhm_recover_retained",
+                        "bmhm_admit_toc3", "bmhm_first_reference"):
+            function = getattr(cls.recovered, routine)
+            function.argtypes = (ct.POINTER(Machine),)
+            function.restype = ct.c_uint16
+        cls.recovered.bmhm_prepare_foreground_wait.argtypes = (ct.POINTER(Machine),)
+        cls.recovered.bmhm_prepare_foreground_wait.restype = None
 
     def compare_bus(self, native, recovered):
         # The reference CPU's native JSR stack traffic is outside the C model.
@@ -161,6 +173,179 @@ class InferredSourceTests(unittest.TestCase):
         for pending, peak in ((False, 0), (False, 0x349), (False, 0xFFFF), (True, 0)):
             with self.subTest(pending=pending, peak=peak):
                 self.check_dispatch(0x1F, updated_phase=0x23, pending=pending, peak=peak)
+
+    def test_retained_rom_and_ram_admission(self):
+        cases = (
+            # CONFIG, calibration ID, corrupt ROM sum, stored RAM sum, ADC, learned bank.
+            (0x0b, 0x31, False, 0x00, 0x50, "blank"),
+            (0x0b, 0x31, False, 0xff, 0x50, "blank"),
+            (0x0b, 0x31, True, 0x00, 0x50, "balanced"),
+            (0x0b, 0xaa, True, 0x00, 0x50, "unbalanced"),
+            (0x00, 0xaa, True, 0x00, 0x50, "balanced"),
+            (0x00, 0x31, False, 0x00, 0x64, "blank"),
+        )
+        for config, identity, corrupt, checksum, adc, learned in cases:
+            with self.subTest(config=config, identity=identity, corrupt=corrupt,
+                              checksum=checksum, adc=adc, learned=learned):
+                native, recovered = BoundaryReplay(self.rom), BoundaryReplay(self.rom)
+                for replay in (native, recovered):
+                    mem = replay.memory.mem
+                    mem[0x303F], mem[0x4008], mem[0x0015], mem[0x082F] = config, identity, checksum, adc
+                    replay.word(0x4006, sum(mem[0x4008:]) + corrupt)
+                    if learned in ("balanced", "unbalanced"):
+                        mem[0x02F8] = 1
+                    if learned == "balanced":
+                        mem[0x032B] = 255
+                    mem[0x001F], mem[0x0031], mem[0x001E] = 1, 1, 4
+                native.cpu.s.pc = 0x71C3
+                for _ in range(200000):
+                    if native.cpu.s.pc in (0x7208, 0x7393):
+                        if native.cpu.s.pc == 0x7393 or native.cpu.s.a >= 0x64:
+                            break
+                    native.step()
+                machine = adapter(recovered, lambda address: None, [])
+                result = self.recovered.bmhm_recover_retained(ct.byref(machine))
+                self.assertEqual(native.cpu.s.pc, result or 0x7393)
+                self.compare_bus(native, recovered)
+
+    def test_foreground_refresh_wrap_and_stack_mark(self):
+        for cursor in (None, 0x03F0, 0x08E0, 0x0900):
+            with self.subTest(cursor=cursor):
+                native, recovered = BoundaryReplay(self.rom), BoundaryReplay(self.rom)
+                for replay in (native, recovered):
+                    replay.memory.mem[0x03DA] = 1
+                    replay.word(0x02D1, 0x03EA)
+                    if cursor is not None:
+                        replay.memory.mem[0x0051] = 4
+                        replay.word(0x029B, cursor)
+                native.run(0x746C, 0x74D0)
+                masks = []
+                machine = adapter(recovered, lambda address: None, masks)
+                self.recovered.bmhm_prepare_foreground_wait(ct.byref(machine))
+                self.assertEqual(masks.count(True), native.trace.count(0x7483))
+                self.assertEqual(masks.count(False),
+                                 native.trace.count(0x74AA) + native.trace.count(0x74B3))
+                self.compare_bus(native, recovered)
+
+    def test_joined_startup_through_wai_with_native_leaf_calls(self):
+        callee_returns = {
+            0x718A: 0x718D, 0x718D: 0x7190, 0x7190: 0x7193,
+            0x73B0: 0x73B3, 0x73BF: 0x73C2, 0x73C2: 0x73C5, 0x73C5: 0x73C8,
+            0x73DB: 0x73DE, 0x73EA: 0x73ED, 0x73ED: 0x73F0, 0x7405: 0x7408,
+            0x74D9: 0x74DC, 0x74E2: 0x74E5,
+        }
+        for factory in (False, True):
+            with self.subTest(factory=factory):
+                native, recovered = (History(self.rom, factory=factory) for _ in range(2))
+                for replay in (native, recovered):
+                    replay.until(0x7164)
+                    replay.memory.events.clear()
+                    replay.memory.reads.clear()
+                leaves = []
+                for _ in range(200000):
+                    call_site = native.cpu.s.pc
+                    if call_site == 0x74D0:
+                        break
+                    if call_site in callee_returns:
+                        # Leaf register inputs and native stack-frame layout belong to the ROM ABI.
+                        leaves.append((call_site, native.state()))
+                    native.step()
+                self.assertEqual(native.cpu.s.pc, 0x74D0)
+
+                leaf_errors = []
+                def leaf(address):
+                    try:
+                        call_site, state = leaves.pop(0)
+                        regs = recovered.cpu.s
+                        regs.sp, regs.a, regs.b, regs.x, regs.y, regs.ccr = state
+                        regs.pc = call_site
+                        recovered.step()
+                        self.assertEqual(regs.pc, address)
+                        recovered.until(callee_returns[call_site])
+                    except Exception as error:
+                        leaf_errors.append(error)
+
+                # In this stock boot fixture stack use by native leaves reaches deeper
+                # than the translated routines' abstracted internal subroutine frames.
+                machine = adapter(recovered, leaf, [])
+                self.assertEqual(self.recovered.bmhm_boot_to_wait(ct.byref(machine)), 0x74D0)
+                self.assertEqual(leaf_errors, [])
+                self.assertEqual(leaves, [])
+                self.compare_bus(native, recovered)
+
+    def test_toc3_stack_admission_and_busy_reentry(self):
+        cases = (
+            (True, False, 0x03F6), (False, False, 0x03F6),
+            (False, False, 0x03F7), (False, False, 0x03AE),
+            (False, True, 0x03ED), (False, True, 0x03EE),
+        )
+        for factory, busy, sp in cases:
+            with self.subTest(factory=factory, busy=busy, sp=sp):
+                native, recovered = BoundaryReplay(self.rom), BoundaryReplay(self.rom)
+                for replay in (native, recovered):
+                    replay.cpu.s.sp = sp
+                    replay.word(0x301A, 0xFFFE)
+                    replay.memory.mem[0x0044] = int(factory)
+                    replay.memory.mem[0x004F] = 4 * int(busy)
+                    replay.memory.mem[0x0002] = 0xFF
+                    replay.memory.mem[0x3031:0x3035] = bytes([255, 211, 1, 3])
+                    replay.memory.mem[0x014C] = 0x3F
+
+                standins = {0x91A3, 0xF245, 0x7C13}
+                native_calls = []
+                native.cpu.s.pc = 0x793D
+                for _ in range(300):
+                    pc = native.cpu.s.pc
+                    if pc in (0x7988, 0x7989, 0xFA5B):
+                        break
+                    if pc in standins:
+                        native_calls.append(pc)
+                        native.cpu.s.pc = 0x7AA5
+                    native.step()
+                calls, masks = [], []
+                machine = adapter(recovered, calls.append, masks)
+                result = self.recovered.bmhm_admit_toc3(ct.byref(machine))
+                self.assertEqual(native.cpu.s.pc, result)
+                self.assertEqual(calls, native_calls)
+                self.assertEqual(masks, [] if factory else [False, True, False])
+                self.assertEqual(recovered.cpu.s.sp, native.cpu.s.sp)
+                ignored = {0x795A, 0x797A, 0x7B6D, 0x7B97, 0x7B9B}
+                native.memory.events = [e for e in native.memory.events if e[0] not in ignored]
+                self.compare_bus(native, recovered)
+
+    def test_ref_after_factory_and_normal_wai(self):
+        cases = ((True, None), (False, None), (False, "adc"),
+                 (False, "run"), (False, "inhibited"), (False, "qualified"))
+        for factory, variant in cases:
+            with self.subTest(factory=factory, variant=variant):
+                native, recovered = (History(self.rom, factory=factory) for _ in range(2))
+                for replay in (native, recovered):
+                    replay.until(0x74D0)
+                    replay.step()
+                    mem = replay.memory.mem
+                    if variant == "adc":
+                        mem[0x0050] |= 1
+                    if variant == "run":
+                        mem[0x004F] |= 0x10
+                    if variant == "inhibited":
+                        mem[0x0044] |= 0x10
+                    if variant == "qualified":
+                        mem[0x02CD] = 255
+                    mem[0x3023] |= 1
+                    self.assertTrue(replay.cpu.interrupt(0xFFF2))
+                    replay.memory.events.clear()
+                    replay.memory.reads.clear()
+                for _ in range(300):
+                    if native.cpu.s.pc in (0xFC19, 0x77C6, 0x7650, 0x755F):
+                        break
+                    native.step()
+                machine = adapter(recovered, lambda address: None, [])
+                result = self.recovered.bmhm_first_reference(ct.byref(machine))
+                self.assertEqual(native.cpu.s.pc, result)
+                self.compare_bus(native, recovered)
+                if result in (0xFC19, 0x77C6):
+                    native.step()
+                    self.assertEqual(native.cpu.s.pc, 0x74D1)
 
 
 if __name__ == "__main__":
