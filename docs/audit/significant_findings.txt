@@ -645,3 +645,14 @@ Fuel uses named byte and word views in the opt-in provider. Serial-owned bytes a
 # SF-233 | $B845 and $AE0C - two legacy transmission gaps remain
 The pressure helper differs on signed overflow repair. The alternate nonelectronic TCC helper caches a lock bit that the factory rereads at two later gates.
 @ Evidence: STARTUP_REVIEW_BATCH_53.md, BMHM ROM, the reset-to-spark history and the REF, service, serial and full-entry fuel C/ROM replays.
+===
+59 | Stock transmission reference closure
+# SF-234 | $B845-$B84F - honor carry during overflow repair
+The corrected C follows the native wrapped subtraction, carry-based repair and sign floor. All 256 switch scalar profiles now agree on pressure and headroom.
+# SF-235 | $AE0C and $AE1F - reload both live lock selectors
+The restored rereads permit a locked lower-speed selector and unlocked curve in one call. The changing-lock witness and 13,960 stable-state comparisons match.
+# SF-236 | $AE85-$AEA3 - expiry and status follow the real prefix
+The resident opt-in passes 64 uninterrupted C/ROM profiles through all eight producers, serial expiry and service, including SCI control writes.
+# SF-237 | $7100-$74D1 - linked target execution remains open
+Host bus and startup/IRQ source checks pass. The native build probe lacks its HC11 cross-compiler. Nine legacy rows retain explicit target proof requirements.
+@ Evidence: STARTUP_REVIEW_BATCH_54.md, staged stock transmission corrections, ordered C/ROM replays and HC11 target gate checks.

@@ -1,0 +1,30 @@
+--- a/pseudo-source/src/transmission/resident_pressure_main.c
++++ b/pseudo-source/src/transmission/resident_pressure_main.c
+@@ -75,7 +75,11 @@
+     if(set) {
+         SYS_RUN(pcm_read8(pcm,0xd9,&gear));
+         SYS_RUN(pcm_read8(pcm,0x5f21u+gear,&v));
+-        a=sub8(a,v);
++        /* B845..B84D. On signed overflow, ROM repairs with unsigned
++         * subtraction carry, then tests the sign of that repaired byte. */
++        uint8_t difference=(uint8_t)(a-v);
++        bool overflow=((a^v)&(a^difference)&0x80u)!=0;
++        a=overflow?(uint8_t)(0x7fu+(a<v)):difference;
+         if(a&128u) a=0;
+     }
+     SYS_RUN(pcm_read8(pcm,0x5f2c,&cap));
+--- a/pseudo-source/src/transmission/tcc_non_electronic.c
++++ b/pseudo-source/src/transmission/tcc_non_electronic.c
+@@ -57,10 +57,12 @@
+     TCC_RUN(pcm_read8(pcm,throttle<old?0x515cu:0x515du,&limit));
+     if(delta>limit)goto unqualified;
+     TCC_RUN(pcm_read8(pcm,0x004du,&requested));
++    TCC_RUN(pcm_read8(pcm,0x0089u,&lock)); /* AE0C */
+     boundary=(uint16_t)(0x5164u+((requested&1u)?2u:0u)+((lock&0x20u)?1u:0u));
+     TCC_RUN(pcm_read8(pcm,0x0284u,&speed));
+     TCC_RUN(pcm_read8(pcm,boundary,&limit));
+     if(speed<=limit)goto unqualified;
++    TCC_RUN(pcm_read8(pcm,0x0089u,&lock)); /* AE1F */
+     boundary=(lock&0x20u)?0x5171u:0x517eu;
+     uint16_t rpm_limit=(lock&0x20u)?0x5162u:0x5163u;
+     /* $AE29 MUL speed*205 -> ASLA twice; subtract B=$40 and clamp. */

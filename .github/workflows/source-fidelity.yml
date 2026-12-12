@@ -137,6 +137,9 @@ jobs:
           ctest --test-dir build/scheduled-rom --output-on-failure -R '^(reference_event_rom_differential|interrupt_leaves_rom_differential|fuel_ram_owner_contracts|fuel_cycle_rom_differential)$'
           python pseudo-source/tests/compare_serial_rom.py build/scheduled-rom/pcm_serial_tests --quick
           python pseudo-source/tests/compare_service_rom.py build/scheduled-rom/pcm_service_tests --quick
+      - name: Replay corrected stock transmission and joined service
+        run: |
+          python tests/replay_factory_stock_transmission.py build/scheduled-rom/libpcm_pseudo_source.a
       - name: Verify spark root connectivity
         run: python 'Semantically structured pseudo-source/tools/check_spark_joins.py'
       - name: Report semantic migration progress
