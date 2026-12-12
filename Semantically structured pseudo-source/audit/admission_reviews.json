@@ -3469,9 +3469,25 @@
         {
           "path": "pseudo-source/tests/compare_reference_event_rom.py",
           "blob": "e13f42e71239e8a19a3ba9043c19d1968bca9de0"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_53.md",
+          "blob": "db49da922867be75e2fdf4350e6b1c9caa47c3e9"
+        },
+        {
+          "path": "pseudo-source/src/interrupts/reference_irq.c",
+          "blob": "ba5599ab49834371919120d69b7f7385fa241cde"
+        },
+        {
+          "path": "pseudo-source/tests/compare_interrupt_leaves_rom.py",
+          "blob": "1beb10ea103296b6331d60f9a087c0fa78dec8a2"
+        },
+        {
+          "path": "tests/test_factory_reset_to_spark.py",
+          "blob": "a28f9e1b82c63ae470f3e3cc329c6233b794f414"
         }
       ],
-      "findings": "Factory admission is a JMP FC11, not a host return. Preserve TCNT stack pair, direct RPM word offset, OC1 wrap, two fresh strobe RMWs and latch inhibition. Legacy logical transactions agree under stable bindings.",
+      "findings": "Factory admission is a JMP FC11, not a host return. Preserve TCNT stack pair, direct RPM word offset, OC1 wrap, two fresh strobe RMWs and latch inhibition. Legacy logical transactions agree under stable bindings. Scoped REF wrapper dispatch includes ordinary and factory leaves; native vector and RTI remain target contracts.",
       "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
       "decision": "admit scoped representation; preserve prior comparison limits; no full semantic certificate"
     },
@@ -8389,9 +8405,25 @@
         {
           "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_25.md",
           "blob": "eb98bea60387ea70414577980166f0f8740cd72d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_53.md",
+          "blob": "db49da922867be75e2fdf4350e6b1c9caa47c3e9"
+        },
+        {
+          "path": "pseudo-source/src/drivers/watchdog_service.c",
+          "blob": "d5bfbb9090d444b9b7ae0e4bf62c4282c34cfc22"
+        },
+        {
+          "path": "pseudo-source/tests/kernel_test.c",
+          "blob": "b2fc8f46fcfc79d0f247d38e0ed25a9bffdccde1"
+        },
+        {
+          "path": "tests/test_factory_scheduler.py",
+          "blob": "dacfe0f4617f683d1fc09d49454fc05d9582ae5a"
         }
       ],
-      "findings": "Slot selection resamples phase, loads a big-endian address, and pushes 7A51. The tail resamples phase for profiling and either returns by RTI or catches up on the same IRQ frame.",
+      "findings": "Slot selection resamples phase, loads a big-endian address, and pushes 7A51. The tail resamples phase for profiling and either returns by RTI or catches up on the same IRQ frame. The special odd-group COP service retains the two byte writes in order.",
       "open_scope": "Physical timer and bus timing, additional native callee and IRQ histories, and independent full review remain open.",
       "decision": "Admit the dispatcher, fast-group boundaries, selector and interrupt tail as one scoped module."
     },
@@ -13817,9 +13849,37 @@
         {
           "path": "Semantically structured pseudo-source/modules/sensors/7DB6_map_transient.pseudo.c",
           "blob": "8224c49c94874e138b0dafeedb91881110fde5bf"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_53.md",
+          "blob": "db49da922867be75e2fdf4350e6b1c9caa47c3e9"
+        },
+        {
+          "path": "pseudo-source/src/system/fuel_ram_owner_read8.c",
+          "blob": "58753330febdc9578307113e36c7f49fa9a9e52f"
+        },
+        {
+          "path": "pseudo-source/src/system/fuel_ram_owner_write8.c",
+          "blob": "e0cc24f54e5531f32a5b328c189a6cfd8e279c78"
+        },
+        {
+          "path": "pseudo-source/src/system/fuel_ram_owner_read16.c",
+          "blob": "7a42e314e4c8aea31ad2f5e82d123a8598509786"
+        },
+        {
+          "path": "pseudo-source/src/system/fuel_ram_owner_write16.c",
+          "blob": "a196ad526298fc282133294daf4b8f424096fd23"
+        },
+        {
+          "path": "pseudo-source/tests/compare_fuel_cycle_rom.py",
+          "blob": "fc3b73dedc00e1c6f07e505613a19ad1e348812b"
+        },
+        {
+          "path": "pseudo-source/tests/fuel_ram_owners_test.c",
+          "blob": "d939317fc172b710291b3b17982db0b81fe1e749"
         }
       ],
-      "findings": "Capture the ignition counter, preserve ordered flag clears and COP service, and represent the literal TAP/STOP continuation.",
+      "findings": "Capture the ignition counter, preserve ordered flag clears and COP service, and represent the literal TAP/STOP continuation. The opt-in canonical fuel aliases have joined entry and split-byte replay evidence for the mapped fields.",
       "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
       "decision": "Admit the instruction effects and native joins as scoped factory behavior."
     },
@@ -17730,9 +17790,33 @@
         {
           "path": "pseudo-source/src/transmission/transmission_input_resident.c",
           "blob": "347224c7df9ef0d58549d7aa94781ddeb5efb517"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_53.md",
+          "blob": "db49da922867be75e2fdf4350e6b1c9caa47c3e9"
+        },
+        {
+          "path": "pseudo-source/src/transmission/transmission_input_prefix.c",
+          "blob": "b84b5aa2f627e0da7c2066860ed36ce1379224b2"
+        },
+        {
+          "path": "pseudo-source/src/service/serial_service_poll.c",
+          "blob": "5ff788385a77bcd885d7f0930a4c9734e6a46fe1"
+        },
+        {
+          "path": "pseudo-source/tests/compare_service_rom.py",
+          "blob": "38b4ee87dd05f127c660283effe26cf43c1732c0"
+        },
+        {
+          "path": "tests/test_factory_transmission_producers.py",
+          "blob": "cd68d6d50ff815683e4037bd11c845eb00dac831"
+        },
+        {
+          "path": "tests/test_factory_service_tail.py",
+          "blob": "5ec7c40919dc0026f9e54ca8fab044850ceabd00"
         }
       ],
-      "findings": "Preserve the eight scheduled input calls and the two service-tail calls in order.",
+      "findings": "Preserve the eight scheduled input calls and the two service-tail calls in order. The coherent resident-prefix opt-in and the service-tail wrapper have scoped replay through their separate boundaries.",
       "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
       "decision": "Admit scoped factory instruction behavior and native calls in the input diagnostic chain."
     },
@@ -22372,9 +22456,25 @@
         {
           "path": "pseudo-source/src/serial/serial_next.c",
           "blob": "c1fa8d7e2bcf343ebf5b246ff613dc44687e025d"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_53.md",
+          "blob": "db49da922867be75e2fdf4350e6b1c9caa47c3e9"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_memory_read8.c",
+          "blob": "1c0c67b13b8cdadde6e5ad1f3a859aff8e6508d8"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_memory_read16.c",
+          "blob": "221f4f003412d049a0e977b18614e4890f040b97"
+        },
+        {
+          "path": "pseudo-source/tests/serial_test.c",
+          "blob": "695a5dd1b1a2972f9fb2bab84e23f5e715ad31c6"
         }
       ],
-      "findings": "Give a pending companion its wire slot only within the payload window. Retain pointer format dispatch and captured word order.",
+      "findings": "Give a pending companion its wire slot only within the payload window. Retain pointer format dispatch and captured word order. Scoped SCI descriptor and data reads use canonical complete owners or preserve the tested provider read width.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
     },
@@ -22816,9 +22916,21 @@
         {
           "path": "pseudo-source/src/serial/serial_payload.c",
           "blob": "7494f94a7c71d9d0f796ed9fcadb81896169f95b"
+        },
+        {
+          "path": "Semantically structured pseudo-source/audit/STARTUP_REVIEW_BATCH_53.md",
+          "blob": "db49da922867be75e2fdf4350e6b1c9caa47c3e9"
+        },
+        {
+          "path": "pseudo-source/src/serial/serial_memory_write8.c",
+          "blob": "8f3234fab7d7aa254a7a3d0b7acc8b0420e133d3"
+        },
+        {
+          "path": "pseudo-source/tests/serial_test.c",
+          "blob": "695a5dd1b1a2972f9fb2bab84e23f5e715ad31c6"
         }
       ],
-      "findings": "Select the command or page descriptor before the shared buffer write and count increment.",
+      "findings": "Select the command or page descriptor before the shared buffer write and count increment. Scoped SCI receive publication uses named byte owners or the foreign byte provider.",
       "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
       "decision": "Admit scoped instruction behavior, register transactions and serial state publications."
     },

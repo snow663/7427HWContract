@@ -632,3 +632,16 @@ Supplied period $0500 is below the stock $0888 threshold. After the first-refere
 # SF-228 | $AB89-$ABCB - all four words precede the EST monitor
 The phase-$14 replay writes $3FE8, $3FE6, $3FDC and $3FF6 in order. Four literal F3ED returns separate the handoff operations before the EST monitor.
 @ Evidence: STARTUP_REVIEW_BATCH_52.md, BMHM ROM, native reset/TOC3/REF/spark histories, and retained boot and spark C/ROM comparisons.
+===
+58 | Legacy migration reconciliation
+# SF-229 | $7100-$74D1 - the C reset outline ends at timer setup
+ROM replay reaches WAI and returns through native interrupt frames. Closure of the host orchestration requires the linked target reset-to-WAI path.
+# SF-230 | $74EA and $FC11 - the REF wrapper preserves mode dispatch
+The C/ROM comparisons support the ordinary and factory body join. Real vector entry, the native ADC gap effects and RTI remain target contracts.
+# SF-231 | $AE85-$AEA3 - the prefix and service tail have scoped replay
+The opt-in producer replay reaches $AE9D. The service replay verifies expiry before service. The complete C call still needs a single real-prefix-to-tail comparison.
+# SF-232 | $7D4B and SCI - scoped owner aliases preserve stored state
+Fuel uses named byte and word views in the opt-in provider. Serial-owned bytes and complete words use canonical state. Partial-word boundaries require provider coherence.
+# SF-233 | $B845 and $AE0C - two legacy transmission gaps remain
+The pressure helper differs on signed overflow repair. The alternate nonelectronic TCC helper caches a lock bit that the factory rereads at two later gates.
+@ Evidence: STARTUP_REVIEW_BATCH_53.md, BMHM ROM, the reset-to-spark history and the REF, service, serial and full-entry fuel C/ROM replays.
