@@ -1,0 +1,44 @@
+{
+  "id": "8EB4",
+  "name": "8EB4_governor_admission",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/8EB4_governor_admission.pseudo.c",
+  "source_blob": "28c628ec66931e29300b90723c99ef7e7402faef",
+  "status": "scoped_verified",
+  "scope": "8EB4..8EC8;7 rooted starts",
+  "open_scope": "External 1809 effects, STOP wake behavior, physical actuator response and independent full equivalence remain open.",
+  "legacy": ["pcm_fuel_governor_target","pcm_governor_target"],
+  "stream": "instruction",
+  "starts": ["8EB4","8EB7","8EBB","8EBF","8EC3","8EC5","8EC8"],
+  "size_bytes": 21,
+  "entry": "8EB4",
+  "entry_points": ["8EB4","8EC5"],
+  "resident_entries": ["8EB4"],
+  "incoming": ["8544.call.8EB4","8EE2.branch_taken.8EC5"],
+  "outgoing": ["8EBF.branch_taken.8EC9"],
+  "branches": {
+    "8EB7": {"test":"BRCLR $00,X,#$01,$8EC3","predicate":"all selected bits clear","taken":"8EC3","not_taken":"8EBB"},
+    "8EBB": {"test":"BRCLR $4F,#$80,$8EC3","predicate":"all selected bits clear","taken":"8EC3","not_taken":"8EBF"},
+    "8EBF": {"test":"BRCLR $6F,#$34,$8EC9","predicate":"all selected bits clear","taken":"8EC9","not_taken":"8EC3"}
+  },
+  "machine": {
+    "may_read": ["A","SP","X"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"8EB4":["SP"],"8EC5":["A","SP"]},
+    "stack_sites": {"8EC8":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"8EC8":"RTS"}
+  },
+  "inputs": ["8EB7","8EBB","8EBF"],
+  "outputs": ["8EC5"],
+  "accesses": {
+    "8EB7": {"op":"BRCLR","operand":"$00,X,#$01,$8EC3","access":"R","width":8,"binding":"finite_context_union","expression":"$400F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400F"],"windows":["calibration_or_header"],"read_mask":"01"},
+    "8EBB": {"op":"BRCLR","operand":"$4F,#$80,$8EC3","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"80","requires":["8EB7.not_taken"]},
+    "8EBF": {"op":"BRCLR","operand":"$6F,#$34,$8EC9","access":"R","width":8,"binding":"absolute","bytes":["006F"],"windows":["ram"],"read_mask":"34","requires":["8EB7.not_taken","8EBB.not_taken"]},
+    "8EC5": {"op":"STAA","operand":"$0299","access":"W","width":8,"binding":"absolute","bytes":["0299"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": ["ST-21"],
+  "procedure_contracts": {
+    "8EB4": {"stack":{"entry":"8EB4","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"8","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"8F66;F4A1;F4C6","nonlocal_call_sites":"","boundary_sites":"8EDF:opaque_callee_SP_and_depth_unknown","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"8EB4","input_I0_possible_RTS_I":"0;1","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"222","transitive_opaque_call_pcs":"8EDF","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"8EB4","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"708","status":"conditional_own_work_with_boundaries","boundaries":"8EDF:supplied_code","supplied_call_coefficient_bounds":"8EDF:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

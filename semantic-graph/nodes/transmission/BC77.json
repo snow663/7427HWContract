@@ -1,0 +1,62 @@
+{
+  "id": "BC77",
+  "name": "BC77_pressure_shift_reduction",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/BC77_pressure_shift_reduction.pseudo.c",
+  "source_blob": "2732c46f3d01650dcf7815b7b3186e5d60cde2f3",
+  "status": "scoped_verified",
+  "scope": "BC77..BCC5;34 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_pressure_shift_reduction"],
+  "stream": "instruction",
+  "starts": ["BC77","BC78","BC7B","BC7D","BC7E","BC80","BC84","BC86","BC88","BC8A","BC8D","BC8F","BC92","BC95","BC97","BC99","BC9B","BC9E","BCA0","BCA3","BCA6","BCA8","BCAB","BCAD","BCB0","BCB3","BCB6","BCB9","BCBA","BCBC","BCBF","BCC1","BCC3","BCC5"],
+  "size_bytes": 79,
+  "entry": "BC77",
+  "entry_points": ["BC77"],
+  "resident_entries": ["BC77"],
+  "incoming": ["B68C.call.BC77"],
+  "outgoing": [],
+  "branches": {
+    "BC7B": {"test":"BEQ $BC7E","predicate":"Z","taken":"BC7E","not_taken":"BC7D"},
+    "BC80": {"test":"BRCLR $83,#$03,$BCB6","predicate":"all selected bits clear","taken":"BCB6","not_taken":"BC84"},
+    "BC88": {"test":"BNE $BC97","predicate":"!Z","taken":"BC97","not_taken":"BC8A"},
+    "BC8D": {"test":"BLS $BCB6","predicate":"C | Z","taken":"BCB6","not_taken":"BC8F"},
+    "BC99": {"test":"BNE $BCB6","predicate":"!Z","taken":"BCB6","not_taken":"BC9B"},
+    "BC9E": {"test":"BLS $BCA8","predicate":"C | Z","taken":"BCA8","not_taken":"BCA0"},
+    "BCAB": {"test":"BLS $BCB6","predicate":"C | Z","taken":"BCB6","not_taken":"BCAD"},
+    "BCBA": {"test":"BEQ $BCC5","predicate":"Z","taken":"BCC5","not_taken":"BCBC"},
+    "BCBF": {"test":"BVC $BCC5","predicate":"!V","taken":"BCC5","not_taken":"BCC1"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.V","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"BC77":["A","SP"]},
+    "stack_sites": {"BC77":"PSHA","BCB9":"PULA","BCC5":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"BCC5":"RTS"}
+  },
+  "inputs": ["BC78","BC7E","BC80","BC84","BC8A","BC8F","BC92","BC9B","BCA0","BCA3","BCA8","BCAD","BCB0","BCBC"],
+  "outputs": ["BCB3","BCB6"],
+  "accesses": {
+    "BC78": {"op":"LDAA","operand":"$0198","access":"R","width":8,"binding":"absolute","bytes":["0198"],"windows":["ram"],"read_mask":"FF"},
+    "BC7E": {"op":"LDX","operand":"$F9","access":"R","width":16,"binding":"absolute","bytes":["00F9","00FA"],"windows":["ram"],"read_mask":"FF"},
+    "BC80": {"op":"BRCLR","operand":"$83,#$03,$BCB6","access":"R","width":8,"binding":"absolute","bytes":["0083"],"windows":["ram"],"read_mask":"03"},
+    "BC84": {"op":"LDAB","operand":"$D9","access":"R","width":8,"binding":"absolute","bytes":["00D9"],"windows":["ram"],"read_mask":"FF","requires":["BC80.not_taken"]},
+    "BC8A": {"op":"CPX","operand":"$68AF","access":"R","width":16,"binding":"absolute","bytes":["68AF","68B0"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.not_taken"]},
+    "BC8F": {"op":"LDAA","operand":"$5F06","access":"R","width":8,"binding":"absolute","bytes":["5F06"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.not_taken","BC8D.not_taken"]},
+    "BC92": {"op":"LDAB","operand":"$5F07","access":"R","width":8,"binding":"absolute","bytes":["5F07"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.not_taken","BC8D.not_taken"]},
+    "BC9B": {"op":"CPX","operand":"$68AF","access":"R","width":16,"binding":"absolute","bytes":["68AF","68B0"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.taken","BC99.not_taken"]},
+    "BCA0": {"op":"LDAA","operand":"$5F08","access":"R","width":8,"binding":"absolute","bytes":["5F08"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.taken","BC99.not_taken","BC9E.not_taken"]},
+    "BCA3": {"op":"LDAB","operand":"$5F09","access":"R","width":8,"binding":"absolute","bytes":["5F09"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.taken","BC99.not_taken","BC9E.not_taken"]},
+    "BCA8": {"op":"CPX","operand":"$68B1","access":"R","width":16,"binding":"absolute","bytes":["68B1","68B2"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.taken","BC99.not_taken","BC9E.taken"]},
+    "BCAD": {"op":"LDAA","operand":"$5F0A","access":"R","width":8,"binding":"absolute","bytes":["5F0A"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.taken","BC99.not_taken","BC9E.taken","BCAB.not_taken"]},
+    "BCB0": {"op":"LDAB","operand":"$5F0B","access":"R","width":8,"binding":"absolute","bytes":["5F0B"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BC80.not_taken","BC88.taken","BC99.not_taken","BC9E.taken","BCAB.not_taken"]},
+    "BCB3": {"op":"STAB","operand":"$0199","access":"W","width":8,"binding":"absolute","bytes":["0199"],"windows":["ram"],"write_mask":"FF","requires":["BC80.not_taken"]},
+    "BCB6": {"op":"STAA","operand":"$0198","access":"W","width":8,"binding":"absolute","bytes":["0198"],"windows":["ram"],"write_mask":"FF"},
+    "BCBC": {"op":"SUBA","operand":"$0199","access":"R","width":8,"binding":"absolute","bytes":["0199"],"windows":["ram"],"read_mask":"FF","requires":["BCBA.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "BC77": {"stack":{"entry":"BC77","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"1","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"BC77","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"BC77","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"34","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"BC77","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"92","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

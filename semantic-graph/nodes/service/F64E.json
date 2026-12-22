@@ -1,0 +1,45 @@
+{
+  "id": "F64E",
+  "name": "F64E_service_status",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/F64E_service_status.pseudo.c",
+  "source_blob": "3d60a440c2b52d463187f0cfb8d355a5ed50233c",
+  "status": "scoped_verified",
+  "scope": "F64E..F674;23 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_service","pcm_service_status"],
+  "stream": "instruction",
+  "starts": ["F64E","F650","F652","F654","F656","F657","F659","F65B","F65C","F65F","F661","F663","F665","F667","F668","F66A","F66C","F66D","F66E","F66F","F671","F673","F674"],
+  "size_bytes": 41,
+  "entry": "F64E",
+  "entry_points": ["F64E"],
+  "resident_entries": ["F64E"],
+  "incoming": ["AEA0.call.F64E"],
+  "outgoing": ["F674.fallthrough.F677"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"F64E":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F64E","F652","F657","F65F","F663","F668","F66F"],
+  "outputs": ["F65C","F674"],
+  "accesses": {
+    "F64E": {"op":"LDAA","operand":"$8C","access":"R","width":8,"binding":"absolute","bytes":["008C"],"windows":["ram"],"read_mask":"FF"},
+    "F652": {"op":"LDAB","operand":"$8D","access":"R","width":8,"binding":"absolute","bytes":["008D"],"windows":["ram"],"read_mask":"FF"},
+    "F657": {"op":"LDAB","operand":"$89","access":"R","width":8,"binding":"absolute","bytes":["0089"],"windows":["ram"],"read_mask":"FF"},
+    "F65C": {"op":"STAA","operand":"$0130","access":"W","width":8,"binding":"absolute","bytes":["0130"],"windows":["ram"],"write_mask":"FF"},
+    "F65F": {"op":"LDAA","operand":"$93","access":"R","width":8,"binding":"absolute","bytes":["0093"],"windows":["ram"],"read_mask":"FF"},
+    "F663": {"op":"LDAB","operand":"$90","access":"R","width":8,"binding":"absolute","bytes":["0090"],"windows":["ram"],"read_mask":"FF"},
+    "F668": {"op":"LDAB","operand":"$91","access":"R","width":8,"binding":"absolute","bytes":["0091"],"windows":["ram"],"read_mask":"FF"},
+    "F66F": {"op":"LDAB","operand":"$92","access":"R","width":8,"binding":"absolute","bytes":["0092"],"windows":["ram"],"read_mask":"FF"},
+    "F674": {"op":"STAA","operand":"$0131","access":"W","width":8,"binding":"absolute","bytes":["0131"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F64E": {"stack":{"entry":"F64E","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"4","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F74C;F371","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F64E","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"118","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F64E","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"1968","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

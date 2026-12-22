@@ -1,0 +1,45 @@
+{
+  "id": "CDF7",
+  "name": "CDF7_egr_output",
+  "subsystem": "emissions",
+  "source": "Semantically structured pseudo-source/modules/emissions/CDF7_egr_output.pseudo.c",
+  "source_blob": "0dac89e9c17efbf714da4e7618409566f4e86f97",
+  "status": "scoped_verified",
+  "scope": "CDF7..CE0F;10 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_egr_output"],
+  "stream": "instruction",
+  "starts": ["CDF7","CDF8","CDFC","CE00","CE04","CE05","CE07","CE0A","CE0C","CE0F"],
+  "size_bytes": 25,
+  "entry": "CDF7",
+  "entry_points": ["CDF7"],
+  "resident_entries": ["CDF7"],
+  "incoming": ["7A1C.call.CDF7"],
+  "outgoing": [],
+  "branches": {
+    "CDF8": {"test":"BRSET $51,#$10,$CE0A","predicate":"all selected bits set","taken":"CE0A","not_taken":"CDFC"},
+    "CDFC": {"test":"BRSET $4F,#$80,$CE07","predicate":"all selected bits set","taken":"CE07","not_taken":"CE00"},
+    "CE00": {"test":"BRCLR $71,#$80,$CE0A","predicate":"all selected bits clear","taken":"CE0A","not_taken":"CE04"}
+  },
+  "machine": {
+    "may_read": ["A","B","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"CDF7":["SP"]},
+    "stack_sites": {"CE0F":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"CE0F":"RTS"}
+  },
+  "inputs": ["CDF8","CDFC","CE00","CE07"],
+  "outputs": ["CE0C"],
+  "accesses": {
+    "CDF8": {"op":"BRSET","operand":"$51,#$10,$CE0A","access":"R","width":8,"binding":"absolute","bytes":["0051"],"windows":["ram"],"read_mask":"10"},
+    "CDFC": {"op":"BRSET","operand":"$4F,#$80,$CE07","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"80","requires":["CDF8.not_taken"]},
+    "CE00": {"op":"BRCLR","operand":"$71,#$80,$CE0A","access":"R","width":8,"binding":"absolute","bytes":["0071"],"windows":["ram"],"read_mask":"80","requires":["CDF8.not_taken","CDFC.not_taken"]},
+    "CE07": {"op":"LDAB","operand":"$01AF","access":"R","width":8,"binding":"absolute","bytes":["01AF"],"windows":["ram"],"read_mask":"FF","requires":["CDF8.not_taken","CDFC.taken"]},
+    "CE0C": {"op":"STD","operand":"$3FD8","access":"W","width":16,"binding":"absolute","bytes":["3FD8","3FD9"],"windows":["io2"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "CDF7": {"stack":{"entry":"CDF7","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"CDF7","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"10","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"CDF7","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"37","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

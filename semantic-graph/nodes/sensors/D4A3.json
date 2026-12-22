@@ -1,0 +1,56 @@
+{
+  "id": "D4A3",
+  "name": "D4A3_vss_calculation_filter",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/D4A3_vss_calculation_filter.pseudo.c",
+  "source_blob": "da2fc372be91d5010b1410c2eb8f55548c2eb8ff",
+  "status": "scoped_verified",
+  "scope": "D4A3..D4EA;32 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_vss_calculate","pcm_vss_filter"],
+  "stream": "instruction",
+  "starts": ["D4A3","D4A6","D4A8","D4A9","D4AC","D4AE","D4AF","D4B1","D4B4","D4B6","D4B9","D4BB","D4BD","D4BE","D4BF","D4C0","D4C3","D4C6","D4C7","D4C8","D4CB","D4CE","D4D1","D4D4","D4D6","D4D9","D4DA","D4DD","D4E0","D4E4","D4E7","D4EA"],
+  "size_bytes": 72,
+  "entry": "D4A3",
+  "entry_points": ["D4A3","D4DA"],
+  "resident_entries": ["D4A3","D4DA"],
+  "incoming": ["7B35.call.D4DA","8533.call.D4A3"],
+  "outgoing": ["D4E4.call.F436"],
+  "branches": {
+    "D4A6": {"test":"BNE $D4B6","predicate":"!Z","taken":"D4B6","not_taken":"D4A8"},
+    "D4AC": {"test":"BEQ $D4B1","predicate":"Z","taken":"D4B1","not_taken":"D4AE"},
+    "D4AF": {"test":"BNE $D4D6","predicate":"!Z","taken":"D4D6","not_taken":"D4B1"},
+    "D4B9": {"test":"BEQ $D4CB","predicate":"Z","taken":"D4CB","not_taken":"D4BB"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"D4A3":["SP","X"],"D4DA":["SP"]},
+    "stack_sites": {"D4D9":"RTS","D4E4":"JSR","D4EA":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"D4D9":"RTS","D4EA":"RTS"}
+  },
+  "inputs": ["D4A3","D4A9","D4B6","D4C0","D4C3","D4CE","D4DA","D4DD"],
+  "outputs": ["D4B1","D4C8","D4CB","D4D1","D4D6","D4E7"],
+  "accesses": {
+    "D4A3": {"op":"LDAB","operand":"$080C","access":"R","width":8,"binding":"absolute","bytes":["080C"],"windows":["external_select"],"read_mask":"FF"},
+    "D4A9": {"op":"LDAB","operand":"$0811","access":"R","width":8,"binding":"absolute","bytes":["0811"],"windows":["external_select"],"read_mask":"FF","requires":["D4A6.not_taken"]},
+    "D4B1": {"op":"STD","operand":"$0812","access":"W","width":16,"binding":"absolute","bytes":["0812","0813"],"windows":["external_select"],"write_mask":"FF","requires":["D4A6.not_taken"]},
+    "D4B6": {"op":"LDAA","operand":"$0811","access":"R","width":8,"binding":"absolute","bytes":["0811"],"windows":["external_select"],"read_mask":"FF","requires":["D4A6.taken"]},
+    "D4C0": {"op":"LDD","operand":"$080D","access":"R","width":16,"binding":"absolute","bytes":["080D","080E"],"windows":["external_select"],"read_mask":"FF","requires":["D4A6.taken","D4B9.not_taken"]},
+    "D4C3": {"op":"SUBD","operand":"$080F","access":"R","width":16,"binding":"absolute","bytes":["080F","0810"],"windows":["external_select"],"read_mask":"FF","requires":["D4A6.taken","D4B9.not_taken"]},
+    "D4C8": {"op":"STX","operand":"$0812","access":"W","width":16,"binding":"absolute","bytes":["0812","0813"],"windows":["external_select"],"write_mask":"FF","requires":["D4A6.taken","D4B9.not_taken"]},
+    "D4CB": {"op":"CLR","operand":"$080C","access":"W","width":8,"binding":"absolute","bytes":["080C"],"windows":["external_select"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["D4A6.taken"]},
+    "D4CE": {"op":"LDX","operand":"$080D","access":"R","width":16,"binding":"absolute","bytes":["080D","080E"],"windows":["external_select"],"read_mask":"FF","requires":["D4A6.taken"]},
+    "D4D1": {"op":"STX","operand":"$080F","access":"W","width":16,"binding":"absolute","bytes":["080F","0810"],"windows":["external_select"],"write_mask":"FF","requires":["D4A6.taken"]},
+    "D4D6": {"op":"STAB","operand":"$0811","access":"W","width":8,"binding":"absolute","bytes":["0811"],"windows":["external_select"],"write_mask":"FF"},
+    "D4DA": {"op":"LDD","operand":"$0812","access":"R","width":16,"binding":"absolute","bytes":["0812","0813"],"windows":["external_select"],"read_mask":"FF"},
+    "D4DD": {"op":"LDX","operand":"$0284","access":"R","width":16,"binding":"absolute","bytes":["0284","0285"],"windows":["ram"],"read_mask":"FF"},
+    "D4E7": {"op":"STD","operand":"$0284","access":"W","width":16,"binding":"absolute","bytes":["0284","0285"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "D4A3": {"stack":{"entry":"D4A3","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D4A3","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"26","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D4A3","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"119","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}},
+    "D4DA": {"stack":{"entry":"D4DA","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"5","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"D4E4;F43A","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D4DA","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"6","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D4DA","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"121","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

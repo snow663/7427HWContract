@@ -1,0 +1,39 @@
+{
+  "id": "F275",
+  "name": "F275_adc_mux",
+  "subsystem": "drivers",
+  "source": "Semantically structured pseudo-source/modules/drivers/F275_adc_mux.pseudo.c",
+  "source_blob": "c69fbf623150ad6cf382b7e7abdb55f0a91eb8d3",
+  "status": "scoped_verified",
+  "scope": "F275..F27F;7 rooted starts",
+  "open_scope": "hardware PORTD settling and nonstandard caller X/A contexts; interrupt interleavings",
+  "legacy": ["pcm_adc_mux"],
+  "stream": "instruction",
+  "starts": ["F275","F278","F279","F27A","F27B","F27D","F27F"],
+  "size_bytes": 11,
+  "entry": "F275",
+  "entry_points": ["F275"],
+  "resident_entries": ["F275"],
+  "incoming": ["C574.call.F275","C590.call.F275","CEE7.call.F275","DC01.call.F275","F212.call.F275","F221.call.F275","F230.call.F275","FA63.call.F275"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","SP","X"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F275":["A","SP","X"]},
+    "stack_sites": {"F27F":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F27F":"RTS"}
+  },
+  "inputs": ["F275","F27B"],
+  "outputs": ["F275","F27D"],
+  "accesses": {
+    "F275": {"op":"BCLR","operand":"$08,X,#$38","access":"RW","width":8,"binding":"reviewed_conditional_footprint","expression":"entry_X+8","condition":"only rooted direct calls toF275; X in 3000","role":"all-rooted-caller binding of helperF275","bytes":["3008"],"windows":["cpu_register"],"read_mask":"C7","write_mask":"38","bound":[{"call":"C574","context":"C56F","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"C590","context":"C583","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"CEE7","context":"CEBB","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"DC01","context":"DBFB","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F212","context":"F20D","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F221","context":"F20D","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F230","context":"F20D","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"FA63","context":"793D","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"FA63","context":"FA5B","target":"F275","access_pc":"F275","argument":"$3000","expression":"entry_X+8","bytes":["3008"]}]},
+    "F27B": {"op":"ORAA","operand":"$08,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"entry_X+8","condition":"only rooted direct calls toF275; X in 3000","role":"all-rooted-caller binding of helperF275","bytes":["3008"],"windows":["cpu_register"],"read_mask":"FF","bound":[{"call":"C574","context":"C56F","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"C590","context":"C583","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"CEE7","context":"CEBB","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"DC01","context":"DBFB","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F212","context":"F20D","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F221","context":"F20D","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F230","context":"F20D","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"FA63","context":"793D","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"FA63","context":"FA5B","target":"F275","access_pc":"F27B","argument":"$3000","expression":"entry_X+8","bytes":["3008"]}]},
+    "F27D": {"op":"STAA","operand":"$08,X","access":"W","width":8,"binding":"reviewed_conditional_footprint","expression":"entry_X+8","condition":"only rooted direct calls toF275; X in 3000","role":"all-rooted-caller binding of helperF275","bytes":["3008"],"windows":["cpu_register"],"write_mask":"FF","bound":[{"call":"C574","context":"C56F","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"C590","context":"C583","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"CEE7","context":"CEBB","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"DC01","context":"DBFB","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F212","context":"F20D","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F221","context":"F20D","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"F230","context":"F20D","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"FA63","context":"793D","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]},{"call":"FA63","context":"FA5B","target":"F275","access_pc":"F27D","argument":"$3000","expression":"entry_X+8","bytes":["3008"]}]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F275": {"stack":{"entry":"F275","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F275","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"7","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F275","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"26","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

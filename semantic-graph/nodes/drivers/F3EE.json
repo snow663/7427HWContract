@@ -1,0 +1,41 @@
+{
+  "id": "F3EE",
+  "name": "F3EE_board_latch",
+  "subsystem": "drivers",
+  "source": "Semantically structured pseudo-source/modules/drivers/F3EE_board_latch.pseudo.c",
+  "source_blob": "a71713e750d3dd9757f1647ea8e22e878cffceae",
+  "status": "scoped_verified",
+  "scope": "F3EE..F3FD;7 rooted starts",
+  "open_scope": "Physical peripheral settling, other callers and independent full review remain open.",
+  "legacy": ["pcm_board_latch"],
+  "stream": "instruction",
+  "starts": ["F3EE","F3EF","F3F2","F3F5","F3F7","F3FB","F3FD"],
+  "size_bytes": 18,
+  "entry": "F3EE",
+  "entry_points": ["F3EE"],
+  "resident_entries": ["F3EE"],
+  "incoming": ["7BA7.call.F3EE"],
+  "outgoing": ["F3F2.call.F3ED","F3FD.fallthrough.F400"],
+  "branches": {
+    "F3F7": {"test":"BRCLR $72,#$80,$F3FD","predicate":"all selected bits clear","taken":"F3FD","not_taken":"F3FB"}
+  },
+  "machine": {
+    "may_read": ["A","B","SP"],
+    "may_write": ["A","B","CCR.I","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F3EE":["SP"]},
+    "stack_sites": {"F3F2":"JSR"},
+    "mask_sites": {"F3EE":"SEI"},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F3EF","F3F7"],
+  "outputs": ["F3FD"],
+  "accesses": {
+    "F3EF": {"op":"LDD","operand":"$3FFC","access":"R","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"read_mask":"FF"},
+    "F3F7": {"op":"BRCLR","operand":"$72,#$80,$F3FD","access":"R","width":8,"binding":"absolute","bytes":["0072"],"windows":["ram"],"read_mask":"80"},
+    "F3FD": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F3EE": {"stack":{"entry":"F3EE","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F3F2","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F3EE","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"22","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F3EE","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"81","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

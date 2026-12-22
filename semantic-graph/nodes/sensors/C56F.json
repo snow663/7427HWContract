@@ -1,0 +1,38 @@
+{
+  "id": "C56F",
+  "name": "C56F_battery_acquisition",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/C56F_battery_acquisition.pseudo.c",
+  "source_blob": "f7b3aee65bc14156f08ff5976d1f07a3234e0214",
+  "status": "scoped_verified",
+  "scope": "C56F..C582;10 rooted starts",
+  "open_scope": "actual pending IRQ and XIRQ histories, analog settling and 0055 owner binding",
+  "legacy": ["pcm_battery_input"],
+  "stream": "instruction",
+  "starts": ["C56F","C572","C574","C577","C579","C57A","C57D","C57F","C580","C582"],
+  "size_bytes": 20,
+  "entry": "C56F",
+  "entry_points": ["C56F"],
+  "resident_entries": ["C56F"],
+  "incoming": ["7190.call.C56F","7AA6.call.C56F","7E72.call.C56F"],
+  "outgoing": ["C574.call.F275","C57A.call.F25F"],
+  "branches": {},
+  "machine": {
+    "may_read": ["B","SP","X"],
+    "may_write": ["A","B","CCR.I","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"C56F":["SP"]},
+    "stack_sites": {"C574":"JSR","C57A":"JSR","C582":"RTS"},
+    "mask_sites": {"C579":"SEI","C57F":"CLI"},
+    "exits_and_waits": {"C582":"RTS"}
+  },
+  "inputs": ["C57D"],
+  "outputs": ["C580"],
+  "accesses": {
+    "C57D": {"op":"LDAB","operand":"$34,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3034","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3034"],"windows":["cpu_register"],"read_mask":"FF"},
+    "C580": {"op":"STAB","operand":"$55","access":"W","width":8,"binding":"absolute","bytes":["0055"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C56F": {"stack":{"entry":"C56F","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"C574","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C56F","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"10","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C56F","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"234","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

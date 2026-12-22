@@ -1,0 +1,37 @@
+{
+  "id": "A9E0",
+  "name": "A9E0_spark_extension",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A9E0_spark_extension.pseudo.c",
+  "source_blob": "f741fe005b3f73db16502149b602b95a408deffb",
+  "status": "scoped_verified",
+  "scope": "A9E0..A9E4;2 rooted starts",
+  "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open; external 1812 body and ABI unknown",
+  "legacy": ["pcm_spark_command","pcm_spark_extension"],
+  "stream": "instruction",
+  "starts": ["A9E0","A9E4"],
+  "size_bytes": 7,
+  "entry": "A9E0",
+  "entry_points": ["A9E0"],
+  "resident_entries": [],
+  "incoming": ["A9A3.branch_taken.A9E0","A9DD.fallthrough.A9E0"],
+  "outgoing": ["A9E0.branch_taken.A9E7","A9E4.call.1812","A9E4.on_call_return.A9E7"],
+  "branches": {
+    "A9E0": {"test":"BRCLR $86,#$40,$A9E7","predicate":"all selected bits clear","taken":"A9E7","not_taken":"A9E4"}
+  },
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"A9E0":["SP"]},
+    "stack_sites": {"A9E4":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A9E0"],
+  "outputs": [],
+  "accesses": {
+    "A9E0": {"op":"BRCLR","operand":"$86,#$40,$A9E7","access":"R","width":8,"binding":"absolute","bytes":["0086"],"windows":["ram"],"read_mask":"40"}
+  },
+  "order_witnesses": ["ST-22"],
+  "procedure_contracts": {}
+}

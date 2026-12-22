@@ -1,0 +1,56 @@
+{
+  "id": "ECCC",
+  "name": "ECCC_diagnostic_request_pattern",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/ECCC_diagnostic_request_pattern.pseudo.c",
+  "source_blob": "6d529f7198dad1f49c4761ed4e52c7788a96e78b",
+  "status": "scoped_verified",
+  "scope": "ECCC..ECFE;18 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_diag_eccc"],
+  "stream": "instruction",
+  "starts": ["ECCC","ECD0","ECD3","ECD7","ECDA","ECDE","ECE2","ECE5","ECE9","ECEC","ECEE","ECF2","ECF3","ECF5","ECF7","ECFA","ECFB","ECFE"],
+  "size_bytes": 51,
+  "entry": "ECCC",
+  "entry_points": ["ECCC"],
+  "resident_entries": ["ECCC"],
+  "incoming": ["B08C.call.ECCC"],
+  "outgoing": [],
+  "branches": {
+    "ECCC": {"test":"BRSET $3B,#$04,$ECFE","predicate":"all selected bits set","taken":"ECFE","not_taken":"ECD0"},
+    "ECD3": {"test":"BRCLR $07,X,#$20,$ECFA","predicate":"all selected bits clear","taken":"ECFA","not_taken":"ECD7"},
+    "ECDA": {"test":"BRSET $9F,#$08,$ECEE","predicate":"all selected bits set","taken":"ECEE","not_taken":"ECDE"},
+    "ECDE": {"test":"BRSET $95,#$40,$ECFA","predicate":"all selected bits set","taken":"ECFA","not_taken":"ECE2"},
+    "ECE5": {"test":"BRCLR $1D,#$20,$ECFA","predicate":"all selected bits clear","taken":"ECFA","not_taken":"ECE9"},
+    "ECEE": {"test":"BRSET $1D,#$20,$ECFA","predicate":"all selected bits set","taken":"ECFA","not_taken":"ECF2"},
+    "ECF5": {"test":"BCS $ECFB","predicate":"C","taken":"ECFB","not_taken":"ECF7"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","SP","X"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"ECCC":["SP"]},
+    "stack_sites": {"ECFE":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"ECFE":"RTS"}
+  },
+  "inputs": ["ECCC","ECD3","ECD7","ECDA","ECDE","ECE2","ECE5","ECE9","ECEE","ECF3","ECF7"],
+  "outputs": ["ECE2","ECE9","ECF7","ECFB"],
+  "accesses": {
+    "ECCC": {"op":"BRSET","operand":"$3B,#$04,$ECFE","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"04"},
+    "ECD3": {"op":"BRCLR","operand":"$07,X,#$20,$ECFA","access":"R","width":8,"binding":"finite_context_union","expression":"$5B07","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B07"],"windows":["calibration_or_header"],"read_mask":"20","requires":["ECCC.not_taken"]},
+    "ECD7": {"op":"LDAA","operand":"$0179","access":"R","width":8,"binding":"absolute","bytes":["0179"],"windows":["ram"],"read_mask":"FF","requires":["ECCC.not_taken","ECD3.not_taken"]},
+    "ECDA": {"op":"BRSET","operand":"$9F,#$08,$ECEE","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"08","requires":["ECCC.not_taken","ECD3.not_taken"]},
+    "ECDE": {"op":"BRSET","operand":"$95,#$40,$ECFA","access":"R","width":8,"binding":"absolute","bytes":["0095"],"windows":["ram"],"read_mask":"40","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.not_taken"]},
+    "ECE2": {"op":"BSET","operand":"$95,#$40","access":"RW","width":8,"binding":"absolute","bytes":["0095"],"windows":["ram"],"read_mask":"BF","write_mask":"40","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.not_taken","ECDE.not_taken"]},
+    "ECE5": {"op":"BRCLR","operand":"$1D,#$20,$ECFA","access":"R","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"20","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.not_taken","ECDE.not_taken"]},
+    "ECE9": {"op":"BCLR","operand":"$1D,#$20","access":"RW","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"DF","write_mask":"20","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.not_taken","ECDE.not_taken","ECE5.not_taken"]},
+    "ECEE": {"op":"BRSET","operand":"$1D,#$20,$ECFA","access":"R","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"20","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.taken"]},
+    "ECF3": {"op":"CMPA","operand":"$9D,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5B9D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B9D"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.taken","ECEE.not_taken"]},
+    "ECF7": {"op":"BSET","operand":"$1D,#$20","access":"RW","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"DF","write_mask":"20","requires":["ECCC.not_taken","ECD3.not_taken","ECDA.taken","ECEE.not_taken","ECF5.not_taken"]},
+    "ECFB": {"op":"STAA","operand":"$0179","access":"W","width":8,"binding":"absolute","bytes":["0179"],"windows":["ram"],"write_mask":"FF","requires":["ECCC.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "ECCC": {"stack":{"entry":"ECCC","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"ECCC","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"18","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"ECCC","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"64","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

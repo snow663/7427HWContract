@@ -1,0 +1,44 @@
+{
+  "id": "712B",
+  "name": "712B_output_initialization",
+  "subsystem": "startup",
+  "source": "Semantically structured pseudo-source/modules/startup/712B_output_initialization.pseudo.c",
+  "source_blob": "771e7926c4f32d57e55c10d84ac4e524d8502b5a",
+  "status": "scoped_verified",
+  "scope": "712B..7162;23 rooted starts",
+  "open_scope": "board electrical interpretation, timing and interrupt histories",
+  "legacy": ["pcm_reset_outputs"],
+  "stream": "instruction",
+  "starts": ["712B","712E","7132","7137","713A","713D","7140","7143","7146","7148","714A","714D","7150","7152","7154","7156","7159","715A","715B","715D","715E","715F","7162"],
+  "size_bytes": 57,
+  "entry": "712B",
+  "entry_points": ["712B"],
+  "resident_entries": [],
+  "incoming": ["7128.fallthrough.712B"],
+  "outgoing": ["713D.call.F3ED","7143.call.F3ED","7162.branch_not_taken.7164"],
+  "branches": {
+    "7132": {"test":"BRCLR $00,Y,#$01,$713A","predicate":"all selected bits clear","taken":"713A","not_taken":"7137"},
+    "7162": {"test":"BNE $715B","predicate":"!Z","taken":"715B","not_taken":"7164"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"712B":["SP"]},
+    "stack_sites": {"713D":"JSR","7143":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["7132","7140","7150"],
+  "outputs": ["713A","714A","7154","715B"],
+  "accesses": {
+    "7132": {"op":"BRCLR","operand":"$00,Y,#$01,$713A","access":"R","width":8,"binding":"finite_context_union","expression":"$400B","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400B"],"windows":["calibration_or_header"],"read_mask":"01"},
+    "713A": {"op":"STX","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"},
+    "7140": {"op":"LDD","operand":"$3FFC","access":"R","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"read_mask":"FF"},
+    "714A": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"},
+    "7150": {"op":"LDD","operand":"$2E,X","access":"R","width":16,"binding":"finite_context_union","expression":"$302E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302E","302F"],"windows":["cpu_register"],"read_mask":"FF"},
+    "7154": {"op":"STAB","operand":"$2D,X","access":"W","width":8,"binding":"finite_context_union","expression":"$302D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302D"],"windows":["cpu_register"],"write_mask":"FF"},
+    "715B": {"op":"STD","operand":"$00,X","access":"W","width":16,"binding":"finite_context_union","expression":"$3FC0;$3FC2;$3FC4;$3FC6;$3FC8;$3FCA;$3FCC;$3FCE;$3FD0;$3FD2;$3FD4;$3FD6;$3FD8;$3FDA;$3FDC;$3FDE;$3FE0;$3FE2;$3FE4;$3FE6;$3FE8;$3FEA;$3FEC;$3FEE;$3FF0;$3FF2;$3FF4;$3FF6;$3FF8","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3FC0","3FC1","3FC2","3FC3","3FC4","3FC5","3FC6","3FC7","3FC8","3FC9","3FCA","3FCB","3FCC","3FCD","3FCE","3FCF","3FD0","3FD1","3FD2","3FD3","3FD4","3FD5","3FD6","3FD7","3FD8","3FD9","3FDA","3FDB","3FDC","3FDD","3FDE","3FDF","3FE0","3FE1","3FE2","3FE3","3FE4","3FE5","3FE6","3FE7","3FE8","3FE9","3FEA","3FEB","3FEC","3FED","3FEE","3FEF","3FF0","3FF1","3FF2","3FF3","3FF4","3FF5","3FF6","3FF7","3FF8","3FF9"],"windows":["io2"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

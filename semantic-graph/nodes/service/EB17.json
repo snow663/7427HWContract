@@ -1,0 +1,35 @@
+{
+  "id": "EB17",
+  "name": "EB17_diagnostic_reserved_eb17",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/EB17_diagnostic_reserved_eb17.pseudo.c",
+  "source_blob": "b28a0b60fec2df4de8f85f95ea4d8282969fefaf",
+  "status": "scoped_verified",
+  "scope": "EB17..EB17;1 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["EB17"],
+  "size_bytes": 1,
+  "entry": "EB17",
+  "entry_points": ["EB17"],
+  "resident_entries": ["EB17"],
+  "incoming": ["C8C9.call.EB17"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"EB17":["SP"]},
+    "stack_sites": {"EB17":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"EB17":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "EB17": {"stack":{"entry":"EB17","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"EB17","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"1","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"EB17","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

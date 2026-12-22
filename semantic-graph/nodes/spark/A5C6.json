@@ -1,0 +1,38 @@
+{
+  "id": "A5C6",
+  "name": "A5C6_missing_reference_trap",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A5C6_missing_reference_trap.pseudo.c",
+  "source_blob": "330f9fa0066e35b1621ecd0f2d4c629059e88f33",
+  "status": "scoped_verified",
+  "scope": "A5C6..A5D7;7 rooted starts",
+  "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+  "legacy": ["pcm_spark_timeout"],
+  "stream": "instruction",
+  "starts": ["A5C6","A5C9","A5CC","A5CF","A5D1","A5D4","A5D7"],
+  "size_bytes": 18,
+  "entry": "A5C6",
+  "entry_points": ["A5C6","A5D7"],
+  "resident_entries": [],
+  "incoming": ["A5C4.branch_not_taken.A5C6","A5D8.jump.A5D7"],
+  "outgoing": ["A5D7.software_interrupt.FC04"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.I","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A5C6":["CCR.C","CCR.H","CCR.I","CCR.S","CCR.X","SP","Y"],"A5D7":["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"]},
+    "stack_sites": {"A5D7":"SWI"},
+    "mask_sites": {"A5D7":"SWI"},
+    "exits_and_waits": {"A5D7":"SWI"}
+  },
+  "inputs": ["A5C6","A5C9","A5D4"],
+  "outputs": ["A5C6","A5C9","A5CF","A5D4"],
+  "accesses": {
+    "A5C6": {"op":"BCLR","operand":"$4F,#$90","access":"RW","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"6F","write_mask":"90"},
+    "A5C9": {"op":"BCLR","operand":"$44,#$08","access":"RW","width":8,"binding":"absolute","bytes":["0044"],"windows":["ram"],"read_mask":"F7","write_mask":"08"},
+    "A5CF": {"op":"STD","operand":"$5F","access":"W","width":16,"binding":"absolute","bytes":["005F","0060"],"windows":["ram"],"write_mask":"FF"},
+    "A5D4": {"op":"BCLR","operand":"$00,X,#$10","access":"RW","width":8,"binding":"finite_context_union","expression":"$3060","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3060"],"windows":["io1"],"read_mask":"EF","write_mask":"10"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

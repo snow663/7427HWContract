@@ -1,0 +1,45 @@
+{
+  "id": "7431",
+  "name": "7431_post_controller_seeds",
+  "subsystem": "startup",
+  "source": "Semantically structured pseudo-source/modules/startup/7431_post_controller_seeds.pseudo.c",
+  "source_blob": "c207d3664248991ade5f3ce618c218c817922ad4",
+  "status": "scoped_verified",
+  "scope": "7431..7456;16 rooted starts",
+  "open_scope": "named RAM aliases, BLM clamp call joins and watchdog peripheral behavior",
+  "legacy": ["pcm_reset_serial"],
+  "stream": "instruction",
+  "starts": ["7431","7433","7435","7437","743A","743C","743E","7441","7443","7446","7448","744B","744D","744F","7453","7456"],
+  "size_bytes": 40,
+  "entry": "7431",
+  "entry_points": ["7431"],
+  "resident_entries": [],
+  "incoming": ["742E.fallthrough.7431"],
+  "outgoing": ["743E.call.F28E","744F.branch_taken.7459","7456.fallthrough.7459"],
+  "branches": {
+    "744F": {"test":"BRCLR $04,#$08,$7459","predicate":"all selected bits clear","taken":"7459","not_taken":"7453"}
+  },
+  "machine": {
+    "may_read": ["A","SP"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"7431":["SP"]},
+    "stack_sites": {"743E":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["744F","7453"],
+  "outputs": ["7433","7437","743C","7443","7448","744D","7456"],
+  "accesses": {
+    "7433": {"op":"STAA","operand":"$02","access":"W","width":8,"binding":"absolute","bytes":["0002"],"windows":["ram"],"write_mask":"FF"},
+    "7437": {"op":"STAA","operand":"$0248","access":"W","width":8,"binding":"absolute","bytes":["0248"],"windows":["ram"],"write_mask":"FF"},
+    "743C": {"op":"STAA","operand":"$49","access":"W","width":8,"binding":"absolute","bytes":["0049"],"windows":["ram"],"write_mask":"FF"},
+    "7443": {"op":"STAA","operand":"$303A","access":"W","width":8,"binding":"absolute","bytes":["303A"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7448": {"op":"STAA","operand":"$303A","access":"W","width":8,"binding":"absolute","bytes":["303A"],"windows":["cpu_register"],"write_mask":"FF"},
+    "744D": {"op":"STAA","operand":"$4C","access":"W","width":8,"binding":"absolute","bytes":["004C"],"windows":["ram"],"write_mask":"FF"},
+    "744F": {"op":"BRCLR","operand":"$04,#$08,$7459","access":"R","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"08"},
+    "7453": {"op":"LDAA","operand":"$4D96","access":"R","width":8,"binding":"absolute","bytes":["4D96"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["744F.not_taken"]},
+    "7456": {"op":"STAA","operand":"$02CE","access":"W","width":8,"binding":"absolute","bytes":["02CE"],"windows":["ram"],"write_mask":"FF","requires":["744F.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

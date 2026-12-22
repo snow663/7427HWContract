@@ -1,0 +1,39 @@
+{
+  "id": "7B03",
+  "name": "7B03_slot_05",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B03_slot_05.pseudo.c",
+  "source_blob": "c891196a2bd3f89180b457f281bddb1c5385c134",
+  "status": "scoped_verified",
+  "scope": "7B03..7B13;6 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_slot_05"],
+  "stream": "instruction",
+  "starts": ["7B03","7B06","7B09","7B0C","7B10","7B13"],
+  "size_bytes": 17,
+  "entry": "7B03",
+  "entry_points": ["7B03"],
+  "resident_entries": ["7B03"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7B03"],
+  "outgoing": ["7B03.call.D3B0","7B06.call.D472","7B10.call.C6BB"],
+  "branches": {
+    "7B0C": {"test":"BRSET $00,X,#$40,$7B13","predicate":"all selected bits set","taken":"7B13","not_taken":"7B10"}
+  },
+  "machine": {
+    "may_read": ["SP","X"],
+    "may_write": ["CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"7B03":["SP"]},
+    "stack_sites": {"7B03":"JSR","7B06":"JSR","7B10":"JSR","7B13":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7B13":"RTS"}
+  },
+  "inputs": ["7B0C"],
+  "outputs": [],
+  "accesses": {
+    "7B0C": {"op":"BRSET","operand":"$00,X,#$40,$7B13","access":"R","width":8,"binding":"finite_context_union","expression":"$400F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400F"],"windows":["calibration_or_header"],"read_mask":"40"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7B03": {"stack":{"entry":"7B03","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"13","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7B03;D3FE;F502","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B03","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"6","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B03","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"3567","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

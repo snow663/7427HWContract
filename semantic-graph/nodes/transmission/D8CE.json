@@ -1,0 +1,44 @@
+{
+  "id": "D8CE",
+  "name": "D8CE_transmission_threshold_select",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/D8CE_transmission_threshold_select.pseudo.c",
+  "source_blob": "da0c58de92ee38f3db6e182ac3af420d5e031919",
+  "status": "scoped_verified",
+  "scope": "D8CE..D8EF;23 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_transmission_threshold_select"],
+  "stream": "instruction",
+  "starts": ["D8CE","D8CF","D8D3","D8D5","D8D7","D8D9","D8DA","D8DB","D8DD","D8DE","D8DF","D8E0","D8E1","D8E2","D8E3","D8E5","D8E7","D8E9","D8EA","D8EC","D8ED","D8EE","D8EF"],
+  "size_bytes": 34,
+  "entry": "D8CE",
+  "entry_points": ["D8CE"],
+  "resident_entries": ["D8CE"],
+  "incoming": ["D50D.call.D8CE","D56D.call.D8CE"],
+  "outgoing": [],
+  "branches": {
+    "D8CF": {"test":"BRSET $98,#$04,$D8EC","predicate":"all selected bits set","taken":"D8EC","not_taken":"D8D3"},
+    "D8D7": {"test":"BEQ $D8EC","predicate":"Z","taken":"D8EC","not_taken":"D8D9"},
+    "D8E5": {"test":"BEQ $D8EC","predicate":"Z","taken":"D8EC","not_taken":"D8E7"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"D8CE":["B","SP","X"]},
+    "stack_sites": {"D8CE":"PSHB","D8DA":"PSHB","D8DE":"PULA","D8EE":"PULB","D8EF":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"D8EF":"RTS"}
+  },
+  "inputs": ["D8CF","D8D3","D8E3","D8E7"],
+  "outputs": [],
+  "accesses": {
+    "D8CF": {"op":"BRSET","operand":"$98,#$04,$D8EC","access":"R","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"04"},
+    "D8D3": {"op":"LDAA","operand":"$A2","access":"R","width":8,"binding":"absolute","bytes":["00A2"],"windows":["ram"],"read_mask":"FF","requires":["D8CF.not_taken"]},
+    "D8E3": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"address_formula","expression":"u16((entry_X+u8(2*(3*((byte[00A2]&07)>>1)+entry_B))) + $00)","condition":"resident normal-return path","role":"range override pointer","bytes":[],"windows":[],"read_mask":"FF","requires":["D8CF.not_taken","D8D7.not_taken"]},
+    "D8E7": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((word[range_override_pointer_slot]) + $00)","condition":"nonzero word","role":"range override scalar","bytes":[],"windows":[],"read_mask":"FF","requires":["D8CF.not_taken","D8D7.not_taken","D8E5.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "D8CE": {"stack":{"entry":"D8CE","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"D8DA","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D8CE","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"23","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D8CE","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"73","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

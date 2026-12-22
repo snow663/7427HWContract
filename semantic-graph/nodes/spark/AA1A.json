@@ -1,0 +1,43 @@
+{
+  "id": "AA1A",
+  "name": "AA1A_spark_upper_limit",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/AA1A_spark_upper_limit.pseudo.c",
+  "source_blob": "b79af45b1f7ebed128a01ecad3c8f78e58e06087",
+  "status": "scoped_verified",
+  "scope": "AA1A..AA30;9 rooted starts",
+  "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+  "legacy": ["pcm_spark_upper_limit"],
+  "stream": "instruction",
+  "starts": ["AA1A","AA1D","AA20","AA22","AA25","AA28","AA2B","AA2D","AA30"],
+  "size_bytes": 25,
+  "entry": "AA1A",
+  "entry_points": ["AA1A"],
+  "resident_entries": [],
+  "incoming": ["A9EC.branch_taken.AA1A","AA15.jump.AA1A","AA17.fallthrough.AA1A"],
+  "outgoing": ["AA2B.branch_taken.AA33","AA30.fallthrough.AA33"],
+  "branches": {
+    "AA2B": {"test":"BGT $AA33","predicate":"!Z & (N == V)","taken":"AA33","not_taken":"AA2D"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"AA1A":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["AA1A","AA1D","AA25","AA28","AA2D"],
+  "outputs": ["AA22","AA30"],
+  "accesses": {
+    "AA1A": {"op":"LDD","operand":"$01FD","access":"R","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"read_mask":"FF"},
+    "AA1D": {"op":"SUBB","operand":"$4132","access":"R","width":8,"binding":"absolute","bytes":["4132"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "AA22": {"op":"STD","operand":"$01EE","access":"W","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"write_mask":"FF"},
+    "AA25": {"op":"LDD","operand":"$4144","access":"R","width":16,"binding":"absolute","bytes":["4144","4145"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "AA28": {"op":"SUBD","operand":"$01EE","access":"R","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"read_mask":"FF"},
+    "AA2D": {"op":"ADDD","operand":"$01EE","access":"R","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"read_mask":"FF","requires":["AA2B.not_taken"]},
+    "AA30": {"op":"STD","operand":"$01EE","access":"W","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"write_mask":"FF","requires":["AA2B.not_taken"]}
+  },
+  "order_witnesses": ["ST-22"],
+  "procedure_contracts": {}
+}

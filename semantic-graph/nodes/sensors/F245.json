@@ -1,0 +1,45 @@
+{
+  "id": "F245",
+  "name": "F245_primary_acquisition",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/F245_primary_acquisition.pseudo.c",
+  "source_blob": "5ccc371b77f056c424c1a515f74bb76f01f9aef3",
+  "status": "scoped_verified",
+  "scope": "F245..F25E;11 rooted starts",
+  "open_scope": "producer and consumer ownership of 0050.0 and sensor aliases; peripheral/interrupt histories",
+  "legacy": ["pcm_adc_inputs"],
+  "stream": "instruction",
+  "starts": ["F245","F248","F24A","F24C","F24E","F250","F254","F256","F259","F25B","F25E"],
+  "size_bytes": 26,
+  "entry": "F245",
+  "entry_points": ["F245","F25E"],
+  "resident_entries": ["F245"],
+  "incoming": ["718D.call.F245","7B97.call.F245","F243.jump.F25E"],
+  "outgoing": ["F24A.call.F25F"],
+  "branches": {
+    "F250": {"test":"BRSET $50,#$01,$F259","predicate":"all selected bits set","taken":"F259","not_taken":"F254"}
+  },
+  "machine": {
+    "may_read": ["A","SP","X"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F245":["SP"],"F25E":["SP"]},
+    "stack_sites": {"F24A":"BSR","F25E":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F25E":"RTS"}
+  },
+  "inputs": ["F24C","F250","F254","F259"],
+  "outputs": ["F24E","F256","F25B"],
+  "accesses": {
+    "F24C": {"op":"LDAA","operand":"$31,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3031","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3031"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F24E": {"op":"STAA","operand":"$A6","access":"W","width":8,"binding":"absolute","bytes":["00A6"],"windows":["ram"],"write_mask":"FF"},
+    "F250": {"op":"BRSET","operand":"$50,#$01,$F259","access":"R","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"01"},
+    "F254": {"op":"LDAA","operand":"$32,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3032","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3032"],"windows":["cpu_register"],"read_mask":"FF","requires":["F250.not_taken"]},
+    "F256": {"op":"STAA","operand":"$082E","access":"W","width":8,"binding":"absolute","bytes":["082E"],"windows":["external_select"],"write_mask":"FF","requires":["F250.not_taken"]},
+    "F259": {"op":"LDAA","operand":"$33,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3033","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3033"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F25B": {"op":"STAA","operand":"$01D5","access":"W","width":8,"binding":"absolute","bytes":["01D5"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F245": {"stack":{"entry":"F245","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F24A","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F245","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"11","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F245","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"218","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

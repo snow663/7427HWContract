@@ -1,0 +1,40 @@
+{
+  "id": "CDE2",
+  "name": "CDE2_tcc_nonelectronic_output",
+  "subsystem": "emissions",
+  "source": "Semantically structured pseudo-source/modules/emissions/CDE2_tcc_nonelectronic_output.pseudo.c",
+  "source_blob": "2f139c0d03326ec17c6309f13b7271a3f649460b",
+  "status": "scoped_verified",
+  "scope": "CDE2..CDF6;7 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["CDE2","CDE5","CDE9","CDEC","CDF0","CDF3","CDF6"],
+  "size_bytes": 21,
+  "entry": "CDE2",
+  "entry_points": ["CDE2"],
+  "resident_entries": [],
+  "incoming": ["CDD1.branch_taken.CDE2","CDDF.fallthrough.CDE2"],
+  "outgoing": [],
+  "branches": {
+    "CDE5": {"test":"BRCLR $00,X,#$40,$CDF6","predicate":"all selected bits clear","taken":"CDF6","not_taken":"CDE9"},
+    "CDEC": {"test":"BRSET $89,#$20,$CDF3","predicate":"all selected bits set","taken":"CDF3","not_taken":"CDF0"}
+  },
+  "machine": {
+    "may_read": ["A","B","SP","X"],
+    "may_write": ["A","B","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"CDE2":["SP"]},
+    "stack_sites": {"CDF6":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"CDF6":"RTS"}
+  },
+  "inputs": ["CDE5","CDEC"],
+  "outputs": ["CDF3"],
+  "accesses": {
+    "CDE5": {"op":"BRCLR","operand":"$00,X,#$40,$CDF6","access":"R","width":8,"binding":"finite_context_union","expression":"$400F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400F"],"windows":["calibration_or_header"],"read_mask":"40"},
+    "CDEC": {"op":"BRSET","operand":"$89,#$20,$CDF3","access":"R","width":8,"binding":"absolute","bytes":["0089"],"windows":["ram"],"read_mask":"20","requires":["CDE5.not_taken"]},
+    "CDF3": {"op":"STD","operand":"$306A","access":"W","width":16,"binding":"absolute","bytes":["306A","306B"],"windows":["io1"],"write_mask":"FF","requires":["CDE5.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

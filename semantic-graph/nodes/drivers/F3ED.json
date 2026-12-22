@@ -1,0 +1,35 @@
+{
+  "id": "F3ED",
+  "name": "F3ED_delay_return",
+  "subsystem": "drivers",
+  "source": "Semantically structured pseudo-source/modules/drivers/F3ED_delay_return.pseudo.c",
+  "source_blob": "1bf35c4791fbc29b948821bc41c3e086ffd65364",
+  "status": "scoped_verified",
+  "scope": "F3ED..F3ED;1 rooted starts",
+  "open_scope": "call-site timing and peripheral settling not qualified; callers reviewed separately",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["F3ED"],
+  "size_bytes": 1,
+  "entry": "F3ED",
+  "entry_points": ["F3ED"],
+  "resident_entries": ["F3ED"],
+  "incoming": ["713D.call.F3ED","7143.call.F3ED","71F2.call.F3ED","74D9.call.F3ED","74E2.call.F3ED","8429.call.F3ED","8574.call.F3ED","857C.call.F3ED","8584.call.F3ED","ABA7.call.F3ED","ABAD.call.F3ED","ABBD.call.F3ED","ABC3.call.F3ED","AC2B.call.F3ED","AFC7.call.F3ED","AFCF.call.F3ED","AFD7.call.F3ED","CC72.call.F3ED","F3F2.call.F3ED","F63A.call.F3ED","F7A5.call.F3ED","F816.call.F3ED","FA3E.call.F3ED"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"F3ED":["SP"]},
+    "stack_sites": {"F3ED":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F3ED":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F3ED": {"stack":{"entry":"F3ED","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F3ED","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"1","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F3ED","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

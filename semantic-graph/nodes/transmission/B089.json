@@ -1,0 +1,53 @@
+{
+  "id": "B089",
+  "name": "B089_transmission_input_faults",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B089_transmission_input_faults.pseudo.c",
+  "source_blob": "c3d2f30a4a357be4e101ed5f06f65119b93f4463",
+  "status": "scoped_verified",
+  "scope": "B089..B0E3;33 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_input_b089"],
+  "stream": "instruction",
+  "starts": ["B089","B08C","B08F","B092","B096","B098","B09A","B09D","B09F","B0A3","B0A7","B0A9","B0AB","B0AD","B0AF","B0B1","B0B5","B0B8","B0BA","B0BC","B0BE","B0C1","B0C4","B0C7","B0CA","B0CD","B0D1","B0D4","B0D7","B0DA","B0DD","B0E0","B0E3"],
+  "size_bytes": 91,
+  "entry": "B089",
+  "entry_points": ["B089"],
+  "resident_entries": ["B089"],
+  "incoming": ["AE8B.call.B089"],
+  "outgoing": ["B089.call.E8C8","B08C.call.ECCC","B08F.call.E6F5","B0BE.call.E7C7","B0C1.call.E808","B0C4.call.E5CF","B0C7.call.EBC0","B0D1.call.E847","B0D4.call.EF2B","B0D7.call.EB81","B0DA.call.E60B","B0DD.call.E6E4","B0E0.call.E5F1"],
+  "branches": {
+    "B092": {"test":"BRCLR $98,#$04,$B09A","predicate":"all selected bits clear","taken":"B09A","not_taken":"B096"},
+    "B09F": {"test":"BRCLR $32,X,#$20,$B0AD","predicate":"all selected bits clear","taken":"B0AD","not_taken":"B0A3"},
+    "B0A3": {"test":"BRCLR $1D,#$20,$B0AD","predicate":"all selected bits clear","taken":"B0AD","not_taken":"B0A7"},
+    "B0AF": {"test":"BEQ $B0BE","predicate":"Z","taken":"B0BE","not_taken":"B0B1"},
+    "B0B1": {"test":"BRSET $98,#$04,$B0BA","predicate":"all selected bits set","taken":"B0BA","not_taken":"B0B5"},
+    "B0B8": {"test":"BEQ $B0BC","predicate":"Z","taken":"B0BC","not_taken":"B0BA"},
+    "B0CD": {"test":"BRSET $00,X,#$80,$B0D4","predicate":"all selected bits set","taken":"B0D4","not_taken":"B0D1"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"B089":["SP"]},
+    "stack_sites": {"B089":"JSR","B08C":"JSR","B08F":"JSR","B0BE":"JSR","B0C1":"JSR","B0C4":"JSR","B0C7":"JSR","B0D1":"JSR","B0D4":"JSR","B0D7":"JSR","B0DA":"JSR","B0DD":"JSR","B0E0":"JSR","B0E3":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B0E3":"RTS"}
+  },
+  "inputs": ["B092","B09D","B09F","B0A3","B0B1","B0B5","B0CD"],
+  "outputs": ["B098","B0BC"],
+  "accesses": {
+    "B092": {"op":"BRCLR","operand":"$98,#$04,$B09A","access":"R","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"04"},
+    "B098": {"op":"STAA","operand":"$A2","access":"W","width":8,"binding":"absolute","bytes":["00A2"],"windows":["ram"],"write_mask":"FF","requires":["B092.not_taken"]},
+    "B09D": {"op":"LDAA","operand":"$9F","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"FF"},
+    "B09F": {"op":"BRCLR","operand":"$32,X,#$20,$B0AD","access":"R","width":8,"binding":"finite_context_union","expression":"$5B32","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B32"],"windows":["calibration_or_header"],"read_mask":"20"},
+    "B0A3": {"op":"BRCLR","operand":"$1D,#$20,$B0AD","access":"R","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"20","requires":["B09F.not_taken"]},
+    "B0B1": {"op":"BRSET","operand":"$98,#$04,$B0BA","access":"R","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"04","requires":["B0AF.not_taken"]},
+    "B0B5": {"op":"LDAB","operand":"$5D0F","access":"R","width":8,"binding":"absolute","bytes":["5D0F"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["B0AF.not_taken","B0B1.not_taken"]},
+    "B0BC": {"op":"STAA","operand":"$9F","access":"W","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"write_mask":"FF"},
+    "B0CD": {"op":"BRSET","operand":"$00,X,#$80,$B0D4","access":"R","width":8,"binding":"finite_context_union","expression":"$400F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400F"],"windows":["calibration_or_header"],"read_mask":"80"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B089": {"stack":{"entry":"B089","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"B089","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B089","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"33","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B089","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"1146","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

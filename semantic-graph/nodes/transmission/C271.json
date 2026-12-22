@@ -1,0 +1,60 @@
+{
+  "id": "C271",
+  "name": "C271_tcc_base_curve",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/C271_tcc_base_curve.pseudo.c",
+  "source_blob": "aa2ad3f8c92badbe842ae6fd019993be5fddca64",
+  "status": "scoped_verified",
+  "scope": "C271..C2D5;49 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_tcc_base_curve"],
+  "stream": "instruction",
+  "starts": ["C271","C274","C275","C277","C278","C27B","C27E","C280","C281","C283","C285","C288","C289","C28A","C28C","C28D","C290","C291","C293","C296","C297","C29A","C29D","C2A0","C2A1","C2A4","C2A6","C2A7","C2AA","C2AC","C2AD","C2AF","C2B0","C2B1","C2B3","C2B6","C2B9","C2BB","C2BE","C2C0","C2C3","C2C5","C2C8","C2CA","C2CD","C2CF","C2D1","C2D3","C2D5"],
+  "size_bytes": 101,
+  "entry": "C271",
+  "entry_points": ["C271","C2D5"],
+  "resident_entries": ["C271"],
+  "incoming": ["C01A.jump.C2D5","C080.call.C271","C0EF.call.C271","C11E.call.C271","C1B2.call.C271"],
+  "outgoing": ["C285.call.F4C1","C293.call.F4C1"],
+  "branches": {
+    "C275": {"test":"BNE $C2C3","predicate":"!Z","taken":"C2C3","not_taken":"C277"},
+    "C281": {"test":"BCC $C285","predicate":"!C","taken":"C285","not_taken":"C283"},
+    "C2AD": {"test":"BGE $C2B1","predicate":"N == V","taken":"C2B1","not_taken":"C2AF"},
+    "C2B1": {"test":"BNE $C2C0","predicate":"!Z","taken":"C2C0","not_taken":"C2B3"},
+    "C2B9": {"test":"BCC $C2C3","predicate":"!C","taken":"C2C3","not_taken":"C2BB"},
+    "C2BE": {"test":"BCC $C2C3","predicate":"!C","taken":"C2C3","not_taken":"C2C0"},
+    "C2C8": {"test":"BVC $C2D1","predicate":"!V","taken":"C2D1","not_taken":"C2CA"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"C271":["SP","X","Y"],"C2D5":["SP"]},
+    "stack_sites": {"C277":"PSHX","C285":"JSR","C288":"PULX","C289":"PSHA","C290":"PULB","C293":"JSR","C2A6":"PSHB","C2AC":"PULB","C2D5":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C2D5":"RTS"}
+  },
+  "inputs": ["C271","C27E","C28A","C291","C297","C29A","C29D","C2A1","C2A4","C2A7","C2B6","C2C5"],
+  "outputs": ["C278","C28D","C29A","C29D","C2A1","C2B3","C2D3"],
+  "accesses": {
+    "C271": {"op":"LDAA","operand":"$00,Y","access":"R","width":8,"binding":"caller_parameter","expression":"entry_Y","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"C080","context":"C00B","target":"C271","access_pc":"C271","argument":"$010B","expression":"entry_Y","bytes":["010B"]},{"call":"C0EF","context":"C00B","target":"C271","access_pc":"C271","argument":"$010F","expression":"entry_Y","bytes":["010F"]},{"call":"C11E","context":"C00B","target":"C271","access_pc":"C271","argument":"$010F","expression":"entry_Y","bytes":["010F"]},{"call":"C1B2","context":"C00B","target":"C271","access_pc":"C271","argument":"$010C","expression":"entry_Y","bytes":["010C"]}]},
+    "C278": {"op":"CLR","operand":"$0192","access":"W","width":8,"binding":"absolute","bytes":["0192"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["C275.not_taken"]},
+    "C27E": {"op":"LDAA","operand":"$E2","access":"R","width":8,"binding":"absolute","bytes":["00E2"],"windows":["ram"],"read_mask":"FF","requires":["C275.not_taken"]},
+    "C28A": {"op":"LDAB","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((entry_X_at_C271) + $00)","condition":"C271 saves/restores X around6E2A lookup; caller supplies curve or6E3B transition record","role":"TCC selected base curve first knot","bytes":[],"windows":[],"read_mask":"FF","requires":["C275.not_taken"]},
+    "C28D": {"op":"STD","operand":"$0190","access":"W","width":16,"binding":"absolute","bytes":["0190","0191"],"windows":["ram"],"write_mask":"FF","requires":["C275.not_taken"]},
+    "C291": {"op":"LDAA","operand":"$B2","access":"R","width":8,"binding":"absolute","bytes":["00B2"],"windows":["ram"],"read_mask":"FF","requires":["C275.not_taken"]},
+    "C297": {"op":"SUBD","operand":"$0190","access":"R","width":16,"binding":"absolute","bytes":["0190","0191"],"windows":["ram"],"read_mask":"FF","requires":["C275.not_taken"]},
+    "C29A": {"op":"ROL","operand":"$0192","access":"RW","width":8,"binding":"absolute","bytes":["0192"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["C275.not_taken"]},
+    "C29D": {"op":"NEG","operand":"$0192","access":"RW","width":8,"binding":"absolute","bytes":["0192"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["C275.not_taken"]},
+    "C2A1": {"op":"ROL","operand":"$0192","access":"RW","width":8,"binding":"absolute","bytes":["0192"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["C275.not_taken"]},
+    "C2A4": {"op":"ADDA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((entry_X_at_C271) + $00)","condition":"C271 saves/restores X around6E2A lookup; caller supplies curve or6E3B transition record","role":"TCC selected base curve first knot","bytes":[],"windows":[],"read_mask":"FF","requires":["C275.not_taken"]},
+    "C2A7": {"op":"LDAB","operand":"$0192","access":"R","width":8,"binding":"absolute","bytes":["0192"],"windows":["ram"],"read_mask":"FF","requires":["C275.not_taken"]},
+    "C2B3": {"op":"STAA","operand":"$018F","access":"W","width":8,"binding":"absolute","bytes":["018F"],"windows":["ram"],"write_mask":"FF","requires":["C275.not_taken","C2B1.not_taken"]},
+    "C2B6": {"op":"ADDB","operand":"$018F","access":"R","width":8,"binding":"absolute","bytes":["018F"],"windows":["ram"],"read_mask":"FF","requires":["C275.not_taken","C2B1.not_taken"]},
+    "C2C5": {"op":"ADDA","operand":"$01,Y","access":"R","width":8,"binding":"caller_parameter","expression":"entry_Y+1","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"C080","context":"C00B","target":"C271","access_pc":"C2C5","argument":"$010B","expression":"entry_Y+1","bytes":["010C"]},{"call":"C0EF","context":"C00B","target":"C271","access_pc":"C2C5","argument":"$010F","expression":"entry_Y+1","bytes":["0110"]},{"call":"C11E","context":"C00B","target":"C271","access_pc":"C2C5","argument":"$010F","expression":"entry_Y+1","bytes":["0110"]},{"call":"C1B2","context":"C00B","target":"C271","access_pc":"C2C5","argument":"$010C","expression":"entry_Y+1","bytes":["010D"]}]},
+    "C2D3": {"op":"STD","operand":"$F1","access":"W","width":16,"binding":"absolute","bytes":["00F1","00F2"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C271": {"stack":{"entry":"C271","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"8","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"C285;F4C6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C271","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"49","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C271","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"340","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

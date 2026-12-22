@@ -1,0 +1,48 @@
+{
+  "id": "AB1A",
+  "name": "AB1A_spark_service",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/AB1A_spark_service.pseudo.c",
+  "source_blob": "5d6107e35228fc5f976dd9422db9fb5efeea1d4b",
+  "status": "scoped_verified",
+  "scope": "AB1A..AB41;15 rooted starts",
+  "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+  "legacy": ["pcm_spark_service"],
+  "stream": "instruction",
+  "starts": ["AB1A","AB1D","AB21","AB24","AB28","AB2C","AB2D","AB2E","AB32","AB35","AB37","AB39","AB3C","AB3E","AB41"],
+  "size_bytes": 42,
+  "entry": "AB1A",
+  "entry_points": ["AB1A"],
+  "resident_entries": [],
+  "incoming": ["AAF3.branch_taken.AB1A","AB0A.branch_taken.AB1A","AB15.branch_taken.AB1A","AB17.fallthrough.AB1A"],
+  "outgoing": ["AB41.fallthrough.AB44"],
+  "branches": {
+    "AB1D": {"test":"BRCLR $3B,#$10,$AB3E","predicate":"all selected bits clear","taken":"AB3E","not_taken":"AB21"},
+    "AB24": {"test":"BRCLR $00,X,#$08,$AB3E","predicate":"all selected bits clear","taken":"AB3E","not_taken":"AB28"},
+    "AB28": {"test":"BRSET $00,X,#$10,$AB2E","predicate":"all selected bits set","taken":"AB2E","not_taken":"AB2C"},
+    "AB2E": {"test":"BRSET $00,X,#$20,$AB39","predicate":"all selected bits set","taken":"AB39","not_taken":"AB32"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","X"],
+    "local_live_in": {"AB1A":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["AB1A","AB1D","AB24","AB28","AB2E","AB32","AB39"],
+  "outputs": ["AB3E","AB41"],
+  "accesses": {
+    "AB1A": {"op":"LDD","operand":"$01EE","access":"R","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"read_mask":"FF"},
+    "AB1D": {"op":"BRCLR","operand":"$3B,#$10,$AB3E","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"10"},
+    "AB24": {"op":"BRCLR","operand":"$00,X,#$08,$AB3E","access":"R","width":8,"binding":"finite_context_union","expression":"$0395","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0395"],"windows":["ram"],"read_mask":"08","requires":["AB1D.not_taken"]},
+    "AB28": {"op":"BRSET","operand":"$00,X,#$10,$AB2E","access":"R","width":8,"binding":"finite_context_union","expression":"$0395","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0395"],"windows":["ram"],"read_mask":"10","requires":["AB1D.not_taken","AB24.not_taken"]},
+    "AB2E": {"op":"BRSET","operand":"$00,X,#$20,$AB39","access":"R","width":8,"binding":"finite_context_union","expression":"$0395","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0395"],"windows":["ram"],"read_mask":"20","requires":["AB1D.not_taken","AB24.not_taken"]},
+    "AB32": {"op":"ADDB","operand":"$0398","access":"R","width":8,"binding":"absolute","bytes":["0398"],"windows":["ram"],"read_mask":"FF","requires":["AB1D.not_taken","AB24.not_taken","AB2E.not_taken"]},
+    "AB39": {"op":"SUBB","operand":"$0398","access":"R","width":8,"binding":"absolute","bytes":["0398"],"windows":["ram"],"read_mask":"FF","requires":["AB1D.not_taken","AB24.not_taken","AB2E.taken"]},
+    "AB3E": {"op":"STD","operand":"$01EE","access":"W","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"write_mask":"FF"},
+    "AB41": {"op":"STD","operand":"$01F0","access":"W","width":16,"binding":"absolute","bytes":["01F0","01F1"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": ["ST-22"],
+  "procedure_contracts": {}
+}

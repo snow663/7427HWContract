@@ -1,0 +1,35 @@
+{
+  "id": "C4F5",
+  "name": "C4F5_diagnostic_slot_f",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/C4F5_diagnostic_slot_f.pseudo.c",
+  "source_blob": "26f1a0f682680078dc1c6bd30198881a5bc13ca9",
+  "status": "scoped_verified",
+  "scope": "C4F5..C513;11 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, electrical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_diagnostic_slot_f"],
+  "stream": "instruction",
+  "starts": ["C4F5","C4F8","C4FB","C4FE","C501","C504","C507","C50A","C50D","C510","C513"],
+  "size_bytes": 31,
+  "entry": "C4F5",
+  "entry_points": ["C4F5"],
+  "resident_entries": ["C4F5"],
+  "incoming": ["7B5D.call.C4F5"],
+  "outgoing": ["C4F5.call.E905","C4F8.call.E99E","C4FB.call.EE02","C4FE.call.EE61","C501.call.EEBC","C504.call.EC2D","C507.call.ECFF","C50A.call.EF88","C50D.call.F02F","C510.call.F0AD"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"C4F5":["SP"]},
+    "stack_sites": {"C4F5":"JSR","C4F8":"JSR","C4FB":"JSR","C4FE":"JSR","C501":"JSR","C504":"JSR","C507":"JSR","C50A":"JSR","C50D":"JSR","C510":"JSR","C513":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C513":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C4F5": {"stack":{"entry":"C4F5","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"C4F5","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C4F5","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"11","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C4F5","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"1446","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

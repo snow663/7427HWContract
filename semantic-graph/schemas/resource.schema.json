@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"BMHM byte resource",
+  "type":"object","additionalProperties":false,"required":["readers","writers","window"],
+  "properties":{
+    "readers":{"$ref":"#/$defs/sites"},"writers":{"$ref":"#/$defs/sites"},
+    "window":{"enum":["ram","init_before_relocation","conditional_eeprom","external_select","program_select","cpu_register","io1","io2","calibration_or_header","resident_rom"]},
+    "gates":{"type":"object"},"role_hint":{"type":"string"},
+    "via_call":{"type":"array","items":{"type":"object","required":["caller","helper","call","context","target","access_pc","argument","expression","bytes"]}}
+  },
+  "$defs":{"sites":{"type":"array","items":{"type":"string","pattern":"^[0-9A-F]{4}$"},"uniqueItems":true}}
+}

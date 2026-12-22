@@ -1,0 +1,53 @@
+{
+  "id": "F96B",
+  "name": "F96B_serial_payload",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F96B_serial_payload.pseudo.c",
+  "source_blob": "0d9c44cfa121100f16b1de17cbf126bbb03631f7",
+  "status": "scoped_verified",
+  "scope": "F96B..F9B3;40 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_memory_write8","pcm_serial_payload"],
+  "stream": "instruction",
+  "starts": ["F96B","F96C","F96E","F972","F974","F976","F977","F978","F979","F97A","F97B","F97D","F97F","F982","F984","F988","F98A","F98D","F98F","F991","F993","F995","F997","F999","F99B","F99C","F99D","F99E","F9A1","F9A2","F9A3","F9A4","F9A5","F9A7","F9A8","F9AB","F9AD","F9AE","F9B0","F9B3"],
+  "size_bytes": 75,
+  "entry": "F96B",
+  "entry_points": ["F96B","F9B0"],
+  "resident_entries": [],
+  "incoming": ["F953.jump.F9B0","F963.jump.F9B0","F969.branch_not_taken.F96B"],
+  "outgoing": ["F974.branch_taken.F9B6","F97D.branch_taken.F9B6","F9B3.jump.FA5A"],
+  "branches": {
+    "F96C": {"test":"BNE $F984","predicate":"!Z","taken":"F984","not_taken":"F96E"},
+    "F96E": {"test":"BRCLR $42,#$03,$F9AB","predicate":"all selected bits clear","taken":"F9AB","not_taken":"F972"},
+    "F974": {"test":"BHI $F9B6","predicate":"!(C | Z)","taken":"F9B6","not_taken":"F976"},
+    "F97D": {"test":"BEQ $F9B6","predicate":"Z","taken":"F9B6","not_taken":"F97F"},
+    "F984": {"test":"BRCLR $42,#$03,$F9AB","predicate":"all selected bits clear","taken":"F9AB","not_taken":"F988"},
+    "F991": {"test":"BNE $F9AB","predicate":"!Z","taken":"F9AB","not_taken":"F993"},
+    "F995": {"test":"BNE $F9AB","predicate":"!Z","taken":"F9AB","not_taken":"F997"},
+    "F999": {"test":"BCS $F99C","predicate":"C","taken":"F99C","not_taken":"F99B"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"F96B":["A","B","SP","X","Y"],"F9B0":[]},
+    "stack_sites": {"F976":"PSHB","F97A":"PULB","F99C":"PSHB","F9A7":"PULB"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F96E","F97B","F984","F98A","F9A5","F9AB","F9B0"],
+  "outputs": ["F97F","F9A8","F9AE","F9B0"],
+  "accesses": {
+    "F96E": {"op":"BRCLR","operand":"$42,#$03,$F9AB","access":"R","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"03","requires":["F96C.not_taken"]},
+    "F97B": {"op":"LDX","operand":"$09,X","access":"R","width":16,"binding":"address_formula","expression":"u16((descriptor+2*received_command) + $09)","condition":"first payload byte<=0A; nonzero selected word required","role":"RX command descriptor word","bytes":[],"windows":[],"read_mask":"FF","requires":["F96C.not_taken","F96E.not_taken","F974.not_taken"]},
+    "F97F": {"op":"STX","operand":"$0362","access":"W","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"write_mask":"FF","requires":["F96C.not_taken","F96E.not_taken","F974.not_taken","F97D.not_taken"]},
+    "F984": {"op":"BRCLR","operand":"$42,#$03,$F9AB","access":"R","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"03","requires":["F96C.taken"]},
+    "F98A": {"op":"LDAA","operand":"$036C","access":"R","width":8,"binding":"absolute","bytes":["036C"],"windows":["ram"],"read_mask":"FF","requires":["F96C.taken","F984.not_taken"]},
+    "F9A5": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"address_formula","expression":"u16((initial_page_descriptor-6+2*page_selector) + $00)","condition":"command01 second byte; selector>=3 replaced by0; actual selector0..2","role":"RX live-page descriptor word","bytes":[],"windows":[],"read_mask":"FF","requires":["F96C.taken","F984.not_taken","F991.not_taken","F995.not_taken"]},
+    "F9A8": {"op":"STX","operand":"$0362","access":"W","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"write_mask":"FF","requires":["F96C.taken","F984.not_taken","F991.not_taken","F995.not_taken"]},
+    "F9AB": {"op":"LDX","operand":"$07,X","access":"R","width":16,"binding":"address_formula","expression":"u16((word[0362]) + $07)","condition":"resident normal-return path","role":"RX buffer pointer field","bytes":[],"windows":[],"read_mask":"FF"},
+    "F9AE": {"op":"STAA","operand":"$00,X","access":"W","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((word[descriptor+7]+j) + $00)","condition":"all21 stock descriptors RXbase036C; j<N<=34; earlier payload writes survive abort","role":"received payload byte store","bytes":["036C","036D","036E","036F","0370","0371","0372","0373","0374","0375","0376","0377","0378","0379","037A","037B","037C","037D","037E","037F","0380","0381","0382","0383","0384","0385","0386","0387","0388","0389","038A","038B","038C","038D"],"windows":["ram"],"write_mask":"FF"},
+    "F9B0": {"op":"INC","operand":"$0360","access":"RW","width":8,"binding":"absolute","bytes":["0360"],"windows":["ram"],"read_mask":"FF","write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

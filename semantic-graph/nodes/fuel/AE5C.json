@@ -1,0 +1,50 @@
+{
+  "id": "AE5C",
+  "name": "AE5C_fuel_authorization",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/AE5C_fuel_authorization.pseudo.c",
+  "source_blob": "dee1cbe04cab3f85bcf2772afbda0733fae3d531",
+  "status": "scoped_verified",
+  "scope": "AE5C..AE84;17 rooted starts",
+  "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+  "legacy": ["pcm_fuel_authorize"],
+  "stream": "instruction",
+  "starts": ["AE5C","AE5F","AE61","AE63","AE67","AE6A","AE6B","AE6C","AE6D","AE70","AE72","AE75","AE79","AE7B","AE7F","AE81","AE84"],
+  "size_bytes": 41,
+  "entry": "AE5C",
+  "entry_points": ["AE5C"],
+  "resident_entries": ["AE5C"],
+  "incoming": ["7E53.call.AE5C","7EA6.call.AE5C"],
+  "outgoing": [],
+  "branches": {
+    "AE61": {"test":"BEQ $AE81","predicate":"Z","taken":"AE81","not_taken":"AE63"},
+    "AE63": {"test":"BRSET $3D,#$02,$AE84","predicate":"all selected bits set","taken":"AE84","not_taken":"AE67"},
+    "AE70": {"test":"BEQ $AE84","predicate":"Z","taken":"AE84","not_taken":"AE72"},
+    "AE79": {"test":"BHI $AE84","predicate":"!(C | Z)","taken":"AE84","not_taken":"AE7B"},
+    "AE7F": {"test":"BCS $AE84","predicate":"C","taken":"AE84","not_taken":"AE81"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"AE5C":["SP"]},
+    "stack_sites": {"AE6A":"PSHX","AE6B":"PULA","AE6C":"PULB","AE84":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"AE84":"RTS"}
+  },
+  "inputs": ["AE5C","AE63","AE67","AE6D","AE75","AE7B","AE81"],
+  "outputs": ["AE72","AE81"],
+  "accesses": {
+    "AE5C": {"op":"LDAA","operand":"$400D","access":"R","width":8,"binding":"absolute","bytes":["400D"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "AE63": {"op":"BRSET","operand":"$3D,#$02,$AE84","access":"R","width":8,"binding":"absolute","bytes":["003D"],"windows":["ram"],"read_mask":"02","requires":["AE61.not_taken"]},
+    "AE67": {"op":"LDX","operand":"$3012","access":"R","width":16,"binding":"absolute","bytes":["3012","3013"],"windows":["cpu_register"],"read_mask":"FF","requires":["AE61.not_taken","AE63.not_taken"]},
+    "AE6D": {"op":"SUBD","operand":"$0851","access":"R","width":16,"binding":"absolute","bytes":["0851","0852"],"windows":["external_select"],"read_mask":"FF","requires":["AE61.not_taken","AE63.not_taken"]},
+    "AE72": {"op":"STX","operand":"$0851","access":"W","width":16,"binding":"absolute","bytes":["0851","0852"],"windows":["external_select"],"write_mask":"FF","requires":["AE61.not_taken","AE63.not_taken","AE70.not_taken"]},
+    "AE75": {"op":"CPD","operand":"$518B","access":"R","width":16,"binding":"absolute","bytes":["518B","518C"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["AE61.not_taken","AE63.not_taken","AE70.not_taken"]},
+    "AE7B": {"op":"CPD","operand":"$518D","access":"R","width":16,"binding":"absolute","bytes":["518D","518E"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["AE61.not_taken","AE63.not_taken","AE70.not_taken","AE79.not_taken"]},
+    "AE81": {"op":"BSET","operand":"$3D,#$02","access":"RW","width":8,"binding":"absolute","bytes":["003D"],"windows":["ram"],"read_mask":"FD","write_mask":"02"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "AE5C": {"stack":{"entry":"AE5C","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"AE6A","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"AE5C","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"17","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"AE5C","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"77","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

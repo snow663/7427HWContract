@@ -1,0 +1,35 @@
+{
+  "id": "7ABD",
+  "name": "7ABD_slot_03",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7ABD_slot_03.pseudo.c",
+  "source_blob": "ffdadb14ca6edbeb152ae4394d7da7aeb5fce4b8",
+  "status": "scoped_verified",
+  "scope": "7ABD..7AC6;4 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_slot_03"],
+  "stream": "instruction",
+  "starts": ["7ABD","7AC0","7AC3","7AC6"],
+  "size_bytes": 10,
+  "entry": "7ABD",
+  "entry_points": ["7ABD"],
+  "resident_entries": ["7ABD"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7ABD"],
+  "outgoing": ["7ABD.call.F5CF","7AC0.call.D4EB","7AC3.call.C514"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7ABD":["SP"]},
+    "stack_sites": {"7ABD":"JSR","7AC0":"JSR","7AC3":"JSR","7AC6":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7AC6":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7ABD": {"stack":{"entry":"7ABD","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"19","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7AC0;D51F;D88B;D98E;F55B","nonlocal_call_sites":"","boundary_sites":"F5D3:opaque_callee_SP_and_depth_unknown","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7ABD","input_I0_possible_RTS_I":"0;1","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"4","transitive_opaque_call_pcs":"F5D3","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7ABD","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"10173","status":"conditional_own_work_with_boundaries","boundaries":"F5D3:supplied_code","supplied_call_coefficient_bounds":"F5D3:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "F2AA",
+  "name": "F2AA_rom_checksum",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/F2AA_rom_checksum.pseudo.c",
+  "source_blob": "ee4532980b8289035c74acc8ecb7781d41561064",
+  "status": "scoped_verified",
+  "scope": "F2AA..F2FC;47 rooted starts",
+  "open_scope": "unrooted/nonstandard X inputs, exact stack writes and flags under IRQ, hardware watchdog behavior",
+  "legacy": ["pcm_rom_checksum"],
+  "stream": "instruction",
+  "starts": ["F2AA","F2AE","F2AF","F2B0","F2B1","F2B2","F2B3","F2B4","F2B5","F2B6","F2B7","F2B9","F2BB","F2BD","F2BE","F2C0","F2C2","F2C4","F2C5","F2C7","F2C9","F2CB","F2CD","F2CF","F2D1","F2D3","F2D5","F2D7","F2D9","F2DB","F2DD","F2DF","F2E1","F2E3","F2E5","F2E7","F2E9","F2EA","F2EB","F2ED","F2EF","F2F2","F2F3","F2F6","F2F7","F2FA","F2FC"],
+  "size_bytes": 83,
+  "entry": "F2AA",
+  "entry_points": ["F2AA"],
+  "resident_entries": ["F2AA"],
+  "incoming": ["71D5.call.F2AA"],
+  "outgoing": [],
+  "branches": {
+    "F2B7": {"test":"BEQ $F2C2","predicate":"Z","taken":"F2C2","not_taken":"F2B9"},
+    "F2C0": {"test":"BNE $F2B9","predicate":"!Z","taken":"F2B9","not_taken":"F2C2"},
+    "F2EB": {"test":"BNE $F2C5","predicate":"!Z","taken":"F2C5","not_taken":"F2ED"},
+    "F2FA": {"test":"BNE $F2C5","predicate":"!Z","taken":"F2C5","not_taken":"F2FC"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"F2AA":["SP","X"]},
+    "stack_sites": {"F2AE":"PSHX","F2AF":"PULA","F2B0":"PULA","F2B5":"PSHA","F2C4":"PULA","F2FC":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F2FC":"RTS"}
+  },
+  "inputs": ["F2B9","F2C7","F2CB","F2CF","F2D3","F2D7","F2DB","F2DF","F2E3"],
+  "outputs": ["F2EF","F2F3"],
+  "accesses": {
+    "F2B9": {"op":"LDAB","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((checksum_alignment_cursor) + $00)","condition":"generic entry_X advances to8-byte boundary; sole rooted caller71D5 uses4008 and skips prefix","role":"checksum alignment prefix","bytes":[],"windows":[],"read_mask":"FF","requires":["F2B7.not_taken"]},
+    "F2C7": {"op":"ADDB","operand":"$00,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $00)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"4008","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2CB": {"op":"ADDB","operand":"$01,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $01)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"4009","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2CF": {"op":"ADDB","operand":"$02,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $02)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"400A","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2D3": {"op":"ADDB","operand":"$03,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $03)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"400B","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2D7": {"op":"ADDB","operand":"$04,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $04)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"400C","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2DB": {"op":"ADDB","operand":"$05,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $05)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"400D","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2DF": {"op":"ADDB","operand":"$06,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $06)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"400E","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2E3": {"op":"ADDB","operand":"$07,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((entry_X+alignment_prefix+8*j) + $07)","condition":"sole rooted caller starts4008; j0..6142 until X wraps zero","role":"ROM checksum block","stride":{"first":"400F","step":8,"count":6143},"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F2EF": {"op":"STAA","operand":"$303A","access":"W","width":8,"binding":"absolute","bytes":["303A"],"windows":["cpu_register"],"write_mask":"FF","requires":["F2EB.not_taken"]},
+    "F2F3": {"op":"STAA","operand":"$303A","access":"W","width":8,"binding":"absolute","bytes":["303A"],"windows":["cpu_register"],"write_mask":"FF","requires":["F2EB.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F2AA": {"stack":{"entry":"F2AA","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F2AE","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F2AA","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"47","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F2AA","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"696494","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

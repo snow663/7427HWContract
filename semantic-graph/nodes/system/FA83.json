@@ -1,0 +1,42 @@
+{
+  "id": "FA83",
+  "name": "FA83_factory_dispatch",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/FA83_factory_dispatch.pseudo.c",
+  "source_blob": "b1aced4424f27ec73387efc034163b3ef66c92aa",
+  "status": "scoped_verified",
+  "scope": "FA83..FA9B;11 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["FA83","FA84","FA87","FA8A","FA8D","FA90","FA92","FA94","FA97","FA99","FA9B"],
+  "size_bytes": 28,
+  "entry": "FA83",
+  "entry_points": ["FA83"],
+  "resident_entries": [],
+  "incoming": ["FA80.branch_taken.FA83"],
+  "outgoing": ["FA92.branch_taken.FA9F","FA94.call.F3E4","FA99.branch_taken.FAA9","FA9B.branch_not_taken.FA9F","FA9B.branch_taken.FAA9"],
+  "branches": {
+    "FA92": {"test":"BEQ $FA9F","predicate":"Z","taken":"FA9F","not_taken":"FA94"},
+    "FA99": {"test":"BNE $FAA9","predicate":"!Z","taken":"FAA9","not_taken":"FA9B"},
+    "FA9B": {"test":"BRCLR $01,#$01,$FAA9","predicate":"all selected bits clear","taken":"FAA9","not_taken":"FA9F"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.I","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"FA83":["SP"]},
+    "stack_sites": {"FA94":"JSR"},
+    "mask_sites": {"FA83":"CLI"},
+    "exits_and_waits": {}
+  },
+  "inputs": ["FA8D","FA9B"],
+  "outputs": ["FA87","FA8A"],
+  "accesses": {
+    "FA87": {"op":"STAA","operand":"$303A","access":"W","width":8,"binding":"absolute","bytes":["303A"],"windows":["cpu_register"],"write_mask":"FF"},
+    "FA8A": {"op":"STAB","operand":"$303A","access":"W","width":8,"binding":"absolute","bytes":["303A"],"windows":["cpu_register"],"write_mask":"FF"},
+    "FA8D": {"op":"LDAB","operand":"$0364","access":"R","width":8,"binding":"absolute","bytes":["0364"],"windows":["ram"],"read_mask":"FF"},
+    "FA9B": {"op":"BRCLR","operand":"$01,#$01,$FAA9","access":"R","width":8,"binding":"absolute","bytes":["0001"],"windows":["ram"],"read_mask":"01","requires":["FA92.not_taken","FA99.not_taken"]}
+  },
+  "order_witnesses": ["ST-26"],
+  "procedure_contracts": {}
+}

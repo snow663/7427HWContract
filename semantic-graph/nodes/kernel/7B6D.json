@@ -1,0 +1,47 @@
+{
+  "id": "7B6D",
+  "name": "7B6D_toc3_fast_service",
+  "subsystem": "kernel",
+  "source": "Semantically structured pseudo-source/modules/kernel/7B6D_toc3_fast_service.pseudo.c",
+  "source_blob": "347318fc70bd2b5b35f0a1c04c139cfe37644a54",
+  "status": "scoped_verified",
+  "scope": "7B6D..7BA6;25 rooted starts",
+  "open_scope": "Callee semantics beyond the observed joins, physical ADC and current-output behavior, additional IRQ histories, and independent full review remain open.",
+  "legacy": ["pcm_adc_feedback","pcm_fast_service"],
+  "stream": "instruction",
+  "starts": ["7B6D","7B70","7B71","7B73","7B76","7B79","7B7D","7B7E","7B81","7B84","7B86","7B89","7B8B","7B8E","7B90","7B91","7B92","7B94","7B97","7B9A","7B9B","7B9E","7BA1","7BA3","7BA6"],
+  "size_bytes": 58,
+  "entry": "7B6D",
+  "entry_points": ["7B6D"],
+  "resident_entries": ["7B6D"],
+  "incoming": ["797A.call.7B6D"],
+  "outgoing": ["7B6D.call.91A3","7B97.call.F245","7B9B.call.7C13"],
+  "branches": {
+    "7B79": {"test":"BRCLR $30,X,#$80,$7B79","predicate":"all selected bits clear","taken":"7B79","not_taken":"7B7D"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"7B6D":["SP"]},
+    "stack_sites": {"7B6D":"JSR","7B97":"JSR","7B9B":"JSR","7BA6":"RTS"},
+    "mask_sites": {"7B70":"SEI","7B9A":"CLI"},
+    "exits_and_waits": {"7BA6":"RTS"}
+  },
+  "inputs": ["7B79","7B7E","7B81","7B86","7B8B","7B9E"],
+  "outputs": ["7B73","7B94","7BA3"],
+  "accesses": {
+    "7B73": {"op":"STAA","operand":"$3030","access":"W","width":8,"binding":"absolute","bytes":["3030"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7B79": {"op":"BRCLR","operand":"$30,X,#$80,$7B79","access":"R","width":8,"binding":"finite_context_union","expression":"$3030","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3030"],"windows":["cpu_register"],"read_mask":"80"},
+    "7B7E": {"op":"LDAB","operand":"$3031","access":"R","width":8,"binding":"absolute","bytes":["3031"],"windows":["cpu_register"],"read_mask":"FF","requires":["7B79.not_taken"]},
+    "7B81": {"op":"ADDB","operand":"$3032","access":"R","width":8,"binding":"absolute","bytes":["3032"],"windows":["cpu_register"],"read_mask":"FF","requires":["7B79.not_taken"]},
+    "7B86": {"op":"ADDB","operand":"$3033","access":"R","width":8,"binding":"absolute","bytes":["3033"],"windows":["cpu_register"],"read_mask":"FF","requires":["7B79.not_taken"]},
+    "7B8B": {"op":"ADDB","operand":"$3034","access":"R","width":8,"binding":"absolute","bytes":["3034"],"windows":["cpu_register"],"read_mask":"FF","requires":["7B79.not_taken"]},
+    "7B94": {"op":"STAB","operand":"$014E","access":"W","width":8,"binding":"absolute","bytes":["014E"],"windows":["ram"],"write_mask":"FF","requires":["7B79.not_taken"]},
+    "7B9E": {"op":"LDAB","operand":"$014C","access":"R","width":8,"binding":"absolute","bytes":["014C"],"windows":["ram"],"read_mask":"FF","requires":["7B79.not_taken"]},
+    "7BA3": {"op":"STD","operand":"$3068","access":"W","width":16,"binding":"absolute","bytes":["3068","3069"],"windows":["io1"],"write_mask":"FF","requires":["7B79.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7B6D": {"stack":{"entry":"7B6D","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"4","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7B97;F24A","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B6D","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"25","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B6D","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"988","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

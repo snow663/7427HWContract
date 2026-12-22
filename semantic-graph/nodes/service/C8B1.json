@@ -1,0 +1,35 @@
+{
+  "id": "C8B1",
+  "name": "C8B1_diagnostic_slot_04",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/C8B1_diagnostic_slot_04.pseudo.c",
+  "source_blob": "a2bfee1a9c4dcace7d48a50bba217a82e9d7a7b5",
+  "status": "scoped_verified",
+  "scope": "C8B1..C8D5;13 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_diagnostic_slot_04"],
+  "stream": "instruction",
+  "starts": ["C8B1","C8B4","C8B7","C8BA","C8BD","C8C0","C8C3","C8C6","C8C9","C8CC","C8CF","C8D2","C8D5"],
+  "size_bytes": 37,
+  "entry": "C8B1",
+  "entry_points": ["C8B1"],
+  "resident_entries": ["C8B1"],
+  "incoming": ["7AC7.call.C8B1"],
+  "outgoing": ["C8B1.call.EE5F","C8B4.call.EE60","C8B7.call.ED3F","C8BA.call.ED80","C8BD.call.EDC1","C8C0.call.EA40","C8C3.call.EA7C","C8C6.call.EC79","C8C9.call.EB17","C8CC.call.EB18","C8CF.call.EB19","C8D2.call.EB4D"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"C8B1":["SP"]},
+    "stack_sites": {"C8B1":"JSR","C8B4":"JSR","C8B7":"JSR","C8BA":"JSR","C8BD":"JSR","C8C0":"JSR","C8C3":"JSR","C8C6":"JSR","C8C9":"JSR","C8CC":"JSR","C8CF":"JSR","C8D2":"JSR","C8D5":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C8D5":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C8B1": {"stack":{"entry":"C8B1","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"C8B1","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C8B1","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"13","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C8B1","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"744","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

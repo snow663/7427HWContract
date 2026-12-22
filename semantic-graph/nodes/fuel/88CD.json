@@ -1,0 +1,44 @@
+{
+  "id": "88CD",
+  "name": "88CD_oxygen_window",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/88CD_oxygen_window.pseudo.c",
+  "source_blob": "c845dd7945d427d1998a4bb090131a5ec572d392",
+  "status": "scoped_verified",
+  "scope": "88CD..88E6;12 rooted starts",
+  "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+  "legacy": ["pcm_oxygen_window"],
+  "stream": "instruction",
+  "starts": ["88CD","88D0","88D1","88D3","88D6","88D8","88DA","88DB","88DD","88E0","88E2","88E6"],
+  "size_bytes": 28,
+  "entry": "88CD",
+  "entry_points": ["88CD"],
+  "resident_entries": [],
+  "incoming": ["887D.branch_taken.88CD","888B.jump.88CD","889C.branch_taken.88CD","88BC.branch_taken.88CD","88CA.fallthrough.88CD"],
+  "outgoing": ["88E0.jump.88E9","88E2.branch_taken.88E9","88E6.fallthrough.88E9"],
+  "branches": {
+    "88D1": {"test":"BLS $88E2","predicate":"C | Z","taken":"88E2","not_taken":"88D3"},
+    "88D6": {"test":"BCC $88DA","predicate":"!C","taken":"88DA","not_taken":"88D8"},
+    "88DB": {"test":"BCC $88E2","predicate":"!C","taken":"88E2","not_taken":"88DD"},
+    "88E2": {"test":"BRCLR $52,#$80,$88E9","predicate":"all selected bits clear","taken":"88E9","not_taken":"88E6"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"88CD":["B"]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["88CD","88D3","88E2"],
+  "outputs": ["88DD","88E6"],
+  "accesses": {
+    "88CD": {"op":"LDAA","operand":"$027C","access":"R","width":8,"binding":"absolute","bytes":["027C"],"windows":["ram"],"read_mask":"FF"},
+    "88D3": {"op":"ADDB","operand":"$494E","access":"R","width":8,"binding":"absolute","bytes":["494E"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["88D1.not_taken"]},
+    "88DD": {"op":"CLR","operand":"$027A","access":"W","width":8,"binding":"absolute","bytes":["027A"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["88D1.not_taken","88DB.not_taken"]},
+    "88E2": {"op":"BRCLR","operand":"$52,#$80,$88E9","access":"R","width":8,"binding":"absolute","bytes":["0052"],"windows":["ram"],"read_mask":"80"},
+    "88E6": {"op":"CLR","operand":"$027A","access":"W","width":8,"binding":"absolute","bytes":["027A"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["88E2.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

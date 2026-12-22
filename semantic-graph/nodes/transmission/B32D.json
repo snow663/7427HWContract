@@ -1,0 +1,35 @@
+{
+  "id": "B32D",
+  "name": "B32D_shift_control",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B32D_shift_control.pseudo.c",
+  "source_blob": "c95b861076554dfceb33368382a1397c034904b3",
+  "status": "scoped_verified",
+  "scope": "B32D..B333;3 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_shift_control"],
+  "stream": "instruction",
+  "starts": ["B32D","B330","B333"],
+  "size_bytes": 7,
+  "entry": "B32D",
+  "entry_points": ["B32D"],
+  "resident_entries": ["B32D"],
+  "incoming": ["7A41.call.B32D"],
+  "outgoing": ["B32D.call.B334","B330.call.B367"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"B32D":["SP"]},
+    "stack_sites": {"B32D":"JSR","B330":"JSR","B333":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B333":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B32D": {"stack":{"entry":"B32D","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"15","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"B330;B411;B52A;E657;E6CD","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B32D","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"3","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B32D","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5102","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

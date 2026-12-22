@@ -1,0 +1,40 @@
+{
+  "id": "F5CF",
+  "name": "F5CF_slot_03_hook",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/F5CF_slot_03_hook.pseudo.c",
+  "source_blob": "81f5793955016e229cd0f87731d4bc27b4a7f318",
+  "status": "scoped_verified",
+  "scope": "F5CF..F5DB;5 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["F5CF","F5D3","F5D6","F5D8","F5DB"],
+  "size_bytes": 13,
+  "entry": "F5CF",
+  "entry_points": ["F5CF"],
+  "resident_entries": ["F5CF"],
+  "incoming": ["7ABD.call.F5CF"],
+  "outgoing": ["F5D3.call.1806"],
+  "branches": {
+    "F5CF": {"test":"BRCLR $86,#$40,$F5D6","predicate":"all selected bits clear","taken":"F5D6","not_taken":"F5D3"}
+  },
+  "machine": {
+    "may_read": ["A","SP"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F5CF":["SP"]},
+    "stack_sites": {"F5D3":"JSR","F5DB":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F5DB":"RTS"}
+  },
+  "inputs": ["F5CF"],
+  "outputs": ["F5D8"],
+  "accesses": {
+    "F5CF": {"op":"BRCLR","operand":"$86,#$40,$F5D6","access":"R","width":8,"binding":"absolute","bytes":["0086"],"windows":["ram"],"read_mask":"40"},
+    "F5D8": {"op":"STAA","operand":"$0F00","access":"W","width":8,"binding":"absolute","bytes":["0F00"],"windows":["conditional_eeprom"],"write_mask":"FF"}
+  },
+  "order_witnesses": ["ST-15","ST-16","ST-25"],
+  "procedure_contracts": {
+    "F5CF": {"stack":{"entry":"F5CF","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F5D3","nonlocal_call_sites":"","boundary_sites":"F5D3:opaque_callee_SP_and_depth_unknown","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F5CF","input_I0_possible_RTS_I":"0;1","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"5","transitive_opaque_call_pcs":"F5D3","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F5CF","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"23","status":"conditional_own_work_with_boundaries","boundaries":"F5D3:supplied_code","supplied_call_coefficient_bounds":"F5D3:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

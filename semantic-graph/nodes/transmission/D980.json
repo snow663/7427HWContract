@@ -1,0 +1,47 @@
+{
+  "id": "D980",
+  "name": "D980_transmission_cold_offset",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/D980_transmission_cold_offset.pseudo.c",
+  "source_blob": "677ca48a31f837256158b65e847d43cd64d6cd26",
+  "status": "scoped_verified",
+  "scope": "D980..D9B6;38 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_transmission_cold_offset"],
+  "stream": "instruction",
+  "starts": ["D980","D981","D982","D983","D985","D986","D987","D989","D98A","D98B","D98C","D98E","D991","D992","D993","D995","D997","D998","D999","D99B","D99C","D99D","D99F","D9A1","D9A2","D9A4","D9A5","D9A7","D9A8","D9A9","D9AB","D9AC","D9AE","D9AF","D9B1","D9B4","D9B5","D9B6"],
+  "size_bytes": 55,
+  "entry": "D980",
+  "entry_points": ["D980"],
+  "resident_entries": ["D980"],
+  "incoming": ["D824.call.D980","D835.call.D980","D88B.call.D980","D89C.call.D980","D8C2.call.D980"],
+  "outgoing": ["D98E.call.F550"],
+  "branches": {
+    "D983": {"test":"BPL $D989","predicate":"!N","taken":"D989","not_taken":"D985"},
+    "D995": {"test":"BPL $D99B","predicate":"!N","taken":"D99B","not_taken":"D997"},
+    "D99F": {"test":"BCS $D9AB","predicate":"C","taken":"D9AB","not_taken":"D9A1"},
+    "D9A5": {"test":"BPL $D9B4","predicate":"!N","taken":"D9B4","not_taken":"D9A7"},
+    "D9AF": {"test":"BMI $D9B4","predicate":"N","taken":"D9B4","not_taken":"D9B1"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.N","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"D980":["A","B","SP","X"]},
+    "stack_sites": {"D980":"PSHX","D981":"PSHA","D989":"PSHB","D98A":"PSHA","D98B":"TSX","D98E":"JSR","D991":"PULX","D992":"TSX","D99B":"INS","D99C":"PSHA","D9A1":"PSHA","D9A4":"PULA","D9AB":"PSHA","D9AE":"PULA","D9B4":"INS","D9B5":"PULX","D9B6":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"D9B6":"RTS"}
+  },
+  "inputs": ["D98C","D993","D99D","D9A2","D9AC"],
+  "outputs": [],
+  "accesses": {
+    "D98C": {"op":"LDAA","operand":"$AB","access":"R","width":8,"binding":"absolute","bytes":["00AB"],"windows":["ram"],"read_mask":"FF"},
+    "D993": {"op":"TST","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "D99D": {"op":"ADDD","operand":"$01,X","access":"R","width":16,"binding":"local_frame","expression":"entry_SP-1","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "D9A2": {"op":"ANDA","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","requires":["D99F.not_taken"]},
+    "D9AC": {"op":"ORAA","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","requires":["D99F.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "D980": {"stack":{"entry":"D980","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"10","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"D98E;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D980","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"38","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D980","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"174","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

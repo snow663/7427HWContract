@@ -1,0 +1,42 @@
+{
+  "id": "FAA9",
+  "name": "FAA9_factory_upload",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/FAA9_factory_upload.pseudo.c",
+  "source_blob": "4be66e10e662c1a7169436277a117ee0b5a02adf",
+  "status": "scoped_verified",
+  "scope": "FAA9..FAC7;14 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_factory_upload"],
+  "stream": "instruction",
+  "starts": ["FAA9","FAAB","FAAD","FAB0","FAB3","FAB7","FAB9","FABC","FABE","FAC0","FAC1","FAC2","FAC4","FAC7"],
+  "size_bytes": 33,
+  "entry": "FAA9",
+  "entry_points": ["FAA9","FAC7"],
+  "resident_entries": [],
+  "incoming": ["FA99.branch_taken.FAA9","FA9B.branch_taken.FAA9","FAA7.jump.FAC7","FB11.branch_taken.FAC7"],
+  "outgoing": ["FAAB.branch_taken.FACA","FAC7.jump.FBD4"],
+  "branches": {
+    "FAAB": {"test":"BNE $FACA","predicate":"!Z","taken":"FACA","not_taken":"FAAD"},
+    "FAC2": {"test":"BNE $FAB9","predicate":"!Z","taken":"FAB9","not_taken":"FAC4"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","X","Y"],
+    "local_live_in": {"FAA9":["B"],"FAC7":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["FAAD","FAB0","FAB9","FAC4"],
+  "outputs": ["FAAD","FABC","FAC4"],
+  "accesses": {
+    "FAAD": {"op":"BCLR","operand":"$01,#$01","access":"RW","width":8,"binding":"absolute","bytes":["0001"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["FAAB.not_taken"]},
+    "FAB0": {"op":"LDX","operand":"$038E","access":"R","width":16,"binding":"absolute","bytes":["038E","038F"],"windows":["ram"],"read_mask":"FF","requires":["FAAB.not_taken"]},
+    "FAB9": {"op":"LDAA","operand":"$00,Y","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((0390+j) + $00)","condition":"exactly32 bytes,j0..31","role":"factory upload source","bytes":["0390","0391","0392","0393","0394","0395","0396","0397","0398","0399","039A","039B","039C","039D","039E","039F","03A0","03A1","03A2","03A3","03A4","03A5","03A6","03A7","03A8","03A9","03AA","03AB","03AC","03AD","03AE","03AF"],"windows":["ram"],"read_mask":"FF","requires":["FAAB.not_taken"]},
+    "FABC": {"op":"STAA","operand":"$00,X","access":"W","width":8,"binding":"runtime_pointer","expression":"u16((u16(word_at_FAB0[038E]+j)) + $00)","condition":"accepted factory ID01; j0..31; u16 wrap; no destination whitelist","role":"unrestricted factory upload destination","bytes":[],"windows":[],"write_mask":"FF","requires":["FAAB.not_taken"]},
+    "FAC4": {"op":"COM","operand":"$0364","access":"RW","width":8,"binding":"absolute","bytes":["0364"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["FAAB.not_taken","FAC2.not_taken"]}
+  },
+  "order_witnesses": ["ST-26","ST-28","ST-29","ST-30"],
+  "procedure_contracts": {}
+}

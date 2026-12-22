@@ -1,0 +1,53 @@
+{
+  "id": "A9E7",
+  "name": "A9E7_spark_override",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A9E7_spark_override.pseudo.c",
+  "source_blob": "26e889e4cf8e113ce8c217b74ed41edc3965a950",
+  "status": "scoped_verified",
+  "scope": "A9E7..AA17;19 rooted starts",
+  "open_scope": "Live bus, CCR/stack and interrupt permutations, joined semantic execution, physical output and independent full review remain open",
+  "legacy": ["pcm_spark_override"],
+  "stream": "instruction",
+  "starts": ["A9E7","A9EA","A9EC","A9EE","A9F2","A9F4","A9F7","A9F9","A9FC","AA00","AA03","AA05","AA07","AA0A","AA0C","AA0F","AA12","AA15","AA17"],
+  "size_bytes": 51,
+  "entry": "A9E7",
+  "entry_points": ["A9E7"],
+  "resident_entries": [],
+  "incoming": ["A9E0.branch_taken.A9E7","A9E4.on_call_return.A9E7"],
+  "outgoing": ["A9EC.branch_taken.AA1A","AA15.jump.AA1A","AA17.fallthrough.AA1A"],
+  "branches": {
+    "A9EC": {"test":"BEQ $AA1A","predicate":"Z","taken":"AA1A","not_taken":"A9EE"},
+    "A9EE": {"test":"BRCLR $36,#$20,$AA17","predicate":"all selected bits clear","taken":"AA17","not_taken":"A9F2"},
+    "A9F7": {"test":"BLS $AA17","predicate":"C | Z","taken":"AA17","not_taken":"A9F9"},
+    "A9FC": {"test":"BRSET $53,#$10,$AA07","predicate":"all selected bits set","taken":"AA07","not_taken":"AA00"},
+    "AA03": {"test":"BHI $AA17","predicate":"!(C | Z)","taken":"AA17","not_taken":"AA05"},
+    "AA0A": {"test":"BHI $AA17","predicate":"!(C | Z)","taken":"AA17","not_taken":"AA0C"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"A9E7":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A9E7","A9EE","A9F2","A9F4","A9F9","A9FC","AA00","AA07","AA0C","AA12","AA17"],
+  "outputs": ["AA0F","AA12","AA17"],
+  "accesses": {
+    "A9E7": {"op":"LDAA","operand":"$4E90","access":"R","width":8,"binding":"absolute","bytes":["4E90"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A9EE": {"op":"BRCLR","operand":"$36,#$20,$AA17","access":"R","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"20","requires":["A9EC.not_taken"]},
+    "A9F2": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken"]},
+    "A9F4": {"op":"CMPA","operand":"$4161","access":"R","width":8,"binding":"absolute","bytes":["4161"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken"]},
+    "A9F9": {"op":"LDAA","operand":"$01D9","access":"R","width":8,"binding":"absolute","bytes":["01D9"],"windows":["ram"],"read_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken"]},
+    "A9FC": {"op":"BRSET","operand":"$53,#$10,$AA07","access":"R","width":8,"binding":"absolute","bytes":["0053"],"windows":["ram"],"read_mask":"10","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken"]},
+    "AA00": {"op":"CMPA","operand":"$4164","access":"R","width":8,"binding":"absolute","bytes":["4164"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken","A9FC.not_taken"]},
+    "AA07": {"op":"CMPA","operand":"$4165","access":"R","width":8,"binding":"absolute","bytes":["4165"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken","A9FC.taken"]},
+    "AA0C": {"op":"LDD","operand":"$4162","access":"R","width":16,"binding":"absolute","bytes":["4162","4163"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken"]},
+    "AA0F": {"op":"STD","operand":"$01FD","access":"W","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"write_mask":"FF","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken"]},
+    "AA12": {"op":"BSET","operand":"$53,#$10","access":"RW","width":8,"binding":"absolute","bytes":["0053"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["A9EC.not_taken","A9EE.not_taken","A9F7.not_taken"]},
+    "AA17": {"op":"BCLR","operand":"$53,#$10","access":"RW","width":8,"binding":"absolute","bytes":["0053"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["A9EC.not_taken"]}
+  },
+  "order_witnesses": ["ST-22"],
+  "procedure_contracts": {}
+}

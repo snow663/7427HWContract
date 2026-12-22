@@ -1,0 +1,62 @@
+{
+  "id": "ED80",
+  "name": "ED80_diagnostic_solenoid_82",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/ED80_diagnostic_solenoid_82.pseudo.c",
+  "source_blob": "95636ce5355038a737018e237ab2ffe85d1b7037",
+  "status": "scoped_verified",
+  "scope": "ED80..EDC0;25 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_diagnostic_solenoid_82"],
+  "stream": "instruction",
+  "starts": ["ED80","ED84","ED87","ED8B","ED8E","ED92","ED96","ED9A","ED9D","EDA1","EDA3","EDA5","EDA7","EDA8","EDA9","EDAB","EDAE","EDB0","EDB4","EDB5","EDB7","EDB9","EDBC","EDBD","EDC0"],
+  "size_bytes": 65,
+  "entry": "ED80",
+  "entry_points": ["ED80"],
+  "resident_entries": ["ED80"],
+  "incoming": ["C8BA.call.ED80"],
+  "outgoing": [],
+  "branches": {
+    "ED80": {"test":"BRSET $3B,#$04,$EDC0","predicate":"all selected bits set","taken":"EDC0","not_taken":"ED84"},
+    "ED87": {"test":"BRCLR $07,X,#$02,$EDBC","predicate":"all selected bits clear","taken":"EDBC","not_taken":"ED8B"},
+    "ED8E": {"test":"BRCLR $9E,#$01,$ED96","predicate":"all selected bits clear","taken":"ED96","not_taken":"ED92"},
+    "ED92": {"test":"BRCLR $9E,#$10,$EDB0","predicate":"all selected bits clear","taken":"EDB0","not_taken":"ED96"},
+    "ED96": {"test":"BRSET $96,#$02,$EDBC","predicate":"all selected bits set","taken":"EDBC","not_taken":"ED9A"},
+    "ED9D": {"test":"BRCLR $1D,#$02,$EDBC","predicate":"all selected bits clear","taken":"EDBC","not_taken":"EDA1"},
+    "EDA5": {"test":"BCC $EDBC","predicate":"!C","taken":"EDBC","not_taken":"EDA7"},
+    "EDB0": {"test":"BRSET $1D,#$02,$EDBC","predicate":"all selected bits set","taken":"EDBC","not_taken":"EDB4"},
+    "EDB7": {"test":"BCS $EDBD","predicate":"C","taken":"EDBD","not_taken":"EDB9"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"ED80":["SP"]},
+    "stack_sites": {"EDC0":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"EDC0":"RTS"}
+  },
+  "inputs": ["ED80","ED87","ED8B","ED8E","ED92","ED96","ED9A","ED9D","EDA1","EDA3","EDAB","EDB0","EDB5","EDB9"],
+  "outputs": ["ED9A","EDA9","EDAB","EDB9","EDBD"],
+  "accesses": {
+    "ED80": {"op":"BRSET","operand":"$3B,#$04,$EDC0","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"04"},
+    "ED87": {"op":"BRCLR","operand":"$07,X,#$02,$EDBC","access":"R","width":8,"binding":"finite_context_union","expression":"$5B07","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B07"],"windows":["calibration_or_header"],"read_mask":"02","requires":["ED80.not_taken"]},
+    "ED8B": {"op":"LDAA","operand":"$017D","access":"R","width":8,"binding":"absolute","bytes":["017D"],"windows":["ram"],"read_mask":"FF","requires":["ED80.not_taken","ED87.not_taken"]},
+    "ED8E": {"op":"BRCLR","operand":"$9E,#$01,$ED96","access":"R","width":8,"binding":"absolute","bytes":["009E"],"windows":["ram"],"read_mask":"01","requires":["ED80.not_taken","ED87.not_taken"]},
+    "ED92": {"op":"BRCLR","operand":"$9E,#$10,$EDB0","access":"R","width":8,"binding":"absolute","bytes":["009E"],"windows":["ram"],"read_mask":"10","requires":["ED80.not_taken","ED87.not_taken","ED8E.not_taken"]},
+    "ED96": {"op":"BRSET","operand":"$96,#$02,$EDBC","access":"R","width":8,"binding":"absolute","bytes":["0096"],"windows":["ram"],"read_mask":"02","requires":["ED80.not_taken","ED87.not_taken"]},
+    "ED9A": {"op":"BSET","operand":"$96,#$02","access":"RW","width":8,"binding":"absolute","bytes":["0096"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["ED80.not_taken","ED87.not_taken","ED96.not_taken"]},
+    "ED9D": {"op":"BRCLR","operand":"$1D,#$02,$EDBC","access":"R","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"02","requires":["ED80.not_taken","ED87.not_taken","ED96.not_taken"]},
+    "EDA1": {"op":"LDAB","operand":"$2C","access":"R","width":8,"binding":"absolute","bytes":["002C"],"windows":["ram"],"read_mask":"FF","requires":["ED80.not_taken","ED87.not_taken","ED96.not_taken","ED9D.not_taken"]},
+    "EDA3": {"op":"CMPB","operand":"$A5,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5BA5","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5BA5"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ED80.not_taken","ED87.not_taken","ED96.not_taken","ED9D.not_taken"]},
+    "EDA9": {"op":"STAB","operand":"$2C","access":"W","width":8,"binding":"absolute","bytes":["002C"],"windows":["ram"],"write_mask":"FF","requires":["ED80.not_taken","ED87.not_taken","ED96.not_taken","ED9D.not_taken","EDA5.not_taken"]},
+    "EDAB": {"op":"BCLR","operand":"$1D,#$02","access":"RW","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["ED80.not_taken","ED87.not_taken","ED96.not_taken","ED9D.not_taken","EDA5.not_taken"]},
+    "EDB0": {"op":"BRSET","operand":"$1D,#$02,$EDBC","access":"R","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"02","requires":["ED80.not_taken","ED87.not_taken","ED8E.not_taken","ED92.taken"]},
+    "EDB5": {"op":"CMPA","operand":"$A4,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5BA4","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5BA4"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ED80.not_taken","ED87.not_taken","ED8E.not_taken","ED92.taken","EDB0.not_taken"]},
+    "EDB9": {"op":"BSET","operand":"$1D,#$02","access":"RW","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["ED80.not_taken","ED87.not_taken","ED8E.not_taken","ED92.taken","EDB0.not_taken","EDB7.not_taken"]},
+    "EDBD": {"op":"STAA","operand":"$017D","access":"W","width":8,"binding":"absolute","bytes":["017D"],"windows":["ram"],"write_mask":"FF","requires":["ED80.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "ED80": {"stack":{"entry":"ED80","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"ED80","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"25","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"ED80","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"87","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "AE85",
+  "name": "AE85_transmission_input_dispatch",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/AE85_transmission_input_dispatch.pseudo.c",
+  "source_blob": "b574337100053db05ca60bb29916e87adadcd628",
+  "status": "scoped_verified",
+  "scope": "AE85..AEA3;11 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_service_poll","pcm_transmission_input","pcm_transmission_input_prefix","pcm_transmission_input_resident"],
+  "stream": "instruction",
+  "starts": ["AE85","AE88","AE8B","AE8E","AE91","AE94","AE97","AE9A","AE9D","AEA0","AEA3"],
+  "size_bytes": 31,
+  "entry": "AE85",
+  "entry_points": ["AE85"],
+  "resident_entries": ["AE85"],
+  "incoming": ["7A14.call.AE85"],
+  "outgoing": ["AE85.call.AEA4","AE88.call.B018","AE8B.call.B089","AE8E.call.C483","AE91.call.B1F0","AE94.call.B23C","AE97.call.B2C9","AE9A.call.B2ED","AE9D.call.F781","AEA0.call.F64E"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"AE85":["SP"]},
+    "stack_sites": {"AE85":"JSR","AE88":"JSR","AE8B":"JSR","AE8E":"JSR","AE91":"JSR","AE94":"JSR","AE97":"JSR","AE9A":"JSR","AE9D":"JSR","AEA0":"JSR","AEA3":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"AEA3":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": ["ST-04","ST-08","ST-09","ST-11"],
+  "procedure_contracts": {
+    "AE85": {"stack":{"entry":"AE85","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"11","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"AE85;B001;F5A6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"AE85","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"11","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"AE85","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"6133","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

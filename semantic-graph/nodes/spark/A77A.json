@@ -1,0 +1,38 @@
+{
+  "id": "A77A",
+  "name": "A77A_low_octane_retard",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A77A_low_octane_retard.pseudo.c",
+  "source_blob": "6555156b4f5f4848cdfae8b087302f6221c80f4e",
+  "status": "scoped_verified",
+  "scope": "A77A..A78F;10 rooted starts",
+  "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+  "legacy": ["pcm_low_octane_retard"],
+  "stream": "instruction",
+  "starts": ["A77A","A77D","A780","A783","A786","A787","A789","A78C","A78D","A78F"],
+  "size_bytes": 24,
+  "entry": "A77A",
+  "entry_points": ["A77A"],
+  "resident_entries": [],
+  "incoming": ["A769.branch_taken.A77A","A777.fallthrough.A77A"],
+  "outgoing": ["A783.call.F4C1","A78F.fallthrough.A792"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A77A":["SP"]},
+    "stack_sites": {"A783":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A77A","A77D","A789"],
+  "outputs": ["A78F"],
+  "accesses": {
+    "A77A": {"op":"LDAB","operand":"$0841","access":"R","width":8,"binding":"absolute","bytes":["0841"],"windows":["external_select"],"read_mask":"FF"},
+    "A77D": {"op":"LDAA","operand":"$01C0","access":"R","width":8,"binding":"absolute","bytes":["01C0"],"windows":["ram"],"read_mask":"FF"},
+    "A789": {"op":"LDAB","operand":"$020A","access":"R","width":8,"binding":"absolute","bytes":["020A"],"windows":["ram"],"read_mask":"FF"},
+    "A78F": {"op":"STAA","operand":"$020B","access":"W","width":8,"binding":"absolute","bytes":["020B"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

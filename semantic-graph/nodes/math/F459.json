@@ -1,0 +1,43 @@
+{
+  "id": "F459",
+  "name": "F459_byte_target_lag",
+  "subsystem": "math",
+  "source": "Semantically structured pseudo-source/modules/math/F459_byte_target_lag.pseudo.c",
+  "source_blob": "68085df204bea296827195104aaa462b474b39bc",
+  "status": "scoped_verified",
+  "scope": "F459..F478;24 rooted starts",
+  "open_scope": "dynamic stack/CCR/bus replay, caller aliasing and IRQ histories",
+  "legacy": ["pcm_lag8"],
+  "stream": "instruction",
+  "starts": ["F459","F45A","F45B","F45C","F45E","F460","F461","F463","F464","F466","F467","F468","F46A","F46B","F46D","F46E","F470","F471","F472","F473","F474","F476","F477","F478"],
+  "size_bytes": 32,
+  "entry": "F459",
+  "entry_points": ["F459"],
+  "resident_entries": ["F459"],
+  "incoming": ["7BE9.call.F459","7E30.call.F459","7F80.call.F459","8983.call.F459","8E03.call.F459","8E12.call.F459","9743.call.F459","9CE2.call.F459","9D6B.call.F459","A530.call.F459","A630.call.F459","A7D1.call.F459","A940.call.F459","A9BF.call.F459","B03C.call.F459","B17D.call.F459","C60F.call.F459","CCCA.call.F459","D147.call.F459","D194.call.F459","D433.call.F459"],
+  "outgoing": [],
+  "branches": {
+    "F45E": {"test":"BCS $F463","predicate":"C","taken":"F463","not_taken":"F460"},
+    "F46B": {"test":"BEQ $F470","predicate":"Z","taken":"F470","not_taken":"F46D"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F459":["A","B","SP","X"]},
+    "stack_sites": {"F459":"PSHB","F45A":"PSHX","F45B":"TSX","F466":"PSHA","F467":"PSHB","F470":"PULB","F473":"PULA","F476":"PULX","F477":"INS","F478":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F478":"RTS"}
+  },
+  "inputs": ["F45C","F464","F468","F474"],
+  "outputs": [],
+  "accesses": {
+    "F45C": {"op":"SUBA","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F464": {"op":"SUBA","operand":"$02,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","requires":["F45E.taken"]},
+    "F468": {"op":"LDD","operand":"$01,X","access":"R","width":16,"binding":"local_frame","expression":"entry_SP-1","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F474": {"op":"ADCA","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F459": {"stack":{"entry":"F459","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"5","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F467","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F459","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"24","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F459","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"88","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title":"Frozen C reference record",
+  "type":"object","additionalProperties":false,
+  "required":["source","blob","signature","subsystem","status","primary","context","lexical_calls"],
+  "properties":{
+    "source":{"type":"string","pattern":"^pseudo-source/src/.+[.]c$"},
+    "blob":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+    "signature":{"type":"string","minLength":1},"subsystem":{"type":"string","minLength":1},
+    "status":{"enum":["pending_review","scoped_verified","semantic_reviewed"]},
+    "primary":{"type":["null","string"],"pattern":"^[0-9A-F]{4}$"},
+    "context":{"type":"array","items":{"type":"string","pattern":"^[0-9A-F]{4}$"},"uniqueItems":true},
+    "lexical_calls":{"type":"array","items":{"type":"string","pattern":"^pcm_"},"uniqueItems":true},
+    "host_contract":{"type":"object","required":["inputs","effects","failure","blob"]}
+  },
+  "if":{"properties":{"primary":{"type":"null"}}},
+  "then":{"required":["host_contract"],"properties":{"status":{"const":"pending_review"}}},
+  "else":{"properties":{"status":{"enum":["scoped_verified","semantic_reviewed"]}}}
+}

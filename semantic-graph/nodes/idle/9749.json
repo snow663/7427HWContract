@@ -1,0 +1,33 @@
+{
+  "id": "9749",
+  "name": "9749_iac_correction_sequence",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/9749_iac_correction_sequence.pseudo.c",
+  "source_blob": "5843669327467a247a9ec08e6fab60bf2837bbdb",
+  "status": "scoped_verified",
+  "scope": "9749..974F;3 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["9749","974C","974F"],
+  "size_bytes": 9,
+  "entry": "9749",
+  "entry_points": ["9749"],
+  "resident_entries": [],
+  "incoming": ["9746.fallthrough.9749"],
+  "outgoing": ["9749.call.99C5","974C.call.9C20","974F.call.9CA6","974F.on_call_return.9752"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"9749":["SP"]},
+    "stack_sites": {"9749":"JSR","974C":"JSR","974F":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

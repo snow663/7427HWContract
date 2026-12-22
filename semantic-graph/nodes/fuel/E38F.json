@@ -1,0 +1,49 @@
+{
+  "id": "E38F",
+  "name": "E38F_fuel_startup_context",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E38F_fuel_startup_context.pseudo.c",
+  "source_blob": "1da718063ad5de10b192daabe213b40bfe6896f4",
+  "status": "scoped_verified",
+  "scope": "E38F..E3BA;21 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_fuel_startup_context"],
+  "stream": "instruction",
+  "starts": ["E38F","E390","E392","E394","E396","E398","E39A","E39C","E39D","E3A0","E3A2","E3A4","E3A6","E3A8","E3AB","E3AE","E3B0","E3B2","E3B6","E3B8","E3BA"],
+  "size_bytes": 44,
+  "entry": "E38F",
+  "entry_points": ["E38F"],
+  "resident_entries": [],
+  "incoming": ["E33C.branch_taken.E38F"],
+  "outgoing": ["E3BA.fallthrough.E3BB"],
+  "branches": {
+    "E398": {"test":"BCC $E39D","predicate":"!C","taken":"E39D","not_taken":"E39A"},
+    "E3A0": {"test":"BCS $E3A4","predicate":"C","taken":"E3A4","not_taken":"E3A2"},
+    "E3AE": {"test":"BLS $E3B2","predicate":"C | Z","taken":"E3B2","not_taken":"E3B0"},
+    "E3B2": {"test":"BRCLR $36,#$80,$E3B8","predicate":"all selected bits clear","taken":"E3B8","not_taken":"E3B6"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z"],
+    "may_write": ["A","B","CCR.C","CCR.I","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"E38F":[]},
+    "stack_sites": {},
+    "mask_sites": {"E38F":"SEI","E3BA":"CLI"},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E390","E394","E396","E39D","E3A4","E3A8","E3AB","E3B2"],
+  "outputs": ["E3A6","E3B8"],
+  "accesses": {
+    "E390": {"op":"LDAB","operand":"$3F","access":"R","width":8,"binding":"absolute","bytes":["003F"],"windows":["ram"],"read_mask":"FF"},
+    "E394": {"op":"LDAA","operand":"$66","access":"R","width":8,"binding":"absolute","bytes":["0066"],"windows":["ram"],"read_mask":"FF"},
+    "E396": {"op":"SUBA","operand":"$63","access":"R","width":8,"binding":"absolute","bytes":["0063"],"windows":["ram"],"read_mask":"FF"},
+    "E39D": {"op":"CMPA","operand":"$4954","access":"R","width":8,"binding":"absolute","bytes":["4954"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "E3A4": {"op":"LDAA","operand":"$63","access":"R","width":8,"binding":"absolute","bytes":["0063"],"windows":["ram"],"read_mask":"FF"},
+    "E3A6": {"op":"STAA","operand":"$66","access":"W","width":8,"binding":"absolute","bytes":["0066"],"windows":["ram"],"write_mask":"FF"},
+    "E3A8": {"op":"LDAA","operand":"$0858","access":"R","width":8,"binding":"absolute","bytes":["0858"],"windows":["external_select"],"read_mask":"FF"},
+    "E3AB": {"op":"CMPA","operand":"$4FBE","access":"R","width":8,"binding":"absolute","bytes":["4FBE"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "E3B2": {"op":"BRCLR","operand":"$36,#$80,$E3B8","access":"R","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"80"},
+    "E3B8": {"op":"STAB","operand":"$3F","access":"W","width":8,"binding":"absolute","bytes":["003F"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

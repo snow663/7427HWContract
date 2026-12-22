@@ -1,0 +1,54 @@
+{
+  "id": "AC51",
+  "name": "AC51_alternate_rpm_and_shared_exit",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/AC51_alternate_rpm_and_shared_exit.pseudo.c",
+  "source_blob": "2478db94f1fa677c10202714d3e9953b6f574766",
+  "status": "scoped_verified",
+  "scope": "AC51..ACA6;43 rooted starts",
+  "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+  "legacy": ["pcm_alternate_rpm","pcm_spark_alternate"],
+  "stream": "instruction",
+  "starts": ["AC51","AC54","AC58","AC5B","AC5D","AC60","AC63","AC66","AC68","AC69","AC6A","AC6C","AC6F","AC71","AC73","AC74","AC75","AC78","AC79","AC7A","AC7B","AC7C","AC7E","AC80","AC83","AC85","AC87","AC89","AC8A","AC8D","AC8F","AC90","AC92","AC93","AC94","AC95","AC98","AC9A","AC9C","AC9E","ACA0","ACA3","ACA6"],
+  "size_bytes": 86,
+  "entry": "AC51",
+  "entry_points": ["AC51","ACA0","ACA3"],
+  "resident_entries": ["AC51"],
+  "incoming": ["79E4.call.AC51","A547.jump.AC51","A55D.jump.AC51","A56B.jump.AC51","A5DE.jump.AC51","AC10.jump.ACA3","AC19.jump.ACA3","AC3F.jump.ACA0","AC41.branch_taken.ACA3","AC4A.branch_taken.ACA3","AC4F.jump.ACA0"],
+  "outgoing": ["AC6C.call.F550"],
+  "branches": {
+    "AC54": {"test":"BRCLR $44,#$08,$AC9E","predicate":"all selected bits clear","taken":"AC9E","not_taken":"AC58"},
+    "AC6A": {"test":"BEQ $AC71","predicate":"Z","taken":"AC71","not_taken":"AC6C"},
+    "AC7E": {"test":"BCS $AC89","predicate":"C","taken":"AC89","not_taken":"AC80"},
+    "AC83": {"test":"BCC $AC90","predicate":"!C","taken":"AC90","not_taken":"AC85"},
+    "AC8D": {"test":"BCC $AC90","predicate":"!C","taken":"AC90","not_taken":"AC8F"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"AC51":["SP"],"ACA0":["SP"],"ACA3":["SP"]},
+    "stack_sites": {"AC6C":"JSR","AC79":"PSHX","AC7A":"PULA","AC7B":"PULB","AC92":"PSHX","AC93":"PULA","AC94":"PULB","ACA6":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"ACA6":"RTS"}
+  },
+  "inputs": ["AC54","AC58","AC63","AC71","ACA0","ACA3"],
+  "outputs": ["AC5B","AC5D","AC6F","AC90","AC9A","AC9E","ACA0","ACA3"],
+  "accesses": {
+    "AC54": {"op":"BRCLR","operand":"$44,#$08,$AC9E","access":"R","width":8,"binding":"absolute","bytes":["0044"],"windows":["ram"],"read_mask":"08"},
+    "AC58": {"op":"LDD","operand":"$3FC0","access":"R","width":16,"binding":"absolute","bytes":["3FC0","3FC1"],"windows":["io2"],"read_mask":"FF","requires":["AC54.not_taken"]},
+    "AC5B": {"op":"STD","operand":"$5F","access":"W","width":16,"binding":"absolute","bytes":["005F","0060"],"windows":["ram"],"write_mask":"FF","requires":["AC54.not_taken"]},
+    "AC5D": {"op":"STD","operand":"$01E8","access":"W","width":16,"binding":"absolute","bytes":["01E8","01E9"],"windows":["ram"],"write_mask":"FF","requires":["AC54.not_taken"]},
+    "AC63": {"op":"LDAA","operand":"$4141","access":"R","width":8,"binding":"absolute","bytes":["4141"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["AC54.not_taken"]},
+    "AC6F": {"op":"STD","operand":"$5F","access":"W","width":16,"binding":"absolute","bytes":["005F","0060"],"windows":["ram"],"write_mask":"FF","requires":["AC54.not_taken","AC6A.not_taken"]},
+    "AC71": {"op":"LDD","operand":"$5F","access":"R","width":16,"binding":"absolute","bytes":["005F","0060"],"windows":["ram"],"read_mask":"FF","requires":["AC54.not_taken"]},
+    "AC90": {"op":"STAA","operand":"$61","access":"W","width":8,"binding":"absolute","bytes":["0061"],"windows":["ram"],"write_mask":"FF","requires":["AC54.not_taken"]},
+    "AC9A": {"op":"STAA","operand":"$62","access":"W","width":8,"binding":"absolute","bytes":["0062"],"windows":["ram"],"write_mask":"FF","requires":["AC54.not_taken"]},
+    "AC9E": {"op":"STX","operand":"$5F","access":"W","width":16,"binding":"absolute","bytes":["005F","0060"],"windows":["ram"],"write_mask":"FF","requires":["AC54.taken"]},
+    "ACA0": {"op":"BCLR","operand":"$4B,#$10","access":"RW","width":8,"binding":"absolute","bytes":["004B"],"windows":["ram"],"read_mask":"EF","write_mask":"10"},
+    "ACA3": {"op":"BCLR","operand":"$50,#$04","access":"RW","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"FB","write_mask":"04"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "AC51": {"stack":{"entry":"AC51","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"5","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"AC6C;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"AC51","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"43","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"AC51","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"250","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

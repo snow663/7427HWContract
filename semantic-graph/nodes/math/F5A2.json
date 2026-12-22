@@ -1,0 +1,50 @@
+{
+  "id": "F5A2",
+  "name": "F5A2_high_word_multiply",
+  "subsystem": "math",
+  "source": "Semantically structured pseudo-source/modules/math/F5A2_high_word_multiply.pseudo.c",
+  "source_blob": "eab221fd8b341345e979e08b8cc250765a7a9e10",
+  "status": "scoped_verified",
+  "scope": "F5A2..F5CE;30 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_resident_mul_f5a2"],
+  "stream": "instruction",
+  "starts": ["F5A2","F5A3","F5A4","F5A5","F5A6","F5A7","F5A8","F5AA","F5AB","F5AD","F5AF","F5B0","F5B2","F5B4","F5B6","F5B8","F5BA","F5BC","F5BD","F5BF","F5C1","F5C3","F5C5","F5C7","F5C8","F5CA","F5CB","F5CC","F5CD","F5CE"],
+  "size_bytes": 45,
+  "entry": "F5A2",
+  "entry_points": ["F5A2"],
+  "resident_entries": ["F5A2"],
+  "incoming": ["B001.call.F5A2","B250.call.F5A2"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F5A2":["A","B","SP","X"]},
+    "stack_sites": {"F5A2":"PSHX","F5A3":"PSHA","F5A4":"PSHX","F5A5":"PSHB","F5A6":"PSHA","F5A7":"TSX","F5CA":"INS","F5CB":"PULX","F5CC":"PULX","F5CD":"PULX","F5CE":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F5CE":"RTS"}
+  },
+  "inputs": ["F5A8","F5AD","F5B0","F5B6","F5B8","F5BD","F5BF","F5C3","F5C5","F5C8"],
+  "outputs": ["F5AB","F5B4","F5BA","F5BF","F5C1"],
+  "accesses": {
+    "F5A8": {"op":"LDAA","operand":"$03,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5AB": {"op":"STD","operand":"$05,X","access":"W","width":16,"binding":"local_frame","expression":"entry_SP-1","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF"},
+    "F5AD": {"op":"LDD","operand":"$01,X","access":"R","width":16,"binding":"local_frame","expression":"entry_SP-5","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5B0": {"op":"ADDB","operand":"$05,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-1","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5B4": {"op":"STD","operand":"$04,X","access":"W","width":16,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF"},
+    "F5B6": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-6","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5B8": {"op":"LDAB","operand":"$03,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5BA": {"op":"CLR","operand":"$03,X","access":"W","width":8,"binding":"local_frame","expression":"entry_SP-3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects"},
+    "F5BD": {"op":"ADDD","operand":"$04,X","access":"R","width":16,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5BF": {"op":"ROL","operand":"$03,X","access":"RW","width":8,"binding":"local_frame","expression":"entry_SP-3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","write_mask":"FF"},
+    "F5C1": {"op":"STD","operand":"$04,X","access":"W","width":16,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF"},
+    "F5C3": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-6","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5C5": {"op":"LDAB","operand":"$02,X","access":"R","width":8,"binding":"local_frame","expression":"entry_SP-4","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "F5C8": {"op":"ADDD","operand":"$03,X","access":"R","width":16,"binding":"local_frame","expression":"entry_SP-3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F5A2": {"stack":{"entry":"F5A2","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"7","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F5A6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F5A2","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"30","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F5A2","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"153","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

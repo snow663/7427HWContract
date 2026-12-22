@@ -1,0 +1,49 @@
+{
+  "id": "B2ED",
+  "name": "B2ED_resident_temperature_class",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B2ED_resident_temperature_class.pseudo.c",
+  "source_blob": "91458c904dc42eb23a0ff3b3d7041f1573ac9215",
+  "status": "scoped_verified",
+  "scope": "B2ED..B318;19 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_temperature_class"],
+  "stream": "instruction",
+  "starts": ["B2ED","B2EF","B2F1","B2F2","B2F5","B2F7","B2FA","B2FC","B2FF","B302","B304","B307","B30A","B30D","B30E","B310","B313","B315","B318"],
+  "size_bytes": 44,
+  "entry": "B2ED",
+  "entry_points": ["B2ED"],
+  "resident_entries": ["B2ED"],
+  "incoming": ["AE9A.call.B2ED"],
+  "outgoing": [],
+  "branches": {
+    "B2F5": {"test":"BLT $B2FC","predicate":"N != V","taken":"B2FC","not_taken":"B2F7"},
+    "B2FA": {"test":"BGE $B304","predicate":"N == V","taken":"B304","not_taken":"B2FC"},
+    "B302": {"test":"BGE $B307","predicate":"N == V","taken":"B307","not_taken":"B304"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.N","CCR.V","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"B2ED":["SP"]},
+    "stack_sites": {"B318":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B318":"RTS"}
+  },
+  "inputs": ["B2ED","B2F7","B2FF","B307","B30E","B313"],
+  "outputs": ["B304","B310","B315"],
+  "accesses": {
+    "B2ED": {"op":"LDAA","operand":"$B5","access":"R","width":8,"binding":"absolute","bytes":["00B5"],"windows":["ram"],"read_mask":"FF"},
+    "B2F7": {"op":"CMPA","operand":"$0152","access":"R","width":8,"binding":"absolute","bytes":["0152"],"windows":["ram"],"read_mask":"FF","requires":["B2F5.not_taken"]},
+    "B2FF": {"op":"CMPA","operand":"$0152","access":"R","width":8,"binding":"absolute","bytes":["0152"],"windows":["ram"],"read_mask":"FF"},
+    "B304": {"op":"STAA","operand":"$0152","access":"W","width":8,"binding":"absolute","bytes":["0152"],"windows":["ram"],"write_mask":"FF"},
+    "B307": {"op":"LDAB","operand":"$0152","access":"R","width":8,"binding":"absolute","bytes":["0152"],"windows":["ram"],"read_mask":"FF"},
+    "B30E": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((B31D+byte[0152]) + $00)","condition":"0152 boot zero then resident temperature classifier0..7","role":"transmission temperature gain bytes","bytes":["B31D","B31E","B31F","B320","B321","B322","B323","B324"],"windows":["resident_rom"],"read_mask":"FF"},
+    "B310": {"op":"STAA","operand":"$0153","access":"W","width":8,"binding":"absolute","bytes":["0153"],"windows":["ram"],"write_mask":"FF"},
+    "B313": {"op":"LDAA","operand":"$08,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((B31D+byte[0152]) + $08)","condition":"0152 boot zero then resident temperature classifier0..7","role":"transmission temperature gain bytes","bytes":["B325","B326","B327","B328","B329","B32A","B32B","B32C"],"windows":["resident_rom"],"read_mask":"FF"},
+    "B315": {"op":"STAA","operand":"$0154","access":"W","width":8,"binding":"absolute","bytes":["0154"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B2ED": {"stack":{"entry":"B2ED","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B2ED","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"19","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B2ED","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"75","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

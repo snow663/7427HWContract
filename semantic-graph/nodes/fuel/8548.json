@@ -1,0 +1,47 @@
+{
+  "id": "8548",
+  "name": "8548_fuel_async",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/8548_fuel_async.pseudo.c",
+  "source_blob": "a4d463dd9f733987b5f290bd70610c5f77ef42e3",
+  "status": "scoped_verified",
+  "scope": "8548..858A;29 rooted starts",
+  "open_scope": "Physical output acceptance and timing, complete interrupt histories, stack and live alias replay, independent full semantic review remain open",
+  "legacy": ["pcm_fuel_async"],
+  "stream": "instruction",
+  "starts": ["8548","854B","854F","8553","8555","8556","8557","8558","855A","855D","8560","8561","8562","8563","8564","8567","8569","856C","856F","8571","8574","8577","857A","857C","857F","8582","8584","8587","858A"],
+  "size_bytes": 67,
+  "entry": "8548",
+  "entry_points": ["8548"],
+  "resident_entries": ["8548"],
+  "incoming": ["762D.call.8548","84AA.call.8548"],
+  "outgoing": ["855D.call.F4BD","8574.call.F3ED","857C.call.F3ED","8584.call.F3ED"],
+  "branches": {
+    "854B": {"test":"BRCLR $00,X,#$10,$856C","predicate":"all selected bits clear","taken":"856C","not_taken":"854F"},
+    "8553": {"test":"BCC $856C","predicate":"!C","taken":"856C","not_taken":"8555"},
+    "8567": {"test":"BCC $856C","predicate":"!C","taken":"856C","not_taken":"8569"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"8548":["A","B","SP"]},
+    "stack_sites": {"8555":"PSHB","8556":"PSHA","855D":"JSR","8561":"PULX","8574":"JSR","857C":"JSR","8584":"JSR","858A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"858A":"RTS"}
+  },
+  "inputs": ["854B","8564","856C","8577"],
+  "outputs": ["8571","857F","8587"],
+  "accesses": {
+    "854B": {"op":"BRCLR","operand":"$00,X,#$10,$856C","access":"R","width":8,"binding":"finite_context_union","expression":"$400E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400E"],"windows":["calibration_or_header"],"read_mask":"10"},
+    "8564": {"op":"SUBD","operand":"$4971","access":"R","width":16,"binding":"absolute","bytes":["4971","4972"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["854B.not_taken","8553.not_taken"]},
+    "856C": {"op":"ADDB","operand":"$0256","access":"R","width":8,"binding":"absolute","bytes":["0256"],"windows":["ram"],"read_mask":"FF"},
+    "8571": {"op":"STD","operand":"$3FF2","access":"W","width":16,"binding":"absolute","bytes":["3FF2","3FF3"],"windows":["io2"],"write_mask":"FF"},
+    "8577": {"op":"LDD","operand":"$3FFC","access":"R","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"read_mask":"FF"},
+    "857F": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"},
+    "8587": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "8548": {"stack":{"entry":"8548","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"8","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"855D;F4C6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"8548","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"29","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"8548","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"211","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "F739",
+  "name": "F739_service_clear",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/F739_service_clear.pseudo.c",
+  "source_blob": "1b29348224db9b354be68534155317b611bb16e8",
+  "status": "scoped_verified",
+  "scope": "F739..F767;16 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_service_clear"],
+  "stream": "instruction",
+  "starts": ["F739","F73D","F741","F744","F746","F748","F74C","F74F","F752","F754","F757","F75B","F75F","F762","F765","F767"],
+  "size_bytes": 49,
+  "entry": "F739",
+  "entry_points": ["F739"],
+  "resident_entries": [],
+  "incoming": ["F715.branch_taken.F739","F71E.branch_taken.F739","F72A.branch_taken.F739","F734.jump.F739","F736.fallthrough.F739"],
+  "outgoing": ["F74C.call.F333","F75B.branch_taken.F76A","F75F.call.F380","F765.jump.F76A","F767.fallthrough.F76A"],
+  "branches": {
+    "F739": {"test":"BRSET $3B,#$02,$F748","predicate":"all selected bits set","taken":"F748","not_taken":"F73D"},
+    "F73D": {"test":"BRCLR $3B,#$10,$F754","predicate":"all selected bits clear","taken":"F754","not_taken":"F741"},
+    "F746": {"test":"BEQ $F754","predicate":"Z","taken":"F754","not_taken":"F748"},
+    "F748": {"test":"BRSET $45,#$80,$F757","predicate":"all selected bits set","taken":"F757","not_taken":"F74C"},
+    "F757": {"test":"BRCLR $3B,#$01,$F767","predicate":"all selected bits clear","taken":"F767","not_taken":"F75B"},
+    "F75B": {"test":"BRSET $45,#$40,$F76A","predicate":"all selected bits set","taken":"F76A","not_taken":"F75F"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F739":["SP"]},
+    "stack_sites": {"F74C":"JSR","F75F":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F739","F73D","F741","F748","F74F","F754","F757","F75B","F762","F767"],
+  "outputs": ["F74F","F754","F762","F767"],
+  "accesses": {
+    "F739": {"op":"BRSET","operand":"$3B,#$02,$F748","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"02"},
+    "F73D": {"op":"BRCLR","operand":"$3B,#$10,$F754","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"10","requires":["F739.not_taken"]},
+    "F741": {"op":"LDAA","operand":"$0391","access":"R","width":8,"binding":"absolute","bytes":["0391"],"windows":["ram"],"read_mask":"FF","requires":["F739.not_taken","F73D.not_taken"]},
+    "F748": {"op":"BRSET","operand":"$45,#$80,$F757","access":"R","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"80"},
+    "F74F": {"op":"BSET","operand":"$45,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["F748.not_taken"]},
+    "F754": {"op":"BCLR","operand":"$45,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["F739.not_taken"]},
+    "F757": {"op":"BRCLR","operand":"$3B,#$01,$F767","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"01"},
+    "F75B": {"op":"BRSET","operand":"$45,#$40,$F76A","access":"R","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"40","requires":["F757.not_taken"]},
+    "F762": {"op":"BSET","operand":"$45,#$40","access":"RW","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"BF","write_mask":"40","requires":["F757.not_taken","F75B.not_taken"]},
+    "F767": {"op":"BCLR","operand":"$45,#$40","access":"RW","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"BF","write_mask":"40","requires":["F757.taken"]}
+  },
+  "order_witnesses": ["ST-02","ST-06","ST-11","ST-14"],
+  "procedure_contracts": {}
+}

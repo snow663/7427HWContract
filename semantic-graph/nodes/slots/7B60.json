@@ -1,0 +1,35 @@
+{
+  "id": "7B60",
+  "name": "7B60_slot_f_finish",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B60_slot_f_finish.pseudo.c",
+  "source_blob": "9568c185a75ce05b06b51eeb823d3a197bf077e9",
+  "status": "scoped_verified",
+  "scope": "7B60..7B6C;5 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_slot_0f_finish"],
+  "stream": "instruction",
+  "starts": ["7B60","7B63","7B66","7B69","7B6C"],
+  "size_bytes": 13,
+  "entry": "7B60",
+  "entry_points": ["7B60"],
+  "resident_entries": [],
+  "incoming": ["7B5D.on_call_return.7B60"],
+  "outgoing": ["7B60.call.E62D","7B63.call.E6E5","7B66.call.E286"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"7B60":["SP"]},
+    "stack_sites": {"7B60":"JSR","7B63":"JSR","7B66":"JSR","7B6C":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7B6C":"RTS"}
+  },
+  "inputs": ["7B69"],
+  "outputs": ["7B69"],
+  "accesses": {
+    "7B69": {"op":"BSET","operand":"$51,#$04","access":"RW","width":8,"binding":"absolute","bytes":["0051"],"windows":["ram"],"read_mask":"FB","write_mask":"04"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,42 @@
+{
+  "id": "FA5B",
+  "name": "FA5B_factory_cycle",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/FA5B_factory_cycle.pseudo.c",
+  "source_blob": "6c5428639142135c88ad302ce8c5fb1a36785ec1",
+  "status": "scoped_verified",
+  "scope": "FA5B..FA82;17 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_factory_cycle"],
+  "stream": "instruction",
+  "starts": ["FA5B","FA5E","FA60","FA63","FA66","FA68","FA6B","FA6E","FA70","FA72","FA74","FA76","FA78","FA7B","FA7E","FA80","FA82"],
+  "size_bytes": 40,
+  "entry": "FA5B",
+  "entry_points": ["FA5B"],
+  "resident_entries": ["FA5B"],
+  "incoming": ["7955.jump.FA5B"],
+  "outgoing": ["FA63.call.F275","FA68.call.F25F","FA78.call.F25F","FA80.branch_taken.FA83","FA82.software_interrupt.FC04"],
+  "branches": {
+    "FA70": {"test":"BCC $FA82","predicate":"!C","taken":"FA82","not_taken":"FA72"},
+    "FA74": {"test":"BCS $FA82","predicate":"C","taken":"FA82","not_taken":"FA76"},
+    "FA80": {"test":"BHI $FA83","predicate":"!(C | Z)","taken":"FA83","not_taken":"FA82"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"],
+    "may_write": ["A","CCR.C","CCR.I","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"FA5B":["B","CCR.H","CCR.I","CCR.S","CCR.X","Y"]},
+    "stack_sites": {"FA5B":"LDS","FA63":"JSR","FA68":"JSR","FA78":"JSR","FA82":"SWI"},
+    "mask_sites": {"FA82":"SWI"},
+    "exits_and_waits": {"FA82":"SWI"}
+  },
+  "inputs": ["FA6B","FA7B"],
+  "outputs": [],
+  "accesses": {
+    "FA6B": {"op":"LDAA","operand":"$3031","access":"R","width":8,"binding":"absolute","bytes":["3031"],"windows":["cpu_register"],"read_mask":"FF"},
+    "FA7B": {"op":"LDAA","operand":"$3031","access":"R","width":8,"binding":"absolute","bytes":["3031"],"windows":["cpu_register"],"read_mask":"FF","requires":["FA70.not_taken","FA74.not_taken"]}
+  },
+  "order_witnesses": ["ST-29"],
+  "procedure_contracts": {
+    "FA5B": {"stack":{"entry":"FA5B","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"FA5B:explicit_SP_assignment","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"FA5B","input_I0_possible_RTS_I":"","input_I1_possible_RTS_I":"","classification":"no_normal_RTS_return","local_instruction_starts":"154","transitive_opaque_call_pcs":"FAA5","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"FA5B","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"","status":"conditional_own_work_with_boundaries","boundaries":"FA82:SWI;FAA5:supplied_code;FABC:arbitrary_upload_alias;FBD4:wait_or_repeat","supplied_call_coefficient_bounds":"FAA5:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

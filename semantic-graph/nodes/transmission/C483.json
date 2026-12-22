@@ -1,0 +1,61 @@
+{
+  "id": "C483",
+  "name": "C483_resident_input_c483",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/C483_resident_input_c483.pseudo.c",
+  "source_blob": "fb0a8c55ee7e4ca159daa881bb0ef6348759cae0",
+  "status": "scoped_verified",
+  "scope": "C483..C4E4;41 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_input_c483"],
+  "stream": "instruction",
+  "starts": ["C483","C484","C488","C48A","C48C","C490","C492","C494","C496","C498","C49A","C49E","C4A0","C4A2","C4A3","C4A7","C4A9","C4AB","C4AF","C4B1","C4B3","C4B7","C4B9","C4BB","C4BD","C4BF","C4C0","C4C4","C4C6","C4C8","C4CC","C4CE","C4D0","C4D4","C4D6","C4D8","C4DC","C4DE","C4E0","C4E2","C4E4"],
+  "size_bytes": 98,
+  "entry": "C483",
+  "entry_points": ["C483"],
+  "resident_entries": ["C483"],
+  "incoming": ["AE8E.call.C483"],
+  "outgoing": [],
+  "branches": {
+    "C484": {"test":"BRCLR $9F,#$04,$C48C","predicate":"all selected bits clear","taken":"C48C","not_taken":"C488"},
+    "C48C": {"test":"BRCLR $9F,#$02,$C494","predicate":"all selected bits clear","taken":"C494","not_taken":"C490"},
+    "C49A": {"test":"BRSET $9F,#$04,$C4A0","predicate":"all selected bits set","taken":"C4A0","not_taken":"C49E"},
+    "C4A3": {"test":"BRCLR $87,#$02,$C4AB","predicate":"all selected bits clear","taken":"C4AB","not_taken":"C4A7"},
+    "C4AB": {"test":"BRCLR $9F,#$04,$C4B3","predicate":"all selected bits clear","taken":"C4B3","not_taken":"C4AF"},
+    "C4B3": {"test":"BRCLR $9F,#$02,$C4BB","predicate":"all selected bits clear","taken":"C4BB","not_taken":"C4B7"},
+    "C4C0": {"test":"BRCLR $87,#$04,$C4C8","predicate":"all selected bits clear","taken":"C4C8","not_taken":"C4C4"},
+    "C4C8": {"test":"BRCLR $87,#$02,$C4D0","predicate":"all selected bits clear","taken":"C4D0","not_taken":"C4CC"},
+    "C4D0": {"test":"BRCLR $9F,#$04,$C4D8","predicate":"all selected bits clear","taken":"C4D8","not_taken":"C4D4"},
+    "C4D8": {"test":"BRCLR $9F,#$02,$C4E0","predicate":"all selected bits clear","taken":"C4E0","not_taken":"C4DC"}
+  },
+  "machine": {
+    "may_read": ["A","SP"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"C483":["SP"]},
+    "stack_sites": {"C4E4":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C4E4":"RTS"}
+  },
+  "inputs": ["C484","C48C","C49A","C4A3","C4AB","C4B3","C4C0","C4C8","C4D0","C4D8"],
+  "outputs": ["C496","C4A0","C4BD","C4E2"],
+  "accesses": {
+    "C484": {"op":"BRCLR","operand":"$9F,#$04,$C48C","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"04"},
+    "C48C": {"op":"BRCLR","operand":"$9F,#$02,$C494","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"02","requires":["C484.taken"]},
+    "C496": {"op":"STAA","operand":"$80","access":"W","width":8,"binding":"absolute","bytes":["0080"],"windows":["ram"],"write_mask":"FF"},
+    "C49A": {"op":"BRSET","operand":"$9F,#$04,$C4A0","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"04"},
+    "C4A0": {"op":"STAA","operand":"$82","access":"W","width":8,"binding":"absolute","bytes":["0082"],"windows":["ram"],"write_mask":"FF"},
+    "C4A3": {"op":"BRCLR","operand":"$87,#$02,$C4AB","access":"R","width":8,"binding":"absolute","bytes":["0087"],"windows":["ram"],"read_mask":"02"},
+    "C4AB": {"op":"BRCLR","operand":"$9F,#$04,$C4B3","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"04","requires":["C4A3.taken"]},
+    "C4B3": {"op":"BRCLR","operand":"$9F,#$02,$C4BB","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"02","requires":["C4A3.taken","C4AB.taken"]},
+    "C4BD": {"op":"STAA","operand":"$7F","access":"W","width":8,"binding":"absolute","bytes":["007F"],"windows":["ram"],"write_mask":"FF"},
+    "C4C0": {"op":"BRCLR","operand":"$87,#$04,$C4C8","access":"R","width":8,"binding":"absolute","bytes":["0087"],"windows":["ram"],"read_mask":"04"},
+    "C4C8": {"op":"BRCLR","operand":"$87,#$02,$C4D0","access":"R","width":8,"binding":"absolute","bytes":["0087"],"windows":["ram"],"read_mask":"02","requires":["C4C0.taken"]},
+    "C4D0": {"op":"BRCLR","operand":"$9F,#$04,$C4D8","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"04","requires":["C4C0.taken","C4C8.taken"]},
+    "C4D8": {"op":"BRCLR","operand":"$9F,#$02,$C4E0","access":"R","width":8,"binding":"absolute","bytes":["009F"],"windows":["ram"],"read_mask":"02","requires":["C4C0.taken","C4C8.taken","C4D0.taken"]},
+    "C4E2": {"op":"STAA","operand":"$81","access":"W","width":8,"binding":"absolute","bytes":["0081"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C483": {"stack":{"entry":"C483","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C483","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"41","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C483","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"102","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

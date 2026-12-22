@@ -1,0 +1,50 @@
+{
+  "id": "A7D7",
+  "name": "A7D7_spark_sum",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A7D7_spark_sum.pseudo.c",
+  "source_blob": "bebecf53448cf23c4ac225436e7e0e4a22d14cca",
+  "status": "scoped_verified",
+  "scope": "A7D7..A81B;31 rooted starts",
+  "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+  "legacy": ["pcm_spark_sum"],
+  "stream": "instruction",
+  "starts": ["A7D7","A7DA","A7DB","A7DE","A7DF","A7E2","A7E3","A7E6","A7E7","A7EA","A7EB","A7EE","A7EF","A7F2","A7F3","A7F4","A7F7","A7F9","A7FC","A7FE","A801","A803","A806","A808","A80C","A80F","A811","A814","A816","A819","A81B"],
+  "size_bytes": 71,
+  "entry": "A7D7",
+  "entry_points": ["A7D7"],
+  "resident_entries": [],
+  "incoming": ["A7D4.fallthrough.A7D7"],
+  "outgoing": ["A81B.fallthrough.A81E"],
+  "branches": {
+    "A808": {"test":"BRCLR $A4,#$0F,$A811","predicate":"all selected bits clear","taken":"A811","not_taken":"A80C"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","X"],
+    "local_live_in": {"A7D7":["A","B"]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A7DF","A7E3","A7E7","A7EB","A7EF","A7F4","A7F9","A7FE","A803","A808","A80C","A811","A816"],
+  "outputs": ["A81B"],
+  "accesses": {
+    "A7DF": {"op":"LDAB","operand":"$01FB","access":"R","width":8,"binding":"absolute","bytes":["01FB"],"windows":["ram"],"read_mask":"FF"},
+    "A7E3": {"op":"LDAB","operand":"$01F8","access":"R","width":8,"binding":"absolute","bytes":["01F8"],"windows":["ram"],"read_mask":"FF"},
+    "A7E7": {"op":"LDAB","operand":"$01FC","access":"R","width":8,"binding":"absolute","bytes":["01FC"],"windows":["ram"],"read_mask":"FF"},
+    "A7EB": {"op":"LDAB","operand":"$01F9","access":"R","width":8,"binding":"absolute","bytes":["01F9"],"windows":["ram"],"read_mask":"FF"},
+    "A7EF": {"op":"LDAB","operand":"$02CB","access":"R","width":8,"binding":"absolute","bytes":["02CB"],"windows":["ram"],"read_mask":"FF"},
+    "A7F4": {"op":"SUBB","operand":"$413B","access":"R","width":8,"binding":"absolute","bytes":["413B"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A7F9": {"op":"SUBB","operand":"$413C","access":"R","width":8,"binding":"absolute","bytes":["413C"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A7FE": {"op":"SUBB","operand":"$413D","access":"R","width":8,"binding":"absolute","bytes":["413D"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A803": {"op":"SUBB","operand":"$413E","access":"R","width":8,"binding":"absolute","bytes":["413E"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A808": {"op":"BRCLR","operand":"$A4,#$0F,$A811","access":"R","width":8,"binding":"absolute","bytes":["00A4"],"windows":["ram"],"read_mask":"0F"},
+    "A80C": {"op":"SUBB","operand":"$55F2","access":"R","width":8,"binding":"absolute","bytes":["55F2"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A808.not_taken"]},
+    "A811": {"op":"SUBB","operand":"$020B","access":"R","width":8,"binding":"absolute","bytes":["020B"],"windows":["ram"],"read_mask":"FF"},
+    "A816": {"op":"SUBB","operand":"$015A","access":"R","width":8,"binding":"absolute","bytes":["015A"],"windows":["ram"],"read_mask":"FF"},
+    "A81B": {"op":"STD","operand":"$01FD","access":"W","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

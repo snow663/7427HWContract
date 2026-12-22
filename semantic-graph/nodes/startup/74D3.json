@@ -1,0 +1,39 @@
+{
+  "id": "74D3",
+  "name": "74D3_controller_baselines",
+  "subsystem": "startup",
+  "source": "Semantically structured pseudo-source/modules/startup/74D3_controller_baselines.pseudo.c",
+  "source_blob": "cc5910f70127545ed28ef207cae3bd8af21f5e6f",
+  "status": "scoped_verified",
+  "scope": "74D3..74E9;9 rooted starts",
+  "open_scope": "physical board meanings, delay timing and interrupt histories",
+  "legacy": ["pcm_controller_baselines"],
+  "stream": "instruction",
+  "starts": ["74D3","74D6","74D9","74DC","74DF","74E2","74E5","74E7","74E9"],
+  "size_bytes": 23,
+  "entry": "74D3",
+  "entry_points": ["74D3"],
+  "resident_entries": ["74D3"],
+  "incoming": ["740F.call.74D3"],
+  "outgoing": ["74D9.call.F3ED","74E2.call.F3ED"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","SP"],
+    "may_write": ["A","B","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"74D3":["SP"]},
+    "stack_sites": {"74D9":"JSR","74E2":"JSR","74E9":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"74E9":"RTS"}
+  },
+  "inputs": [],
+  "outputs": ["74D6","74DF","74E7"],
+  "accesses": {
+    "74D6": {"op":"STD","operand":"$3FCC","access":"W","width":16,"binding":"absolute","bytes":["3FCC","3FCD"],"windows":["io2"],"write_mask":"FF"},
+    "74DF": {"op":"STD","operand":"$3FEA","access":"W","width":16,"binding":"absolute","bytes":["3FEA","3FEB"],"windows":["io2"],"write_mask":"FF"},
+    "74E7": {"op":"STAA","operand":"$D9","access":"W","width":8,"binding":"absolute","bytes":["00D9"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "74D3": {"stack":{"entry":"74D3","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"74D9","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"74D3","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"9","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"74D3","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"48","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

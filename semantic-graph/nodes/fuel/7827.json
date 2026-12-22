@@ -1,0 +1,46 @@
+{
+  "id": "7827",
+  "name": "7827_crank_event_gain",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/7827_crank_event_gain.pseudo.c",
+  "source_blob": "505bcd1c7490d604367d4f3c3a3c040f4931f70f",
+  "status": "scoped_verified",
+  "scope": "7827..7859;24 rooted starts",
+  "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+  "legacy": ["pcm_crank_event_gain"],
+  "stream": "instruction",
+  "starts": ["7827","7828","7829","782C","782E","7830","7832","7835","7837","783A","783E","7841","7843","7846","7848","784B","784C","784E","784F","7852","7853","7854","7856","7859"],
+  "size_bytes": 51,
+  "entry": "7827",
+  "entry_points": ["7827"],
+  "resident_entries": ["7827"],
+  "incoming": ["7569.call.7827","7EA0.call.7827"],
+  "outgoing": ["784F.call.F550"],
+  "branches": {
+    "782E": {"test":"BLS $7837","predicate":"C | Z","taken":"7837","not_taken":"7830"},
+    "783A": {"test":"BRSET $04,#$10,$784B","predicate":"all selected bits set","taken":"784B","not_taken":"783E"},
+    "7846": {"test":"BCC $784B","predicate":"!C","taken":"784B","not_taken":"7848"},
+    "7854": {"test":"BCC $7859","predicate":"!C","taken":"7859","not_taken":"7856"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"7827":["A","B","SP"]},
+    "stack_sites": {"7827":"PSHB","7828":"PSHA","784E":"TSX","784F":"JSR","7852":"PULX","7859":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7859":"RTS"}
+  },
+  "inputs": ["7829","783A","7841","7843","784C"],
+  "outputs": [],
+  "accesses": {
+    "7829": {"op":"LDAB","operand":"$02CE","access":"R","width":8,"binding":"absolute","bytes":["02CE"],"windows":["ram"],"read_mask":"FF"},
+    "783A": {"op":"BRSET","operand":"$04,#$10,$784B","access":"R","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"10","requires":["782E.taken"]},
+    "7841": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["782E.taken","783A.not_taken"]},
+    "7843": {"op":"CMPA","operand":"$4D99","access":"R","width":8,"binding":"absolute","bytes":["4D99"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["782E.taken","783A.not_taken"]},
+    "784C": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((crank_gain_base+crank_index) + $00)","condition":"index=count02CE for count<=23; otherwise count&7; bases4DDE/4DF6/4E0E or4E26","role":"crank event gain","stride":{"first":"4DDE","step":1,"count":80},"windows":["calibration_or_header"],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7827": {"stack":{"entry":"7827","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"7","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"784F;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7827","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"24","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7827","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"141","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "F28E",
+  "name": "F28E_blm_boot_clamp",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/F28E_blm_boot_clamp.pseudo.c",
+  "source_blob": "30091c8cee882314e36198682e6fd37898fb5fbf",
+  "status": "scoped_verified",
+  "scope": "F28E..F2A9;13 rooted starts",
+  "open_scope": "RAM owner binding, invalid calibration policy outside factory semantics, interrupt histories",
+  "legacy": ["pcm_blm_boot_clamp"],
+  "stream": "instruction",
+  "starts": ["F28E","F291","F294","F297","F299","F29B","F29D","F29F","F2A1","F2A3","F2A4","F2A7","F2A9"],
+  "size_bytes": 28,
+  "entry": "F28E",
+  "entry_points": ["F28E"],
+  "resident_entries": ["F28E"],
+  "incoming": ["743E.call.F28E","E0F3.call.F28E"],
+  "outgoing": [],
+  "branches": {
+    "F299": {"test":"BCC $F29D","predicate":"!C","taken":"F29D","not_taken":"F29B"},
+    "F29F": {"test":"BLS $F2A3","predicate":"C | Z","taken":"F2A3","not_taken":"F2A1"},
+    "F2A7": {"test":"BLS $F297","predicate":"C | Z","taken":"F297","not_taken":"F2A9"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F28E":["SP"]},
+    "stack_sites": {"F2A9":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F2A9":"RTS"}
+  },
+  "inputs": ["F28E","F291","F297","F29D"],
+  "outputs": ["F29B","F2A1"],
+  "accesses": {
+    "F28E": {"op":"LDAA","operand":"$48FD","access":"R","width":8,"binding":"absolute","bytes":["48FD"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "F291": {"op":"LDAB","operand":"$48FE","access":"R","width":8,"binding":"absolute","bytes":["48FE"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "F297": {"op":"CMPA","operand":"$00,X","access":"R","width":8,"binding":"finite_context_union","expression":"$02B3;$02B4;$02B5;$02B6;$02B7;$02B8;$02B9;$02BA;$02BB;$02BC;$02BD;$02BE;$02BF;$02C0;$02C1;$02C2;$02C3;$02C4;$02C5;$02C6;$02C7","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["02B3","02B4","02B5","02B6","02B7","02B8","02B9","02BA","02BB","02BC","02BD","02BE","02BF","02C0","02C1","02C2","02C3","02C4","02C5","02C6","02C7"],"windows":["ram"],"read_mask":"FF"},
+    "F29B": {"op":"STAA","operand":"$00,X","access":"W","width":8,"binding":"finite_context_union","expression":"$02B3;$02B4;$02B5;$02B6;$02B7;$02B8;$02B9;$02BA;$02BB;$02BC;$02BD;$02BE;$02BF;$02C0;$02C1;$02C2;$02C3;$02C4;$02C5;$02C6;$02C7","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["02B3","02B4","02B5","02B6","02B7","02B8","02B9","02BA","02BB","02BC","02BD","02BE","02BF","02C0","02C1","02C2","02C3","02C4","02C5","02C6","02C7"],"windows":["ram"],"write_mask":"FF","requires":["F299.not_taken"]},
+    "F29D": {"op":"CMPB","operand":"$00,X","access":"R","width":8,"binding":"finite_context_union","expression":"$02B3;$02B4;$02B5;$02B6;$02B7;$02B8;$02B9;$02BA;$02BB;$02BC;$02BD;$02BE;$02BF;$02C0;$02C1;$02C2;$02C3;$02C4;$02C5;$02C6;$02C7","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["02B3","02B4","02B5","02B6","02B7","02B8","02B9","02BA","02BB","02BC","02BD","02BE","02BF","02C0","02C1","02C2","02C3","02C4","02C5","02C6","02C7"],"windows":["ram"],"read_mask":"FF"},
+    "F2A1": {"op":"STAB","operand":"$00,X","access":"W","width":8,"binding":"finite_context_union","expression":"$02B3;$02B4;$02B5;$02B6;$02B7;$02B8;$02B9;$02BA;$02BB;$02BC;$02BD;$02BE;$02BF;$02C0;$02C1;$02C2;$02C3;$02C4;$02C5;$02C6;$02C7","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["02B3","02B4","02B5","02B6","02B7","02B8","02B9","02BA","02BB","02BC","02BD","02BE","02BF","02C0","02C1","02C2","02C3","02C4","02C5","02C6","02C7"],"windows":["ram"],"write_mask":"FF","requires":["F29F.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F28E": {"stack":{"entry":"F28E","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F28E","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"13","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F28E","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"688","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

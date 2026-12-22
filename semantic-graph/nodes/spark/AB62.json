@@ -1,0 +1,37 @@
+{
+  "id": "AB62",
+  "name": "AB62_spark_output_extension",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/AB62_spark_output_extension.pseudo.c",
+  "source_blob": "d93dc0b36689816e05535ce3a705a959c44fd2e2",
+  "status": "scoped_verified",
+  "scope": "AB62..AB66;2 rooted starts",
+  "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open; external180F body/ABI unknown",
+  "legacy": ["pcm_spark_output_extension"],
+  "stream": "instruction",
+  "starts": ["AB62","AB66"],
+  "size_bytes": 7,
+  "entry": "AB62",
+  "entry_points": ["AB62"],
+  "resident_entries": [],
+  "incoming": ["AB51.branch_taken.AB62","AB61.fallthrough.AB62"],
+  "outgoing": ["AB62.branch_taken.AB69","AB66.call.180F","AB66.on_call_return.AB69"],
+  "branches": {
+    "AB62": {"test":"BRCLR $86,#$40,$AB69","predicate":"all selected bits clear","taken":"AB69","not_taken":"AB66"}
+  },
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"AB62":["SP"]},
+    "stack_sites": {"AB66":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["AB62"],
+  "outputs": [],
+  "accesses": {
+    "AB62": {"op":"BRCLR","operand":"$86,#$40,$AB69","access":"R","width":8,"binding":"absolute","bytes":["0086"],"windows":["ram"],"read_mask":"40"}
+  },
+  "order_witnesses": ["ST-23"],
+  "procedure_contracts": {}
+}

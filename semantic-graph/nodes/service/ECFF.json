@@ -1,0 +1,58 @@
+{
+  "id": "ECFF",
+  "name": "ECFF_diagnostic_transmission_temperature",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/ECFF_diagnostic_transmission_temperature.pseudo.c",
+  "source_blob": "feedaea66889f4fa3766177b3d4c820f868a81d0",
+  "status": "scoped_verified",
+  "scope": "ECFF..ED3E;23 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, electrical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_diagnostic_transmission_temperature"],
+  "stream": "instruction",
+  "starts": ["ECFF","ED03","ED06","ED0A","ED0E","ED10","ED14","ED16","ED18","ED1A","ED1D","ED1F","ED22","ED24","ED26","ED28","ED2C","ED2E","ED31","ED33","ED36","ED3A","ED3E"],
+  "size_bytes": 64,
+  "entry": "ECFF",
+  "entry_points": ["ECFF"],
+  "resident_entries": ["ECFF"],
+  "incoming": ["C507.call.ECFF"],
+  "outgoing": [],
+  "branches": {
+    "ECFF": {"test":"BRSET $3B,#$04,$ED3E","predicate":"all selected bits set","taken":"ED3E","not_taken":"ED03"},
+    "ED06": {"test":"BRCLR $07,X,#$08,$ED36","predicate":"all selected bits clear","taken":"ED36","not_taken":"ED0A"},
+    "ED10": {"test":"BRCLR $1D,#$08,$ED24","predicate":"all selected bits clear","taken":"ED24","not_taken":"ED14"},
+    "ED16": {"test":"BCC $ED36","predicate":"!C","taken":"ED36","not_taken":"ED18"},
+    "ED1D": {"test":"BCS $ED3A","predicate":"C","taken":"ED3A","not_taken":"ED1F"},
+    "ED26": {"test":"BCS $ED36","predicate":"C","taken":"ED36","not_taken":"ED28"},
+    "ED28": {"test":"BRSET $1B,#$40,$ED36","predicate":"all selected bits set","taken":"ED36","not_taken":"ED2C"},
+    "ED31": {"test":"BCS $ED3A","predicate":"C","taken":"ED3A","not_taken":"ED33"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","SP","X","Y"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"ECFF":["SP"]},
+    "stack_sites": {"ED3E":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"ED3E":"RTS"}
+  },
+  "inputs": ["ECFF","ED06","ED0A","ED0E","ED10","ED14","ED1A","ED1F","ED24","ED28","ED2E","ED33"],
+  "outputs": ["ED1F","ED33","ED3A"],
+  "accesses": {
+    "ECFF": {"op":"BRSET","operand":"$3B,#$04,$ED3E","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"04"},
+    "ED06": {"op":"BRCLR","operand":"$07,X,#$08,$ED36","access":"R","width":8,"binding":"finite_context_union","expression":"$5B07","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B07"],"windows":["calibration_or_header"],"read_mask":"08","requires":["ECFF.not_taken"]},
+    "ED0A": {"op":"LDY","operand":"$017A","access":"R","width":16,"binding":"absolute","bytes":["017A","017B"],"windows":["ram"],"read_mask":"FF","requires":["ECFF.not_taken","ED06.not_taken"]},
+    "ED0E": {"op":"LDAA","operand":"$B5","access":"R","width":8,"binding":"absolute","bytes":["00B5"],"windows":["ram"],"read_mask":"FF","requires":["ECFF.not_taken","ED06.not_taken"]},
+    "ED10": {"op":"BRCLR","operand":"$1D,#$08,$ED24","access":"R","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"08","requires":["ECFF.not_taken","ED06.not_taken"]},
+    "ED14": {"op":"CMPA","operand":"$9E,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5B9E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B9E"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ECFF.not_taken","ED06.not_taken","ED10.not_taken"]},
+    "ED1A": {"op":"CPY","operand":"$A0,X","access":"R","width":16,"binding":"finite_context_union","expression":"$5BA0","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5BA0","5BA1"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ECFF.not_taken","ED06.not_taken","ED10.not_taken","ED16.not_taken"]},
+    "ED1F": {"op":"BCLR","operand":"$1D,#$08","access":"RW","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"F7","write_mask":"08","requires":["ECFF.not_taken","ED06.not_taken","ED10.not_taken","ED16.not_taken","ED1D.not_taken"]},
+    "ED24": {"op":"CMPA","operand":"$9F,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5B9F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B9F"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ECFF.not_taken","ED06.not_taken","ED10.taken"]},
+    "ED28": {"op":"BRSET","operand":"$1B,#$40,$ED36","access":"R","width":8,"binding":"absolute","bytes":["001B"],"windows":["ram"],"read_mask":"40","requires":["ECFF.not_taken","ED06.not_taken","ED10.taken","ED26.not_taken"]},
+    "ED2E": {"op":"CPY","operand":"$A0,X","access":"R","width":16,"binding":"finite_context_union","expression":"$5BA0","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5BA0","5BA1"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["ECFF.not_taken","ED06.not_taken","ED10.taken","ED26.not_taken","ED28.not_taken"]},
+    "ED33": {"op":"BSET","operand":"$1D,#$08","access":"RW","width":8,"binding":"absolute","bytes":["001D"],"windows":["ram"],"read_mask":"F7","write_mask":"08","requires":["ECFF.not_taken","ED06.not_taken","ED10.taken","ED26.not_taken","ED28.not_taken","ED31.not_taken"]},
+    "ED3A": {"op":"STY","operand":"$017A","access":"W","width":16,"binding":"absolute","bytes":["017A","017B"],"windows":["ram"],"write_mask":"FF","requires":["ECFF.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "ECFF": {"stack":{"entry":"ECFF","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"ECFF","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"23","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"ECFF","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"79","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

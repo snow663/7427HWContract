@@ -1,0 +1,46 @@
+{
+  "id": "B1AC",
+  "name": "B1AC_throttle_zero_upward",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/B1AC_throttle_zero_upward.pseudo.c",
+  "source_blob": "ea3c518f9a2838bb8c7d28568e3978ecd069c1c0",
+  "status": "scoped_verified",
+  "scope": "B1AC..B1CE;14 rooted starts",
+  "open_scope": "F436 nested live ABI and gain reads, retained TPS ownership and IRQ histories",
+  "legacy": ["pcm_throttle_zero"],
+  "stream": "instruction",
+  "starts": ["B1AC","B1AE","B1B1","B1B3","B1B5","B1B8","B1BC","B1BF","B1C2","B1C5","B1C7","B1CA","B1CB","B1CE"],
+  "size_bytes": 35,
+  "entry": "B1AC",
+  "entry_points": ["B1AC"],
+  "resident_entries": ["B1AC"],
+  "incoming": ["73EA.call.B1AC"],
+  "outgoing": ["B1BC.call.F436"],
+  "branches": {
+    "B1B1": {"test":"BLS $B1CE","predicate":"C | Z","taken":"B1CE","not_taken":"B1B3"},
+    "B1C5": {"test":"BCS $B1CE","predicate":"C","taken":"B1CE","not_taken":"B1C7"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"B1AC":["SP"]},
+    "stack_sites": {"B1BC":"JSR","B1CE":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B1CE":"RTS"}
+  },
+  "inputs": ["B1AC","B1AE","B1B5","B1C2","B1C7"],
+  "outputs": ["B1BF","B1CB"],
+  "accesses": {
+    "B1AC": {"op":"LDAA","operand":"$A6","access":"R","width":8,"binding":"absolute","bytes":["00A6"],"windows":["ram"],"read_mask":"FF"},
+    "B1AE": {"op":"CMPA","operand":"$02F6","access":"R","width":8,"binding":"absolute","bytes":["02F6"],"windows":["ram"],"read_mask":"FF"},
+    "B1B5": {"op":"LDX","operand":"$02F6","access":"R","width":16,"binding":"absolute","bytes":["02F6","02F7"],"windows":["ram"],"read_mask":"FF","requires":["B1B1.not_taken"]},
+    "B1BF": {"op":"STD","operand":"$02F6","access":"W","width":16,"binding":"absolute","bytes":["02F6","02F7"],"windows":["ram"],"write_mask":"FF","requires":["B1B1.not_taken"]},
+    "B1C2": {"op":"CMPA","operand":"$5B24","access":"R","width":8,"binding":"absolute","bytes":["5B24"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["B1B1.not_taken"]},
+    "B1C7": {"op":"LDAA","operand":"$5B24","access":"R","width":8,"binding":"absolute","bytes":["5B24"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["B1B1.not_taken","B1C5.not_taken"]},
+    "B1CB": {"op":"STD","operand":"$02F6","access":"W","width":16,"binding":"absolute","bytes":["02F6","02F7"],"windows":["ram"],"write_mask":"FF","requires":["B1B1.not_taken","B1C5.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B1AC": {"stack":{"entry":"B1AC","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"5","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"B1BC;F43A","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B1AC","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"14","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B1AC","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"146","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "AB44",
+  "name": "AB44_spark_convert",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/AB44_spark_convert.pseudo.c",
+  "source_blob": "809be5f3a7a9d5db11010c7436a722296b738229",
+  "status": "scoped_verified",
+  "scope": "AB44..AB61;AB69..AB87;27 rooted starts",
+  "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical output and independent full review remain open",
+  "legacy": ["pcm_spark_convert","pcm_spark_output"],
+  "stream": "instruction",
+  "starts": ["AB44","AB47","AB4A","AB4C","AB4F","AB50","AB51","AB55","AB58","AB5B","AB5F","AB60","AB61","AB69","AB6A","AB6C","AB6F","AB72","AB75","AB76","AB79","AB7C","AB80","AB81","AB82","AB84","AB87"],
+  "size_bytes": 62,
+  "entry": "AB44",
+  "entry_points": ["AB44","AB69"],
+  "resident_entries": [],
+  "incoming": ["AB41.fallthrough.AB44","AB62.branch_taken.AB69","AB66.on_call_return.AB69"],
+  "outgoing": ["AB51.branch_taken.AB62","AB61.fallthrough.AB62","AB6F.call.F499","AB79.call.F550","AB87.fallthrough.AB89"],
+  "branches": {
+    "AB4A": {"test":"BPL $AB50","predicate":"!N","taken":"AB50","not_taken":"AB4C"},
+    "AB51": {"test":"BRSET $51,#$40,$AB62","predicate":"all selected bits set","taken":"AB62","not_taken":"AB55"},
+    "AB5B": {"test":"BRCLR $00,X,#$80,$AB60","predicate":"all selected bits clear","taken":"AB60","not_taken":"AB5F"},
+    "AB7C": {"test":"BRSET $4F,#$01,$AB84","predicate":"all selected bits set","taken":"AB84","not_taken":"AB80"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.N","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"AB44":[],"AB69":["A","B","SP"]},
+    "stack_sites": {"AB69":"PSHA","AB6F":"JSR","AB75":"PULA","AB79":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["AB44","AB47","AB4C","AB51","AB55","AB5B","AB6A","AB7C","AB84"],
+  "outputs": ["AB44","AB4C","AB72"],
+  "accesses": {
+    "AB44": {"op":"BCLR","operand":"$4F,#$01","access":"RW","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"FE","write_mask":"01"},
+    "AB47": {"op":"LDD","operand":"$01EE","access":"R","width":16,"binding":"absolute","bytes":["01EE","01EF"],"windows":["ram"],"read_mask":"FF"},
+    "AB4C": {"op":"BSET","operand":"$4F,#$01","access":"RW","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["AB4A.not_taken"]},
+    "AB51": {"op":"BRSET","operand":"$51,#$40,$AB62","access":"R","width":8,"binding":"absolute","bytes":["0051"],"windows":["ram"],"read_mask":"40"},
+    "AB55": {"op":"LDAB","operand":"$01F2","access":"R","width":8,"binding":"absolute","bytes":["01F2"],"windows":["ram"],"read_mask":"FF","requires":["AB51.not_taken"]},
+    "AB5B": {"op":"BRCLR","operand":"$00,X,#$80,$AB60","access":"R","width":8,"binding":"finite_context_union","expression":"$01F3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["01F3"],"windows":["ram"],"read_mask":"80","requires":["AB51.not_taken"]},
+    "AB6A": {"op":"LDAA","operand":"$62","access":"R","width":8,"binding":"absolute","bytes":["0062"],"windows":["ram"],"read_mask":"FF"},
+    "AB72": {"op":"STAA","operand":"$0201","access":"W","width":8,"binding":"absolute","bytes":["0201"],"windows":["ram"],"write_mask":"FF"},
+    "AB7C": {"op":"BRSET","operand":"$4F,#$01,$AB84","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"01"},
+    "AB84": {"op":"SUBB","operand":"$0201","access":"R","width":8,"binding":"absolute","bytes":["0201"],"windows":["ram"],"read_mask":"FF"}
+  },
+  "order_witnesses": ["ST-23"],
+  "procedure_contracts": {}
+}

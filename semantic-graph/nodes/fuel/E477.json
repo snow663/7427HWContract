@@ -1,0 +1,46 @@
+{
+  "id": "E477",
+  "name": "E477_closed_loop_fault_gate",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E477_closed_loop_fault_gate.pseudo.c",
+  "source_blob": "02f125ceffa9d01faa29fccd6634444f54dbbadc",
+  "status": "scoped_verified",
+  "scope": "E477..E490;8 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_closed_loop_admit"],
+  "stream": "instruction",
+  "starts": ["E477","E47B","E47F","E481","E485","E489","E48D","E490"],
+  "size_bytes": 28,
+  "entry": "E477",
+  "entry_points": ["E477"],
+  "resident_entries": [],
+  "incoming": ["E38C.jump.E477","E445.branch_taken.E477","E44A.jump.E477","E44F.branch_taken.E477","E459.jump.E477","E474.fallthrough.E477"],
+  "outgoing": ["E485.branch_taken.E493","E489.branch_taken.E493","E490.jump.E516"],
+  "branches": {
+    "E477": {"test":"BRCLR $4F,#$10,$E490","predicate":"all selected bits clear","taken":"E490","not_taken":"E47B"},
+    "E47B": {"test":"BRCLR $19,#$0C,$E481","predicate":"all selected bits clear","taken":"E481","not_taken":"E47F"},
+    "E481": {"test":"BRSET $72,#$40,$E48D","predicate":"all selected bits set","taken":"E48D","not_taken":"E485"},
+    "E485": {"test":"BRCLR $18,#$30,$E493","predicate":"all selected bits clear","taken":"E493","not_taken":"E489"},
+    "E489": {"test":"BRCLR $50,#$80,$E493","predicate":"all selected bits clear","taken":"E493","not_taken":"E48D"}
+  },
+  "machine": {
+    "may_read": [],
+    "may_write": ["CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"E477":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E477","E47B","E481","E485","E489"],
+  "outputs": ["E48D"],
+  "accesses": {
+    "E477": {"op":"BRCLR","operand":"$4F,#$10,$E490","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"10"},
+    "E47B": {"op":"BRCLR","operand":"$19,#$0C,$E481","access":"R","width":8,"binding":"absolute","bytes":["0019"],"windows":["ram"],"read_mask":"0C","requires":["E477.not_taken"]},
+    "E481": {"op":"BRSET","operand":"$72,#$40,$E48D","access":"R","width":8,"binding":"absolute","bytes":["0072"],"windows":["ram"],"read_mask":"40","requires":["E477.not_taken","E47B.taken"]},
+    "E485": {"op":"BRCLR","operand":"$18,#$30,$E493","access":"R","width":8,"binding":"absolute","bytes":["0018"],"windows":["ram"],"read_mask":"30","requires":["E477.not_taken","E47B.taken","E481.not_taken"]},
+    "E489": {"op":"BRCLR","operand":"$50,#$80,$E493","access":"R","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"80","requires":["E477.not_taken","E47B.taken","E481.not_taken","E485.not_taken"]},
+    "E48D": {"op":"CLR","operand":"$0241","access":"W","width":8,"binding":"absolute","bytes":["0241"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["E477.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

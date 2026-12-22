@@ -1,0 +1,37 @@
+{
+  "id": "F9B6",
+  "name": "F9B6_serial_checksum",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F9B6_serial_checksum.pseudo.c",
+  "source_blob": "fcc1886557748336cc9ad3a3bb3450a0c228e2eb",
+  "status": "scoped_verified",
+  "scope": "F9B6..F9BC;3 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["F9B6","F9B9","F9BC"],
+  "size_bytes": 8,
+  "entry": "F9B6",
+  "entry_points": ["F9B6","F9B9"],
+  "resident_entries": [],
+  "incoming": ["F939.jump.F9B6","F95A.branch_taken.F9B6","F95E.branch_taken.F9B6","F969.branch_taken.F9B9","F974.branch_taken.F9B6","F97D.branch_taken.F9B6"],
+  "outgoing": ["F9B6.jump.FA4D","F9BC.branch_not_taken.F9BE"],
+  "branches": {
+    "F9BC": {"test":"BNE $F9B6","predicate":"!Z","taken":"F9B6","not_taken":"F9BE"}
+  },
+  "machine": {
+    "may_read": ["CCR.Z"],
+    "may_write": ["B","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"F9B6":[],"F9B9":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F9B9"],
+  "outputs": [],
+  "accesses": {
+    "F9B9": {"op":"LDAB","operand":"$0361","access":"R","width":8,"binding":"absolute","bytes":["0361"],"windows":["ram"],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,44 @@
+{
+  "id": "7100",
+  "name": "7100_reset_prelude",
+  "subsystem": "startup",
+  "source": "Semantically structured pseudo-source/modules/startup/7100_reset_prelude.pseudo.c",
+  "source_blob": "e39df13a29ee48e83eec7285ed0fc99b13cd6489",
+  "status": "scoped_verified",
+  "scope": "7100..7128;19 rooted starts",
+  "open_scope": "Target reset electrical behavior, exact interrupt interleavings and legacy reset-sequence orchestration remain open.",
+  "legacy": ["pcm_reset_cpu","pcm_reset_entry"],
+  "stream": "instruction",
+  "starts": ["7100","7103","7106","7108","710A","710D","710F","7111","7113","7115","7118","711A","711C","711F","7120","7122","7124","7126","7128"],
+  "size_bytes": 43,
+  "entry": "7100",
+  "entry_points": ["7100"],
+  "resident_entries": ["7100"],
+  "incoming": ["FC2C.jump.7100"],
+  "outgoing": ["711C.call.CC7C","7128.fallthrough.712B"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"7100":[]},
+    "stack_sites": {"7100":"LDS","711C":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["7115"],
+  "outputs": ["7108","710F","7113","7115","711A","7120","7122","7128"],
+  "accesses": {
+    "7108": {"op":"STAA","operand":"$3D,X","access":"W","width":8,"binding":"finite_context_union","expression":"$103D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["103D"],"windows":["init_before_relocation"],"write_mask":"FF"},
+    "710F": {"op":"STAA","operand":"$39,X","access":"W","width":8,"binding":"finite_context_union","expression":"$3039","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3039"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7113": {"op":"STAA","operand":"$24,X","access":"W","width":8,"binding":"finite_context_union","expression":"$3024","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3024"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7115": {"op":"BCLR","operand":"$38,X,#$20","access":"RW","width":8,"binding":"finite_context_union","expression":"$3038","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3038"],"windows":["cpu_register"],"read_mask":"DF","write_mask":"20"},
+    "711A": {"op":"STAA","operand":"$35,X","access":"W","width":8,"binding":"finite_context_union","expression":"$3035","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3035"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7120": {"op":"STAA","operand":"$00,X","access":"W","width":8,"binding":"finite_context_union","expression":"$3000","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3000"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7122": {"op":"STAA","operand":"$08,X","access":"W","width":8,"binding":"finite_context_union","expression":"$3008","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3008"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7128": {"op":"STD","operand":"$306E","access":"W","width":16,"binding":"absolute","bytes":["306E","306F"],"windows":["io1"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7100": {"stack":{"entry":"7100","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"7100:explicit_SP_assignment","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7100","input_I0_possible_RTS_I":"","input_I1_possible_RTS_I":"","classification":"no_normal_RTS_return","local_instruction_starts":"419","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7100","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"","status":"conditional_own_work_with_boundaries","boundaries":"7208:wait_or_repeat;74D0:WAI","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

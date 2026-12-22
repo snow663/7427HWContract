@@ -1,0 +1,56 @@
+{
+  "id": "925E",
+  "name": "925E_iac_boot",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/925E_iac_boot.pseudo.c",
+  "source_blob": "4064fb8af91f2f0374d55b57a36dbdb027fc7e53",
+  "status": "scoped_verified",
+  "scope": "925E..92A3;28 rooted starts",
+  "open_scope": "callee bodies 92A4/92F1/93C5/920E/9240, RAM ownership, IAC electrical and IRQ histories",
+  "legacy": ["pcm_iac_boot"],
+  "stream": "instruction",
+  "starts": ["925E","9261","9262","9263","9266","926A","926D","926F","9272","9276","9279","927B","927E","9281","9283","9285","9288","928B","928D","928F","9292","9294","9297","9299","929C","929E","92A0","92A3"],
+  "size_bytes": 70,
+  "entry": "925E",
+  "entry_points": ["925E"],
+  "resident_entries": ["925E"],
+  "incoming": ["73DB.call.925E"],
+  "outgoing": ["926F.call.92A4","9276.call.92F1","927B.call.93C5","9299.call.920E","92A0.call.9240"],
+  "branches": {
+    "9266": {"test":"BRCLR $46,#$40,$9272","predicate":"all selected bits clear","taken":"9272","not_taken":"926A"},
+    "9272": {"test":"BRSET $04,#$08,$927B","predicate":"all selected bits set","taken":"927B","not_taken":"9276"},
+    "9283": {"test":"BEQ $929C","predicate":"Z","taken":"929C","not_taken":"9285"},
+    "928B": {"test":"BLS $9294","predicate":"C | Z","taken":"9294","not_taken":"928D"},
+    "9292": {"test":"BCC $9299","predicate":"!C","taken":"9299","not_taken":"9294"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"925E":["SP"]},
+    "stack_sites": {"926F":"JSR","9276":"JSR","927B":"JSR","9299":"JSR","92A0":"JSR","92A3":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"92A3":"RTS"}
+  },
+  "inputs": ["925E","9266","926A","9272","927E","9285","9288","928D","928F","9294","929C"],
+  "outputs": ["9263","926D","9294","929E"],
+  "accesses": {
+    "925E": {"op":"LDAA","operand":"$4EF2","access":"R","width":8,"binding":"absolute","bytes":["4EF2"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "9263": {"op":"STAA","operand":"$0885","access":"W","width":8,"binding":"absolute","bytes":["0885"],"windows":["external_select"],"write_mask":"FF"},
+    "9266": {"op":"BRCLR","operand":"$46,#$40,$9272","access":"R","width":8,"binding":"absolute","bytes":["0046"],"windows":["ram"],"read_mask":"40"},
+    "926A": {"op":"LDAA","operand":"$4EB0","access":"R","width":8,"binding":"absolute","bytes":["4EB0"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["9266.not_taken"]},
+    "926D": {"op":"STAA","operand":"$07","access":"W","width":8,"binding":"absolute","bytes":["0007"],"windows":["ram"],"write_mask":"FF","requires":["9266.not_taken"]},
+    "9272": {"op":"BRSET","operand":"$04,#$08,$927B","access":"R","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"08"},
+    "927E": {"op":"LDAA","operand":"$4E8F","access":"R","width":8,"binding":"absolute","bytes":["4E8F"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "9285": {"op":"LDAA","operand":"$02F4","access":"R","width":8,"binding":"absolute","bytes":["02F4"],"windows":["ram"],"read_mask":"FF","requires":["9283.not_taken"]},
+    "9288": {"op":"CMPA","operand":"$50CE","access":"R","width":8,"binding":"absolute","bytes":["50CE"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["9283.not_taken"]},
+    "928D": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["9283.not_taken","928B.not_taken"]},
+    "928F": {"op":"CMPA","operand":"$50C7","access":"R","width":8,"binding":"absolute","bytes":["50C7"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["9283.not_taken","928B.not_taken"]},
+    "9294": {"op":"BSET","operand":"$37,#$04","access":"RW","width":8,"binding":"absolute","bytes":["0037"],"windows":["ram"],"read_mask":"FB","write_mask":"04","requires":["9283.not_taken"]},
+    "929C": {"op":"LDAA","operand":"$07","access":"R","width":8,"binding":"absolute","bytes":["0007"],"windows":["ram"],"read_mask":"FF"},
+    "929E": {"op":"STAA","operand":"$08","access":"W","width":8,"binding":"absolute","bytes":["0008"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "925E": {"stack":{"entry":"925E","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"926F","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"925E","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"28","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"925E","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"493","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

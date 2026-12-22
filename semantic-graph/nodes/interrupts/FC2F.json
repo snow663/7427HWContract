@@ -1,0 +1,38 @@
+{
+  "id": "FC2F",
+  "name": "FC2F_timer_fallback",
+  "subsystem": "interrupts",
+  "source": "Semantically structured pseudo-source/modules/interrupts/FC2F_timer_fallback.pseudo.c",
+  "source_blob": "9d6a7a9dbb15d93f02d8965df06640e7696f0c55",
+  "status": "scoped_verified",
+  "scope": "FC2F..FC39;5 rooted starts",
+  "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+  "legacy": ["pcm_timer_fallback_irq"],
+  "stream": "instruction",
+  "starts": ["FC2F","FC31","FC34","FC36","FC39"],
+  "size_bytes": 11,
+  "entry": "FC2F",
+  "entry_points": ["FC2F"],
+  "resident_entries": ["FC2F"],
+  "incoming": ["vector.FFE6","vector.FFEA","vector.FFEC","vector.FFEE","vector.FFF0"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","CCR.X","SP"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"],
+    "local_live_in": {"FC2F":["CCR.X","SP"]},
+    "stack_sites": {"FC39":"RTI"},
+    "mask_sites": {"FC39":"RTI"},
+    "exits_and_waits": {"FC39":"RTI"}
+  },
+  "inputs": [],
+  "outputs": ["FC31","FC36"],
+  "accesses": {
+    "FC31": {"op":"STAA","operand":"$3022","access":"W","width":8,"binding":"absolute","bytes":["3022"],"windows":["cpu_register"],"write_mask":"FF"},
+    "FC36": {"op":"STAA","operand":"$3023","access":"W","width":8,"binding":"absolute","bytes":["3023"],"windows":["cpu_register"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "FC2F": {"stack":{"entry":"FC2F","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"","pre_RTI_depths":"0","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"FC2F","input_I0_possible_RTS_I":"","input_I1_possible_RTS_I":"","classification":"no_normal_RTS_return","local_instruction_starts":"5","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"FC2F","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"24","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

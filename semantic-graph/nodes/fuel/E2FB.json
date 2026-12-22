@@ -1,0 +1,36 @@
+{
+  "id": "E2FB",
+  "name": "E2FB_injector_offset",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E2FB_injector_offset.pseudo.c",
+  "source_blob": "f8c33e57f51c8c34114cfc6f5d625e663d4c9f27",
+  "status": "scoped_verified",
+  "scope": "E2FB..E303;4 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_injector_offset"],
+  "stream": "instruction",
+  "starts": ["E2FB","E2FD","E300","E303"],
+  "size_bytes": 11,
+  "entry": "E2FB",
+  "entry_points": ["E2FB"],
+  "resident_entries": [],
+  "incoming": ["E2F8.fallthrough.E2FB"],
+  "outgoing": ["E300.call.F4C1","E303.fallthrough.E306"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","SP"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E2FB":["SP"]},
+    "stack_sites": {"E300":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E2FB"],
+  "outputs": ["E303"],
+  "accesses": {
+    "E2FB": {"op":"LDAA","operand":"$A7","access":"R","width":8,"binding":"absolute","bytes":["00A7"],"windows":["ram"],"read_mask":"FF"},
+    "E303": {"op":"STAA","operand":"$0256","access":"W","width":8,"binding":"absolute","bytes":["0256"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

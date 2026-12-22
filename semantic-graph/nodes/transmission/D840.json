@@ -1,0 +1,58 @@
+{
+  "id": "D840",
+  "name": "D840_transmission_kickdown_threshold",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/D840_transmission_kickdown_threshold.pseudo.c",
+  "source_blob": "947090935fa378424e3fc5d4ebc68e7ab877c178",
+  "status": "scoped_verified",
+  "scope": "D840..D8A6;63 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_transmission_kickdown_threshold"],
+  "stream": "instruction",
+  "starts": ["D840","D841","D842","D843","D844","D845","D848","D849","D84A","D84C","D84E","D850","D852","D853","D855","D858","D859","D85A","D85C","D85E","D860","D862","D863","D865","D868","D86A","D86D","D86F","D871","D872","D874","D877","D879","D87C","D87E","D880","D881","D882","D883","D885","D887","D888","D889","D88A","D88B","D88E","D891","D894","D895","D896","D897","D898","D899","D89A","D89B","D89C","D89F","D8A0","D8A1","D8A3","D8A4","D8A5","D8A6"],
+  "size_bytes": 103,
+  "entry": "D840",
+  "entry_points": ["D840"],
+  "resident_entries": ["D840"],
+  "incoming": ["D51F.call.D840","D57F.call.D840"],
+  "outgoing": ["D86A.call.D8FE","D879.call.D8FE","D88B.call.D980","D891.call.D92E","D89C.call.D980"],
+  "branches": {
+    "D84C": {"test":"BEQ $D855","predicate":"Z","taken":"D855","not_taken":"D84E"},
+    "D85C": {"test":"BEQ $D865","predicate":"Z","taken":"D865","not_taken":"D85E"},
+    "D86D": {"test":"BCS $D874","predicate":"C","taken":"D874","not_taken":"D86F"},
+    "D87E": {"test":"BCC $D885","predicate":"!C","taken":"D885","not_taken":"D880"},
+    "D8A1": {"test":"BCC $D8A5","predicate":"!C","taken":"D8A5","not_taken":"D8A3"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"D840":["B","SP","Y"]},
+    "stack_sites": {"D840":"PSHB","D842":"PSHA","D843":"PSHA","D844":"PSHA","D852":"TSX","D862":"TSX","D86A":"JSR","D871":"TSX","D879":"JSR","D880":"PULB","D881":"PULB","D882":"PULB","D889":"PULA","D88B":"JSR","D891":"JSR","D895":"PULA","D899":"PULA","D89A":"PSHB","D89C":"JSR","D89F":"PULB","D8A5":"PULB","D8A6":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"D8A6":"RTS"}
+  },
+  "inputs": ["D845","D84A","D84E","D855","D85A","D85E","D865","D868","D86F","D874","D877","D885","D88E"],
+  "outputs": ["D853","D863","D872"],
+  "accesses": {
+    "D845": {"op":"LDX","operand":"$02,Y","access":"R","width":16,"binding":"caller_parameter","expression":"entry_Y+2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"D51F","context":"D4EB","target":"D840","access_pc":"D845","argument":"$D69F","expression":"entry_Y+2","bytes":["D6A1","D6A2"]},{"call":"D57F","context":"D4EB","target":"D840","access_pc":"D845","argument":"$D6AB","expression":"entry_Y+2","bytes":["D6AD","D6AE"]}]},
+    "D84A": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"address_formula","expression":"u16((word[entry_Y+cold_pointer_offset]+2*entry_B) + $00)","condition":"cold_pointer_offset=2 atD84A; 8 atD85A; two ABX operations do not byte-wrap their sum","role":"direct cold scalar pointer","bytes":[],"windows":[],"read_mask":"FF"},
+    "D84E": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((word[word[entry_Y+cold_pointer_offset]+2*entry_B]) + $00)","condition":"offset2 atD84E; 8 atD85E; nonzero selected pointer","role":"cold scalar first byte","bytes":[],"windows":[],"read_mask":"FF","requires":["D84C.not_taken"]},
+    "D853": {"op":"STAA","operand":"$00,X","access":"W","width":8,"binding":"local_frame","expression":"entry_SP-3","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF","requires":["D84C.not_taken"]},
+    "D855": {"op":"LDX","operand":"$08,Y","access":"R","width":16,"binding":"caller_parameter","expression":"entry_Y+8","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"D51F","context":"D4EB","target":"D840","access_pc":"D855","argument":"$D69F","expression":"entry_Y+8","bytes":["D6A7","D6A8"]},{"call":"D57F","context":"D4EB","target":"D840","access_pc":"D855","argument":"$D6AB","expression":"entry_Y+8","bytes":["D6B3","D6B4"]}]},
+    "D85A": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"address_formula","expression":"u16((word[entry_Y+cold_pointer_offset]+2*entry_B) + $00)","condition":"cold_pointer_offset=2 atD84A; 8 atD85A; two ABX operations do not byte-wrap their sum","role":"direct cold scalar pointer","bytes":[],"windows":[],"read_mask":"FF"},
+    "D85E": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((word[word[entry_Y+cold_pointer_offset]+2*entry_B]) + $00)","condition":"offset2 atD84E; 8 atD85E; nonzero selected pointer","role":"cold scalar first byte","bytes":[],"windows":[],"read_mask":"FF","requires":["D85C.not_taken"]},
+    "D863": {"op":"STAA","operand":"$02,X","access":"W","width":8,"binding":"local_frame","expression":"entry_SP-1","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF","requires":["D85C.not_taken"]},
+    "D865": {"op":"LDX","operand":"$06,Y","access":"R","width":16,"binding":"caller_parameter","expression":"entry_Y+6","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"D51F","context":"D4EB","target":"D840","access_pc":"D865","argument":"$D69F","expression":"entry_Y+6","bytes":["D6A5","D6A6"]},{"call":"D57F","context":"D4EB","target":"D840","access_pc":"D865","argument":"$D6AB","expression":"entry_Y+6","bytes":["D6B1","D6B2"]}]},
+    "D868": {"op":"LDAA","operand":"$80","access":"R","width":8,"binding":"absolute","bytes":["0080"],"windows":["ram"],"read_mask":"FF"},
+    "D86F": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((D8FE(word[entry_Y+6],byte[0080],entry_B).pointer) + $00)","condition":"resident normal-return path","role":"normal speed floor first knot","bytes":[],"windows":[],"read_mask":"FF","requires":["D86D.not_taken"]},
+    "D872": {"op":"STAA","operand":"$01,X","access":"W","width":8,"binding":"local_frame","expression":"entry_SP-2","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"write_mask":"FF","requires":["D86D.not_taken"]},
+    "D874": {"op":"LDX","operand":"$00,Y","access":"R","width":16,"binding":"caller_parameter","expression":"entry_Y","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"D51F","context":"D4EB","target":"D840","access_pc":"D874","argument":"$D69F","expression":"entry_Y","bytes":["D69F","D6A0"]},{"call":"D57F","context":"D4EB","target":"D840","access_pc":"D874","argument":"$D6AB","expression":"entry_Y","bytes":["D6AB","D6AC"]}]},
+    "D877": {"op":"LDAA","operand":"$81","access":"R","width":8,"binding":"absolute","bytes":["0081"],"windows":["ram"],"read_mask":"FF"},
+    "D885": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((D8FE(word[entry_Y],byte[0081],entry_B).pointer) + $00)","condition":"resident normal-return path","role":"kickdown first scalar","bytes":[],"windows":[],"read_mask":"FF","requires":["D87E.taken"]},
+    "D88E": {"op":"LDX","operand":"$04,Y","access":"R","width":16,"binding":"caller_parameter","expression":"entry_Y+4","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"D51F","context":"D4EB","target":"D840","access_pc":"D88E","argument":"$D69F","expression":"entry_Y+4","bytes":["D6A3","D6A4"]},{"call":"D57F","context":"D4EB","target":"D840","access_pc":"D88E","argument":"$D6AB","expression":"entry_Y+4","bytes":["D6AF","D6B0"]}],"requires":["D87E.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "D840": {"stack":{"entry":"D840","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"15","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"D88B;D98E;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D840","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"63","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D840","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"1854","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

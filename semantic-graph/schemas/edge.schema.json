@@ -1,0 +1,27 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"BMHM control transfer",
+  "type":"object","additionalProperties":false,
+  "required":["source","pc","kind","target","destination","stream"],
+  "properties":{
+    "source":{"type":"string","pattern":"^(vector[.])?[0-9A-F]{4}$"},
+    "pc":{"type":"string","pattern":"^[0-9A-F]{4}$"},
+    "kind":{"enum":["vector","call","callback","branch_taken","branch_not_taken","jump","fallthrough","on_call_return","reviewed16_word_dispatch","software_interrupt","conditional_resume_after_interrupt_or_wake"]},
+    "target":{"type":"string","pattern":"^([0-9A-F]{4}|wordRAM\\[038E\\])$"},
+    "destination":{"type":"string","pattern":"^(external[.])?[0-9A-F]{4}$"},
+    "stream":{"enum":["instruction","alternate","vector"]},
+    "target_local_reads":{"type":"array","items":{"type":"string"}},
+    "requires":{"type":"array","items":{"type":"string"}},
+    "arguments":{"type":"object","additionalProperties":{"type":"object","required":["X","Y","D"]}},
+    "continuation_if_return":{"type":"string","pattern":"^[0-9A-F]{4}$"},
+    "slot":{"type":"string","pattern":"^[0-9A-F]$"},"table_word":{"type":"string","pattern":"^[0-9A-F]{4}$"},
+    "name":{"type":"string"},"boundary":{"type":"string"},"hook":{"type":"object"},
+    "initialize":{"type":"object","required":["call_pc","helper","start","byte_count","precondition"]},
+    "schedule":{"type":"object","required":["scope","guard","nominal_period_ticks","rate_limit"]}
+  },
+  "allOf":[
+    {"if":{"properties":{"destination":{"pattern":"^external"}}},"then":{"required":["boundary"]},"else":{"required":["target_local_reads"]}},
+    {"if":{"properties":{"kind":{"const":"reviewed16_word_dispatch"}}},"then":{"required":["schedule","slot","table_word"]}},
+    {"if":{"properties":{"kind":{"enum":["reviewed16_word_dispatch","call","callback"]}}},"then":{"required":["continuation_if_return"]}}
+  ]
+}

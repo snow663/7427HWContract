@@ -1,0 +1,51 @@
+{
+  "id": "C614",
+  "name": "C614_baro_seed",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/C614_baro_seed.pseudo.c",
+  "source_blob": "9ce8df1c97c8bf8de464889e90ccd0ae15f15faf",
+  "status": "scoped_verified",
+  "scope": "C614..C667;34 rooted starts",
+  "open_scope": "BARO runtime upstream and RAM ownership; interrupt histories; lookup caller joins",
+  "legacy": ["pcm_baro_seed"],
+  "stream": "instruction",
+  "starts": ["C614","C617","C619","C61C","C61D","C620","C623","C624","C626","C628","C62A","C62C","C62D","C62F","C632","C634","C637","C63A","C63D","C640","C642","C645","C648","C64B","C64E","C650","C653","C656","C659","C65C","C65E","C661","C664","C667"],
+  "size_bytes": 84,
+  "entry": "C614",
+  "entry_points": ["C614","C619","C620"],
+  "resident_entries": ["C614"],
+  "incoming": ["73B0.call.C614","C5B3.branch_taken.C619","C5C0.branch_taken.C619","C5C7.branch_taken.C614","C5CC.branch_taken.C614","C5D3.branch_taken.C614","C5DB.branch_taken.C614","C5E6.branch_taken.C614","C612.jump.C620"],
+  "outgoing": ["C637.call.F4BD","C645.call.F4BD","C653.call.F4BD","C661.call.F4BD"],
+  "branches": {
+    "C617": {"test":"BNE $C623","predicate":"!Z","taken":"C623","not_taken":"C619"},
+    "C628": {"test":"BCS $C62F","predicate":"C","taken":"C62F","not_taken":"C62A"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"C614":["SP"],"C619":["SP"],"C620":["A","B","SP"]},
+    "stack_sites": {"C637":"JSR","C645":"JSR","C653":"JSR","C661":"JSR","C667":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C667":"RTS"}
+  },
+  "inputs": ["C614","C619","C63D","C64B","C659"],
+  "outputs": ["C61D","C620","C62F","C63A","C648","C656","C664"],
+  "accesses": {
+    "C614": {"op":"LDAA","operand":"$02F4","access":"R","width":8,"binding":"absolute","bytes":["02F4"],"windows":["ram"],"read_mask":"FF"},
+    "C619": {"op":"LDAA","operand":"$4E68","access":"R","width":8,"binding":"absolute","bytes":["4E68"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "C61D": {"op":"STAA","operand":"$02F3","access":"W","width":8,"binding":"absolute","bytes":["02F3"],"windows":["ram"],"write_mask":"FF"},
+    "C620": {"op":"STD","operand":"$02F4","access":"W","width":16,"binding":"absolute","bytes":["02F4","02F5"],"windows":["ram"],"write_mask":"FF"},
+    "C62F": {"op":"STAA","operand":"$01CC","access":"W","width":8,"binding":"absolute","bytes":["01CC"],"windows":["ram"],"write_mask":"FF"},
+    "C63A": {"op":"STAA","operand":"$01E4","access":"W","width":8,"binding":"absolute","bytes":["01E4"],"windows":["ram"],"write_mask":"FF"},
+    "C63D": {"op":"LDAA","operand":"$01CC","access":"R","width":8,"binding":"absolute","bytes":["01CC"],"windows":["ram"],"read_mask":"FF"},
+    "C648": {"op":"STAA","operand":"$01E3","access":"W","width":8,"binding":"absolute","bytes":["01E3"],"windows":["ram"],"write_mask":"FF"},
+    "C64B": {"op":"LDAA","operand":"$01CC","access":"R","width":8,"binding":"absolute","bytes":["01CC"],"windows":["ram"],"read_mask":"FF"},
+    "C656": {"op":"STAA","operand":"$01CD","access":"W","width":8,"binding":"absolute","bytes":["01CD"],"windows":["ram"],"write_mask":"FF"},
+    "C659": {"op":"LDAA","operand":"$01CC","access":"R","width":8,"binding":"absolute","bytes":["01CC"],"windows":["ram"],"read_mask":"FF"},
+    "C664": {"op":"STAA","operand":"$01CE","access":"W","width":8,"binding":"absolute","bytes":["01CE"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C614": {"stack":{"entry":"C614","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"6","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"C637;F4C6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C614","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"34","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C614","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"450","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "F5DC",
+  "name": "F5DC_connection_probe",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F5DC_connection_probe.pseudo.c",
+  "source_blob": "cc627a8cd3ad8e1e58301fccd66cddc6535b8bfb",
+  "status": "scoped_verified",
+  "scope": "F5DC..F5E7;5 rooted starts",
+  "open_scope": "External 180C implementation, return behavior and machine ABI remain unknown. Independent full review remains open.",
+  "legacy": ["pcm_connection_probe"],
+  "stream": "instruction",
+  "starts": ["F5DC","F5DF","F5E2","F5E4","F5E7"],
+  "size_bytes": 12,
+  "entry": "F5DC",
+  "entry_points": ["F5DC"],
+  "resident_entries": ["F5DC"],
+  "incoming": ["7B1E.call.F5DC"],
+  "outgoing": ["F5E4.call.180C"],
+  "branches": {
+    "F5E2": {"test":"BNE $F5E7","predicate":"!Z","taken":"F5E7","not_taken":"F5E4"}
+  },
+  "machine": {
+    "may_read": ["CCR.Z","SP","X"],
+    "may_write": ["CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F5DC":["SP"]},
+    "stack_sites": {"F5E4":"JSR","F5E7":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F5E7":"RTS"}
+  },
+  "inputs": ["F5DC"],
+  "outputs": [],
+  "accesses": {
+    "F5DC": {"op":"LDX","operand":"$1800","access":"R","width":16,"binding":"absolute","bytes":["1800","1801"],"windows":["external_select"],"read_mask":"FF"}
+  },
+  "order_witnesses": ["ST-15","ST-16","ST-17","ST-30"],
+  "procedure_contracts": {
+    "F5DC": {"stack":{"entry":"F5DC","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F5E4","nonlocal_call_sites":"","boundary_sites":"F5E4:opaque_callee_SP_and_depth_unknown","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F5DC","input_I0_possible_RTS_I":"0;1","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"5","transitive_opaque_call_pcs":"F5E4","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F5DC","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"23","status":"conditional_own_work_with_boundaries","boundaries":"F5E4:supplied_code","supplied_call_coefficient_bounds":"F5E4:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

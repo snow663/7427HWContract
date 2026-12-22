@@ -1,0 +1,52 @@
+{
+  "id": "88E9",
+  "name": "88E9_oxygen_combine",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/88E9_oxygen_combine.pseudo.c",
+  "source_blob": "61337d130e8ad2016b228f30f1d7289446b682c1",
+  "status": "scoped_verified",
+  "scope": "88E9..891D;20 rooted starts",
+  "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+  "legacy": ["pcm_oxygen_combine"],
+  "stream": "instruction",
+  "starts": ["88E9","88EC","88F0","88F3","88F7","88FB","88FE","8901","8903","8906","8909","890C","890E","890F","8911","8914","8916","8918","891A","891D"],
+  "size_bytes": 53,
+  "entry": "88E9",
+  "entry_points": ["88E9","8911"],
+  "resident_entries": [],
+  "incoming": ["878D.jump.8911","88E0.jump.88E9","88E2.branch_taken.88E9","88E6.fallthrough.88E9"],
+  "outgoing": [],
+  "branches": {
+    "88EC": {"test":"BRCLR $3E,#$40,$8911","predicate":"all selected bits clear","taken":"8911","not_taken":"88F0"},
+    "88F3": {"test":"BRCLR $00,X,#$08,$8906","predicate":"all selected bits clear","taken":"8906","not_taken":"88F7"},
+    "88F7": {"test":"BRCLR $44,#$02,$8906","predicate":"all selected bits clear","taken":"8906","not_taken":"88FB"},
+    "8901": {"test":"BCC $8906","predicate":"!C","taken":"8906","not_taken":"8903"},
+    "890C": {"test":"BCC $8918","predicate":"!C","taken":"8918","not_taken":"890E"},
+    "8914": {"test":"BCC $8918","predicate":"!C","taken":"8918","not_taken":"8916"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","SP","X"],
+    "may_write": ["A","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"88E9":["SP"],"8911":["A","SP"]},
+    "stack_sites": {"891D":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"891D":"RTS"}
+  },
+  "inputs": ["88E9","88EC","88F3","88F7","88FB","88FE","8906","8909","8911"],
+  "outputs": ["8903","891A"],
+  "accesses": {
+    "88E9": {"op":"LDAA","operand":"$027A","access":"R","width":8,"binding":"absolute","bytes":["027A"],"windows":["ram"],"read_mask":"FF"},
+    "88EC": {"op":"BRCLR","operand":"$3E,#$40,$8911","access":"R","width":8,"binding":"absolute","bytes":["003E"],"windows":["ram"],"read_mask":"40"},
+    "88F3": {"op":"BRCLR","operand":"$00,X,#$08,$8906","access":"R","width":8,"binding":"finite_context_union","expression":"$400B","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400B"],"windows":["calibration_or_header"],"read_mask":"08","requires":["88EC.not_taken"]},
+    "88F7": {"op":"BRCLR","operand":"$44,#$02,$8906","access":"R","width":8,"binding":"absolute","bytes":["0044"],"windows":["ram"],"read_mask":"02","requires":["88EC.not_taken","88F3.not_taken"]},
+    "88FB": {"op":"LDAA","operand":"$4912","access":"R","width":8,"binding":"absolute","bytes":["4912"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["88EC.not_taken","88F3.not_taken","88F7.not_taken"]},
+    "88FE": {"op":"CMPA","operand":"$027A","access":"R","width":8,"binding":"absolute","bytes":["027A"],"windows":["ram"],"read_mask":"FF","requires":["88EC.not_taken","88F3.not_taken","88F7.not_taken"]},
+    "8903": {"op":"STAA","operand":"$027A","access":"W","width":8,"binding":"absolute","bytes":["027A"],"windows":["ram"],"write_mask":"FF","requires":["88EC.not_taken","88F3.not_taken","88F7.not_taken","8901.not_taken"]},
+    "8906": {"op":"LDAA","operand":"$020F","access":"R","width":8,"binding":"absolute","bytes":["020F"],"windows":["ram"],"read_mask":"FF","requires":["88EC.not_taken"]},
+    "8909": {"op":"SUBA","operand":"$027A","access":"R","width":8,"binding":"absolute","bytes":["027A"],"windows":["ram"],"read_mask":"FF","requires":["88EC.not_taken"]},
+    "8911": {"op":"ADDA","operand":"$020F","access":"R","width":8,"binding":"absolute","bytes":["020F"],"windows":["ram"],"read_mask":"FF"},
+    "891A": {"op":"STAA","operand":"$026F","access":"W","width":8,"binding":"absolute","bytes":["026F"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

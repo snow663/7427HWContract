@@ -1,0 +1,45 @@
+{
+  "id": "785A",
+  "name": "785A_reference_bank_guard",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/785A_reference_bank_guard.pseudo.c",
+  "source_blob": "ce7351802b19d3d68c171115110561ea2bcf80c8",
+  "status": "scoped_verified",
+  "scope": "785A..7874;12 rooted starts",
+  "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+  "legacy": ["pcm_reference_bank_guard"],
+  "stream": "instruction",
+  "starts": ["785A","785D","785F","7861","7864","7866","7868","7869","786C","786F","7871","7874"],
+  "size_bytes": 27,
+  "entry": "785A",
+  "entry_points": ["785A"],
+  "resident_entries": ["785A"],
+  "incoming": ["75D1.call.785A","774C.call.785A"],
+  "outgoing": [],
+  "branches": {
+    "785F": {"test":"BEQ $7874","predicate":"Z","taken":"7874","not_taken":"7861"},
+    "7866": {"test":"BEQ $786C","predicate":"Z","taken":"786C","not_taken":"7868"},
+    "786F": {"test":"BLS $7874","predicate":"C | Z","taken":"7874","not_taken":"7871"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"785A":["SP"]},
+    "stack_sites": {"7874":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7874":"RTS"}
+  },
+  "inputs": ["785A","7861","786C","7871"],
+  "outputs": ["7869","7871"],
+  "accesses": {
+    "785A": {"op":"LDAA","operand":"$5B03","access":"R","width":8,"binding":"absolute","bytes":["5B03"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "7861": {"op":"LDAA","operand":"$084E","access":"R","width":8,"binding":"absolute","bytes":["084E"],"windows":["external_select"],"read_mask":"FF","requires":["785F.not_taken"]},
+    "7869": {"op":"STAA","operand":"$084E","access":"W","width":8,"binding":"absolute","bytes":["084E"],"windows":["external_select"],"write_mask":"FF","requires":["785F.not_taken","7866.not_taken"]},
+    "786C": {"op":"CMPA","operand":"$4E6F","access":"R","width":8,"binding":"absolute","bytes":["4E6F"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["785F.not_taken"]},
+    "7871": {"op":"BSET","operand":"$19,#$40","access":"RW","width":8,"binding":"absolute","bytes":["0019"],"windows":["ram"],"read_mask":"BF","write_mask":"40","requires":["785F.not_taken","786F.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "785A": {"stack":{"entry":"785A","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"785A","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"12","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"785A","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"42","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

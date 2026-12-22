@@ -1,0 +1,35 @@
+{
+  "id": "7B14",
+  "name": "7B14_slot_06",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B14_slot_06.pseudo.c",
+  "source_blob": "7b1baffbb8da45cab80d1984ec9adcf94726020e",
+  "status": "scoped_verified",
+  "scope": "7B14..7B1A;3 rooted starts",
+  "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+  "legacy": ["pcm_slot_06"],
+  "stream": "instruction",
+  "starts": ["7B14","7B17","7B1A"],
+  "size_bytes": 7,
+  "entry": "7B14",
+  "entry_points": ["7B14"],
+  "resident_entries": ["7B14"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7B14"],
+  "outgoing": ["7B14.call.CB15","7B17.call.CE10"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7B14":["SP"]},
+    "stack_sites": {"7B14":"JSR","7B17":"JSR","7B1A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7B1A":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7B14": {"stack":{"entry":"7B14","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7B14","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B14","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"3","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B14","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"449","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

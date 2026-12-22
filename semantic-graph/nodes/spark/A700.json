@@ -1,0 +1,47 @@
+{
+  "id": "A700",
+  "name": "A700_spark_base",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A700_spark_base.pseudo.c",
+  "source_blob": "ced4a8c7ba33b0613a60505ef590104290a0ed00",
+  "status": "scoped_verified",
+  "scope": "A700..A72A;17 rooted starts",
+  "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+  "legacy": ["pcm_spark_base","pcm_spark_calculate","pcm_spark_composite","pcm_spark_terms"],
+  "stream": "instruction",
+  "starts": ["A700","A703","A706","A709","A70C","A70F","A713","A716","A719","A71B","A71D","A71F","A721","A723","A725","A727","A72A"],
+  "size_bytes": 45,
+  "entry": "A700",
+  "entry_points": ["A700"],
+  "resident_entries": [],
+  "incoming": ["A6F8.branch_taken.A700","A6FD.fallthrough.A700"],
+  "outgoing": ["A727.call.F4DE","A72A.fallthrough.A72D"],
+  "branches": {
+    "A70F": {"test":"BRCLR $50,#$40,$A716","predicate":"all selected bits clear","taken":"A716","not_taken":"A713"},
+    "A71D": {"test":"BLS $A727","predicate":"C | Z","taken":"A727","not_taken":"A71F"},
+    "A723": {"test":"BCC $A727","predicate":"!C","taken":"A727","not_taken":"A725"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A700":["SP"]},
+    "stack_sites": {"A727":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A700","A706","A70F","A716","A719","A71F"],
+  "outputs": ["A703","A709","A72A"],
+  "accesses": {
+    "A700": {"op":"LDAB","operand":"$01C1","access":"R","width":8,"binding":"absolute","bytes":["01C1"],"windows":["ram"],"read_mask":"FF"},
+    "A703": {"op":"STAB","operand":"$01C2","access":"W","width":8,"binding":"absolute","bytes":["01C2"],"windows":["ram"],"write_mask":"FF"},
+    "A706": {"op":"LDAB","operand":"$01C0","access":"R","width":8,"binding":"absolute","bytes":["01C0"],"windows":["ram"],"read_mask":"FF"},
+    "A709": {"op":"STAB","operand":"$01C1","access":"W","width":8,"binding":"absolute","bytes":["01C1"],"windows":["ram"],"write_mask":"FF"},
+    "A70F": {"op":"BRCLR","operand":"$50,#$40,$A716","access":"R","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"40"},
+    "A716": {"op":"LDAB","operand":"$01C0","access":"R","width":8,"binding":"absolute","bytes":["01C0"],"windows":["ram"],"read_mask":"FF"},
+    "A719": {"op":"LDAA","operand":"$61","access":"R","width":8,"binding":"absolute","bytes":["0061"],"windows":["ram"],"read_mask":"FF"},
+    "A71F": {"op":"LDAA","operand":"$62","access":"R","width":8,"binding":"absolute","bytes":["0062"],"windows":["ram"],"read_mask":"FF","requires":["A71D.not_taken"]},
+    "A72A": {"op":"STAA","operand":"$01F8","access":"W","width":8,"binding":"absolute","bytes":["01F8"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

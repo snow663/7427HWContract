@@ -1,0 +1,43 @@
+{
+  "id": "D969",
+  "name": "D969_pressure_baro_factor",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/D969_pressure_baro_factor.pseudo.c",
+  "source_blob": "2961a633481662636d31de848e1e310058cc0569",
+  "status": "scoped_verified",
+  "scope": "D969..D97F;12 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_pressure_baro_factor"],
+  "stream": "instruction",
+  "starts": ["D969","D96B","D96D","D96F","D970","D973","D975","D977","D979","D97B","D97E","D97F"],
+  "size_bytes": 23,
+  "entry": "D969",
+  "entry_points": ["D969"],
+  "resident_entries": ["D969"],
+  "incoming": ["B6D8.call.D969"],
+  "outgoing": [],
+  "branches": {
+    "D973": {"test":"BMI $D977","predicate":"N","taken":"D977","not_taken":"D975"},
+    "D979": {"test":"BGT $D97E","predicate":"!Z & (N == V)","taken":"D97E","not_taken":"D97B"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"D969":["SP","X"]},
+    "stack_sites": {"D97F":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"D97F":"RTS"}
+  },
+  "inputs": ["D969","D96D","D970","D975"],
+  "outputs": [],
+  "accesses": {
+    "D969": {"op":"LDAA","operand":"$AC","access":"R","width":8,"binding":"absolute","bytes":["00AC"],"windows":["ram"],"read_mask":"FF"},
+    "D96D": {"op":"LDAB","operand":"$00,X","access":"R","width":8,"binding":"caller_parameter","expression":"entry_X","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF"},
+    "D970": {"op":"TST","operand":"$00AC","access":"R","width":8,"binding":"absolute","bytes":["00AC"],"windows":["ram"],"read_mask":"FF"},
+    "D975": {"op":"SUBA","operand":"$00,X","access":"R","width":8,"binding":"caller_parameter","expression":"entry_X","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","requires":["D973.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "D969": {"stack":{"entry":"D969","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D969","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"12","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D969","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"48","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

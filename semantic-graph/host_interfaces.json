@@ -1,0 +1,119 @@
+{
+  "pcm_delay_cycles": {
+    "inputs": [
+      "platform.context",
+      "cycles"
+    ],
+    "effects": [
+      "delegate delay_cycles for at least the requested nominal E cycles"
+    ],
+    "failure": "PCM_NO_HARDWARE on missing binding, otherwise provider status",
+    "blob": "260c2cf5b34e9ec294c31989cb5bcbbf9ac76ddc"
+  },
+  "pcm_mask_irq": {
+    "inputs": [
+      "platform.context",
+      "masked"
+    ],
+    "effects": [
+      "delegate absolute interrupt mask assignment"
+    ],
+    "failure": "PCM_NO_HARDWARE on missing binding, otherwise provider status",
+    "blob": "f4a9db4145e503e0b227e6e09052e9ae112096e7"
+  },
+  "pcm_read8": {
+    "inputs": [
+      "platform.context",
+      "address",
+      "bind_fuel_ram_owners"
+    ],
+    "effects": [
+      "one byte callback",
+      "on success optionally merge named fuel bits into *value"
+    ],
+    "failure": "PCM_NO_HARDWARE or provider failure before owner sampling",
+    "blob": "5d741f0f07566c7c3793f5e126a5b1e88aff2271"
+  },
+  "pcm_read16": {
+    "inputs": [
+      "platform.context",
+      "address",
+      "bind_fuel_ram_owners"
+    ],
+    "effects": [
+      "one word callback",
+      "on success optionally replace *value from word owner or merge two byte owners with no low-byte wrap at FFFF"
+    ],
+    "failure": "PCM_NO_HARDWARE or provider failure before owner sampling",
+    "blob": "edca1cc89713df59536d24eea120587905d9d1b0"
+  },
+  "pcm_write8": {
+    "inputs": [
+      "platform.context",
+      "address",
+      "value",
+      "bind_fuel_ram_owners"
+    ],
+    "effects": [
+      "one byte callback",
+      "on success optionally mirror owned fuel bits"
+    ],
+    "failure": "PCM_NO_HARDWARE or provider failure before mirroring",
+    "blob": "3f69e625871ce8574872928dcbb28940ff8cd480"
+  },
+  "pcm_write16": {
+    "inputs": [
+      "platform.context",
+      "address",
+      "value",
+      "bind_fuel_ram_owners"
+    ],
+    "effects": [
+      "one word callback",
+      "on success optionally mirror word owner or split byte owners with no low-byte wrap at FFFF"
+    ],
+    "failure": "PCM_NO_HARDWARE or provider failure before mirroring",
+    "blob": "f4835e3e17d6b52d572422e3f49d953ecba6f261"
+  },
+  "pcm_update8": {
+    "inputs": [
+      "address",
+      "clear",
+      "set",
+      "caller IRQ mask policy"
+    ],
+    "effects": [
+      "read byte",
+      "write (value & ~clear) | set"
+    ],
+    "failure": "read failure suppresses write, otherwise return write status",
+    "blob": "6d873f12ec8b82bc502977854c156ff1cc84d8c6"
+  },
+  "pcm_run_task": {
+    "inputs": [
+      "task",
+      "platform.task[task]"
+    ],
+    "effects": [
+      "call bound task or store unresolved_task for a missing binding"
+    ],
+    "failure": "PCM_BAD_CONFIGURATION on out-of-range task, PCM_UNIMPLEMENTED if missing",
+    "blob": "95c8b43a150b5abb6553a4d52d5d8abf93b6f125"
+  },
+  "pcm_reset_sequence": {
+    "inputs": [
+      "early target reset precondition",
+      "platform",
+      "calibration",
+      "runtime.factory_mode"
+    ],
+    "effects": [
+      "validate and seed state",
+      "mask IRQ",
+      "entry, CPU, outputs, RAM, sensors",
+      "on ordinary path restore retained state and controllers, seed phase, reset serial and timers"
+    ],
+    "failure": "reject invalid configuration, stop on first stage failure or factory boundary",
+    "blob": "e1bb3840c5425dc26c9428fd2c7b2d9de0e2f4a5"
+  }
+}

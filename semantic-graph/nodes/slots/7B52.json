@@ -1,0 +1,40 @@
+{
+  "id": "7B52",
+  "name": "7B52_slot_0e",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B52_slot_0e.pseudo.c",
+  "source_blob": "3d6c621b052554db8ad395db684fc60fcfdb03b9",
+  "status": "scoped_verified",
+  "scope": "7B52..7B59;3 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_slot_0e"],
+  "stream": "instruction",
+  "starts": ["7B52","7B56","7B59"],
+  "size_bytes": 8,
+  "entry": "7B52",
+  "entry_points": ["7B52"],
+  "resident_entries": ["7B52"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7B52"],
+  "outgoing": [],
+  "branches": {
+    "7B52": {"test":"BRCLR $51,#$04,$7B59","predicate":"all selected bits clear","taken":"7B59","not_taken":"7B56"}
+  },
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"7B52":["SP"]},
+    "stack_sites": {"7B59":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7B59":"RTS"}
+  },
+  "inputs": ["7B52","7B56"],
+  "outputs": ["7B56"],
+  "accesses": {
+    "7B52": {"op":"BRCLR","operand":"$51,#$04,$7B59","access":"R","width":8,"binding":"absolute","bytes":["0051"],"windows":["ram"],"read_mask":"04"},
+    "7B56": {"op":"BSET","operand":"$04,#$04","access":"RW","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"FB","write_mask":"04","requires":["7B52.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7B52": {"stack":{"entry":"7B52","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B52","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"3","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B52","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"17","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

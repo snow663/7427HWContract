@@ -1,0 +1,45 @@
+{
+  "id": "A581",
+  "name": "A581_fuel_running_qualifier",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A581_fuel_running_qualifier.pseudo.c",
+  "source_blob": "2d7dc92a7d15a5107d888abc4f3aebc2ed4d1fd6",
+  "status": "scoped_verified",
+  "scope": "A581..A59A;11 rooted starts",
+  "open_scope": "Joined runtime histories of the new representation, all live alias/interrupt permutations, physical acceptance and independent full semantic review remain open",
+  "legacy": ["pcm_spark_fuel_admit"],
+  "stream": "instruction",
+  "starts": ["A581","A584","A588","A58A","A58D","A58E","A591","A593","A596","A597","A59A"],
+  "size_bytes": 26,
+  "entry": "A581",
+  "entry_points": ["A581"],
+  "resident_entries": ["A581"],
+  "incoming": ["A518.call.A581","A54E.call.A581"],
+  "outgoing": [],
+  "branches": {
+    "A588": {"test":"BCC $A596","predicate":"!C","taken":"A596","not_taken":"A58A"},
+    "A591": {"test":"BCS $A597","predicate":"C","taken":"A597","not_taken":"A593"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"A581":["SP"]},
+    "stack_sites": {"A59A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"A59A":"RTS"}
+  },
+  "inputs": ["A581","A584","A58A","A58E","A593"],
+  "outputs": ["A593","A597"],
+  "accesses": {
+    "A581": {"op":"LDD","operand":"$3FC0","access":"R","width":16,"binding":"absolute","bytes":["3FC0","3FC1"],"windows":["io2"],"read_mask":"FF"},
+    "A584": {"op":"CPD","operand":"$4135","access":"R","width":16,"binding":"absolute","bytes":["4135","4136"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A58A": {"op":"LDAA","operand":"$0211","access":"R","width":8,"binding":"absolute","bytes":["0211"],"windows":["ram"],"read_mask":"FF","requires":["A588.not_taken"]},
+    "A58E": {"op":"CMPA","operand":"$4143","access":"R","width":8,"binding":"absolute","bytes":["4143"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A588.not_taken"]},
+    "A593": {"op":"BSET","operand":"$4F,#$10","access":"RW","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["A588.not_taken","A591.not_taken"]},
+    "A597": {"op":"STAA","operand":"$0211","access":"W","width":8,"binding":"absolute","bytes":["0211"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "A581": {"stack":{"entry":"A581","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"A581","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"11","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"A581","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"45","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

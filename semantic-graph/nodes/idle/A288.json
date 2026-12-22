@@ -1,0 +1,48 @@
+{
+  "id": "A288",
+  "name": "A288_iac_publish",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/A288_iac_publish.pseudo.c",
+  "source_blob": "cd9395012b7b4d58925c0a6e73c31e528c362279",
+  "status": "scoped_verified",
+  "scope": "A288..A2AF;16 rooted starts",
+  "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+  "legacy": ["pcm_iac_publish"],
+  "stream": "instruction",
+  "starts": ["A288","A28B","A28D","A28E","A291","A294","A296","A297","A29A","A29D","A2A1","A2A4","A2A6","A2AA","A2AC","A2AF"],
+  "size_bytes": 40,
+  "entry": "A288",
+  "entry_points": ["A288","A29A"],
+  "resident_entries": [],
+  "incoming": ["9E9D.jump.A29A","A162.jump.A288","A255.jump.A288","A25A.jump.A288","A263.jump.A288","A268.jump.A288","A275.jump.A288","A27A.jump.A288","A283.jump.A288","A285.fallthrough.A288"],
+  "outgoing": [],
+  "branches": {
+    "A28B": {"test":"BEQ $A291","predicate":"Z","taken":"A291","not_taken":"A28D"},
+    "A294": {"test":"BEQ $A29A","predicate":"Z","taken":"A29A","not_taken":"A296"},
+    "A29D": {"test":"BRSET $36,#$02,$A2A4","predicate":"all selected bits set","taken":"A2A4","not_taken":"A2A1"},
+    "A2A6": {"test":"BRCLR $36,#$01,$A2AC","predicate":"all selected bits clear","taken":"A2AC","not_taken":"A2AA"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP","X"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A288":["SP"],"A29A":["SP"]},
+    "stack_sites": {"A2AF":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"A2AF":"RTS"}
+  },
+  "inputs": ["A288","A291","A29D","A2A4","A2A6","A2AA"],
+  "outputs": ["A28E","A297","A2AC"],
+  "accesses": {
+    "A288": {"op":"LDAA","operand":"$0866","access":"R","width":8,"binding":"absolute","bytes":["0866"],"windows":["external_select"],"read_mask":"FF"},
+    "A28E": {"op":"STAA","operand":"$0866","access":"W","width":8,"binding":"absolute","bytes":["0866"],"windows":["external_select"],"write_mask":"FF","requires":["A28B.not_taken"]},
+    "A291": {"op":"LDAA","operand":"$0867","access":"R","width":8,"binding":"absolute","bytes":["0867"],"windows":["external_select"],"read_mask":"FF"},
+    "A297": {"op":"STAA","operand":"$0867","access":"W","width":8,"binding":"absolute","bytes":["0867"],"windows":["external_select"],"write_mask":"FF","requires":["A294.not_taken"]},
+    "A29D": {"op":"BRSET","operand":"$36,#$02,$A2A4","access":"R","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"02"},
+    "A2A4": {"op":"LDAA","operand":"$02,X","access":"R","width":8,"binding":"finite_context_union","expression":"$029F;$02A9","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["029F","02A9"],"windows":["ram"],"read_mask":"FF"},
+    "A2A6": {"op":"BRCLR","operand":"$36,#$01,$A2AC","access":"R","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"01"},
+    "A2AA": {"op":"LDAA","operand":"$05,X","access":"R","width":8,"binding":"finite_context_union","expression":"$02A2;$02AC","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["02A2","02AC"],"windows":["ram"],"read_mask":"FF","requires":["A2A6.not_taken"]},
+    "A2AC": {"op":"STAA","operand":"$086A","access":"W","width":8,"binding":"absolute","bytes":["086A"],"windows":["external_select"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

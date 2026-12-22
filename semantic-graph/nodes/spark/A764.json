@@ -1,0 +1,40 @@
+{
+  "id": "A764",
+  "name": "A764_spark_altitude",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A764_spark_altitude.pseudo.c",
+  "source_blob": "244c5cdb8e041f5b640768e34f5985991afc2f5f",
+  "status": "scoped_verified",
+  "scope": "A764..A777;8 rooted starts",
+  "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+  "legacy": ["pcm_spark_altitude"],
+  "stream": "instruction",
+  "starts": ["A764","A767","A769","A76B","A76E","A771","A774","A777"],
+  "size_bytes": 22,
+  "entry": "A764",
+  "entry_points": ["A764"],
+  "resident_entries": [],
+  "incoming": ["A761.fallthrough.A764"],
+  "outgoing": ["A769.branch_taken.A77A","A774.call.F4DE","A777.fallthrough.A77A"],
+  "branches": {
+    "A769": {"test":"BEQ $A77A","predicate":"Z","taken":"A77A","not_taken":"A76B"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A764":["SP"]},
+    "stack_sites": {"A774":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A764","A76B","A76E"],
+  "outputs": ["A777"],
+  "accesses": {
+    "A764": {"op":"LDAA","operand":"$400D","access":"R","width":8,"binding":"absolute","bytes":["400D"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A76B": {"op":"LDAA","operand":"$01CC","access":"R","width":8,"binding":"absolute","bytes":["01CC"],"windows":["ram"],"read_mask":"FF","requires":["A769.not_taken"]},
+    "A76E": {"op":"LDAB","operand":"$01C9","access":"R","width":8,"binding":"absolute","bytes":["01C9"],"windows":["ram"],"read_mask":"FF","requires":["A769.not_taken"]},
+    "A777": {"op":"STAA","operand":"$01FB","access":"W","width":8,"binding":"absolute","bytes":["01FB"],"windows":["ram"],"write_mask":"FF","requires":["A769.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

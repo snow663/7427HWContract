@@ -1,0 +1,53 @@
+{
+  "id": "E4EA",
+  "name": "E4EA_closed_loop_mode",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E4EA_closed_loop_mode.pseudo.c",
+  "source_blob": "c20245d3d9f44cbfd5dbcddbeafeea6fc0f775e4",
+  "status": "scoped_verified",
+  "scope": "E4EA..E51C;19 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["E4EA","E4EC","E4EF","E4F1","E4F5","E4F8","E4FA","E4FC","E4FF","E502","E506","E509","E50B","E50E","E511","E514","E516","E519","E51C"],
+  "size_bytes": 52,
+  "entry": "E4EA",
+  "entry_points": ["E4EA","E4FC","E50B","E516"],
+  "resident_entries": [],
+  "incoming": ["E490.jump.E516","E49E.branch_taken.E516","E4A2.jump.E4FC","E4B5.branch_taken.E516","E4B9.branch_taken.E4EA","E4BD.branch_taken.E4EA","E4CF.branch_taken.E50B","E4DD.jump.E50B","E4E2.branch_taken.E50B","E4E7.fallthrough.E4EA"],
+  "outgoing": ["E502.branch_taken.E51E","E509.jump.E561","E51C.jump.E561"],
+  "branches": {
+    "E4EF": {"test":"BLS $E519","predicate":"C | Z","taken":"E519","not_taken":"E4F1"},
+    "E4F1": {"test":"BRCLR $86,#$40,$E4FC","predicate":"all selected bits clear","taken":"E4FC","not_taken":"E4F5"},
+    "E4FA": {"test":"BNE $E519","predicate":"!Z","taken":"E519","not_taken":"E4FC"},
+    "E502": {"test":"BRCLR $50,#$02,$E51E","predicate":"all selected bits clear","taken":"E51E","not_taken":"E506"},
+    "E514": {"test":"BCC $E519","predicate":"!C","taken":"E519","not_taken":"E516"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","CCR.Z"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"E4EA":[],"E4FC":[],"E50B":[],"E516":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E4EA","E4EC","E4F1","E4F5","E4FC","E4FF","E502","E506","E50B","E50E","E511","E516","E519"],
+  "outputs": ["E4FC","E4FF","E506","E50B","E516","E519"],
+  "accesses": {
+    "E4EA": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "E4EC": {"op":"CMPA","operand":"$48D0","access":"R","width":8,"binding":"absolute","bytes":["48D0"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "E4F1": {"op":"BRCLR","operand":"$86,#$40,$E4FC","access":"R","width":8,"binding":"absolute","bytes":["0086"],"windows":["ram"],"read_mask":"40","requires":["E4EF.not_taken"]},
+    "E4F5": {"op":"LDAA","operand":"$0801","access":"R","width":8,"binding":"absolute","bytes":["0801"],"windows":["external_select"],"read_mask":"FF","requires":["E4EF.not_taken","E4F1.not_taken"]},
+    "E4FC": {"op":"BSET","operand":"$46,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0046"],"windows":["ram"],"read_mask":"7F","write_mask":"80"},
+    "E4FF": {"op":"BSET","operand":"$3E,#$A0","access":"RW","width":8,"binding":"absolute","bytes":["003E"],"windows":["ram"],"read_mask":"5F","write_mask":"A0"},
+    "E502": {"op":"BRCLR","operand":"$50,#$02,$E51E","access":"R","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"02"},
+    "E506": {"op":"BCLR","operand":"$3E,#$82","access":"RW","width":8,"binding":"absolute","bytes":["003E"],"windows":["ram"],"read_mask":"7D","write_mask":"82","requires":["E502.not_taken"]},
+    "E50B": {"op":"BSET","operand":"$52,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0052"],"windows":["ram"],"read_mask":"7F","write_mask":"80"},
+    "E50E": {"op":"LDAA","operand":"$024A","access":"R","width":8,"binding":"absolute","bytes":["024A"],"windows":["ram"],"read_mask":"FF"},
+    "E511": {"op":"CMPA","operand":"$48E9","access":"R","width":8,"binding":"absolute","bytes":["48E9"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "E516": {"op":"BCLR","operand":"$52,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0052"],"windows":["ram"],"read_mask":"7F","write_mask":"80"},
+    "E519": {"op":"BCLR","operand":"$3E,#$A2","access":"RW","width":8,"binding":"absolute","bytes":["003E"],"windows":["ram"],"read_mask":"5D","write_mask":"A2"}
+  },
+  "order_witnesses": ["ST-18"],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,46 @@
+{
+  "id": "F90B",
+  "name": "F90B_serial_receive",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F90B_serial_receive.pseudo.c",
+  "source_blob": "c6f95669b8a4e93d42763dea4dee0530dc12ed1b",
+  "status": "scoped_verified",
+  "scope": "F90B..F925;11 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_receive"],
+  "stream": "instruction",
+  "starts": ["F90B","F90E","F911","F914","F917","F919","F91B","F91C","F91F","F922","F925"],
+  "size_bytes": 28,
+  "entry": "F90B",
+  "entry_points": ["F90B"],
+  "resident_entries": ["F90B"],
+  "incoming": ["F7F5.call.F90B"],
+  "outgoing": ["F919.branch_taken.F939","F925.branch_not_taken.F927","F925.branch_taken.F955"],
+  "branches": {
+    "F919": {"test":"BNE $F939","predicate":"!Z","taken":"F939","not_taken":"F91B"},
+    "F925": {"test":"BNE $F955","predicate":"!Z","taken":"F955","not_taken":"F927"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","X"],
+    "local_live_in": {"F90B":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F90B","F90E","F911","F91C","F922"],
+  "outputs": ["F914","F91F"],
+  "accesses": {
+    "F90B": {"op":"LDAB","operand":"$302E","access":"R","width":8,"binding":"absolute","bytes":["302E"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F90E": {"op":"LDAA","operand":"$302F","access":"R","width":8,"binding":"absolute","bytes":["302F"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F911": {"op":"LDX","operand":"$0362","access":"R","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"read_mask":"FF"},
+    "F914": {"op":"CLR","operand":"$0367","access":"W","width":8,"binding":"absolute","bytes":["0367"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects"},
+    "F91C": {"op":"ADDB","operand":"$0361","access":"R","width":8,"binding":"absolute","bytes":["0361"],"windows":["ram"],"read_mask":"FF","requires":["F919.not_taken"]},
+    "F91F": {"op":"STAB","operand":"$0361","access":"W","width":8,"binding":"absolute","bytes":["0361"],"windows":["ram"],"write_mask":"FF","requires":["F919.not_taken"]},
+    "F922": {"op":"LDAB","operand":"$0360","access":"R","width":8,"binding":"absolute","bytes":["0360"],"windows":["ram"],"read_mask":"FF","requires":["F919.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F90B": {"stack":{"entry":"F90B","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"FA3E","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F90B","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"149","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F90B","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5567","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "B2B2",
+  "name": "B2B2_resident_gear_ratio",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B2B2_resident_gear_ratio.pseudo.c",
+  "source_blob": "854eed4e22088e867f6f01085228e6570d33521e",
+  "status": "scoped_verified",
+  "scope": "B2B2..B2C8;10 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_gear_ratio"],
+  "stream": "instruction",
+  "starts": ["B2B2","B2B5","B2B9","B2BC","B2BE","B2C2","B2C4","B2C5","B2C6","B2C8"],
+  "size_bytes": 23,
+  "entry": "B2B2",
+  "entry_points": ["B2B2"],
+  "resident_entries": ["B2B2"],
+  "incoming": ["B240.call.B2B2"],
+  "outgoing": [],
+  "branches": {
+    "B2B5": {"test":"BRSET $A2,#$20,$B2C8","predicate":"all selected bits set","taken":"B2C8","not_taken":"B2B9"},
+    "B2BE": {"test":"BRCLR $98,#$04,$B2C4","predicate":"all selected bits clear","taken":"B2C4","not_taken":"B2C2"}
+  },
+  "machine": {
+    "may_read": ["B","SP","X"],
+    "may_write": ["B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"B2B2":["SP"]},
+    "stack_sites": {"B2C8":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B2C8":"RTS"}
+  },
+  "inputs": ["B2B2","B2B5","B2BC","B2BE","B2C6"],
+  "outputs": [],
+  "accesses": {
+    "B2B2": {"op":"LDX","operand":"$5B43","access":"R","width":16,"binding":"absolute","bytes":["5B43","5B44"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "B2B5": {"op":"BRSET","operand":"$A2,#$20,$B2C8","access":"R","width":8,"binding":"absolute","bytes":["00A2"],"windows":["ram"],"read_mask":"20"},
+    "B2BC": {"op":"LDAB","operand":"$D9","access":"R","width":8,"binding":"absolute","bytes":["00D9"],"windows":["ram"],"read_mask":"FF","requires":["B2B5.not_taken"]},
+    "B2BE": {"op":"BRCLR","operand":"$98,#$04,$B2C4","access":"R","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"04","requires":["B2B5.not_taken"]},
+    "B2C6": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"address_formula","expression":"u16((selected_speed_pointer_table+u8(2*gear_or_forced_one)) + $00)","condition":"table supplied by caller; 0098.2 substitutes gear=1 before byte ASLB","role":"speed estimator word pointer selection","bytes":[],"windows":[],"read_mask":"FF","requires":["B2B5.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B2B2": {"stack":{"entry":"B2B2","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B2B2","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"10","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B2B2","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"40","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

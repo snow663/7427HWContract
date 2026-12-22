@@ -1,0 +1,35 @@
+{
+  "id": "7B5A",
+  "name": "7B5A_slot_f_entry",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B5A_slot_f_entry.pseudo.c",
+  "source_blob": "3e35e2a65d2792b5fa7cec4a98b94a6cdbfe9b72",
+  "status": "scoped_verified",
+  "scope": "7B5A..7B5D;2 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, electrical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_slot_0f"],
+  "stream": "instruction",
+  "starts": ["7B5A","7B5D"],
+  "size_bytes": 6,
+  "entry": "7B5A",
+  "entry_points": ["7B5A"],
+  "resident_entries": ["7B5A"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7B5A"],
+  "outgoing": ["7B5A.call.C514","7B5D.call.C4F5","7B5D.on_call_return.7B60"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7B5A":["SP"]},
+    "stack_sites": {"7B5A":"JSR","7B5D":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7B5A": {"stack":{"entry":"7B5A","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"9","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7B63;E6E8;E6CD","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B5A","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"7","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B5A","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"4162","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

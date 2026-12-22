@@ -1,0 +1,53 @@
+{
+  "id": "E33C",
+  "name": "E33C_fuel_startup_seed",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E33C_fuel_startup_seed.pseudo.c",
+  "source_blob": "1f4aece564b5962a200e4e101a468580508f85ca",
+  "status": "scoped_verified",
+  "scope": "E33C..E38C;29 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_fuel_startup","pcm_fuel_startup_seed"],
+  "stream": "instruction",
+  "starts": ["E33C","E340","E344","E346","E349","E34C","E34F","E352","E354","E357","E35A","E35D","E35F","E362","E365","E368","E36A","E36D","E370","E373","E376","E379","E37B","E37E","E381","E384","E386","E389","E38C"],
+  "size_bytes": 83,
+  "entry": "E33C",
+  "entry_points": ["E33C"],
+  "resident_entries": [],
+  "incoming": ["E339.fallthrough.E33C"],
+  "outgoing": ["E33C.branch_taken.E38F","E349.call.F4C1","E354.call.F4B6","E35F.call.F4B6","E36A.call.F4C1","E37B.call.F4C1","E386.call.F4B6","E38C.jump.E477"],
+  "branches": {
+    "E33C": {"test":"BRSET $4F,#$10,$E38F","predicate":"all selected bits set","taken":"E38F","not_taken":"E340"},
+    "E340": {"test":"BRSET $04,#$08,$E376","predicate":"all selected bits set","taken":"E376","not_taken":"E344"}
+  },
+  "machine": {
+    "may_read": ["A","B","SP"],
+    "may_write": ["A","B","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E33C":["SP"]},
+    "stack_sites": {"E349":"JSR","E354":"JSR","E35F":"JSR","E36A":"JSR","E37B":"JSR","E386":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E33C","E340","E344","E352","E35D","E368","E370","E379","E384"],
+  "outputs": ["E34C","E357","E362","E36D","E373","E37E","E389"],
+  "accesses": {
+    "E33C": {"op":"BRSET","operand":"$4F,#$10,$E38F","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"10"},
+    "E340": {"op":"BRSET","operand":"$04,#$08,$E376","access":"R","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"08","requires":["E33C.not_taken"]},
+    "E344": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E34C": {"op":"STAA","operand":"$02C8","access":"W","width":8,"binding":"absolute","bytes":["02C8"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E352": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E357": {"op":"STAA","operand":"$02CB","access":"W","width":8,"binding":"absolute","bytes":["02CB"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E35D": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E362": {"op":"STAA","operand":"$02CC","access":"W","width":8,"binding":"absolute","bytes":["02CC"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E368": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E36D": {"op":"STAA","operand":"$02C9","access":"W","width":8,"binding":"absolute","bytes":["02C9"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E370": {"op":"LDAB","operand":"$4929","access":"R","width":8,"binding":"absolute","bytes":["4929"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E373": {"op":"STAB","operand":"$02CA","access":"W","width":8,"binding":"absolute","bytes":["02CA"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken","E340.not_taken"]},
+    "E379": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E33C.not_taken"]},
+    "E37E": {"op":"STAA","operand":"$0267","access":"W","width":8,"binding":"absolute","bytes":["0267"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken"]},
+    "E384": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E33C.not_taken"]},
+    "E389": {"op":"STAA","operand":"$01FF","access":"W","width":8,"binding":"absolute","bytes":["01FF"],"windows":["ram"],"write_mask":"FF","requires":["E33C.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

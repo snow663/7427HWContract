@@ -1,0 +1,40 @@
+{
+  "id": "F8F4",
+  "name": "F8F4_serial_finish",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F8F4_serial_finish.pseudo.c",
+  "source_blob": "31475060917cf66db80a291d37340a498ff70efb",
+  "status": "scoped_verified",
+  "scope": "F8F4..F90A;10 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_finish"],
+  "stream": "instruction",
+  "starts": ["F8F4","F8F5","F8F6","F8F9","F8FC","F8FF","F902","F905","F907","F90A"],
+  "size_bytes": 23,
+  "entry": "F8F4",
+  "entry_points": ["F8F4","F90A"],
+  "resident_entries": [],
+  "incoming": ["F8E0.branch_taken.F8F4","F8F2.jump.F90A"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F8F4":["SP"],"F90A":["SP"]},
+    "stack_sites": {"F90A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F90A":"RTS"}
+  },
+  "inputs": ["F8F6","F8FF","F902"],
+  "outputs": ["F8F6","F8F9","F8FC","F907"],
+  "accesses": {
+    "F8F6": {"op":"BCLR","operand":"$3B,#$80","access":"RW","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"7F","write_mask":"80"},
+    "F8F9": {"op":"STD","operand":"$0360","access":"W","width":16,"binding":"absolute","bytes":["0360","0361"],"windows":["ram"],"write_mask":"FF"},
+    "F8FC": {"op":"STD","operand":"$0362","access":"W","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"write_mask":"FF"},
+    "F8FF": {"op":"LDAA","operand":"$302E","access":"R","width":8,"binding":"absolute","bytes":["302E"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F902": {"op":"LDAA","operand":"$302F","access":"R","width":8,"binding":"absolute","bytes":["302F"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F907": {"op":"STAA","operand":"$302D","access":"W","width":8,"binding":"absolute","bytes":["302D"],"windows":["cpu_register"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

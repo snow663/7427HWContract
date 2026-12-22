@@ -1,0 +1,35 @@
+{
+  "id": "7B1B",
+  "name": "7B1B_slot_07",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B1B_slot_07.pseudo.c",
+  "source_blob": "d0a8be5e9a198fa745e1f46aaae642a34a4f323c",
+  "status": "scoped_verified",
+  "scope": "7B1B..7B2A;6 rooted starts",
+  "open_scope": "Joined execution of semantic notation, live bus/interrupt and stack alias permutations, physical device qualification and independent full review remain open",
+  "legacy": ["pcm_slot_07"],
+  "stream": "instruction",
+  "starts": ["7B1B","7B1E","7B21","7B24","7B27","7B2A"],
+  "size_bytes": 16,
+  "entry": "7B1B",
+  "entry_points": ["7B1B"],
+  "resident_entries": ["7B1B"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7B1B"],
+  "outgoing": ["7B1B.call.C514","7B1E.call.F5DC","7B21.call.9E99","7B24.call.CA6B","7B27.call.ACA7"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7B1B":["SP"]},
+    "stack_sites": {"7B1B":"JSR","7B1E":"JSR","7B21":"JSR","7B24":"JSR","7B27":"JSR","7B2A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7B2A":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": ["ST-17","ST-30"],
+  "procedure_contracts": {
+    "7B1B": {"stack":{"entry":"7B1B","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"13","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7B24;CAA0;F502","nonlocal_call_sites":"","boundary_sites":"F5E4:opaque_callee_SP_and_depth_unknown","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B1B","input_I0_possible_RTS_I":"0;1","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"6","transitive_opaque_call_pcs":"F5E4","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B1B","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"3773","status":"conditional_own_work_with_boundaries","boundaries":"F5E4:supplied_code","supplied_call_coefficient_bounds":"F5E4:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

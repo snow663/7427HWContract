@@ -1,0 +1,46 @@
+{
+  "id": "F715",
+  "name": "F715_service_engine",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/F715_service_engine.pseudo.c",
+  "source_blob": "33fdb61afd2304feba976df6fc949f50ceedc32e",
+  "status": "scoped_verified",
+  "scope": "F715..F736;13 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_service_engine"],
+  "stream": "instruction",
+  "starts": ["F715","F719","F71C","F71E","F720","F723","F726","F728","F72A","F72E","F731","F734","F736"],
+  "size_bytes": 36,
+  "entry": "F715",
+  "entry_points": ["F715"],
+  "resident_entries": [],
+  "incoming": ["F6F5.branch_taken.F715","F700.branch_taken.F715","F712.fallthrough.F715"],
+  "outgoing": ["F715.branch_taken.F739","F71E.branch_taken.F739","F72A.branch_taken.F739","F72E.call.F280","F734.jump.F739","F736.fallthrough.F739"],
+  "branches": {
+    "F715": {"test":"BRCLR $42,#$01,$F739","predicate":"all selected bits clear","taken":"F739","not_taken":"F719"},
+    "F71E": {"test":"BNE $F739","predicate":"!Z","taken":"F739","not_taken":"F720"},
+    "F728": {"test":"BEQ $F736","predicate":"Z","taken":"F736","not_taken":"F72A"},
+    "F72A": {"test":"BRSET $45,#$10,$F739","predicate":"all selected bits set","taken":"F739","not_taken":"F72E"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F715":["SP"]},
+    "stack_sites": {"F72E":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F715","F719","F720","F723","F72A","F731","F736"],
+  "outputs": ["F720","F731","F736"],
+  "accesses": {
+    "F715": {"op":"BRCLR","operand":"$42,#$01,$F739","access":"R","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"01"},
+    "F719": {"op":"LDAA","operand":"$038E","access":"R","width":8,"binding":"absolute","bytes":["038E"],"windows":["ram"],"read_mask":"FF","requires":["F715.not_taken"]},
+    "F720": {"op":"BSET","operand":"$3B,#$10","access":"RW","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["F715.not_taken","F71E.not_taken"]},
+    "F723": {"op":"LDAA","operand":"$0391","access":"R","width":8,"binding":"absolute","bytes":["0391"],"windows":["ram"],"read_mask":"FF","requires":["F715.not_taken","F71E.not_taken"]},
+    "F72A": {"op":"BRSET","operand":"$45,#$10,$F739","access":"R","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"10","requires":["F715.not_taken","F71E.not_taken","F728.not_taken"]},
+    "F731": {"op":"BSET","operand":"$45,#$10","access":"RW","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["F715.not_taken","F71E.not_taken","F728.not_taken","F72A.not_taken"]},
+    "F736": {"op":"BCLR","operand":"$45,#$10","access":"RW","width":8,"binding":"absolute","bytes":["0045"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["F715.not_taken","F71E.not_taken","F728.taken"]}
+  },
+  "order_witnesses": ["ST-02","ST-07","ST-08"],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,40 @@
+{
+  "id": "E654",
+  "name": "E654_fault_gate_654",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/E654_fault_gate_654.pseudo.c",
+  "source_blob": "b1ad20f6203989277c234af3e8a9ad24a0b5c4b5",
+  "status": "scoped_verified",
+  "scope": "E654..E663;7 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, electrical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_transmission_fault_gate_654"],
+  "stream": "instruction",
+  "starts": ["E654","E657","E65A","E65C","E65F","E660","E663"],
+  "size_bytes": 16,
+  "entry": "E654",
+  "entry_points": ["E654"],
+  "resident_entries": ["E654"],
+  "incoming": ["B52A.call.E654"],
+  "outgoing": ["E657.call.E6BC"],
+  "branches": {
+    "E65A": {"test":"BNE $E660","predicate":"!Z","taken":"E660","not_taken":"E65C"}
+  },
+  "machine": {
+    "may_read": ["CCR.Z","SP"],
+    "may_write": ["CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E654":["SP"]},
+    "stack_sites": {"E657":"JSR","E65F":"RTS","E663":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"E65F":"RTS","E663":"RTS"}
+  },
+  "inputs": ["E65C","E660"],
+  "outputs": ["E65C","E660"],
+  "accesses": {
+    "E65C": {"op":"BCLR","operand":"$98,#$10","access":"RW","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["E65A.not_taken"]},
+    "E660": {"op":"BSET","operand":"$98,#$10","access":"RW","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["E65A.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "E654": {"stack":{"entry":"E654","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"7","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"E657;E6CD","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"E654","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"7","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"E654","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"507","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

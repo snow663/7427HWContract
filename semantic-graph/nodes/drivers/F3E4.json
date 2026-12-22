@@ -1,0 +1,38 @@
+{
+  "id": "F3E4",
+  "name": "F3E4_board_bit_toggle",
+  "subsystem": "drivers",
+  "source": "Semantically structured pseudo-source/modules/drivers/F3E4_board_bit_toggle.pseudo.c",
+  "source_blob": "071c44faae4d5a593049f6273bae054860294e27",
+  "status": "scoped_verified",
+  "scope": "F3E4..F3EC;4 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_heartbeat_toggle"],
+  "stream": "instruction",
+  "starts": ["F3E4","F3E7","F3E9","F3EC"],
+  "size_bytes": 9,
+  "entry": "F3E4",
+  "entry_points": ["F3E4"],
+  "resident_entries": ["F3E4"],
+  "incoming": ["7A32.call.F3E4","FA94.call.F3E4"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","SP"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F3E4":["SP"]},
+    "stack_sites": {"F3EC":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F3EC":"RTS"}
+  },
+  "inputs": ["F3E4"],
+  "outputs": ["F3E9"],
+  "accesses": {
+    "F3E4": {"op":"LDAA","operand":"$3066","access":"R","width":8,"binding":"absolute","bytes":["3066"],"windows":["io1"],"read_mask":"FF"},
+    "F3E9": {"op":"STAA","operand":"$3066","access":"W","width":8,"binding":"absolute","bytes":["3066"],"windows":["io1"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F3E4": {"stack":{"entry":"F3E4","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F3E4","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"4","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F3E4","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"15","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "F93B",
+  "name": "F93B_serial_header",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F93B_serial_header.pseudo.c",
+  "source_blob": "fe2fe16fba1465b7e529760505c3eec5a92c6f6c",
+  "status": "scoped_verified",
+  "scope": "F93B..F969;22 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["F93B","F93D","F93F","F942","F944","F946","F948","F94B","F94E","F950","F953","F955","F956","F958","F95A","F95C","F95E","F960","F963","F965","F966","F969"],
+  "size_bytes": 48,
+  "entry": "F93B",
+  "entry_points": ["F93B","F955"],
+  "resident_entries": [],
+  "incoming": ["F925.branch_taken.F955","F933.branch_taken.F93B"],
+  "outgoing": ["F953.jump.F9B0","F95A.branch_taken.F9B6","F95E.branch_taken.F9B6","F963.jump.F9B0","F969.branch_not_taken.F96B","F969.branch_taken.F9B9"],
+  "branches": {
+    "F93D": {"test":"BNE $F944","predicate":"!Z","taken":"F944","not_taken":"F93F"},
+    "F946": {"test":"BNE $F94B","predicate":"!Z","taken":"F94B","not_taken":"F948"},
+    "F956": {"test":"BNE $F965","predicate":"!Z","taken":"F965","not_taken":"F958"},
+    "F95A": {"test":"BCS $F9B6","predicate":"C","taken":"F9B6","not_taken":"F95C"},
+    "F95E": {"test":"BHI $F9B6","predicate":"!(C | Z)","taken":"F9B6","not_taken":"F960"},
+    "F969": {"test":"BCC $F9B9","predicate":"!C","taken":"F9B9","not_taken":"F96B"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"F93B":["A","X"],"F955":["A","B"]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F93F","F948","F966"],
+  "outputs": ["F93F","F948","F94B","F950","F960"],
+  "accesses": {
+    "F93F": {"op":"BSET","operand":"$42,#$01","access":"RW","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["F93D.not_taken"]},
+    "F948": {"op":"BSET","operand":"$42,#$02","access":"RW","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["F93D.taken","F946.not_taken"]},
+    "F94B": {"op":"STX","operand":"$0362","access":"W","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"write_mask":"FF"},
+    "F950": {"op":"STAA","operand":"$302D","access":"W","width":8,"binding":"absolute","bytes":["302D"],"windows":["cpu_register"],"write_mask":"FF"},
+    "F960": {"op":"STAA","operand":"$0365","access":"W","width":8,"binding":"absolute","bytes":["0365"],"windows":["ram"],"write_mask":"FF","requires":["F956.not_taken","F95A.not_taken","F95E.not_taken"]},
+    "F966": {"op":"CMPB","operand":"$0365","access":"R","width":8,"binding":"absolute","bytes":["0365"],"windows":["ram"],"read_mask":"FF","requires":["F956.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

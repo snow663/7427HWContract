@@ -1,0 +1,39 @@
+{
+  "id": "B56B",
+  "name": "B56B_resident_pressure_group",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B56B_resident_pressure_group.pseudo.c",
+  "source_blob": "eddb1d48a2401e19b238d039f00fc8ad835057f1",
+  "status": "scoped_verified",
+  "scope": "B56B..B586;10 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open. The legacy scheduler host gate and broader pressure-shape and TCC command histories remain open.",
+  "legacy": ["pcm_pressure_tcc","pcm_resident_pressure_group"],
+  "stream": "instruction",
+  "starts": ["B56B","B56E","B572","B574","B577","B57A","B57D","B580","B583","B586"],
+  "size_bytes": 28,
+  "entry": "B56B",
+  "entry_points": ["B56B"],
+  "resident_entries": ["B56B"],
+  "incoming": ["7A0C.call.B56B"],
+  "outgoing": ["B574.call.B587","B577.call.BE5C","B57A.call.BA38","B57D.call.BF62","B580.call.BEBC","B583.call.C00B"],
+  "branches": {
+    "B56E": {"test":"BRCLR $00,X,#$C0,$B574","predicate":"all selected bits clear","taken":"B574","not_taken":"B572"}
+  },
+  "machine": {
+    "may_read": ["SP","X"],
+    "may_write": ["CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"B56B":["SP"]},
+    "stack_sites": {"B574":"JSR","B577":"JSR","B57A":"JSR","B57D":"JSR","B580":"JSR","B583":"JSR","B586":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B586":"RTS"}
+  },
+  "inputs": ["B56E"],
+  "outputs": [],
+  "accesses": {
+    "B56E": {"op":"BRCLR","operand":"$00,X,#$C0,$B574","access":"R","width":8,"binding":"finite_context_union","expression":"$400F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400F"],"windows":["calibration_or_header"],"read_mask":"C0"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B56B": {"stack":{"entry":"B56B","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"14","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"B574;B673;F502","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B56B","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"10","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B56B","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"7412","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

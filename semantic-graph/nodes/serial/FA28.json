@@ -1,0 +1,45 @@
+{
+  "id": "FA28",
+  "name": "FA28_serial_start",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/FA28_serial_start.pseudo.c",
+  "source_blob": "ee91dfa0cdee548cbf1b5a6f63eb12a55e49fd44",
+  "status": "scoped_verified",
+  "scope": "FA28..FA4B;14 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_driver","pcm_serial_start"],
+  "stream": "instruction",
+  "starts": ["FA28","FA2B","FA2E","FA30","FA33","FA36","FA38","FA3B","FA3E","FA41","FA43","FA46","FA48","FA4B"],
+  "size_bytes": 37,
+  "entry": "FA28",
+  "entry_points": ["FA28"],
+  "resident_entries": ["FA28"],
+  "incoming": ["FA24.branch_not_taken.FA28","FBD1.call.FA28"],
+  "outgoing": ["FA3E.call.F3ED","FA4B.jump.FA5A"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","SP","X"],
+    "may_write": ["A","B","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"FA28":["SP","X"]},
+    "stack_sites": {"FA3E":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["FA2B","FA2E","FA3B"],
+  "outputs": ["FA28","FA30","FA33","FA38","FA43","FA48"],
+  "accesses": {
+    "FA28": {"op":"STX","operand":"$0362","access":"W","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"write_mask":"FF"},
+    "FA2B": {"op":"LDAB","operand":"$302E","access":"R","width":8,"binding":"absolute","bytes":["302E"],"windows":["cpu_register"],"read_mask":"FF"},
+    "FA2E": {"op":"LDAA","operand":"$02,X","access":"R","width":8,"binding":"address_formula","expression":"u16((word[0362]) + $02)","condition":"resident descriptor lifetime from F931/F97B/F9A5; effects of supplied code remain separate","role":"current serial descriptor field","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"FBD1","context":"793D","target":"FA28","access_pc":"FA2E","argument":"$FBE0","expression":"entry_X+2","bytes":["FBE2"]},{"call":"FBD1","context":"FA5B","target":"FA28","access_pc":"FA2E","argument":"$FBE0","expression":"entry_X+2","bytes":["FBE2"]}]},
+    "FA30": {"op":"STAA","operand":"$302F","access":"W","width":8,"binding":"absolute","bytes":["302F"],"windows":["cpu_register"],"write_mask":"FF"},
+    "FA33": {"op":"STAA","operand":"$0361","access":"W","width":8,"binding":"absolute","bytes":["0361"],"windows":["ram"],"write_mask":"FF"},
+    "FA38": {"op":"STAB","operand":"$0360","access":"W","width":8,"binding":"absolute","bytes":["0360"],"windows":["ram"],"write_mask":"FF"},
+    "FA3B": {"op":"LDD","operand":"$3FFC","access":"R","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"read_mask":"FF"},
+    "FA43": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"},
+    "FA48": {"op":"STAA","operand":"$302D","access":"W","width":8,"binding":"absolute","bytes":["302D"],"windows":["cpu_register"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "FA28": {"stack":{"entry":"FA28","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"FA3E","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"FA28","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"15","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"FA28","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"64","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

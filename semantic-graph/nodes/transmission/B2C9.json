@@ -1,0 +1,49 @@
+{
+  "id": "B2C9",
+  "name": "B2C9_resident_speed_ratio",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B2C9_resident_speed_ratio.pseudo.c",
+  "source_blob": "b5d2f42a18e758d3360805c4084300a4472bbe88",
+  "status": "scoped_verified",
+  "scope": "B2C9..B2EC;18 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_speed_ratio"],
+  "stream": "instruction",
+  "starts": ["B2C9","B2CC","B2CE","B2D0","B2D2","B2D6","B2D9","B2DB","B2DD","B2E0","B2E2","B2E4","B2E5","B2E6","B2E8","B2E9","B2EA","B2EC"],
+  "size_bytes": 36,
+  "entry": "B2C9",
+  "entry_points": ["B2C9"],
+  "resident_entries": ["B2C9"],
+  "incoming": ["AE97.call.B2C9"],
+  "outgoing": [],
+  "branches": {
+    "B2D0": {"test":"BCS $B2E0","predicate":"C","taken":"B2E0","not_taken":"B2D2"},
+    "B2D2": {"test":"BRCLR $89,#$20,$B2DD","predicate":"all selected bits clear","taken":"B2DD","not_taken":"B2D6"},
+    "B2E6": {"test":"BNE $B2E9","predicate":"!Z","taken":"B2E9","not_taken":"B2E8"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"B2C9":["SP"]},
+    "stack_sites": {"B2EC":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"B2EC":"RTS"}
+  },
+  "inputs": ["B2C9","B2CC","B2D2","B2D6","B2D9","B2DD","B2E0","B2E2"],
+  "outputs": ["B2C9","B2DD","B2EA"],
+  "accesses": {
+    "B2C9": {"op":"BCLR","operand":"$9A,#$02","access":"RW","width":8,"binding":"absolute","bytes":["009A"],"windows":["ram"],"read_mask":"FD","write_mask":"02"},
+    "B2CC": {"op":"LDAA","operand":"$D9","access":"R","width":8,"binding":"absolute","bytes":["00D9"],"windows":["ram"],"read_mask":"FF"},
+    "B2D2": {"op":"BRCLR","operand":"$89,#$20,$B2DD","access":"R","width":8,"binding":"absolute","bytes":["0089"],"windows":["ram"],"read_mask":"20","requires":["B2D0.not_taken"]},
+    "B2D6": {"op":"LDD","operand":"$01AC","access":"R","width":16,"binding":"absolute","bytes":["01AC","01AD"],"windows":["ram"],"read_mask":"FF","requires":["B2D0.not_taken","B2D2.not_taken"]},
+    "B2D9": {"op":"LDX","operand":"$C2","access":"R","width":16,"binding":"absolute","bytes":["00C2","00C3"],"windows":["ram"],"read_mask":"FF","requires":["B2D0.not_taken","B2D2.not_taken"]},
+    "B2DD": {"op":"BSET","operand":"$9A,#$02","access":"RW","width":8,"binding":"absolute","bytes":["009A"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["B2D0.not_taken","B2D2.taken"]},
+    "B2E0": {"op":"LDD","operand":"$C2","access":"R","width":16,"binding":"absolute","bytes":["00C2","00C3"],"windows":["ram"],"read_mask":"FF"},
+    "B2E2": {"op":"LDX","operand":"$D3","access":"R","width":16,"binding":"absolute","bytes":["00D3","00D4"],"windows":["ram"],"read_mask":"FF"},
+    "B2EA": {"op":"STX","operand":"$F9","access":"W","width":16,"binding":"absolute","bytes":["00F9","00FA"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B2C9": {"stack":{"entry":"B2C9","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B2C9","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"18","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B2C9","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"96","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

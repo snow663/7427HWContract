@@ -1,0 +1,43 @@
+{
+  "id": "E30B",
+  "name": "E30B_fuel_transient_gains",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E30B_fuel_transient_gains.pseudo.c",
+  "source_blob": "b21cbc87da2056db05180fce14840eeb4e78ebc6",
+  "status": "scoped_verified",
+  "scope": "E30B..E339;20 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_fuel_transient_gains"],
+  "stream": "instruction",
+  "starts": ["E30B","E30D","E310","E313","E316","E318","E31B","E31E","E31F","E322","E325","E328","E329","E32A","E32C","E32E","E331","E333","E336","E339"],
+  "size_bytes": 49,
+  "entry": "E30B",
+  "entry_points": ["E30B"],
+  "resident_entries": [],
+  "incoming": ["E306.branch_taken.E30B"],
+  "outgoing": ["E310.call.F4B6","E31B.call.F4C1","E325.call.F4C1","E336.call.F4C1","E339.fallthrough.E33C"],
+  "branches": {
+    "E32A": {"test":"BCC $E32E","predicate":"!C","taken":"E32E","not_taken":"E32C"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E30B":["SP"]},
+    "stack_sites": {"E310":"JSR","E31B":"JSR","E325":"JSR","E336":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E30B","E316","E31F","E331"],
+  "outputs": ["E313","E32E","E339"],
+  "accesses": {
+    "E30B": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "E313": {"op":"STAA","operand":"$0242","access":"W","width":8,"binding":"absolute","bytes":["0242"],"windows":["ram"],"write_mask":"FF"},
+    "E316": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "E31F": {"op":"LDAA","operand":"$022F","access":"R","width":8,"binding":"absolute","bytes":["022F"],"windows":["ram"],"read_mask":"FF"},
+    "E32E": {"op":"STAA","operand":"$023C","access":"W","width":8,"binding":"absolute","bytes":["023C"],"windows":["ram"],"write_mask":"FF"},
+    "E331": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "E339": {"op":"STAA","operand":"$023D","access":"W","width":8,"binding":"absolute","bytes":["023D"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

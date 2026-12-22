@@ -1,0 +1,63 @@
+{
+  "id": "C96A",
+  "name": "C96A_coolant_conversion",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/C96A_coolant_conversion.pseudo.c",
+  "source_blob": "14ecc009b600852f30e54473c58ef3755b6aee68",
+  "status": "scoped_verified",
+  "scope": "C96A..C9BF;37 rooted starts",
+  "open_scope": "table/flag ownership, asynchronous read changes and physical thermistor transfer behavior",
+  "legacy": ["pcm_coolant_input"],
+  "stream": "instruction",
+  "starts": ["C96A","C96D","C970","C974","C978","C97B","C97C","C97D","C97F","C981","C983","C985","C987","C989","C98C","C98E","C991","C995","C998","C99A","C99D","C99F","C9A2","C9A4","C9A6","C9A8","C9AA","C9AD","C9AF","C9B1","C9B3","C9B4","C9B6","C9B8","C9BA","C9BC","C9BF"],
+  "size_bytes": 86,
+  "entry": "C96A",
+  "entry_points": ["C96A"],
+  "resident_entries": ["C96A"],
+  "incoming": ["73BF.call.C96A","7AE8.call.C96A"],
+  "outgoing": [],
+  "branches": {
+    "C970": {"test":"BRSET $43,#$80,$C97B","predicate":"all selected bits set","taken":"C97B","not_taken":"C974"},
+    "C974": {"test":"BRSET $4E,#$01,$C97B","predicate":"all selected bits set","taken":"C97B","not_taken":"C978"},
+    "C983": {"test":"BHI $C98E","predicate":"!(C | Z)","taken":"C98E","not_taken":"C985"},
+    "C987": {"test":"BHI $C991","predicate":"!(C | Z)","taken":"C991","not_taken":"C989"},
+    "C991": {"test":"BRCLR $16,#$60,$C9A6","predicate":"all selected bits clear","taken":"C9A6","not_taken":"C995"},
+    "C99D": {"test":"BHI $C9A2","predicate":"!(C | Z)","taken":"C9A2","not_taken":"C99F"},
+    "C9B1": {"test":"BCC $C9B6","predicate":"!C","taken":"C9B6","not_taken":"C9B3"},
+    "C9B8": {"test":"BLS $C9BC","predicate":"C | Z","taken":"C9BC","not_taken":"C9BA"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"C96A":["SP"]},
+    "stack_sites": {"C9BF":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C9BF":"RTS"}
+  },
+  "inputs": ["C96A","C970","C974","C97D","C989","C98E","C991","C995","C998","C99A","C99F","C9A6","C9AA","C9AD"],
+  "outputs": ["C97F","C989","C98E","C9A2","C9A8","C9AA","C9BC"],
+  "accesses": {
+    "C96A": {"op":"LDAA","operand":"$082D","access":"R","width":8,"binding":"absolute","bytes":["082D"],"windows":["external_select"],"read_mask":"FF"},
+    "C970": {"op":"BRSET","operand":"$43,#$80,$C97B","access":"R","width":8,"binding":"absolute","bytes":["0043"],"windows":["ram"],"read_mask":"80"},
+    "C974": {"op":"BRSET","operand":"$4E,#$01,$C97B","access":"R","width":8,"binding":"absolute","bytes":["004E"],"windows":["ram"],"read_mask":"01","requires":["C970.not_taken"]},
+    "C97D": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((conversion_base+raw_ADC) + $00)","condition":"baseFC45 orFD45; ADC byte0..255","role":"temperature conversion","stride":{"first":"FC45","step":1,"count":512},"windows":["resident_rom"],"read_mask":"FF"},
+    "C97F": {"op":"STAA","operand":"$A8","access":"W","width":8,"binding":"absolute","bytes":["00A8"],"windows":["ram"],"write_mask":"FF"},
+    "C989": {"op":"BSET","operand":"$4E,#$01","access":"RW","width":8,"binding":"absolute","bytes":["004E"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["C983.not_taken","C987.not_taken"]},
+    "C98E": {"op":"BCLR","operand":"$4E,#$01","access":"RW","width":8,"binding":"absolute","bytes":["004E"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["C983.taken"]},
+    "C991": {"op":"BRCLR","operand":"$16,#$60,$C9A6","access":"R","width":8,"binding":"absolute","bytes":["0016"],"windows":["ram"],"read_mask":"60"},
+    "C995": {"op":"LDAA","operand":"$5B1A","access":"R","width":8,"binding":"absolute","bytes":["5B1A"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["C991.not_taken"]},
+    "C998": {"op":"LDX","operand":"$FD","access":"R","width":16,"binding":"absolute","bytes":["00FD","00FE"],"windows":["ram"],"read_mask":"FF","requires":["C991.not_taken"]},
+    "C99A": {"op":"CPX","operand":"$5B18","access":"R","width":16,"binding":"absolute","bytes":["5B18","5B19"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["C991.not_taken"]},
+    "C99F": {"op":"LDAA","operand":"$5B1B","access":"R","width":8,"binding":"absolute","bytes":["5B1B"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["C991.not_taken","C99D.not_taken"]},
+    "C9A2": {"op":"STAA","operand":"$06","access":"W","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"write_mask":"FF","requires":["C991.not_taken"]},
+    "C9A6": {"op":"LDAA","operand":"$A8","access":"R","width":8,"binding":"absolute","bytes":["00A8"],"windows":["ram"],"read_mask":"FF","requires":["C991.taken"]},
+    "C9A8": {"op":"STAA","operand":"$06","access":"W","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"write_mask":"FF","requires":["C991.taken"]},
+    "C9AA": {"op":"BCLR","operand":"$43,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0043"],"windows":["ram"],"read_mask":"7F","write_mask":"80"},
+    "C9AD": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "C9BC": {"op":"STAA","operand":"$0283","access":"W","width":8,"binding":"absolute","bytes":["0283"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C96A": {"stack":{"entry":"C96A","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C96A","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"37","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C96A","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"116","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

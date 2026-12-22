@@ -1,0 +1,35 @@
+{
+  "id": "7AA6",
+  "name": "7AA6_slot_00",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7AA6_slot_00.pseudo.c",
+  "source_blob": "d60916de36f24229b4a50ab6fb97a5473b69bab5",
+  "status": "scoped_verified",
+  "scope": "7AA6..7AAC;3 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_slot_00"],
+  "stream": "instruction",
+  "starts": ["7AA6","7AA9","7AAC"],
+  "size_bytes": 7,
+  "entry": "7AA6",
+  "entry_points": ["7AA6"],
+  "resident_entries": ["7AA6"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7AA6"],
+  "outgoing": ["7AA6.call.C56F","7AA9.call.CF15"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7AA6":["SP"]},
+    "stack_sites": {"7AA6":"JSR","7AA9":"JSR","7AAC":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7AAC":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7AA6": {"stack":{"entry":"7AA6","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"4","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7AA6;C574","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7AA6","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"3","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7AA6","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"256","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

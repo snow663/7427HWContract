@@ -1,0 +1,33 @@
+{
+  "id": "7AA5",
+  "name": "7AA5_alternate_control_stubs",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/7AA5_alternate_control_stubs.pseudo.c",
+  "source_blob": "c97ca9b0a10ba588dae0e8244d2d0d8289a5800d",
+  "status": "scoped_verified",
+  "scope": "7AA5;A5D8;FF90;FF93;FF96;5 alternate starts",
+  "open_scope": "External caller reachability and downstream target behavior remain open; only the literal five instructions are reviewed",
+  "legacy": [],
+  "stream": "alternate",
+  "starts": ["7AA5","A5D8","FF90","FF93","FF96"],
+  "size_bytes": 12,
+  "entry": "7AA5",
+  "entry_points": ["7AA5","A5D8","FF90","FF93","FF96"],
+  "resident_entries": [],
+  "incoming": [],
+  "outgoing": ["A5D8.jump.A5D7","FF90.jump.9899","FF93.jump.A3FA","FF96.jump.F326"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7AA5":["SP"],"A5D8":[],"FF90":[],"FF93":[],"FF96":[]},
+    "stack_sites": {"7AA5":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7AA5":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,36 @@
+{
+  "id": "FC11",
+  "name": "FC11_factory_reference_ack",
+  "subsystem": "interrupts",
+  "source": "Semantically structured pseudo-source/modules/interrupts/FC11_factory_reference_ack.pseudo.c",
+  "source_blob": "67702719735e5a9503b30ba17309290ee0f86c5b",
+  "status": "scoped_verified",
+  "scope": "FC11..FC19;4 rooted starts",
+  "open_scope": "Hardware entry/arbitration, physical reset/flag behavior, complete frame/IRQ histories and independent fidelity certificate remain open",
+  "legacy": ["pcm_factory_reference_irq"],
+  "stream": "instruction",
+  "starts": ["FC11","FC14","FC16","FC19"],
+  "size_bytes": 9,
+  "entry": "FC11",
+  "entry_points": ["FC11"],
+  "resident_entries": [],
+  "incoming": ["74EE.jump.FC11"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","CCR.X","SP"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"],
+    "local_live_in": {"FC11":["CCR.X","SP"]},
+    "stack_sites": {"FC19":"RTI"},
+    "mask_sites": {"FC19":"RTI"},
+    "exits_and_waits": {"FC19":"RTI"}
+  },
+  "inputs": ["FC11"],
+  "outputs": ["FC11","FC16"],
+  "accesses": {
+    "FC11": {"op":"BSET","operand":"$00,#$02","access":"RW","width":8,"binding":"absolute","bytes":["0000"],"windows":["ram"],"read_mask":"FD","write_mask":"02"},
+    "FC16": {"op":"STAA","operand":"$3023","access":"W","width":8,"binding":"absolute","bytes":["3023"],"windows":["cpu_register"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

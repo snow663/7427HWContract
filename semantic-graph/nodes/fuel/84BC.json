@@ -1,0 +1,50 @@
+{
+  "id": "84BC",
+  "name": "84BC_synchronous_finalizer",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/84BC_synchronous_finalizer.pseudo.c",
+  "source_blob": "5b83ca6074d00d8625dff2ef084d76102af17a8b",
+  "status": "scoped_verified",
+  "scope": "84BC..84F2;22 rooted starts",
+  "open_scope": "Additional asynchronous histories, physical I/O and independent full review remain open.",
+  "legacy": ["pcm_fuel_calculate","pcm_fuel_deliver","pcm_fuel_finalize","pcm_fuel_running"],
+  "stream": "instruction",
+  "starts": ["84BC","84BF","84C3","84C6","84C9","84CB","84CD","84D1","84D3","84D4","84D6","84D9","84DC","84DD","84DE","84E1","84E4","84E6","84E9","84ED","84EF","84F2"],
+  "size_bytes": 57,
+  "entry": "84BC",
+  "entry_points": ["84BC"],
+  "resident_entries": [],
+  "incoming": ["83BA.jump.84BC","8472.branch_taken.84BC","84B4.jump.84BC","84B9.fallthrough.84BC"],
+  "outgoing": ["84C9.jump.852C","84CB.branch_taken.84F5","84D9.call.F4BD","84ED.branch_taken.84F5","84F2.fallthrough.84F5"],
+  "branches": {
+    "84BF": {"test":"BRCLR $3E,#$10,$84CB","predicate":"all selected bits clear","taken":"84CB","not_taken":"84C3"},
+    "84CB": {"test":"BEQ $84F5","predicate":"Z","taken":"84F5","not_taken":"84CD"},
+    "84D1": {"test":"BCC $84E6","predicate":"!C","taken":"84E6","not_taken":"84D3"},
+    "84E4": {"test":"BCS $84EF","predicate":"C","taken":"84EF","not_taken":"84E6"},
+    "84ED": {"test":"BCC $84F5","predicate":"!C","taken":"84F5","not_taken":"84EF"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"84BC":["SP"]},
+    "stack_sites": {"84D9":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["84BC","84BF","84C6","84DE","84E1","84E6","84E9","84EF","84F2"],
+  "outputs": ["84C3","84C6","84E6","84EF"],
+  "accesses": {
+    "84BC": {"op":"LDD","operand":"$024E","access":"R","width":16,"binding":"absolute","bytes":["024E","024F"],"windows":["ram"],"read_mask":"FF"},
+    "84BF": {"op":"BRCLR","operand":"$3E,#$10,$84CB","access":"R","width":8,"binding":"absolute","bytes":["003E"],"windows":["ram"],"read_mask":"10"},
+    "84C3": {"op":"STD","operand":"$024C","access":"W","width":16,"binding":"absolute","bytes":["024C","024D"],"windows":["ram"],"write_mask":"FF","requires":["84BF.not_taken"]},
+    "84C6": {"op":"BCLR","operand":"$3F,#$80","access":"RW","width":8,"binding":"absolute","bytes":["003F"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["84BF.not_taken"]},
+    "84DE": {"op":"ADDD","operand":"$024E","access":"R","width":16,"binding":"absolute","bytes":["024E","024F"],"windows":["ram"],"read_mask":"FF","requires":["84BF.taken","84CB.not_taken","84D1.not_taken"]},
+    "84E1": {"op":"SUBD","operand":"$4971","access":"R","width":16,"binding":"absolute","bytes":["4971","4972"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["84BF.taken","84CB.not_taken","84D1.not_taken"]},
+    "84E6": {"op":"BCLR","operand":"$3F,#$80","access":"RW","width":8,"binding":"absolute","bytes":["003F"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["84BF.taken","84CB.not_taken"]},
+    "84E9": {"op":"CPD","operand":"$496D","access":"R","width":16,"binding":"absolute","bytes":["496D","496E"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["84BF.taken","84CB.not_taken"]},
+    "84EF": {"op":"BSET","operand":"$3F,#$80","access":"RW","width":8,"binding":"absolute","bytes":["003F"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["84BF.taken","84CB.not_taken"]},
+    "84F2": {"op":"LDD","operand":"$496F","access":"R","width":16,"binding":"absolute","bytes":["496F","4970"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["84BF.taken","84CB.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

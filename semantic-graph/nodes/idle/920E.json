@@ -1,0 +1,47 @@
+{
+  "id": "920E",
+  "name": "920E_kicker_disable",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/920E_kicker_disable.pseudo.c",
+  "source_blob": "dd854d0ee373804075c44097dd40430213dd99f2",
+  "status": "scoped_verified",
+  "scope": "920E..9225;8 rooted starts",
+  "open_scope": "alias binding, IAC physical output and IRQ histories",
+  "legacy": ["pcm_iac_kicker_disable"],
+  "stream": "instruction",
+  "starts": ["920E","9211","9215","9218","921B","921F","9222","9225"],
+  "size_bytes": 24,
+  "entry": "920E",
+  "entry_points": ["920E","9222"],
+  "resident_entries": ["920E","9222"],
+  "incoming": ["9299.call.920E","9FC6.call.920E","A45C.call.9222"],
+  "outgoing": [],
+  "branches": {
+    "9211": {"test":"BRCLR $37,#$04,$921B","predicate":"all selected bits clear","taken":"921B","not_taken":"9215"},
+    "921B": {"test":"BRSET $36,#$40,$9222","predicate":"all selected bits set","taken":"9222","not_taken":"921F"}
+  },
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"920E":["SP"],"9222":["SP"]},
+    "stack_sites": {"9225":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"9225":"RTS"}
+  },
+  "inputs": ["920E","9211","9218","921B","921F","9222"],
+  "outputs": ["920E","9215","9218","921F","9222"],
+  "accesses": {
+    "920E": {"op":"BCLR","operand":"$37,#$18","access":"RW","width":8,"binding":"absolute","bytes":["0037"],"windows":["ram"],"read_mask":"E7","write_mask":"18"},
+    "9211": {"op":"BRCLR","operand":"$37,#$04,$921B","access":"R","width":8,"binding":"absolute","bytes":["0037"],"windows":["ram"],"read_mask":"04"},
+    "9215": {"op":"CLR","operand":"$088D","access":"W","width":8,"binding":"absolute","bytes":["088D"],"windows":["external_select"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["9211.not_taken"]},
+    "9218": {"op":"BCLR","operand":"$37,#$04","access":"RW","width":8,"binding":"absolute","bytes":["0037"],"windows":["ram"],"read_mask":"FB","write_mask":"04","requires":["9211.not_taken"]},
+    "921B": {"op":"BRSET","operand":"$36,#$40,$9222","access":"R","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"40"},
+    "921F": {"op":"BSET","operand":"$36,#$40","access":"RW","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"BF","write_mask":"40","requires":["921B.not_taken"]},
+    "9222": {"op":"BSET","operand":"$4B,#$80","access":"RW","width":8,"binding":"absolute","bytes":["004B"],"windows":["ram"],"read_mask":"7F","write_mask":"80"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "920E": {"stack":{"entry":"920E","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"920E","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"8","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"920E","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"47","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}},
+    "9222": {"stack":{"entry":"9222","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"9222","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"2","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"9222","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"11","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

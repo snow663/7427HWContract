@@ -1,0 +1,46 @@
+{
+  "id": "F20D",
+  "name": "F20D_auxiliary_acquisition",
+  "subsystem": "sensors",
+  "source": "Semantically structured pseudo-source/modules/sensors/F20D_auxiliary_acquisition.pseudo.c",
+  "source_blob": "9db0c81d3361b1351bfff2a290860e9f791ec8c9",
+  "status": "scoped_verified",
+  "scope": "F20D..F243;24 rooted starts",
+  "open_scope": "RAM alias semantics, ADC peripheral response and caller mask histories; shared tail represented in F245 module",
+  "legacy": ["pcm_adc_auxiliary"],
+  "stream": "instruction",
+  "starts": ["F20D","F210","F212","F215","F217","F21A","F21C","F21F","F221","F224","F226","F229","F22B","F22E","F230","F232","F234","F236","F238","F23B","F23D","F23F","F241","F243"],
+  "size_bytes": 56,
+  "entry": "F20D",
+  "entry_points": ["F20D"],
+  "resident_entries": ["F20D"],
+  "incoming": ["718A.call.F20D","7AB8.call.F20D"],
+  "outgoing": ["F212.call.F275","F217.call.F25F","F221.call.F275","F226.call.F25F","F230.call.F275","F234.call.F25F","F243.jump.F25E"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","SP","X"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F20D":["SP"]},
+    "stack_sites": {"F212":"JSR","F217":"JSR","F221":"JSR","F226":"JSR","F230":"BSR","F234":"BSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F21A","F229","F236","F23B","F23F"],
+  "outputs": ["F21C","F22B","F238","F23D","F241"],
+  "accesses": {
+    "F21A": {"op":"LDAA","operand":"$34,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3034","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3034"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F21C": {"op":"STAA","operand":"$082D","access":"W","width":8,"binding":"absolute","bytes":["082D"],"windows":["external_select"],"write_mask":"FF"},
+    "F229": {"op":"LDAA","operand":"$34,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3034","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3034"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F22B": {"op":"STAA","operand":"$01A1","access":"W","width":8,"binding":"absolute","bytes":["01A1"],"windows":["ram"],"write_mask":"FF"},
+    "F236": {"op":"LDAA","operand":"$32,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3032","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3032"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F238": {"op":"STAA","operand":"$082F","access":"W","width":8,"binding":"absolute","bytes":["082F"],"windows":["external_select"],"write_mask":"FF"},
+    "F23B": {"op":"LDAA","operand":"$33,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3033","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3033"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F23D": {"op":"STAA","operand":"$A5","access":"W","width":8,"binding":"absolute","bytes":["00A5"],"windows":["ram"],"write_mask":"FF"},
+    "F23F": {"op":"LDAA","operand":"$34,X","access":"R","width":8,"binding":"finite_context_union","expression":"$3034","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3034"],"windows":["cpu_register"],"read_mask":"FF"},
+    "F241": {"op":"STAA","operand":"$A7","access":"W","width":8,"binding":"absolute","bytes":["00A7"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F20D": {"stack":{"entry":"F20D","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F212","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F20D","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"25","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F20D","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"694","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

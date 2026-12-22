@@ -1,0 +1,53 @@
+{
+  "id": "8C38",
+  "name": "8C38_afr_publish",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/8C38_afr_publish.pseudo.c",
+  "source_blob": "76a586acfc61aef22d5dc9a74934b632a4b9254d",
+  "status": "scoped_verified",
+  "scope": "8C38..8C70;20 rooted starts",
+  "open_scope": "Independent full source equivalence remains open. The optional $1800 body is external.",
+  "legacy": ["pcm_fuel_afr_finish"],
+  "stream": "instruction",
+  "starts": ["8C38","8C3B","8C3E","8C42","8C45","8C48","8C4B","8C4E","8C50","8C53","8C57","8C5A","8C5C","8C5E","8C61","8C64","8C66","8C6A","8C6D","8C70"],
+  "size_bytes": 59,
+  "entry": "8C38",
+  "entry_points": ["8C38","8C6D"],
+  "resident_entries": [],
+  "incoming": ["8A8F.jump.8C6D","8BE1.branch_taken.8C38","8BF1.jump.8C38","8C35.fallthrough.8C38"],
+  "outgoing": ["8C48.call.F4C1","8C6A.call.1800","8C70.fallthrough.8C73"],
+  "branches": {
+    "8C3E": {"test":"BRCLR $52,#$40,$8C53","predicate":"all selected bits clear","taken":"8C53","not_taken":"8C42"},
+    "8C4E": {"test":"BHI $8C53","predicate":"!(C | Z)","taken":"8C53","not_taken":"8C50"},
+    "8C53": {"test":"BRCLR $3B,#$10,$8C66","predicate":"all selected bits clear","taken":"8C66","not_taken":"8C57"},
+    "8C5C": {"test":"BEQ $8C66","predicate":"Z","taken":"8C66","not_taken":"8C5E"},
+    "8C66": {"test":"BRCLR $86,#$40,$8C6D","predicate":"all selected bits clear","taken":"8C6D","not_taken":"8C6A"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","CCR.Z","SP"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"8C38":["SP"],"8C6D":[]},
+    "stack_sites": {"8C48":"JSR","8C6A":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["8C38","8C3E","8C42","8C4B","8C53","8C57","8C5E","8C66","8C6D"],
+  "outputs": ["8C3B","8C50","8C61","8C70"],
+  "accesses": {
+    "8C38": {"op":"LDAA","operand":"$01D9","access":"R","width":8,"binding":"absolute","bytes":["01D9"],"windows":["ram"],"read_mask":"FF"},
+    "8C3B": {"op":"STAA","operand":"$01DB","access":"W","width":8,"binding":"absolute","bytes":["01DB"],"windows":["ram"],"write_mask":"FF"},
+    "8C3E": {"op":"BRCLR","operand":"$52,#$40,$8C53","access":"R","width":8,"binding":"absolute","bytes":["0052"],"windows":["ram"],"read_mask":"40"},
+    "8C42": {"op":"LDAA","operand":"$0232","access":"R","width":8,"binding":"absolute","bytes":["0232"],"windows":["ram"],"read_mask":"FF","requires":["8C3E.not_taken"]},
+    "8C4B": {"op":"CMPA","operand":"$024A","access":"R","width":8,"binding":"absolute","bytes":["024A"],"windows":["ram"],"read_mask":"FF","requires":["8C3E.not_taken"]},
+    "8C50": {"op":"STAA","operand":"$024A","access":"W","width":8,"binding":"absolute","bytes":["024A"],"windows":["ram"],"write_mask":"FF","requires":["8C3E.not_taken","8C4E.not_taken"]},
+    "8C53": {"op":"BRCLR","operand":"$3B,#$10,$8C66","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"10"},
+    "8C57": {"op":"LDAA","operand":"$0395","access":"R","width":8,"binding":"absolute","bytes":["0395"],"windows":["ram"],"read_mask":"FF","requires":["8C53.not_taken"]},
+    "8C5E": {"op":"LDAA","operand":"$0397","access":"R","width":8,"binding":"absolute","bytes":["0397"],"windows":["ram"],"read_mask":"FF","requires":["8C53.not_taken","8C5C.not_taken"]},
+    "8C61": {"op":"STAA","operand":"$024A","access":"W","width":8,"binding":"absolute","bytes":["024A"],"windows":["ram"],"write_mask":"FF","requires":["8C53.not_taken","8C5C.not_taken"]},
+    "8C66": {"op":"BRCLR","operand":"$86,#$40,$8C6D","access":"R","width":8,"binding":"absolute","bytes":["0086"],"windows":["ram"],"read_mask":"40"},
+    "8C6D": {"op":"LDAA","operand":"$024A","access":"R","width":8,"binding":"absolute","bytes":["024A"],"windows":["ram"],"read_mask":"FF"},
+    "8C70": {"op":"STAA","operand":"$024B","access":"W","width":8,"binding":"absolute","bytes":["024B"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": ["ST-03","ST-19"],
+  "procedure_contracts": {}
+}

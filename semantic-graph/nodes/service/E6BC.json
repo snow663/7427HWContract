@@ -1,0 +1,43 @@
+{
+  "id": "E6BC",
+  "name": "E6BC_fault_reaction_mask",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/E6BC_fault_reaction_mask.pseudo.c",
+  "source_blob": "12e8ad3a8d60cd06e8715190c38b8ad4049a5b83",
+  "status": "scoped_verified",
+  "scope": "E6BC..E6E3;23 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, electrical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_fault_reaction_mask","pcm_transmission_mask_scan"],
+  "stream": "instruction",
+  "starts": ["E6BC","E6BE","E6BF","E6C3","E6C5","E6C6","E6C9","E6CA","E6CD","E6CE","E6D1","E6D2","E6D4","E6D5","E6D7","E6D9","E6DA","E6DC","E6DD","E6DF","E6E0","E6E2","E6E3"],
+  "size_bytes": 40,
+  "entry": "E6BC",
+  "entry_points": ["E6BC"],
+  "resident_entries": ["E6BC"],
+  "incoming": ["E657.call.E6BC","E667.call.E6BC","E677.call.E6BC","E68F.call.E6BC","E69F.call.E6BC","E6AF.call.E6BC","E6E8.call.E6BC"],
+  "outgoing": [],
+  "branches": {
+    "E6D7": {"test":"BNE $E6DF","predicate":"!Z","taken":"E6DF","not_taken":"E6D9"},
+    "E6DD": {"test":"BNE $E6C6","predicate":"!Z","taken":"E6C6","not_taken":"E6DF"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"E6BC":["B","SP","X","Y"]},
+    "stack_sites": {"E6BC":"PSHY","E6BE":"PSHB","E6CD":"PSHX","E6D4":"PULX","E6DF":"PULB","E6E0":"PULY","E6E3":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"E6E3":"RTS"}
+  },
+  "inputs": ["E6C6","E6CA","E6D2","E6D5"],
+  "outputs": [],
+  "accesses": {
+    "E6C6": {"op":"LDAA","operand":"$3C,Y","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((5B00-j) + $3C)","condition":"j0..8; offsets3C/33 recover5B34..3C and5B2B..33","role":"transmission diagnostic reaction masks","bytes":["5B34","5B35","5B36","5B37","5B38","5B39","5B3A","5B3B","5B3C"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "E6CA": {"op":"ANDA","operand":"$33,Y","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((5B00-j) + $33)","condition":"j0..8; offsets3C/33 recover5B34..3C and5B2B..33","role":"transmission diagnostic reaction masks","bytes":["5B2B","5B2C","5B2D","5B2E","5B2F","5B30","5B31","5B32","5B33"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "E6D2": {"op":"ANDA","operand":"$00,X","access":"R","width":8,"binding":"finite_context_union","expression":"$0016;$0017;$0018;$0019;$001A;$001B;$001C;$001D;$001E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0016","0017","0018","0019","001A","001B","001C","001D","001E"],"windows":["ram"],"read_mask":"FF"},
+    "E6D5": {"op":"ANDA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((entry_X+9-j) + $00)","condition":"j0..8; callers useE71F/E728/E731/E73A/E743/E74C; incoming X saved in PSHX/PULX","role":"transmission reaction category mask","bytes":[],"windows":[],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "E6BC": {"stack":{"entry":"E6BC","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"5","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"E6CD","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"E6BC","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"23","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"E6BC","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"484","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

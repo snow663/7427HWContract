@@ -1,0 +1,53 @@
+{
+  "id": "F7EA",
+  "name": "F7EA_sci_irq",
+  "subsystem": "interrupts",
+  "source": "Semantically structured pseudo-source/modules/interrupts/F7EA_sci_irq.pseudo.c",
+  "source_blob": "74d41ecc5dacc805557b9fd214dc67816a660975",
+  "status": "scoped_verified",
+  "scope": "F7EA..F821;19 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_sci_irq"],
+  "stream": "instruction",
+  "starts": ["F7EA","F7ED","F7F1","F7F5","F7F8","F7FA","F7FE","F802","F805","F807","F80B","F80F","F811","F813","F816","F819","F81B","F81E","F821"],
+  "size_bytes": 56,
+  "entry": "F7EA",
+  "entry_points": ["F7EA"],
+  "resident_entries": ["F7EA"],
+  "incoming": ["vector.FFD6"],
+  "outgoing": ["F7F5.call.F90B","F802.call.F822","F816.call.F3ED"],
+  "branches": {
+    "F7ED": {"test":"BRCLR $2D,X,#$20,$F7FA","predicate":"all selected bits clear","taken":"F7FA","not_taken":"F7F1"},
+    "F7F1": {"test":"BRCLR $2E,X,#$20,$F821","predicate":"all selected bits clear","taken":"F821","not_taken":"F7F5"},
+    "F7FA": {"test":"BRCLR $2D,X,#$80,$F807","predicate":"all selected bits clear","taken":"F807","not_taken":"F7FE"},
+    "F7FE": {"test":"BRCLR $2E,X,#$80,$F821","predicate":"all selected bits clear","taken":"F821","not_taken":"F802"},
+    "F807": {"test":"BRCLR $2D,X,#$40,$F821","predicate":"all selected bits clear","taken":"F821","not_taken":"F80B"},
+    "F80B": {"test":"BRCLR $2E,X,#$40,$F821","predicate":"all selected bits clear","taken":"F821","not_taken":"F80F"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.X","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"],
+    "local_live_in": {"F7EA":["CCR.X","SP"]},
+    "stack_sites": {"F7F5":"JSR","F802":"JSR","F816":"JSR","F821":"RTI"},
+    "mask_sites": {"F821":"RTI"},
+    "exits_and_waits": {"F821":"RTI"}
+  },
+  "inputs": ["F7ED","F7F1","F7FA","F7FE","F807","F80B","F813","F81E"],
+  "outputs": ["F811","F81B","F81E"],
+  "accesses": {
+    "F7ED": {"op":"BRCLR","operand":"$2D,X,#$20,$F7FA","access":"R","width":8,"binding":"finite_context_union","expression":"$302D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302D"],"windows":["cpu_register"],"read_mask":"20"},
+    "F7F1": {"op":"BRCLR","operand":"$2E,X,#$20,$F821","access":"R","width":8,"binding":"finite_context_union","expression":"$302E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302E"],"windows":["cpu_register"],"read_mask":"20","requires":["F7ED.not_taken"]},
+    "F7FA": {"op":"BRCLR","operand":"$2D,X,#$80,$F807","access":"R","width":8,"binding":"finite_context_union","expression":"$302D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302D"],"windows":["cpu_register"],"read_mask":"80","requires":["F7ED.taken"]},
+    "F7FE": {"op":"BRCLR","operand":"$2E,X,#$80,$F821","access":"R","width":8,"binding":"finite_context_union","expression":"$302E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302E"],"windows":["cpu_register"],"read_mask":"80","requires":["F7ED.taken","F7FA.not_taken"]},
+    "F807": {"op":"BRCLR","operand":"$2D,X,#$40,$F821","access":"R","width":8,"binding":"finite_context_union","expression":"$302D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302D"],"windows":["cpu_register"],"read_mask":"40","requires":["F7ED.taken","F7FA.taken"]},
+    "F80B": {"op":"BRCLR","operand":"$2E,X,#$40,$F821","access":"R","width":8,"binding":"finite_context_union","expression":"$302E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302E"],"windows":["cpu_register"],"read_mask":"40","requires":["F7ED.taken","F7FA.taken","F807.not_taken"]},
+    "F811": {"op":"STAA","operand":"$2D,X","access":"W","width":8,"binding":"finite_context_union","expression":"$302D","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["302D"],"windows":["cpu_register"],"write_mask":"FF","requires":["F7ED.taken","F7FA.taken","F807.not_taken","F80B.not_taken"]},
+    "F813": {"op":"LDD","operand":"$3FFC","access":"R","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"read_mask":"FF","requires":["F7ED.taken","F7FA.taken","F807.not_taken","F80B.not_taken"]},
+    "F81B": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF","requires":["F7ED.taken","F7FA.taken","F807.not_taken","F80B.not_taken"]},
+    "F81E": {"op":"BCLR","operand":"$3B,#$40","access":"RW","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"BF","write_mask":"40","requires":["F7ED.taken","F7FA.taken","F807.not_taken","F80B.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F7EA": {"stack":{"entry":"F7EA","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"4","pre_RTS_depths":"","pre_RTI_depths":"0","peak_call_and_leaf_pcs":"F7F5;FA3E","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F7EA","input_I0_possible_RTS_I":"","input_I1_possible_RTS_I":"","classification":"no_normal_RTS_return","local_instruction_starts":"19","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F7EA","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5605","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

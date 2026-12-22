@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "rom_sha256": "6188975246cf0042979f3a1694e3d43a2985a1452e7547a3b9e8a66d10e65004",
+  "modules": 388,
+  "groups": {
+    "drivers": 9,
+    "emissions": 12,
+    "fuel": 69,
+    "idle": 31,
+    "interrupts": 13,
+    "kernel": 2,
+    "math": 9,
+    "sensors": 18,
+    "serial": 15,
+    "service": 64,
+    "slots": 18,
+    "spark": 33,
+    "startup": 9,
+    "system": 13,
+    "transmission": 73
+  },
+  "modules_without_primary_legacy_symbol": 42,
+  "instruction_bytes": 34601,
+  "review_status": {
+    "scoped_verified": 388
+  },
+  "formal_review_units": 5,
+  "legacy": 465,
+  "legacy_pending": [
+    "pcm_delay_cycles",
+    "pcm_mask_irq",
+    "pcm_read16",
+    "pcm_read8",
+    "pcm_reset_sequence",
+    "pcm_run_task",
+    "pcm_update8",
+    "pcm_write16",
+    "pcm_write8"
+  ],
+  "procedure_root_differences": {
+    "stack": {
+      "no_entry_contract": [
+        "ABCB"
+      ],
+      "additional_roots": [
+        "746C"
+      ]
+    },
+    "mask": {
+      "no_entry_contract": [
+        "ABCB"
+      ],
+      "additional_roots": [
+        "746C"
+      ]
+    },
+    "nominal_cycles": {
+      "no_entry_contract": [
+        "ABCB"
+      ],
+      "additional_roots": [
+        "746C",
+        "7989"
+      ]
+    }
+  },
+  "resident_entries": 253,
+  "instruction_starts": {
+    "instruction": 14523,
+    "alternate": 44
+  },
+  "control_edges": 18003,
+  "indexed_links": {
+    "branch_not_taken": 12,
+    "branch_taken": 160,
+    "call": 580,
+    "callback": 1,
+    "fallthrough": 100,
+    "jump": 160,
+    "on_call_return": 9,
+    "reviewed16_word_dispatch": 16,
+    "software_interrupt": 2,
+    "vector": 21
+  },
+  "order_witnesses": 30,
+  "external_sites": 9,
+  "access_sites": 6678,
+  "address_bindings": {
+    "absolute": 5709,
+    "address_formula": 61,
+    "alternate_frame": 18,
+    "caller_parameter": 59,
+    "finite_context_union": 555,
+    "local_frame": 90,
+    "reviewed_conditional_footprint": 176,
+    "runtime_pointer": 3,
+    "stock_pruned": 7
+  },
+  "explicit_bytes_below_4000": 1415,
+  "generic_bytes_including_checksum": 50561,
+  "bound_accesses": 445,
+  "qualified_bytes_including_checksum": 50561,
+  "scope": "Stock structural dependency evidence only. No firmware build authorization."
+}

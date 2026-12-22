@@ -1,0 +1,56 @@
+{
+  "id": "793D",
+  "name": "793D_toc3_irq_admission",
+  "subsystem": "interrupts",
+  "source": "Semantically structured pseudo-source/modules/interrupts/793D_toc3_irq_admission.pseudo.c",
+  "source_blob": "877d940d0348882157c16aba07823f021e165b21",
+  "status": "scoped_verified",
+  "scope": "793D..7988;30 rooted starts",
+  "open_scope": "Complete factory-mode callee, physical timer behavior, additional entry and nested IRQ histories, and independent full review remain open.",
+  "legacy": ["pcm_periodic_irq","pcm_periodic_irq_resume","pcm_timer_stack_guard"],
+  "stream": "instruction",
+  "starts": ["793D","7940","7943","7946","7948","794B","794E","7952","7955","7958","7959","795A","795B","795C","7960","7963","7965","7967","796A","796C","796F","7971","7974","7977","797A","797D","7981","7983","7985","7988"],
+  "size_bytes": 76,
+  "entry": "793D",
+  "entry_points": ["793D"],
+  "resident_entries": ["793D"],
+  "incoming": ["vector.FFE4"],
+  "outgoing": ["7955.jump.FA5B","797A.call.7B6D","797D.branch_taken.7989"],
+  "branches": {
+    "794E": {"test":"BRCLR $44,#$01,$7958","predicate":"all selected bits clear","taken":"7958","not_taken":"7952"},
+    "795C": {"test":"BRSET $4F,#$04,$7967","predicate":"all selected bits set","taken":"7967","not_taken":"7960"},
+    "7963": {"test":"BLS $796C","predicate":"C | Z","taken":"796C","not_taken":"7965"},
+    "796A": {"test":"BHI $7971","predicate":"!(C | Z)","taken":"7971","not_taken":"796C"},
+    "796F": {"test":"BCC $797A","predicate":"!C","taken":"797A","not_taken":"7971"},
+    "797D": {"test":"BRCLR $4F,#$04,$7989","predicate":"all selected bits clear","taken":"7989","not_taken":"7981"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.X","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.S","CCR.V","CCR.X","CCR.Z","SP","X","Y"],
+    "local_live_in": {"793D":["CCR.X","SP"]},
+    "stack_sites": {"7959":"TSX","795A":"PSHX","795B":"PULX","7977":"LDS","797A":"JSR","7988":"RTI"},
+    "mask_sites": {"7958":"CLI","7988":"RTI"},
+    "exits_and_waits": {"7988":"RTI"}
+  },
+  "inputs": ["793D","794B","794E","7952","795C","7971","7974","797D","7981","7985"],
+  "outputs": ["7943","7948","794B","7952","7971","7974","7983","7985"],
+  "accesses": {
+    "793D": {"op":"LDD","operand":"$301A","access":"R","width":16,"binding":"absolute","bytes":["301A","301B"],"windows":["cpu_register"],"read_mask":"FF"},
+    "7943": {"op":"STD","operand":"$301A","access":"W","width":16,"binding":"absolute","bytes":["301A","301B"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7948": {"op":"STAA","operand":"$3023","access":"W","width":8,"binding":"absolute","bytes":["3023"],"windows":["cpu_register"],"write_mask":"FF"},
+    "794B": {"op":"BSET","operand":"$00,#$01","access":"RW","width":8,"binding":"absolute","bytes":["0000"],"windows":["ram"],"read_mask":"FE","write_mask":"01"},
+    "794E": {"op":"BRCLR","operand":"$44,#$01,$7958","access":"R","width":8,"binding":"absolute","bytes":["0044"],"windows":["ram"],"read_mask":"01"},
+    "7952": {"op":"INC","operand":"$0002","access":"RW","width":8,"binding":"absolute","bytes":["0002"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["794E.not_taken"]},
+    "795C": {"op":"BRSET","operand":"$4F,#$04,$7967","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"04","requires":["794E.taken"]},
+    "7971": {"op":"BSET","operand":"$3A,#$08","access":"RW","width":8,"binding":"absolute","bytes":["003A"],"windows":["ram"],"read_mask":"F7","write_mask":"08","requires":["794E.taken"]},
+    "7974": {"op":"BCLR","operand":"$4F,#$04","access":"RW","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"FB","write_mask":"04","requires":["794E.taken"]},
+    "797D": {"op":"BRCLR","operand":"$4F,#$04,$7989","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"04","requires":["794E.taken"]},
+    "7981": {"op":"LDAA","operand":"$02","access":"R","width":8,"binding":"absolute","bytes":["0002"],"windows":["ram"],"read_mask":"FF","requires":["794E.taken","797D.not_taken"]},
+    "7983": {"op":"STAA","operand":"$03","access":"W","width":8,"binding":"absolute","bytes":["0003"],"windows":["ram"],"write_mask":"FF","requires":["794E.taken","797D.not_taken"]},
+    "7985": {"op":"BSET","operand":"$3A,#$20","access":"RW","width":8,"binding":"absolute","bytes":["003A"],"windows":["ram"],"read_mask":"DF","write_mask":"20","requires":["794E.taken","797D.not_taken"]}
+  },
+  "order_witnesses": ["ST-29"],
+  "procedure_contracts": {
+    "793D": {"stack":{"entry":"793D","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"21","pre_RTS_depths":"","pre_RTI_depths":"0","peak_call_and_leaf_pcs":"7A4F;7AC0;D51F;D88B;D98E;F55B","nonlocal_call_sites":"93DE","boundary_sites":"7977:explicit_SP_assignment;8C6A:opaque_callee_SP_and_depth_unknown;8EDF:opaque_callee_SP_and_depth_unknown;93D4:opaque_callee_SP_and_depth_unknown;A9E4:opaque_callee_SP_and_depth_unknown;AB66:opaque_callee_SP_and_depth_unknown;D029:opaque_callee_SP_and_depth_unknown;F5D3:opaque_callee_SP_and_depth_unknown;F5E4:opaque_callee_SP_and_depth_unknown;FA5B:explicit_SP_assignment","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"793D","input_I0_possible_RTS_I":"","input_I1_possible_RTS_I":"","classification":"no_normal_RTS_return","local_instruction_starts":"284","transitive_opaque_call_pcs":"8C6A;8EDF;93D4;A9E4;AB66;D029;F5D3;F5E4;FAA5","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"793D","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"","status":"conditional_own_work_with_boundaries","boundaries":"7989:wait_or_repeat;7D8D:STOP;8C6A:supplied_code;8EDF:supplied_code;93D4:supplied_code;A5D7:SWI;A9E4:supplied_code;AB66:supplied_code;D029:supplied_code;F5D3:supplied_code;F5E4:supplied_code;FA82:SWI;FAA5:supplied_code;FABC:arbitrary_upload_alias;FBD4:wait_or_repeat","supplied_call_coefficient_bounds":"8C6A:1;8EDF:1;93D4:1;A9E4:1;AB66:1;D029:1;F5D3:1;F5E4:1;FAA5:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

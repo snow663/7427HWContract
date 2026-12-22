@@ -1,0 +1,35 @@
+{
+  "id": "FBD6",
+  "name": "FBD6_factory_delay_return",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/FBD6_factory_delay_return.pseudo.c",
+  "source_blob": "93b09ffdf91314ca5d532399811771b9b2fd0747",
+  "status": "scoped_verified",
+  "scope": "FBD6..FBD6;1 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["FBD6"],
+  "size_bytes": 1,
+  "entry": "FBD6",
+  "entry_points": ["FBD6"],
+  "resident_entries": ["FBD6"],
+  "incoming": ["FADF.call.FBD6","FAE8.call.FBD6","FAF1.call.FBD6","FAFA.call.FBD6","FB47.call.FBD6","FB62.call.FBD6","FB6C.call.FBD6","FB7B.call.FBD6","FB80.call.FBD6","FB85.call.FBD6","FB9E.call.FBD6","FBA6.call.FBD6","FBAE.call.FBD6"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"FBD6":["SP"]},
+    "stack_sites": {"FBD6":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"FBD6":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "FBD6": {"stack":{"entry":"FBD6","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"FBD6","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"1","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"FBD6","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

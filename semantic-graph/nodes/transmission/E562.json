@@ -1,0 +1,41 @@
+{
+  "id": "E562",
+  "name": "E562_transmission_gear_limit",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/E562_transmission_gear_limit.pseudo.c",
+  "source_blob": "196c90f4e1aaf52618ee8a51c3edb76487c1a930",
+  "status": "scoped_verified",
+  "scope": "E562..E57B;17 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_transmission_gear_limit"],
+  "stream": "instruction",
+  "starts": ["E562","E564","E566","E568","E56A","E56B","E56C","E56E","E56F","E572","E573","E574","E575","E577","E578","E57A","E57B"],
+  "size_bytes": 26,
+  "entry": "E562",
+  "entry_points": ["E562"],
+  "resident_entries": ["E562"],
+  "incoming": ["D670.call.E562"],
+  "outgoing": [],
+  "branches": {
+    "E566": {"test":"BNE $E56A","predicate":"!Z","taken":"E56A","not_taken":"E568"},
+    "E578": {"test":"BLS $E57B","predicate":"C | Z","taken":"E57B","not_taken":"E57A"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E562":["A","SP"]},
+    "stack_sites": {"E56B":"PSHA","E573":"PULB","E57B":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"E57B":"RTS"}
+  },
+  "inputs": ["E562","E575"],
+  "outputs": [],
+  "accesses": {
+    "E562": {"op":"LDAB","operand":"$A2","access":"R","width":8,"binding":"absolute","bytes":["00A2"],"windows":["ram"],"read_mask":"FF"},
+    "E575": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((E57C+4*range_row+entry_A) + $00)","condition":"row=((A2&7) or6)>>1; entry_A candidate supplied byD670; no local entry_A clamp","role":"range gear cap table","bytes":[],"windows":[],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "E562": {"stack":{"entry":"E562","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"1","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"E56B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"E562","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"17","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"E562","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"56","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

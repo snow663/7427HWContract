@@ -1,0 +1,50 @@
+{
+  "id": "A12D",
+  "name": "A12D_iac_transition_decay",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/A12D_iac_transition_decay.pseudo.c",
+  "source_blob": "ac9b817cf7858497595ea8efc68075941766a702",
+  "status": "scoped_verified",
+  "scope": "A12D..A151;15 rooted starts",
+  "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+  "legacy": ["pcm_iac_transition_decay"],
+  "stream": "instruction",
+  "starts": ["A12D","A130","A132","A135","A137","A13B","A13E","A140","A143","A145","A148","A14B","A14E","A150","A151"],
+  "size_bytes": 39,
+  "entry": "A12D",
+  "entry_points": ["A12D"],
+  "resident_entries": [],
+  "incoming": ["A0D1.jump.A12D","A0D6.jump.A12D","A0DC.jump.A12D","A0E3.branch_taken.A12D","A0E8.branch_taken.A12D","A0F0.branch_taken.A12D","A0F8.branch_taken.A12D","A10B.jump.A12D","A113.jump.A12D","A122.jump.A12D","A12A.fallthrough.A12D"],
+  "outgoing": ["A130.branch_taken.A154","A135.branch_taken.A154","A143.branch_taken.A154","A151.fallthrough.A154"],
+  "branches": {
+    "A130": {"test":"BEQ $A154","predicate":"Z","taken":"A154","not_taken":"A132"},
+    "A135": {"test":"BNE $A154","predicate":"!Z","taken":"A154","not_taken":"A137"},
+    "A137": {"test":"BRCLR $36,#$01,$A150","predicate":"all selected bits clear","taken":"A150","not_taken":"A13B"},
+    "A13E": {"test":"BEQ $A145","predicate":"Z","taken":"A145","not_taken":"A140"},
+    "A143": {"test":"BNE $A154","predicate":"!Z","taken":"A154","not_taken":"A145"},
+    "A14E": {"test":"BCC $A151","predicate":"!C","taken":"A151","not_taken":"A150"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"A12D":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A12D","A132","A137","A13B","A140","A145","A14B"],
+  "outputs": ["A140","A148","A151"],
+  "accesses": {
+    "A12D": {"op":"LDAA","operand":"$0876","access":"R","width":8,"binding":"absolute","bytes":["0876"],"windows":["external_select"],"read_mask":"FF"},
+    "A132": {"op":"LDAB","operand":"$0877","access":"R","width":8,"binding":"absolute","bytes":["0877"],"windows":["external_select"],"read_mask":"FF","requires":["A130.not_taken"]},
+    "A137": {"op":"BRCLR","operand":"$36,#$01,$A150","access":"R","width":8,"binding":"absolute","bytes":["0036"],"windows":["ram"],"read_mask":"01","requires":["A130.not_taken","A135.not_taken"]},
+    "A13B": {"op":"LDAB","operand":"$0878","access":"R","width":8,"binding":"absolute","bytes":["0878"],"windows":["external_select"],"read_mask":"FF","requires":["A130.not_taken","A135.not_taken","A137.not_taken"]},
+    "A140": {"op":"DEC","operand":"$0878","access":"RW","width":8,"binding":"absolute","bytes":["0878"],"windows":["external_select"],"read_mask":"FF","write_mask":"FF","requires":["A130.not_taken","A135.not_taken","A137.not_taken","A13E.not_taken"]},
+    "A145": {"op":"LDAB","operand":"$4F22","access":"R","width":8,"binding":"absolute","bytes":["4F22"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A130.not_taken","A135.not_taken","A137.not_taken"]},
+    "A148": {"op":"STAB","operand":"$0878","access":"W","width":8,"binding":"absolute","bytes":["0878"],"windows":["external_select"],"write_mask":"FF","requires":["A130.not_taken","A135.not_taken","A137.not_taken"]},
+    "A14B": {"op":"SUBA","operand":"$4F21","access":"R","width":8,"binding":"absolute","bytes":["4F21"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A130.not_taken","A135.not_taken","A137.not_taken"]},
+    "A151": {"op":"STAA","operand":"$0876","access":"W","width":8,"binding":"absolute","bytes":["0876"],"windows":["external_select"],"write_mask":"FF","requires":["A130.not_taken","A135.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

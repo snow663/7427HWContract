@@ -1,0 +1,35 @@
+{
+  "id": "7B3D",
+  "name": "7B3D_slot_0b",
+  "subsystem": "slots",
+  "source": "Semantically structured pseudo-source/modules/slots/7B3D_slot_0b.pseudo.c",
+  "source_blob": "228f2c0dbf9144f56b41776e0a3cb2ddd5f64faa",
+  "status": "scoped_verified",
+  "scope": "7B3D..7B43;3 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_slot_0b"],
+  "stream": "instruction",
+  "starts": ["7B3D","7B40","7B43"],
+  "size_bytes": 7,
+  "entry": "7B3D",
+  "entry_points": ["7B3D"],
+  "resident_entries": ["7B3D"],
+  "incoming": ["7A4F.reviewed16_word_dispatch.7B3D"],
+  "outgoing": ["7B3D.call.D4EB","7B40.call.C514"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"7B3D":["SP"]},
+    "stack_sites": {"7B3D":"JSR","7B40":"JSR","7B43":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"7B43":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "7B3D": {"stack":{"entry":"7B3D","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"19","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"7B3D;D51F;D88B;D98E;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"7B3D","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"3","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"7B3D","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"10144","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

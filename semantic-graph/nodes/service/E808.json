@@ -1,0 +1,61 @@
+{
+  "id": "E808",
+  "name": "E808_diagnostic_tps_low",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/E808_diagnostic_tps_low.pseudo.c",
+  "source_blob": "9b040e9361878e65cdcb4b051ac4b3db139400fc",
+  "status": "scoped_verified",
+  "scope": "E808..E846;26 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_diag_e808"],
+  "stream": "instruction",
+  "starts": ["E808","E80C","E80F","E813","E816","E818","E81A","E81C","E820","E823","E827","E829","E82B","E82D","E82E","E82F","E831","E834","E836","E83A","E83B","E83D","E83F","E842","E843","E846"],
+  "size_bytes": 63,
+  "entry": "E808",
+  "entry_points": ["E808"],
+  "resident_entries": ["E808"],
+  "incoming": ["B0C1.call.E808"],
+  "outgoing": [],
+  "branches": {
+    "E808": {"test":"BRSET $3B,#$04,$E846","predicate":"all selected bits set","taken":"E846","not_taken":"E80C"},
+    "E80F": {"test":"BRCLR $01,X,#$80,$E842","predicate":"all selected bits clear","taken":"E842","not_taken":"E813"},
+    "E81A": {"test":"BCS $E836","predicate":"C","taken":"E836","not_taken":"E81C"},
+    "E81C": {"test":"BRSET $94,#$02,$E842","predicate":"all selected bits set","taken":"E842","not_taken":"E820"},
+    "E823": {"test":"BRCLR $17,#$80,$E842","predicate":"all selected bits clear","taken":"E842","not_taken":"E827"},
+    "E82B": {"test":"BCC $E842","predicate":"!C","taken":"E842","not_taken":"E82D"},
+    "E836": {"test":"BRSET $17,#$80,$E842","predicate":"all selected bits set","taken":"E842","not_taken":"E83A"},
+    "E83D": {"test":"BCS $E843","predicate":"C","taken":"E843","not_taken":"E83F"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E808":["SP"]},
+    "stack_sites": {"E846":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"E846":"RTS"}
+  },
+  "inputs": ["E808","E80F","E813","E816","E818","E81C","E820","E823","E827","E829","E831","E836","E83B","E83F"],
+  "outputs": ["E820","E82F","E831","E83F","E843"],
+  "accesses": {
+    "E808": {"op":"BRSET","operand":"$3B,#$04,$E846","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"04"},
+    "E80F": {"op":"BRCLR","operand":"$01,X,#$80,$E842","access":"R","width":8,"binding":"finite_context_union","expression":"$5B01","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B01"],"windows":["calibration_or_header"],"read_mask":"80","requires":["E808.not_taken"]},
+    "E813": {"op":"LDAA","operand":"$0163","access":"R","width":8,"binding":"absolute","bytes":["0163"],"windows":["ram"],"read_mask":"FF","requires":["E808.not_taken","E80F.not_taken"]},
+    "E816": {"op":"LDAB","operand":"$A6","access":"R","width":8,"binding":"absolute","bytes":["00A6"],"windows":["ram"],"read_mask":"FF","requires":["E808.not_taken","E80F.not_taken"]},
+    "E818": {"op":"CMPB","operand":"$1F,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5B1F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B1F"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["E808.not_taken","E80F.not_taken"]},
+    "E81C": {"op":"BRSET","operand":"$94,#$02,$E842","access":"R","width":8,"binding":"absolute","bytes":["0094"],"windows":["ram"],"read_mask":"02","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken"]},
+    "E820": {"op":"BSET","operand":"$94,#$02","access":"RW","width":8,"binding":"absolute","bytes":["0094"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken","E81C.not_taken"]},
+    "E823": {"op":"BRCLR","operand":"$17,#$80,$E842","access":"R","width":8,"binding":"absolute","bytes":["0017"],"windows":["ram"],"read_mask":"80","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken","E81C.not_taken"]},
+    "E827": {"op":"LDAB","operand":"$20","access":"R","width":8,"binding":"absolute","bytes":["0020"],"windows":["ram"],"read_mask":"FF","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken","E81C.not_taken","E823.not_taken"]},
+    "E829": {"op":"CMPB","operand":"$21,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5B21","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B21"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken","E81C.not_taken","E823.not_taken"]},
+    "E82F": {"op":"STAB","operand":"$20","access":"W","width":8,"binding":"absolute","bytes":["0020"],"windows":["ram"],"write_mask":"FF","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken","E81C.not_taken","E823.not_taken","E82B.not_taken"]},
+    "E831": {"op":"BCLR","operand":"$17,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0017"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["E808.not_taken","E80F.not_taken","E81A.not_taken","E81C.not_taken","E823.not_taken","E82B.not_taken"]},
+    "E836": {"op":"BRSET","operand":"$17,#$80,$E842","access":"R","width":8,"binding":"absolute","bytes":["0017"],"windows":["ram"],"read_mask":"80","requires":["E808.not_taken","E80F.not_taken","E81A.taken"]},
+    "E83B": {"op":"CMPA","operand":"$20,X","access":"R","width":8,"binding":"finite_context_union","expression":"$5B20","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["5B20"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["E808.not_taken","E80F.not_taken","E81A.taken","E836.not_taken"]},
+    "E83F": {"op":"BSET","operand":"$17,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0017"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["E808.not_taken","E80F.not_taken","E81A.taken","E836.not_taken","E83D.not_taken"]},
+    "E843": {"op":"STAA","operand":"$0163","access":"W","width":8,"binding":"absolute","bytes":["0163"],"windows":["ram"],"write_mask":"FF","requires":["E808.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "E808": {"stack":{"entry":"E808","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"E808","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"26","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"E808","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"85","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

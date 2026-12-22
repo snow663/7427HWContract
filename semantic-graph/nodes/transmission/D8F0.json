@@ -1,0 +1,40 @@
+{
+  "id": "D8F0",
+  "name": "D8F0_transmission_fault_threshold",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/D8F0_transmission_fault_threshold.pseudo.c",
+  "source_blob": "a5b1382fad76f5d95ec9e05c6eac141de0c94095",
+  "status": "scoped_verified",
+  "scope": "D8F0..D8FD;9 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["D8F0","D8F1","D8F3","D8F5","D8F7","D8F8","D8FA","D8FC","D8FD"],
+  "size_bytes": 14,
+  "entry": "D8F0",
+  "entry_points": ["D8F0"],
+  "resident_entries": ["D8F0"],
+  "incoming": ["D500.call.D8F0","D560.call.D8F0"],
+  "outgoing": ["D8F3.call.D8FE"],
+  "branches": {
+    "D8F5": {"test":"BCC $D8FA","predicate":"!C","taken":"D8FA","not_taken":"D8F7"}
+  },
+  "machine": {
+    "may_read": ["B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"D8F0":["B","CCR.C","SP","X"]},
+    "stack_sites": {"D8F0":"PSHB","D8F3":"BSR","D8FC":"PULB","D8FD":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"D8FD":"RTS"}
+  },
+  "inputs": ["D8F1","D8FA"],
+  "outputs": [],
+  "accesses": {
+    "D8F1": {"op":"LDAA","operand":"$80","access":"R","width":8,"binding":"absolute","bytes":["0080"],"windows":["ram"],"read_mask":"FF"},
+    "D8FA": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((D8FE(entry_X,byte[0080],entry_B).pointer) + $00)","condition":"C=0","role":"fault override scalar","bytes":[],"windows":[],"read_mask":"FF","requires":["D8F5.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "D8F0": {"stack":{"entry":"D8F0","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"8","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"D8F3;D90D","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"D8F0","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"9","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"D8F0","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"396","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

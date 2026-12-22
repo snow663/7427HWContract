@@ -15,6 +15,7 @@ to board validation. [Running-fuel command contract](docs/analysis/FACTORY_FUEL_
 
 | Workstream | Start here | Status |
 |---|---|---|
+| Stock BMHM semantic modules | [Browse the node index](semantic-graph/INDEX.md) · [Trace dependencies](semantic-graph/README.md) | 388 module definitions across 15 subsystems. Check the effects of a proposed omission before changing assembly. |
 | Modular C replacement firmware | [pseudo-source/](pseudo-source/README.md) | Development: 436 indexed routines, 6 explicit boundaries, all 16 slow slots resident. Two fast transmission groups remain. [Home-stretch handoff](pseudo-source/reference/home_stretch_readiness.md) |
 | Factory behavior and hardware | [Ownership closure](docs/analysis/FACTORY_OWNERSHIP_CLOSURE.md) | ROM-backed access, arithmetic, state and interface contracts |
 | Timing and interrupts | [Timing closure](docs/analysis/FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md) | Conditional source/deadline/stack contracts; physical premises remain explicit |

@@ -1,0 +1,42 @@
+{
+  "id": "751B",
+  "name": "751B_reference_adc_dispatch",
+  "subsystem": "interrupts",
+  "source": "Semantically structured pseudo-source/modules/interrupts/751B_reference_adc_dispatch.pseudo.c",
+  "source_blob": "3f04ddd0efaf1e1aeb7580df184c47fcbd375028",
+  "status": "scoped_verified",
+  "scope": "751B..7532;11 rooted starts",
+  "open_scope": "Physical device timing and bus behavior, caller/stack aliases and interrupt histories, independent full fidelity certificate remain open",
+  "legacy": ["pcm_reference_event"],
+  "stream": "instruction",
+  "starts": ["751B","751F","7521","7524","7525","7526","7527","7528","752B","752E","7532"],
+  "size_bytes": 26,
+  "entry": "751B",
+  "entry_points": ["751B"],
+  "resident_entries": [],
+  "incoming": ["7518.fallthrough.751B"],
+  "outgoing": ["752E.branch_taken.7535","7532.jump.7650"],
+  "branches": {
+    "751B": {"test":"BRCLR $50,#$01,$752E","predicate":"all selected bits clear","taken":"752E","not_taken":"751F"},
+    "752E": {"test":"BRCLR $4F,#$10,$7535","predicate":"all selected bits clear","taken":"7535","not_taken":"7532"}
+  },
+  "machine": {
+    "may_read": ["A","B"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"751B":["B"]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["751B","7528","752E"],
+  "outputs": ["7521","752B"],
+  "accesses": {
+    "751B": {"op":"BRCLR","operand":"$50,#$01,$752E","access":"R","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"01"},
+    "7521": {"op":"STAA","operand":"$3030","access":"W","width":8,"binding":"absolute","bytes":["3030"],"windows":["cpu_register"],"write_mask":"FF","requires":["751B.not_taken"]},
+    "7528": {"op":"LDAA","operand":"$3031","access":"R","width":8,"binding":"absolute","bytes":["3031"],"windows":["cpu_register"],"read_mask":"FF","requires":["751B.not_taken"]},
+    "752B": {"op":"STAA","operand":"$082E","access":"W","width":8,"binding":"absolute","bytes":["082E"],"windows":["external_select"],"write_mask":"FF","requires":["751B.not_taken"]},
+    "752E": {"op":"BRCLR","operand":"$4F,#$10,$7535","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"10"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

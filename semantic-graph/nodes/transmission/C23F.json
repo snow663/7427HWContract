@@ -1,0 +1,50 @@
+{
+  "id": "C23F",
+  "name": "C23F_tcc_command_publish",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/C23F_tcc_command_publish.pseudo.c",
+  "source_blob": "3bbca845bf3d9a875c45138542c791c75635ae24",
+  "status": "scoped_verified",
+  "scope": "C23F..C270;24 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["C23F","C242","C245","C247","C24A","C24D","C24F","C251","C254","C256","C257","C259","C25B","C25C","C25E","C260","C261","C262","C265","C268","C26B","C26C","C26D","C270"],
+  "size_bytes": 50,
+  "entry": "C23F",
+  "entry_points": ["C23F","C260","C265","C26D"],
+  "resident_entries": [],
+  "incoming": ["C017.jump.C260","C03F.jump.C265","C0DB.jump.C23F","C100.jump.C23F","C114.jump.C26D","C17D.jump.C23F","C188.jump.C260","C23A.jump.C23F","C23C.jump.C260"],
+  "outgoing": [],
+  "branches": {
+    "C245": {"test":"BCC $C251","predicate":"!C","taken":"C251","not_taken":"C247"},
+    "C24D": {"test":"BLS $C251","predicate":"C | Z","taken":"C251","not_taken":"C24F"},
+    "C259": {"test":"BVC $C25C","predicate":"!V","taken":"C25C","not_taken":"C25B"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.V","CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"C23F":["SP"],"C260":["SP"],"C265":["SP"],"C26D":["A","B","SP"]},
+    "stack_sites": {"C270":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C270":"RTS"}
+  },
+  "inputs": ["C23F","C242","C247","C24A","C24F","C254","C265","C268"],
+  "outputs": ["C251","C25C","C262","C265","C268","C26D"],
+  "accesses": {
+    "C23F": {"op":"LDD","operand":"$012B","access":"R","width":16,"binding":"absolute","bytes":["012B","012C"],"windows":["ram"],"read_mask":"FF"},
+    "C242": {"op":"CPD","operand":"$F3","access":"R","width":16,"binding":"absolute","bytes":["00F3","00F4"],"windows":["ram"],"read_mask":"FF"},
+    "C247": {"op":"LDD","operand":"$0129","access":"R","width":16,"binding":"absolute","bytes":["0129","012A"],"windows":["ram"],"read_mask":"FF","requires":["C245.not_taken"]},
+    "C24A": {"op":"CPD","operand":"$F3","access":"R","width":16,"binding":"absolute","bytes":["00F3","00F4"],"windows":["ram"],"read_mask":"FF","requires":["C245.not_taken"]},
+    "C24F": {"op":"LDD","operand":"$F3","access":"R","width":16,"binding":"absolute","bytes":["00F3","00F4"],"windows":["ram"],"read_mask":"FF","requires":["C245.not_taken","C24D.not_taken"]},
+    "C251": {"op":"STD","operand":"$0126","access":"W","width":16,"binding":"absolute","bytes":["0126","0127"],"windows":["ram"],"write_mask":"FF"},
+    "C254": {"op":"SUBD","operand":"$F1","access":"R","width":16,"binding":"absolute","bytes":["00F1","00F2"],"windows":["ram"],"read_mask":"FF"},
+    "C25C": {"op":"STAA","operand":"$E9","access":"W","width":8,"binding":"absolute","bytes":["00E9"],"windows":["ram"],"write_mask":"FF"},
+    "C262": {"op":"STD","operand":"$011F","access":"W","width":16,"binding":"absolute","bytes":["011F","0120"],"windows":["ram"],"write_mask":"FF"},
+    "C265": {"op":"BCLR","operand":"$89,#$70","access":"RW","width":8,"binding":"absolute","bytes":["0089"],"windows":["ram"],"read_mask":"8F","write_mask":"70"},
+    "C268": {"op":"BCLR","operand":"$8A,#$40","access":"RW","width":8,"binding":"absolute","bytes":["008A"],"windows":["ram"],"read_mask":"BF","write_mask":"40"},
+    "C26D": {"op":"STD","operand":"$0126","access":"W","width":16,"binding":"absolute","bytes":["0126","0127"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

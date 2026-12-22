@@ -1,0 +1,44 @@
+{
+  "id": "F76A",
+  "name": "F76A_service_cleanup",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/F76A_service_cleanup.pseudo.c",
+  "source_blob": "0d95c250614b936cdf6bcfdeb0827518afd818dd",
+  "status": "scoped_verified",
+  "scope": "F76A..F780;8 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_service_cleanup"],
+  "stream": "instruction",
+  "starts": ["F76A","F76E","F772","F775","F777","F77A","F77D","F780"],
+  "size_bytes": 23,
+  "entry": "F76A",
+  "entry_points": ["F76A"],
+  "resident_entries": [],
+  "incoming": ["F75B.branch_taken.F76A","F765.jump.F76A","F767.fallthrough.F76A"],
+  "outgoing": [],
+  "branches": {
+    "F76A": {"test":"BRCLR $3B,#$10,$F780","predicate":"all selected bits clear","taken":"F780","not_taken":"F76E"},
+    "F76E": {"test":"BRCLR $42,#$01,$F777","predicate":"all selected bits clear","taken":"F777","not_taken":"F772"},
+    "F775": {"test":"BEQ $F780","predicate":"Z","taken":"F780","not_taken":"F777"}
+  },
+  "machine": {
+    "may_read": ["CCR.Z","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F76A":["SP"]},
+    "stack_sites": {"F780":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F780":"RTS"}
+  },
+  "inputs": ["F76A","F76E","F772","F777","F77D"],
+  "outputs": ["F777","F77A","F77D"],
+  "accesses": {
+    "F76A": {"op":"BRCLR","operand":"$3B,#$10,$F780","access":"R","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"10"},
+    "F76E": {"op":"BRCLR","operand":"$42,#$01,$F777","access":"R","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"01","requires":["F76A.not_taken"]},
+    "F772": {"op":"LDD","operand":"$036A","access":"R","width":16,"binding":"absolute","bytes":["036A","036B"],"windows":["ram"],"read_mask":"FF","requires":["F76A.not_taken","F76E.not_taken"]},
+    "F777": {"op":"BCLR","operand":"$3B,#$10","access":"RW","width":8,"binding":"absolute","bytes":["003B"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["F76A.not_taken"]},
+    "F77A": {"op":"CLR","operand":"$038E","access":"W","width":8,"binding":"absolute","bytes":["038E"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["F76A.not_taken"]},
+    "F77D": {"op":"BCLR","operand":"$44,#$04","access":"RW","width":8,"binding":"absolute","bytes":["0044"],"windows":["ram"],"read_mask":"FB","write_mask":"04","requires":["F76A.not_taken"]}
+  },
+  "order_witnesses": ["ST-02","ST-04","ST-05","ST-06","ST-08","ST-11"],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,40 @@
+{
+  "id": "BE19",
+  "name": "BE19_pressure_shape_steady",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/BE19_pressure_shape_steady.pseudo.c",
+  "source_blob": "89868af8db3ef6f37c89b6abb52379cb45e1608e",
+  "status": "scoped_verified",
+  "scope": "BE19..BE36;16 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["BE19","BE1C","BE1E","BE20","BE21","BE23","BE24","BE26","BE27","BE2A","BE2B","BE2D","BE30","BE32","BE33","BE36"],
+  "size_bytes": 30,
+  "entry": "BE19",
+  "entry_points": ["BE19","BE33"],
+  "resident_entries": [],
+  "incoming": ["BCD3.jump.BE33","BCDE.jump.BE19","BCF0.jump.BE33","BCF7.jump.BE19","BD1B.jump.BE33","BD71.jump.BE19","BD8E.jump.BE33","BDE0.jump.BE33","BDF2.branch_taken.BE19","BE17.jump.BE33"],
+  "outgoing": ["BE2D.call.F4C1"],
+  "branches": {
+    "BE1E": {"test":"BNE $BE23","predicate":"!Z","taken":"BE23","not_taken":"BE20"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"BE19":["SP"],"BE33":["A","B","SP"]},
+    "stack_sites": {"BE2D":"JSR","BE36":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"BE36":"RTS"}
+  },
+  "inputs": ["BE19","BE1C","BE2B"],
+  "outputs": ["BE19","BE33"],
+  "accesses": {
+    "BE19": {"op":"BCLR","operand":"$8E,#$01","access":"RW","width":8,"binding":"absolute","bytes":["008E"],"windows":["ram"],"read_mask":"FE","write_mask":"01"},
+    "BE1C": {"op":"LDAB","operand":"$D9","access":"R","width":8,"binding":"absolute","bytes":["00D9"],"windows":["ram"],"read_mask":"FF"},
+    "BE2B": {"op":"LDAA","operand":"$B2","access":"R","width":8,"binding":"absolute","bytes":["00B2"],"windows":["ram"],"read_mask":"FF","requires":["BE1E.taken"]},
+    "BE33": {"op":"STD","operand":"$013E","access":"W","width":16,"binding":"absolute","bytes":["013E","013F"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

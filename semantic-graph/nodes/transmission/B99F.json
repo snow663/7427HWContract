@@ -1,0 +1,55 @@
+{
+  "id": "B99F",
+  "name": "B99F_transmission_adaptive_restore",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/B99F_transmission_adaptive_restore.pseudo.c",
+  "source_blob": "450e52e44507db4a09eefdb3b05bee6149ae5b49",
+  "status": "scoped_verified",
+  "scope": "B99F..B9ED;36 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open. Checksum and old-cell reads precede masking. The replay verifies ordered stores under stable input and bounded mutations.",
+  "legacy": ["pcm_transmission_adaptive_restore"],
+  "stream": "instruction",
+  "starts": ["B99F","B9A2","B9A4","B9A6","B9A8","B9AB","B9AC","B9AF","B9B2","B9B4","B9B6","B9B9","B9BD","B9BE","B9BF","B9C1","B9C3","B9C6","B9C9","B9CC","B9CE","B9D0","B9D3","B9D5","B9D8","B9D9","B9DB","B9DC","B9DF","B9E0","B9E3","B9E4","B9E6","B9E8","B9EB","B9ED"],
+  "size_bytes": 79,
+  "entry": "B99F",
+  "entry_points": ["B99F"],
+  "resident_entries": ["B99F"],
+  "incoming": ["7AD1.call.B99F"],
+  "outgoing": [],
+  "branches": {
+    "B9A4": {"test":"BEQ $B9ED","predicate":"Z","taken":"B9ED","not_taken":"B9A6"},
+    "B9B4": {"test":"BEQ $B9ED","predicate":"Z","taken":"B9ED","not_taken":"B9B6"},
+    "B9CE": {"test":"BCC $B9E8","predicate":"!C","taken":"B9E8","not_taken":"B9D0"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.I","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"B99F":["SP"]},
+    "stack_sites": {"B9ED":"RTS"},
+    "mask_sites": {"B9D8":"SEI","B9DF":"CLI"},
+    "exits_and_waits": {"B9ED":"RTS"}
+  },
+  "inputs": ["B99F","B9AF","B9C1","B9C3","B9C9","B9D0","B9D3","B9D5","B9E0","B9E8"],
+  "outputs": ["B9A8","B9AC","B9C6","B9D9","B9DC","B9E0","B9E8"],
+  "accesses": {
+    "B99F": {"op":"LDAB","operand":"$011A","access":"R","width":8,"binding":"absolute","bytes":["011A"],"windows":["ram"],"read_mask":"FF"},
+    "B9A8": {"op":"STAB","operand":"$011A","access":"W","width":8,"binding":"absolute","bytes":["011A"],"windows":["ram"],"write_mask":"FF","requires":["B9A4.not_taken"]},
+    "B9AC": {"op":"STAB","operand":"$014A","access":"W","width":8,"binding":"absolute","bytes":["014A"],"windows":["ram"],"write_mask":"FF","requires":["B9A4.not_taken"]},
+    "B9AF": {"op":"LDAB","operand":"$014A","access":"R","width":8,"binding":"absolute","bytes":["014A"],"windows":["ram"],"read_mask":"FF","requires":["B9A4.not_taken"]},
+    "B9C1": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"reviewed_conditional_footprint","expression":"u16((BC65+2*byte[014A]) + $00)","condition":"bank loop014A=0..2","role":"adaptive reset destination bank pointer","bytes":["BC65","BC66","BC67","BC68","BC69","BC6A"],"windows":["resident_rom"],"read_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken"]},
+    "B9C3": {"op":"LDY","operand":"$00,Y","access":"R","width":16,"binding":"reviewed_conditional_footprint","expression":"u16((BA32+2*byte[014A]) + $00)","condition":"bank loop014A=0..2","role":"adaptive restore source pointer","bytes":["BA32","BA33","BA34","BA35","BA36","BA37"],"windows":["resident_rom"],"read_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken"]},
+    "B9C6": {"op":"CLR","operand":"$014B","access":"W","width":8,"binding":"absolute","bytes":["014B"],"windows":["ram"],"write_mask":"FF","bus_review":"value write only in ownership map, preserve machine read side effects","requires":["B9A4.not_taken","B9B4.not_taken"]},
+    "B9C9": {"op":"LDAB","operand":"$014B","access":"R","width":8,"binding":"absolute","bytes":["014B"],"windows":["ram"],"read_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken"]},
+    "B9D0": {"op":"LDAA","operand":"$032B","access":"R","width":8,"binding":"absolute","bytes":["032B"],"windows":["ram"],"read_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.not_taken"]},
+    "B9D3": {"op":"ADDA","operand":"$00,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((word[BC65+2*bank]+j) + $00)","condition":"bank0..2; j0..16; per-byte checksum update under SEI/CLI","role":"adaptive bank reset read/write","bytes":["02F8","02F9","02FA","02FB","02FC","02FD","02FE","02FF","0300","0301","0302","0303","0304","0305","0306","0307","0308","0309","030A","030B","030C","030D","030E","030F","0310","0311","0312","0313","0314","0315","0316","0317","0318","0319","031A","031B","031C","031D","031E","031F","0320","0321","0322","0323","0324","0325","0326","0327","0328","0329","032A"],"windows":["ram"],"read_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.not_taken"]},
+    "B9D5": {"op":"LDAB","operand":"$00,Y","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((word[BA32+2*bank]+j) + $00)","condition":"bank0..2; j0..16","role":"adaptive restore calibration source","bytes":["6A81","6A82","6A83","6A84","6A85","6A86","6A87","6A88","6A89","6A8A","6A8B","6A8C","6A8D","6A8E","6A8F","6A90","6A91","6A92","6A93","6A94","6A95","6A96","6A97","6A98","6A99","6A9A","6A9B","6A9C","6A9D","6A9E","6A9F","6AA0","6AA1","6AA2","6AA3","6AA4","6AA5","6AA6","6AA7","6AA8","6AA9","6AAA","6AAB","6AAC","6AAD","6AAE","6AAF","6AB0","6AB1","6AB2","6AB3"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.not_taken"]},
+    "B9D9": {"op":"STAB","operand":"$00,X","access":"W","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((word[BC65+2*bank]+j) + $00)","condition":"bank0..2; j0..16; per-byte checksum update under SEI/CLI","role":"adaptive bank reset read/write","bytes":["02F8","02F9","02FA","02FB","02FC","02FD","02FE","02FF","0300","0301","0302","0303","0304","0305","0306","0307","0308","0309","030A","030B","030C","030D","030E","030F","0310","0311","0312","0313","0314","0315","0316","0317","0318","0319","031A","031B","031C","031D","031E","031F","0320","0321","0322","0323","0324","0325","0326","0327","0328","0329","032A"],"windows":["ram"],"write_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.not_taken"]},
+    "B9DC": {"op":"STAA","operand":"$032B","access":"W","width":8,"binding":"absolute","bytes":["032B"],"windows":["ram"],"write_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.not_taken"]},
+    "B9E0": {"op":"INC","operand":"$014B","access":"RW","width":8,"binding":"absolute","bytes":["014B"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.not_taken"]},
+    "B9E8": {"op":"INC","operand":"$014A","access":"RW","width":8,"binding":"absolute","bytes":["014A"],"windows":["ram"],"read_mask":"FF","write_mask":"FF","requires":["B9A4.not_taken","B9B4.not_taken","B9CE.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "B99F": {"stack":{"entry":"B99F","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"B99F","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"36","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"B99F","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5588","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "F1DD",
+  "name": "F1DD_long_shift_qualification",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/F1DD_long_shift_qualification.pseudo.c",
+  "source_blob": "a173cc1693060d51a4101ba0106677b233b1edc3",
+  "status": "scoped_verified",
+  "scope": "F1DD..F20C;19 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_long_shift_qualification"],
+  "stream": "instruction",
+  "starts": ["F1DD","F1DE","F1E2","F1E6","F1E8","F1EA","F1EC","F1ED","F1F1","F1F5","F1F7","F1F9","F1FB","F1FC","F200","F204","F208","F20A","F20C"],
+  "size_bytes": 48,
+  "entry": "F1DD",
+  "entry_points": ["F1DD"],
+  "resident_entries": ["F1DD"],
+  "incoming": ["F193.call.F1DD","F1AE.call.F1DD","F1C9.call.F1DD"],
+  "outgoing": [],
+  "branches": {
+    "F1DE": {"test":"BRSET $1B,#$40,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F1E2"},
+    "F1E2": {"test":"BRSET $1B,#$20,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F1E6"},
+    "F1EA": {"test":"BCS $F20C","predicate":"C","taken":"F20C","not_taken":"F1EC"},
+    "F1ED": {"test":"BRSET $16,#$01,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F1F1"},
+    "F1F1": {"test":"BRSET $17,#$80,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F1F5"},
+    "F1F9": {"test":"BCS $F20C","predicate":"C","taken":"F20C","not_taken":"F1FB"},
+    "F1FC": {"test":"BRSET $17,#$20,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F200"},
+    "F200": {"test":"BRSET $1C,#$04,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F204"},
+    "F204": {"test":"BRSET $1C,#$01,$F20C","predicate":"all selected bits set","taken":"F20C","not_taken":"F208"}
+  },
+  "machine": {
+    "may_read": ["B","CCR.C","SP","X"],
+    "may_write": ["B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F1DD":["SP","X"]},
+    "stack_sites": {"F20C":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F20C":"RTS"}
+  },
+  "inputs": ["F1DE","F1E2","F1E6","F1E8","F1ED","F1F1","F1F5","F1F7","F1FC","F200","F204","F208","F20A"],
+  "outputs": [],
+  "accesses": {
+    "F1DE": {"op":"BRSET","operand":"$1B,#$40,$F20C","access":"R","width":8,"binding":"absolute","bytes":["001B"],"windows":["ram"],"read_mask":"40"},
+    "F1E2": {"op":"BRSET","operand":"$1B,#$20,$F20C","access":"R","width":8,"binding":"absolute","bytes":["001B"],"windows":["ram"],"read_mask":"20","requires":["F1DE.not_taken"]},
+    "F1E6": {"op":"LDAB","operand":"$B5","access":"R","width":8,"binding":"absolute","bytes":["00B5"],"windows":["ram"],"read_mask":"FF","requires":["F1DE.not_taken","F1E2.not_taken"]},
+    "F1E8": {"op":"CMPB","operand":"$C1,X","access":"R","width":8,"binding":"caller_parameter","expression":"entry_X+193","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"F193","context":"F131","target":"F1DD","access_pc":"F1E8","argument":"$5B00","expression":"entry_X+193","bytes":["5BC1"]},{"call":"F1AE","context":"F131","target":"F1DD","access_pc":"F1E8","argument":"$5B00","expression":"entry_X+193","bytes":["5BC1"]},{"call":"F1C9","context":"F131","target":"F1DD","access_pc":"F1E8","argument":"$5B00","expression":"entry_X+193","bytes":["5BC1"]}],"requires":["F1DE.not_taken","F1E2.not_taken"]},
+    "F1ED": {"op":"BRSET","operand":"$16,#$01,$F20C","access":"R","width":8,"binding":"absolute","bytes":["0016"],"windows":["ram"],"read_mask":"01","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken"]},
+    "F1F1": {"op":"BRSET","operand":"$17,#$80,$F20C","access":"R","width":8,"binding":"absolute","bytes":["0017"],"windows":["ram"],"read_mask":"80","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken"]},
+    "F1F5": {"op":"LDAB","operand":"$B2","access":"R","width":8,"binding":"absolute","bytes":["00B2"],"windows":["ram"],"read_mask":"FF","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken"]},
+    "F1F7": {"op":"CMPB","operand":"$C2,X","access":"R","width":8,"binding":"caller_parameter","expression":"entry_X+194","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"F193","context":"F131","target":"F1DD","access_pc":"F1F7","argument":"$5B00","expression":"entry_X+194","bytes":["5BC2"]},{"call":"F1AE","context":"F131","target":"F1DD","access_pc":"F1F7","argument":"$5B00","expression":"entry_X+194","bytes":["5BC2"]},{"call":"F1C9","context":"F131","target":"F1DD","access_pc":"F1F7","argument":"$5B00","expression":"entry_X+194","bytes":["5BC2"]}],"requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken"]},
+    "F1FC": {"op":"BRSET","operand":"$17,#$20,$F20C","access":"R","width":8,"binding":"absolute","bytes":["0017"],"windows":["ram"],"read_mask":"20","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken","F1F9.not_taken"]},
+    "F200": {"op":"BRSET","operand":"$1C,#$04,$F20C","access":"R","width":8,"binding":"absolute","bytes":["001C"],"windows":["ram"],"read_mask":"04","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken","F1F9.not_taken","F1FC.not_taken"]},
+    "F204": {"op":"BRSET","operand":"$1C,#$01,$F20C","access":"R","width":8,"binding":"absolute","bytes":["001C"],"windows":["ram"],"read_mask":"01","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken","F1F9.not_taken","F1FC.not_taken","F200.not_taken"]},
+    "F208": {"op":"LDAB","operand":"$D7","access":"R","width":8,"binding":"absolute","bytes":["00D7"],"windows":["ram"],"read_mask":"FF","requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken","F1F9.not_taken","F1FC.not_taken","F200.not_taken","F204.not_taken"]},
+    "F20A": {"op":"CMPB","operand":"$C3,X","access":"R","width":8,"binding":"caller_parameter","expression":"entry_X+195","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":[],"windows":[],"read_mask":"FF","bound":[{"call":"F193","context":"F131","target":"F1DD","access_pc":"F20A","argument":"$5B00","expression":"entry_X+195","bytes":["5BC3"]},{"call":"F1AE","context":"F131","target":"F1DD","access_pc":"F20A","argument":"$5B00","expression":"entry_X+195","bytes":["5BC3"]},{"call":"F1C9","context":"F131","target":"F1DD","access_pc":"F20A","argument":"$5B00","expression":"entry_X+195","bytes":["5BC3"]}],"requires":["F1DE.not_taken","F1E2.not_taken","F1EA.not_taken","F1ED.not_taken","F1F1.not_taken","F1F9.not_taken","F1FC.not_taken","F200.not_taken","F204.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F1DD": {"stack":{"entry":"F1DD","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F1DD","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"19","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F1DD","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"80","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

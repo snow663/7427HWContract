@@ -1,0 +1,37 @@
+{
+  "id": "FA4D",
+  "name": "FA4D_serial_abort",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/FA4D_serial_abort.pseudo.c",
+  "source_blob": "55e7c34104aace04dc093e28096ef6e06b3a2ac8",
+  "status": "scoped_verified",
+  "scope": "FA4D..FA5A;7 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_abort"],
+  "stream": "instruction",
+  "starts": ["FA4D","FA4E","FA4F","FA52","FA55","FA57","FA5A"],
+  "size_bytes": 14,
+  "entry": "FA4D",
+  "entry_points": ["FA4D","FA5A"],
+  "resident_entries": [],
+  "incoming": ["F9B3.jump.FA5A","F9B6.jump.FA4D","FA24.branch_taken.FA4D","FA4B.jump.FA5A"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B","SP"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"FA4D":["SP"],"FA5A":["SP"]},
+    "stack_sites": {"FA5A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"FA5A":"RTS"}
+  },
+  "inputs": [],
+  "outputs": ["FA4F","FA52","FA57"],
+  "accesses": {
+    "FA4F": {"op":"STD","operand":"$0362","access":"W","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"write_mask":"FF"},
+    "FA52": {"op":"STD","operand":"$0360","access":"W","width":16,"binding":"absolute","bytes":["0360","0361"],"windows":["ram"],"write_mask":"FF"},
+    "FA57": {"op":"STAA","operand":"$302D","access":"W","width":8,"binding":"absolute","bytes":["302D"],"windows":["cpu_register"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

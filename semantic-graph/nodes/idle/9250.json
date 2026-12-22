@@ -1,0 +1,39 @@
+{
+  "id": "9250",
+  "name": "9250_iac_switch_sample",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/9250_iac_switch_sample.pseudo.c",
+  "source_blob": "bd7b757e8b0bf90109aef9dddfdd9d977e5fe049",
+  "status": "scoped_verified",
+  "scope": "9250..925D;9 rooted starts",
+  "open_scope": "Live interrupt and bus histories, physical IAC response and independent full review remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["9250","9251","9254","9256","9257","9259","925A","925C","925D"],
+  "size_bytes": 14,
+  "entry": "9250",
+  "entry_points": ["9250"],
+  "resident_entries": ["9250"],
+  "incoming": ["9973.call.9250"],
+  "outgoing": [],
+  "branches": {
+    "9257": {"test":"BEQ $925C","predicate":"Z","taken":"925C","not_taken":"9259"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"9250":["A","SP"]},
+    "stack_sites": {"9250":"PSHA","9256":"PULA","925D":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"925D":"RTS"}
+  },
+  "inputs": ["9251"],
+  "outputs": [],
+  "accesses": {
+    "9251": {"op":"LDAA","operand":"$3008","access":"R","width":8,"binding":"absolute","bytes":["3008"],"windows":["cpu_register"],"read_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "9250": {"stack":{"entry":"9250","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"1","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"9250","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"9250","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"9","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"9250","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"26","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

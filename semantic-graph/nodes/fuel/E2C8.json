@@ -1,0 +1,46 @@
+{
+  "id": "E2C8",
+  "name": "E2C8_charge_temperature",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E2C8_charge_temperature.pseudo.c",
+  "source_blob": "0a94bea3095df625089be4de51bd9f277a2c05b8",
+  "status": "scoped_verified",
+  "scope": "E2C8..E2F8;22 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": ["pcm_fuel_charge_temperature"],
+  "stream": "instruction",
+  "starts": ["E2C8","E2CA","E2CD","E2D1","E2D4","E2D7","E2DA","E2DC","E2DF","E2E1","E2E2","E2E3","E2E4","E2E6","E2E9","E2EB","E2ED","E2F0","E2F3","E2F4","E2F5","E2F8"],
+  "size_bytes": 51,
+  "entry": "E2C8",
+  "entry_points": ["E2C8"],
+  "resident_entries": [],
+  "incoming": ["E289.branch_taken.E2C8","E299.branch_taken.E2C8","E2A1.branch_taken.E2C8","E2A8.branch_taken.E2C8","E2BB.branch_taken.E2C8","E2C0.jump.E2C8","E2C5.fallthrough.E2C8"],
+  "outgoing": ["E2D7.call.F4C1","E2F0.call.F4C1","E2F8.fallthrough.E2FB"],
+  "branches": {
+    "E2CD": {"test":"BRCLR $00,X,#$40,$E2ED","predicate":"all selected bits clear","taken":"E2ED","not_taken":"E2D1"},
+    "E2DF": {"test":"BCC $E2E2","predicate":"!C","taken":"E2E2","not_taken":"E2E1"},
+    "E2E4": {"test":"BCS $E2EB","predicate":"C","taken":"E2EB","not_taken":"E2E6"},
+    "E2E9": {"test":"BCC $E2ED","predicate":"!C","taken":"E2ED","not_taken":"E2EB"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"E2C8":["SP"]},
+    "stack_sites": {"E2D7":"JSR","E2F0":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["E2C8","E2CD","E2D1","E2DA","E2DC","E2E6"],
+  "outputs": ["E2F8"],
+  "accesses": {
+    "E2C8": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "E2CD": {"op":"BRCLR","operand":"$00,X,#$40,$E2ED","access":"R","width":8,"binding":"finite_context_union","expression":"$400B","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400B"],"windows":["calibration_or_header"],"read_mask":"40"},
+    "E2D1": {"op":"LDAA","operand":"$0232","access":"R","width":8,"binding":"absolute","bytes":["0232"],"windows":["ram"],"read_mask":"FF","requires":["E2CD.not_taken"]},
+    "E2DA": {"op":"LDAB","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["E2CD.not_taken"]},
+    "E2DC": {"op":"SUBB","operand":"$022F","access":"R","width":8,"binding":"absolute","bytes":["022F"],"windows":["ram"],"read_mask":"FF","requires":["E2CD.not_taken"]},
+    "E2E6": {"op":"ADDA","operand":"$022F","access":"R","width":8,"binding":"absolute","bytes":["022F"],"windows":["ram"],"read_mask":"FF","requires":["E2CD.not_taken","E2E4.not_taken"]},
+    "E2F8": {"op":"STD","operand":"$0236","access":"W","width":16,"binding":"absolute","bytes":["0236","0237"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

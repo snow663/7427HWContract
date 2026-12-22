@@ -1,0 +1,51 @@
+{
+  "id": "A466",
+  "name": "A466_spark_load",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A466_spark_load.pseudo.c",
+  "source_blob": "953a7022bfe3c7d86000995a4cc5cfd6f2365ef2",
+  "status": "scoped_verified",
+  "scope": "A466..A4B0;37 rooted starts",
+  "open_scope": "Physical EST response, optional supplied module bodies, remaining interrupt histories and independent equivalence remain open.",
+  "legacy": ["pcm_spark_build","pcm_spark_control","pcm_spark_load","pcm_spark_prepare","pcm_spark_publish"],
+  "stream": "instruction",
+  "starts": ["A466","A468","A46B","A46E","A470","A472","A473","A476","A477","A479","A47C","A47D","A480","A482","A485","A487","A489","A48A","A48C","A48D","A490","A491","A493","A496","A499","A49C","A49D","A4A0","A4A1","A4A2","A4A3","A4A6","A4A8","A4AB","A4AC","A4AE","A4B0"],
+  "size_bytes": 77,
+  "entry": "A466",
+  "entry_points": ["A466"],
+  "resident_entries": ["A466"],
+  "incoming": ["79FC.call.A466"],
+  "outgoing": ["A4B0.fallthrough.A4B3"],
+  "branches": {
+    "A46E": {"test":"BHI $A472","predicate":"!(C | Z)","taken":"A472","not_taken":"A470"},
+    "A477": {"test":"BCC $A47C","predicate":"!C","taken":"A47C","not_taken":"A479"},
+    "A487": {"test":"BCC $A48C","predicate":"!C","taken":"A48C","not_taken":"A489"},
+    "A491": {"test":"BCC $A496","predicate":"!C","taken":"A496","not_taken":"A493"},
+    "A4A6": {"test":"BCC $A4AB","predicate":"!C","taken":"A4AB","not_taken":"A4A8"},
+    "A4AC": {"test":"BCC $A4B0","predicate":"!C","taken":"A4B0","not_taken":"A4AE"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","X"],
+    "local_live_in": {"A466":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A468","A46B","A482","A499","A49D"],
+  "outputs": ["A47D","A496","A4B0"],
+  "accesses": {
+    "A468": {"op":"LDAA","operand":"$02F4","access":"R","width":8,"binding":"absolute","bytes":["02F4"],"windows":["ram"],"read_mask":"FF"},
+    "A46B": {"op":"SUBA","operand":"$01C6","access":"R","width":8,"binding":"absolute","bytes":["01C6"],"windows":["ram"],"read_mask":"FF"},
+    "A47D": {"op":"STAA","operand":"$01C9","access":"W","width":8,"binding":"absolute","bytes":["01C9"],"windows":["ram"],"write_mask":"FF"},
+    "A482": {"op":"LDAA","operand":"$01C6","access":"R","width":8,"binding":"absolute","bytes":["01C6"],"windows":["ram"],"read_mask":"FF"},
+    "A496": {"op":"STAA","operand":"$01C0","access":"W","width":8,"binding":"absolute","bytes":["01C0"],"windows":["ram"],"write_mask":"FF"},
+    "A499": {"op":"LDAA","operand":"$01CE","access":"R","width":8,"binding":"absolute","bytes":["01CE"],"windows":["ram"],"read_mask":"FF"},
+    "A49D": {"op":"LDX","operand":"$0257","access":"R","width":16,"binding":"absolute","bytes":["0257","0258"],"windows":["ram"],"read_mask":"FF"},
+    "A4B0": {"op":"STAA","operand":"$01CF","access":"W","width":8,"binding":"absolute","bytes":["01CF"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "A466": {"stack":{"entry":"A466","status":"finite_resident_prefix_with_boundaries","peak_bytes_below_entry_SP":"11","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"A727;F502","nonlocal_call_sites":"","boundary_sites":"A9E4:opaque_callee_SP_and_depth_unknown;AB66:opaque_callee_SP_and_depth_unknown","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"A466","input_I0_possible_RTS_I":"0;1","input_I1_possible_RTS_I":"0;1","classification":"path_or_input_dependent","local_instruction_starts":"877","transitive_opaque_call_pcs":"A9E4;AB66","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"A466","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5243","status":"conditional_own_work_with_boundaries","boundaries":"A5D7:SWI;A9E4:supplied_code;AB66:supplied_code","supplied_call_coefficient_bounds":"A9E4:1;AB66:1","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

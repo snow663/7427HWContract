@@ -1,0 +1,36 @@
+{
+  "id": "FA9F",
+  "name": "FA9F_factory_call",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/FA9F_factory_call.pseudo.c",
+  "source_blob": "0732fb6908a32fa52219ca57fe47d07af02a6aa4",
+  "status": "scoped_verified",
+  "scope": "FA9F..FAA7;4 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_factory_call"],
+  "stream": "instruction",
+  "starts": ["FA9F","FAA2","FAA5","FAA7"],
+  "size_bytes": 10,
+  "entry": "FA9F",
+  "entry_points": ["FA9F"],
+  "resident_entries": [],
+  "incoming": ["FA92.branch_taken.FA9F","FA9B.branch_not_taken.FA9F"],
+  "outgoing": ["FAA5.callback.wordRAM[038E]","FAA7.jump.FAC7"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP","X"],
+    "may_write": ["CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"FA9F":["SP"]},
+    "stack_sites": {"FAA5":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["FA9F","FAA2"],
+  "outputs": ["FA9F"],
+  "accesses": {
+    "FA9F": {"op":"BSET","operand":"$01,#$01","access":"RW","width":8,"binding":"absolute","bytes":["0001"],"windows":["ram"],"read_mask":"FE","write_mask":"01"},
+    "FAA2": {"op":"LDX","operand":"$038E","access":"R","width":16,"binding":"absolute","bytes":["038E","038F"],"windows":["ram"],"read_mask":"FF"}
+  },
+  "order_witnesses": ["ST-26","ST-27"],
+  "procedure_contracts": {}
+}

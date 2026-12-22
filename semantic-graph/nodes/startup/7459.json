@@ -1,0 +1,38 @@
+{
+  "id": "7459",
+  "name": "7459_initial_timer_arm",
+  "subsystem": "startup",
+  "source": "Semantically structured pseudo-source/modules/startup/7459_initial_timer_arm.pseudo.c",
+  "source_blob": "57b678dba6a36fabb1bd52d027f087c2c75899c6",
+  "status": "scoped_verified",
+  "scope": "7459..7469;7 rooted starts",
+  "open_scope": "physical timer phase and interrupt arrival histories",
+  "legacy": ["pcm_reset_timers","pcm_timer_arm"],
+  "stream": "instruction",
+  "starts": ["7459","745B","745E","7461","7464","7467","7469"],
+  "size_bytes": 19,
+  "entry": "7459",
+  "entry_points": ["7459"],
+  "resident_entries": [],
+  "incoming": ["71C0.jump.7459","744F.branch_taken.7459","7456.fallthrough.7459"],
+  "outgoing": ["7469.fallthrough.746C"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A","B"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"7459":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["745E"],
+  "outputs": ["745B","7464","7469"],
+  "accesses": {
+    "745B": {"op":"STAA","operand":"$3023","access":"W","width":8,"binding":"absolute","bytes":["3023"],"windows":["cpu_register"],"write_mask":"FF"},
+    "745E": {"op":"LDD","operand":"$300E","access":"R","width":16,"binding":"absolute","bytes":["300E","300F"],"windows":["cpu_register"],"read_mask":"FF"},
+    "7464": {"op":"STD","operand":"$301A","access":"W","width":16,"binding":"absolute","bytes":["301A","301B"],"windows":["cpu_register"],"write_mask":"FF"},
+    "7469": {"op":"STAA","operand":"$3022","access":"W","width":8,"binding":"absolute","bytes":["3022"],"windows":["cpu_register"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

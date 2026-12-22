@@ -1,0 +1,38 @@
+{
+  "id": "F8E6",
+  "name": "F8E6_serial_send",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F8E6_serial_send.pseudo.c",
+  "source_blob": "71addcc9e93811baf579bd0ee5f0ac7740420f79",
+  "status": "scoped_verified",
+  "scope": "F8E6..F8F2;5 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_send"],
+  "stream": "instruction",
+  "starts": ["F8E6","F8E9","F8EC","F8EF","F8F2"],
+  "size_bytes": 14,
+  "entry": "F8E6",
+  "entry_points": ["F8E6"],
+  "resident_entries": [],
+  "incoming": ["F84F.jump.F8E6","F866.jump.F8E6","F87F.jump.F8E6","F8D2.jump.F8E6","F8DA.jump.F8E6","F8DE.jump.F8E6","F8E5.fallthrough.F8E6"],
+  "outgoing": ["F8F2.jump.F90A"],
+  "branches": {},
+  "machine": {
+    "may_read": ["A"],
+    "may_write": ["A","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z"],
+    "local_live_in": {"F8E6":["A"]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F8E9","F8EF"],
+  "outputs": ["F8E6","F8EC","F8EF"],
+  "accesses": {
+    "F8E6": {"op":"STAA","operand":"$302F","access":"W","width":8,"binding":"absolute","bytes":["302F"],"windows":["cpu_register"],"write_mask":"FF"},
+    "F8E9": {"op":"ADDA","operand":"$0361","access":"R","width":8,"binding":"absolute","bytes":["0361"],"windows":["ram"],"read_mask":"FF"},
+    "F8EC": {"op":"STAA","operand":"$0361","access":"W","width":8,"binding":"absolute","bytes":["0361"],"windows":["ram"],"write_mask":"FF"},
+    "F8EF": {"op":"INC","operand":"$0360","access":"RW","width":8,"binding":"absolute","bytes":["0360"],"windows":["ram"],"read_mask":"FF","write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

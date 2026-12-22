@@ -1,0 +1,49 @@
+{
+  "id": "A792",
+  "name": "A792_spark_egr",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A792_spark_egr.pseudo.c",
+  "source_blob": "13d90c9ae1340ad687523ddfd81fa1592a821e94",
+  "status": "scoped_verified",
+  "scope": "A792..A7D4;33 rooted starts",
+  "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+  "legacy": ["pcm_spark_egr"],
+  "stream": "instruction",
+  "starts": ["A792","A795","A796","A79A","A79D","A7A0","A7A2","A7A3","A7A4","A7A6","A7A8","A7AB","A7AC","A7AE","A7B0","A7B1","A7B3","A7B5","A7B6","A7B8","A7BA","A7BC","A7BE","A7C0","A7C2","A7C4","A7C6","A7C7","A7C8","A7CB","A7CE","A7D1","A7D4"],
+  "size_bytes": 69,
+  "entry": "A792",
+  "entry_points": ["A792"],
+  "resident_entries": [],
+  "incoming": ["A78F.fallthrough.A792"],
+  "outgoing": ["A7C8.call.F4DE","A7D1.call.F459","A7D4.fallthrough.A7D7"],
+  "branches": {
+    "A796": {"test":"BRCLR $6E,#$80,$A7D4","predicate":"all selected bits clear","taken":"A7D4","not_taken":"A79A"},
+    "A7A6": {"test":"BEQ $A7BE","predicate":"Z","taken":"A7BE","not_taken":"A7A8"},
+    "A7AE": {"test":"BHI $A7B3","predicate":"!(C | Z)","taken":"A7B3","not_taken":"A7B0"},
+    "A7BA": {"test":"BLS $A7BE","predicate":"C | Z","taken":"A7BE","not_taken":"A7BC"},
+    "A7C2": {"test":"BLS $A7C6","predicate":"C | Z","taken":"A7C6","not_taken":"A7C4"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A792":["SP"]},
+    "stack_sites": {"A7C8":"JSR","A7D1":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A792","A796","A79D","A7A4","A7A8","A7BE","A7CB","A7CE"],
+  "outputs": ["A7D4"],
+  "accesses": {
+    "A792": {"op":"LDAA","operand":"$413E","access":"R","width":8,"binding":"absolute","bytes":["413E"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "A796": {"op":"BRCLR","operand":"$6E,#$80,$A7D4","access":"R","width":8,"binding":"absolute","bytes":["006E"],"windows":["ram"],"read_mask":"80"},
+    "A79D": {"op":"LDAB","operand":"$01B2","access":"R","width":8,"binding":"absolute","bytes":["01B2"],"windows":["ram"],"read_mask":"FF","requires":["A796.not_taken"]},
+    "A7A4": {"op":"LDAA","operand":"$00,X","access":"R","width":8,"binding":"finite_context_union","expression":"$485F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["485F"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A796.not_taken"]},
+    "A7A8": {"op":"LDAB","operand":"$01C9","access":"R","width":8,"binding":"absolute","bytes":["01C9"],"windows":["ram"],"read_mask":"FF","requires":["A796.not_taken","A7A6.not_taken"]},
+    "A7BE": {"op":"LDAA","operand":"$62","access":"R","width":8,"binding":"absolute","bytes":["0062"],"windows":["ram"],"read_mask":"FF","requires":["A796.not_taken"]},
+    "A7CB": {"op":"LDAB","operand":"$485E","access":"R","width":8,"binding":"absolute","bytes":["485E"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["A796.not_taken"]},
+    "A7CE": {"op":"LDX","operand":"$01F4","access":"R","width":16,"binding":"absolute","bytes":["01F4","01F5"],"windows":["ram"],"read_mask":"FF","requires":["A796.not_taken"]},
+    "A7D4": {"op":"STD","operand":"$01F4","access":"W","width":16,"binding":"absolute","bytes":["01F4","01F5"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,55 @@
+{
+  "id": "858B",
+  "name": "858B_crank_coordinate_pulse",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/858B_crank_coordinate_pulse.pseudo.c",
+  "source_blob": "40c3cbb64b8637cdb604ba374316b1f988ef9d94",
+  "status": "scoped_verified",
+  "scope": "858B..8612;67 rooted starts",
+  "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+  "legacy": ["pcm_fuel_crank_coordinate","pcm_fuel_crank_pulse"],
+  "stream": "instruction",
+  "starts": ["858B","858E","8591","8593","8594","8595","8597","8598","8599","859C","859D","859E","85A1","85A3","85A4","85A6","85A9","85AA","85AB","85AD","85AF","85B1","85B2","85B4","85B7","85BA","85BD","85C0","85C1","85C2","85C5","85C8","85CA","85CD","85D0","85D4","85D7","85DA","85DB","85DE","85DF","85E0","85E1","85E4","85E6","85E9","85EC","85ED","85F0","85F1","85F2","85F4","85F7","85F9","85FA","85FB","85FE","8601","8604","8605","8608","8609","860A","860C","860D","860F","8612"],
+  "size_bytes": 136,
+  "entry": "858B",
+  "entry_points": ["858B","85B2"],
+  "resident_entries": ["858B","85B2"],
+  "incoming": ["7E66.call.85B2","85CA.call.858B"],
+  "outgoing": ["8599.call.F550","85B7.call.F4C1","85BD.call.F550","85CA.call.858B","85D7.call.F4C1","85DB.call.F550","85E9.call.F4BD","85ED.call.F550","8601.call.F4B6","8605.call.F550"],
+  "branches": {
+    "8595": {"test":"BEQ $859E","predicate":"Z","taken":"859E","not_taken":"8597"},
+    "85A1": {"test":"BHI $85A6","predicate":"!(C | Z)","taken":"85A6","not_taken":"85A3"},
+    "85AD": {"test":"BLS $85B1","predicate":"C | Z","taken":"85B1","not_taken":"85AF"},
+    "85C8": {"test":"BLS $85E1","predicate":"C | Z","taken":"85E1","not_taken":"85CA"},
+    "85D0": {"test":"BRCLR $04,#$10,$85D7","predicate":"all selected bits clear","taken":"85D7","not_taken":"85D4"},
+    "85F2": {"test":"BCC $85F7","predicate":"!C","taken":"85F7","not_taken":"85F4"},
+    "85F7": {"test":"BCS $8612","predicate":"C","taken":"8612","not_taken":"85F9"},
+    "860A": {"test":"BCS $860F","predicate":"C","taken":"860F","not_taken":"860C"},
+    "860D": {"test":"BCC $8612","predicate":"!C","taken":"8612","not_taken":"860F"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"858B":["SP"],"85B2":["B","SP"]},
+    "stack_sites": {"8597":"PSHX","8598":"TSX","8599":"JSR","859C":"PULX","85B1":"RTS","85B7":"JSR","85BD":"JSR","85C0":"PSHB","85C1":"PSHA","85CA":"JSR","85D7":"JSR","85DA":"TSX","85DB":"JSR","85DE":"PULX","85DF":"PSHB","85E0":"PSHA","85E9":"JSR","85EC":"TSX","85ED":"JSR","85F0":"PULX","85F9":"PSHB","85FA":"PSHA","8601":"JSR","8604":"TSX","8605":"JSR","8608":"PULX","8612":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"85B1":"RTS","8612":"RTS"}
+  },
+  "inputs": ["858B","858E","85B2","85C2","85C5","85D0","85E1","85FB"],
+  "outputs": [],
+  "accesses": {
+    "858B": {"op":"LDX","operand":"$3FC0","access":"R","width":16,"binding":"absolute","bytes":["3FC0","3FC1"],"windows":["io2"],"read_mask":"FF"},
+    "858E": {"op":"LDAA","operand":"$4141","access":"R","width":8,"binding":"absolute","bytes":["4141"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "85B2": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF"},
+    "85C2": {"op":"LDAA","operand":"$02CE","access":"R","width":8,"binding":"absolute","bytes":["02CE"],"windows":["ram"],"read_mask":"FF"},
+    "85C5": {"op":"CMPA","operand":"$4D95","access":"R","width":8,"binding":"absolute","bytes":["4D95"],"windows":["calibration_or_header"],"read_mask":"FF"},
+    "85D0": {"op":"BRCLR","operand":"$04,#$10,$85D7","access":"R","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"10","requires":["85C8.not_taken"]},
+    "85E1": {"op":"LDAA","operand":"$01CC","access":"R","width":8,"binding":"absolute","bytes":["01CC"],"windows":["ram"],"read_mask":"FF"},
+    "85FB": {"op":"LDAA","operand":"$01D9","access":"R","width":8,"binding":"absolute","bytes":["01D9"],"windows":["ram"],"read_mask":"FF","requires":["85F7.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "858B": {"stack":{"entry":"858B","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"7","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"8599;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"858B","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"22","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"858B","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"179","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}},
+    "85B2": {"stack":{"entry":"85B2","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"11","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"85CA;8599;F55B","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"85B2","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"45","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"85B2","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"930","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

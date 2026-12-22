@@ -1,0 +1,44 @@
+{
+  "id": "F25F",
+  "name": "F25F_adc_convert",
+  "subsystem": "drivers",
+  "source": "Semantically structured pseudo-source/modules/drivers/F25F_adc_convert.pseudo.c",
+  "source_blob": "764be3953cdd3170ca30e750589a3410b60fd162",
+  "status": "scoped_verified",
+  "scope": "F25F..F274;9 rooted starts",
+  "open_scope": "physical ADC completion timing and device read side effects; interrupt interleavings",
+  "legacy": ["pcm_adc_convert"],
+  "stream": "instruction",
+  "starts": ["F25F","F262","F265","F267","F26B","F26C","F26E","F271","F274"],
+  "size_bytes": 22,
+  "entry": "F25F",
+  "entry_points": ["F25F"],
+  "resident_entries": ["F25F"],
+  "incoming": ["C57A.call.F25F","C595.call.F25F","CEED.call.F25F","DC06.call.F25F","F217.call.F25F","F226.call.F25F","F234.call.F25F","F24A.call.F25F","FA68.call.F25F","FA78.call.F25F"],
+  "outgoing": [],
+  "branches": {
+    "F267": {"test":"BRSET $30,X,#$80,$F274","predicate":"all selected bits set","taken":"F274","not_taken":"F26B"},
+    "F26C": {"test":"BNE $F267","predicate":"!Z","taken":"F267","not_taken":"F26E"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X"],
+    "may_write": ["B","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"F25F":["A","SP","X"]},
+    "stack_sites": {"F274":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F274":"RTS"}
+  },
+  "inputs": ["F25F","F267","F26E","F271"],
+  "outputs": ["F25F","F262","F26E","F271"],
+  "accesses": {
+    "F25F": {"op":"BCLR","operand":"$1A,#$02","access":"RW","width":8,"binding":"absolute","bytes":["001A"],"windows":["ram"],"read_mask":"FD","write_mask":"02"},
+    "F262": {"op":"STAA","operand":"$3030","access":"W","width":8,"binding":"absolute","bytes":["3030"],"windows":["cpu_register"],"write_mask":"FF"},
+    "F267": {"op":"BRSET","operand":"$30,X,#$80,$F274","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"entry_X+48","condition":"only rooted direct calls toF25F; X in 3000","role":"all-rooted-caller binding of helperF25F","bytes":["3030"],"windows":["cpu_register"],"read_mask":"80","bound":[{"call":"C57A","context":"C56F","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"C595","context":"C583","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"CEED","context":"CEBB","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"DC06","context":"DBFB","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"F217","context":"F20D","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"F226","context":"F20D","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"F234","context":"F20D","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"F24A","context":"F245","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"FA68","context":"793D","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"FA68","context":"FA5B","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"FA78","context":"793D","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]},{"call":"FA78","context":"FA5B","target":"F25F","access_pc":"F267","argument":"$3000","expression":"entry_X+48","bytes":["3030"]}]},
+    "F26E": {"op":"BSET","operand":"$3A,#$01","access":"RW","width":8,"binding":"absolute","bytes":["003A"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["F267.not_taken","F26C.not_taken"]},
+    "F271": {"op":"BSET","operand":"$1A,#$02","access":"RW","width":8,"binding":"absolute","bytes":["001A"],"windows":["ram"],"read_mask":"FD","write_mask":"02","requires":["F267.not_taken","F26C.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F25F": {"stack":{"entry":"F25F","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F25F","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"9","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F25F","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"173","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

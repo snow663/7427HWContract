@@ -1,0 +1,39 @@
+{
+  "id": "F280",
+  "name": "F280_blm_reset",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/F280_blm_reset.pseudo.c",
+  "source_blob": "373af749c5ed603050c6c1d3d9bc7248ca06bc83",
+  "status": "scoped_verified",
+  "scope": "F280..F28D;7 rooted starts",
+  "open_scope": "RAM owner binding and asynchronous interrupt interleavings",
+  "legacy": ["pcm_blm_reset"],
+  "stream": "instruction",
+  "starts": ["F280","F283","F285","F287","F288","F28B","F28D"],
+  "size_bytes": 14,
+  "entry": "F280",
+  "entry_points": ["F280"],
+  "resident_entries": ["F280"],
+  "incoming": ["7236.call.F280","8D95.call.F280","F72E.call.F280"],
+  "outgoing": [],
+  "branches": {
+    "F28B": {"test":"BLS $F285","predicate":"C | Z","taken":"F285","not_taken":"F28D"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F280":["SP"]},
+    "stack_sites": {"F28D":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F28D":"RTS"}
+  },
+  "inputs": [],
+  "outputs": ["F285"],
+  "accesses": {
+    "F285": {"op":"STAA","operand":"$00,X","access":"W","width":8,"binding":"finite_context_union","expression":"$02B3;$02B4;$02B5;$02B6;$02B7;$02B8;$02B9;$02BA;$02BB;$02BC;$02BD;$02BE;$02BF;$02C0;$02C1;$02C2;$02C3;$02C4;$02C5;$02C6;$02C7","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["02B3","02B4","02B5","02B6","02B7","02B8","02B9","02BA","02BB","02BC","02BD","02BE","02BF","02C0","02C1","02C2","02C3","02C4","02C5","02C6","02C7"],"windows":["ram"],"write_mask":"FF"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F280": {"stack":{"entry":"F280","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F280","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"7","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F280","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"304","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "F822",
+  "name": "F822_serial_transmit",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F822_serial_transmit.pseudo.c",
+  "source_blob": "dcca407ea1ecdbc76adb27c1bb872210b74ef578",
+  "status": "scoped_verified",
+  "scope": "F822..F86C;33 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_transmit"],
+  "stream": "instruction",
+  "starts": ["F822","F825","F828","F829","F82B","F82D","F831","F832","F835","F838","F83A","F83C","F83F","F840","F842","F844","F847","F848","F849","F84A","F84D","F84F","F852","F853","F855","F859","F85C","F85F","F861","F863","F866","F869","F86C"],
+  "size_bytes": 76,
+  "entry": "F822",
+  "entry_points": ["F822"],
+  "resident_entries": ["F822"],
+  "incoming": ["F802.call.F822"],
+  "outgoing": ["F84F.jump.F8E6","F866.jump.F8E6","F86C.branch_not_taken.F86E","F86C.branch_taken.F8E0"],
+  "branches": {
+    "F829": {"test":"BNE $F852","predicate":"!Z","taken":"F852","not_taken":"F82B"},
+    "F82D": {"test":"BRCLR $42,#$03,$F84A","predicate":"all selected bits clear","taken":"F84A","not_taken":"F831"},
+    "F83A": {"test":"BNE $F83F","predicate":"!Z","taken":"F83F","not_taken":"F83C"},
+    "F842": {"test":"BNE $F84A","predicate":"!Z","taken":"F84A","not_taken":"F844"},
+    "F853": {"test":"BNE $F869","predicate":"!Z","taken":"F869","not_taken":"F855"},
+    "F855": {"test":"BRCLR $42,#$03,$F869","predicate":"all selected bits clear","taken":"F869","not_taken":"F859"},
+    "F861": {"test":"BNE $F866","predicate":"!Z","taken":"F866","not_taken":"F863"},
+    "F86C": {"test":"BCC $F8E0","predicate":"!C","taken":"F8E0","not_taken":"F86E"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F822":["SP"]},
+    "stack_sites": {"F831":"PSHA","F83F":"PULA"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F822","F825","F82B","F82D","F832","F835","F83C","F844","F855","F859","F85C","F863","F869"],
+  "outputs": ["F84A"],
+  "accesses": {
+    "F822": {"op":"LDX","operand":"$0362","access":"R","width":16,"binding":"absolute","bytes":["0362","0363"],"windows":["ram"],"read_mask":"FF"},
+    "F825": {"op":"LDAB","operand":"$0360","access":"R","width":8,"binding":"absolute","bytes":["0360"],"windows":["ram"],"read_mask":"FF"},
+    "F82B": {"op":"LDAA","operand":"$04,X","access":"R","width":8,"binding":"address_formula","expression":"u16((word[0362]) + $04)","condition":"resident descriptor lifetime from F931/F97B/F9A5; effects of supplied code remain separate","role":"current serial descriptor field","bytes":[],"windows":[],"read_mask":"FF","requires":["F829.not_taken"]},
+    "F82D": {"op":"BRCLR","operand":"$42,#$03,$F84A","access":"R","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"03","requires":["F829.not_taken"]},
+    "F832": {"op":"LDAB","operand":"$038E","access":"R","width":8,"binding":"absolute","bytes":["038E"],"windows":["ram"],"read_mask":"FF","requires":["F829.not_taken","F82D.not_taken"]},
+    "F835": {"op":"LDAA","operand":"$0364","access":"R","width":8,"binding":"absolute","bytes":["0364"],"windows":["ram"],"read_mask":"FF","requires":["F829.not_taken","F82D.not_taken"]},
+    "F83C": {"op":"LDAB","operand":"$0399","access":"R","width":8,"binding":"absolute","bytes":["0399"],"windows":["ram"],"read_mask":"FF","requires":["F829.not_taken","F82D.not_taken","F83A.not_taken"]},
+    "F844": {"op":"LDAA","operand":"$0365","access":"R","width":8,"binding":"absolute","bytes":["0365"],"windows":["ram"],"read_mask":"FF","requires":["F829.not_taken","F82D.not_taken","F842.not_taken"]},
+    "F84A": {"op":"STAA","operand":"$0365","access":"W","width":8,"binding":"absolute","bytes":["0365"],"windows":["ram"],"write_mask":"FF","requires":["F829.not_taken"]},
+    "F855": {"op":"BRCLR","operand":"$42,#$03,$F869","access":"R","width":8,"binding":"absolute","bytes":["0042"],"windows":["ram"],"read_mask":"03","requires":["F829.taken","F853.not_taken"]},
+    "F859": {"op":"LDAA","operand":"$038E","access":"R","width":8,"binding":"absolute","bytes":["038E"],"windows":["ram"],"read_mask":"FF","requires":["F829.taken","F853.not_taken","F855.not_taken"]},
+    "F85C": {"op":"LDAB","operand":"$0364","access":"R","width":8,"binding":"absolute","bytes":["0364"],"windows":["ram"],"read_mask":"FF","requires":["F829.taken","F853.not_taken","F855.not_taken"]},
+    "F863": {"op":"LDAA","operand":"$0399","access":"R","width":8,"binding":"absolute","bytes":["0399"],"windows":["ram"],"read_mask":"FF","requires":["F829.taken","F853.not_taken","F855.not_taken","F861.not_taken"]},
+    "F869": {"op":"CMPB","operand":"$0365","access":"R","width":8,"binding":"absolute","bytes":["0365"],"windows":["ram"],"read_mask":"FF","requires":["F829.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F822": {"stack":{"entry":"F822","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"1","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F831","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F822","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"106","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F822","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"189","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

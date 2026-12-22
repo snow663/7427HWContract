@@ -1,0 +1,47 @@
+{
+  "id": "A81E",
+  "name": "A81E_spark_mat_effect",
+  "subsystem": "spark",
+  "source": "Semantically structured pseudo-source/modules/spark/A81E_spark_mat_effect.pseudo.c",
+  "source_blob": "e9c354e85be753378a3e51a9d02531006758466e",
+  "status": "scoped_verified",
+  "scope": "A81E..A84B;18 rooted starts",
+  "open_scope": "Live bus and alias permutations, joined execution of semantic notation, physical output and independent full semantic review remain open",
+  "legacy": ["pcm_spark_mat_effect"],
+  "stream": "instruction",
+  "starts": ["A81E","A821","A824","A828","A82B","A82E","A831","A832","A835","A839","A83C","A83F","A841","A844","A846","A847","A84A","A84B"],
+  "size_bytes": 48,
+  "entry": "A81E",
+  "entry_points": ["A81E"],
+  "resident_entries": [],
+  "incoming": ["A81B.fallthrough.A81E"],
+  "outgoing": ["A82B.call.F4C1","A844.jump.A84E","A84B.fallthrough.A84E"],
+  "branches": {
+    "A824": {"test":"BRSET $41,#$02,$A82B","predicate":"all selected bits set","taken":"A82B","not_taken":"A828"},
+    "A835": {"test":"BRCLR $41,#$02,$A846","predicate":"all selected bits clear","taken":"A846","not_taken":"A839"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"A81E":["SP"]},
+    "stack_sites": {"A82B":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["A81E","A824","A82E","A835","A839","A83C","A847"],
+  "outputs": ["A832","A841","A84B"],
+  "accesses": {
+    "A81E": {"op":"LDAA","operand":"$01C0","access":"R","width":8,"binding":"absolute","bytes":["01C0"],"windows":["ram"],"read_mask":"FF"},
+    "A824": {"op":"BRSET","operand":"$41,#$02,$A82B","access":"R","width":8,"binding":"absolute","bytes":["0041"],"windows":["ram"],"read_mask":"02"},
+    "A82E": {"op":"LDAB","operand":"$01FA","access":"R","width":8,"binding":"absolute","bytes":["01FA"],"windows":["ram"],"read_mask":"FF"},
+    "A832": {"op":"STAA","operand":"$083C","access":"W","width":8,"binding":"absolute","bytes":["083C"],"windows":["external_select"],"write_mask":"FF"},
+    "A835": {"op":"BRCLR","operand":"$41,#$02,$A846","access":"R","width":8,"binding":"absolute","bytes":["0041"],"windows":["ram"],"read_mask":"02"},
+    "A839": {"op":"LDD","operand":"$01FD","access":"R","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"read_mask":"FF","requires":["A835.not_taken"]},
+    "A83C": {"op":"SUBB","operand":"$083C","access":"R","width":8,"binding":"absolute","bytes":["083C"],"windows":["external_select"],"read_mask":"FF","requires":["A835.not_taken"]},
+    "A841": {"op":"STD","operand":"$01FD","access":"W","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"write_mask":"FF","requires":["A835.not_taken"]},
+    "A847": {"op":"LDX","operand":"$01FD","access":"R","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"read_mask":"FF","requires":["A835.taken"]},
+    "A84B": {"op":"STX","operand":"$01FD","access":"W","width":16,"binding":"absolute","bytes":["01FD","01FE"],"windows":["ram"],"write_mask":"FF","requires":["A835.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

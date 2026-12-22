@@ -1,0 +1,39 @@
+{
+  "id": "852C",
+  "name": "852C_fuel_scheduled_tail",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/852C_fuel_scheduled_tail.pseudo.c",
+  "source_blob": "545cc0e0b95fa7f6f260cb2c38c9b9347a679416",
+  "status": "scoped_verified",
+  "scope": "852C..8547;10 rooted starts",
+  "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+  "legacy": ["pcm_fuel_schedule","pcm_fuel_scheduled_tail"],
+  "stream": "instruction",
+  "starts": ["852C","8530","8533","8536","8538","853B","853F","8542","8544","8547"],
+  "size_bytes": 28,
+  "entry": "852C",
+  "entry_points": ["852C"],
+  "resident_entries": [],
+  "incoming": ["7E9A.jump.852C","84C9.jump.852C","8515.jump.852C","8529.fallthrough.852C"],
+  "outgoing": ["8530.call.863D","8533.call.D4A3","8538.call.8613","853F.call.891E","8544.call.8EB4"],
+  "branches": {
+    "852C": {"test":"BRSET $02,#$02,$8538","predicate":"all selected bits set","taken":"8538","not_taken":"8530"},
+    "853B": {"test":"BRCLR $02,#$04,$8544","predicate":"all selected bits clear","taken":"8544","not_taken":"853F"}
+  },
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"852C":["SP"]},
+    "stack_sites": {"8530":"JSR","8533":"JSR","8538":"JSR","853F":"JSR","8544":"JSR","8547":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"8547":"RTS"}
+  },
+  "inputs": ["852C","853B"],
+  "outputs": [],
+  "accesses": {
+    "852C": {"op":"BRSET","operand":"$02,#$02,$8538","access":"R","width":8,"binding":"absolute","bytes":["0002"],"windows":["ram"],"read_mask":"02"},
+    "853B": {"op":"BRCLR","operand":"$02,#$04,$8544","access":"R","width":8,"binding":"absolute","bytes":["0002"],"windows":["ram"],"read_mask":"04","requires":["852C.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

@@ -1,0 +1,41 @@
+{
+  "id": "F927",
+  "name": "F927_serial_find",
+  "subsystem": "serial",
+  "source": "Semantically structured pseudo-source/modules/serial/F927_serial_find.pseudo.c",
+  "source_blob": "f984a4f0862783f40c5be0dcc553784dcadb2f59",
+  "status": "scoped_verified",
+  "scope": "F927..F939;8 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_serial_find"],
+  "stream": "instruction",
+  "starts": ["F927","F92A","F92E","F931","F933","F935","F937","F939"],
+  "size_bytes": 20,
+  "entry": "F927",
+  "entry_points": ["F927","F939"],
+  "resident_entries": [],
+  "incoming": ["F919.branch_taken.F939","F925.branch_not_taken.F927"],
+  "outgoing": ["F933.branch_taken.F93B","F939.jump.F9B6"],
+  "branches": {
+    "F92A": {"test":"BRCLR $50,#$08,$F931","predicate":"all selected bits clear","taken":"F931","not_taken":"F92E"},
+    "F933": {"test":"BEQ $F93B","predicate":"Z","taken":"F93B","not_taken":"F935"},
+    "F937": {"test":"BNE $F931","predicate":"!Z","taken":"F931","not_taken":"F939"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","X"],
+    "may_write": ["CCR.C","CCR.N","CCR.V","CCR.Z","X"],
+    "local_live_in": {"F927":["A"],"F939":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["F92A","F931","F935"],
+  "outputs": [],
+  "accesses": {
+    "F92A": {"op":"BRCLR","operand":"$50,#$08,$F931","access":"R","width":8,"binding":"absolute","bytes":["0050"],"windows":["ram"],"read_mask":"08"},
+    "F931": {"op":"CMPA","operand":"$02,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((receive_descriptor_cursor) + $02)","condition":"normal/factory list; no following zero link","role":"RX descriptor linked list","bytes":["51C1","53AA","53CB","FBD9","FBE2","FBEB"],"windows":["calibration_or_header","resident_rom"],"read_mask":"FF"},
+    "F935": {"op":"LDX","operand":"$00,X","access":"R","width":16,"binding":"reviewed_conditional_footprint","expression":"u16((receive_descriptor_cursor) + $00)","condition":"normal/factory list; no following zero link","role":"RX descriptor linked list","bytes":["51BF","51C0","53A8","53A9","53C9","53CA","FBD7","FBD8","FBE0","FBE1","FBE9","FBEA"],"windows":["calibration_or_header","resident_rom"],"read_mask":"FF","requires":["F933.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

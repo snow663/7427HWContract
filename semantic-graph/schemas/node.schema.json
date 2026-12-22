@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BMHM semantic module",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id","name","subsystem","source","source_blob","status","scope","open_scope","legacy","stream","starts","size_bytes","entry","entry_points","resident_entries","incoming","outgoing","branches","machine","inputs","outputs","accesses","order_witnesses","procedure_contracts"],
+  "properties": {
+    "id": {"$ref":"#/$defs/pc"},
+    "name": {"type":"string","minLength":1},
+    "subsystem": {"type":"string","minLength":1},
+    "source": {"type":"string","pattern":"^Semantically structured pseudo-source/modules/.+[.]pseudo[.]c$"},
+    "source_blob": {"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "status": {"enum":["scoped_verified","semantic_reviewed"]},
+    "scope": {"type":"string","minLength":1},
+    "open_scope": {"type":"string"},
+    "legacy": {"$ref":"#/$defs/strings"},
+    "stream": {"enum":["instruction","alternate"]},
+    "starts": {"$ref":"#/$defs/pcs","minItems":1},
+    "size_bytes": {"type":"integer","minimum":1},
+    "entry": {"$ref":"#/$defs/pc"},
+    "entry_points": {"$ref":"#/$defs/pcs","minItems":1},
+    "resident_entries": {"$ref":"#/$defs/pcs"},
+    "incoming": {"$ref":"#/$defs/strings"},
+    "outgoing": {"$ref":"#/$defs/strings"},
+    "inputs": {"$ref":"#/$defs/pcs"},
+    "outputs": {"$ref":"#/$defs/pcs"},
+    "branches": {
+      "type":"object","propertyNames":{"$ref":"#/$defs/pc"},
+      "additionalProperties":{"type":"object","required":["test","predicate","taken","not_taken"],
+        "properties":{"test":{"type":"string"},"predicate":{"type":"string"},"taken":{"$ref":"#/$defs/pc"},"not_taken":{"$ref":"#/$defs/pc"}}}
+    },
+    "machine": {
+      "type":"object","required":["may_read","may_write","local_live_in","stack_sites","mask_sites","exits_and_waits"],
+      "properties":{
+        "may_read":{"$ref":"#/$defs/strings"},"may_write":{"$ref":"#/$defs/strings"},
+        "local_live_in":{"type":"object","propertyNames":{"$ref":"#/$defs/pc"},"additionalProperties":{"$ref":"#/$defs/strings"}},
+        "stack_sites":{"$ref":"#/$defs/ops"},"mask_sites":{"$ref":"#/$defs/ops"},"exits_and_waits":{"$ref":"#/$defs/ops"}
+      }
+    },
+    "accesses":{"type":"object","propertyNames":{"$ref":"#/$defs/pc"},"additionalProperties":{"$ref":"#/$defs/site"}},
+    "order_witnesses":{"$ref":"#/$defs/strings"},
+    "procedure_contracts":{"type":"object","propertyNames":{"$ref":"#/$defs/pc"},"additionalProperties":{"type":"object","minProperties":1}}
+  },
+  "if":{"properties":{"status":{"const":"scoped_verified"}}},
+  "then":{"properties":{"open_scope":{"minLength":1}}},
+  "$defs":{
+    "pc":{"type":"string","pattern":"^[0-9A-F]{4}$"},
+    "mask":{"type":"string","pattern":"^[0-9A-F]{2}$"},
+    "pcs":{"type":"array","items":{"$ref":"#/$defs/pc"},"uniqueItems":true},
+    "strings":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "ops":{"type":"object","propertyNames":{"$ref":"#/$defs/pc"},"additionalProperties":{"type":"string"}},
+    "site":{
+      "type":"object","additionalProperties":false,
+      "required":["op","operand","access","width","binding","windows"],
+      "oneOf":[{"required":["stride"]},{"required":["bytes"]}],
+      "allOf":[
+        {"if":{"properties":{"access":{"enum":["R","RW"]}}},"then":{"required":["read_mask"]}},
+        {"if":{"properties":{"access":{"enum":["W","RW"]}}},"then":{"required":["write_mask"]}},
+        {"if":{"properties":{"binding":{"const":"absolute"}}},"then":{"required":["bytes"],"properties":{"bytes":{"minItems":1,"maxItems":2}}}}
+      ],
+      "properties":{
+        "op":{"type":"string"},"operand":{"type":"string"},"access":{"enum":["R","W","RW"]},"width":{"enum":[8,16]},
+        "binding":{"enum":["absolute","local_frame","caller_parameter","alternate_frame","finite_context_union","address_formula","reviewed_conditional_footprint","runtime_pointer","stock_pruned"]},
+        "windows":{"$ref":"#/$defs/strings"},"bytes":{"$ref":"#/$defs/pcs"},
+        "stride":{"type":"object","required":["first","step","count"],"properties":{"first":{"$ref":"#/$defs/pc"},"step":{"type":"integer","minimum":1},"count":{"type":"integer","minimum":1}}},
+        "expression":{"type":"string"},"condition":{"type":"string"},"role":{"type":"string"},
+        "requires":{"$ref":"#/$defs/strings"},"effect":{"type":"string"},"bus_review":{"type":"string"},
+        "read_mask":{"$ref":"#/$defs/mask"},"write_mask":{"$ref":"#/$defs/mask"},
+        "preserve":{"type":"object","propertyNames":{"$ref":"#/$defs/pc"},"additionalProperties":{"$ref":"#/$defs/mask"}},
+        "bound":{"type":"array","items":{"type":"object","required":["call","context","target","access_pc","argument","expression","bytes"]}}
+      }
+    }
+  }
+}

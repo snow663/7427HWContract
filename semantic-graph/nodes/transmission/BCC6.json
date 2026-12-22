@@ -1,0 +1,57 @@
+{
+  "id": "BCC6",
+  "name": "BCC6_resident_pressure_shape",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/BCC6_resident_pressure_shape.pseudo.c",
+  "source_blob": "dfb65dfd2693d7ebf26dbb98d64a676861333418",
+  "status": "scoped_verified",
+  "scope": "BCC6..BD07;25 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_resident_pressure_shape"],
+  "stream": "instruction",
+  "starts": ["BCC6","BCCA","BCCE","BCD1","BCD2","BCD3","BCD6","BCDA","BCDE","BCE1","BCE4","BCE7","BCEA","BCED","BCF0","BCF3","BCF7","BCFA","BCFC","BCFD","BCFF","BD02","BD03","BD05","BD07"],
+  "size_bytes": 67,
+  "entry": "BCC6",
+  "entry_points": ["BCC6"],
+  "resident_entries": ["BCC6"],
+  "incoming": ["B681.call.BCC6"],
+  "outgoing": ["BCD3.jump.BE33","BCDE.jump.BE19","BCF0.jump.BE33","BCF7.jump.BE19","BCFD.branch_taken.BD71","BD07.branch_not_taken.BD09","BD07.branch_taken.BD71"],
+  "branches": {
+    "BCC6": {"test":"BRSET $98,#$04,$BCCE","predicate":"all selected bits set","taken":"BCCE","not_taken":"BCCA"},
+    "BCCA": {"test":"BRCLR $A2,#$70,$BCD6","predicate":"all selected bits clear","taken":"BCD6","not_taken":"BCCE"},
+    "BCD6": {"test":"BRSET $83,#$01,$BCE1","predicate":"all selected bits set","taken":"BCE1","not_taken":"BCDA"},
+    "BCDA": {"test":"BRCLR $83,#$08,$BCF3","predicate":"all selected bits clear","taken":"BCF3","not_taken":"BCDE"},
+    "BCF3": {"test":"BRSET $8E,#$01,$BCFA","predicate":"all selected bits set","taken":"BCFA","not_taken":"BCF7"},
+    "BCFD": {"test":"BMI $BD71","predicate":"N","taken":"BD71","not_taken":"BCFF"},
+    "BD07": {"test":"BCC $BD71","predicate":"!C","taken":"BD71","not_taken":"BD09"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.N","X"],
+    "may_write": ["A","B","CCR.C","CCR.N","CCR.V","CCR.Z","X"],
+    "local_live_in": {"BCC6":[]},
+    "stack_sites": {},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["BCC6","BCCA","BCCE","BCD6","BCDA","BCE1","BCE4","BCF3","BCFA","BD03","BD05"],
+  "outputs": ["BCCE","BCE1","BCE4","BCEA","BCED"],
+  "accesses": {
+    "BCC6": {"op":"BRSET","operand":"$98,#$04,$BCCE","access":"R","width":8,"binding":"absolute","bytes":["0098"],"windows":["ram"],"read_mask":"04"},
+    "BCCA": {"op":"BRCLR","operand":"$A2,#$70,$BCD6","access":"R","width":8,"binding":"absolute","bytes":["00A2"],"windows":["ram"],"read_mask":"70","requires":["BCC6.not_taken"]},
+    "BCCE": {"op":"BCLR","operand":"$8E,#$01","access":"RW","width":8,"binding":"absolute","bytes":["008E"],"windows":["ram"],"read_mask":"FE","write_mask":"01"},
+    "BCD6": {"op":"BRSET","operand":"$83,#$01,$BCE1","access":"R","width":8,"binding":"absolute","bytes":["0083"],"windows":["ram"],"read_mask":"01","requires":["BCC6.not_taken","BCCA.taken"]},
+    "BCDA": {"op":"BRCLR","operand":"$83,#$08,$BCF3","access":"R","width":8,"binding":"absolute","bytes":["0083"],"windows":["ram"],"read_mask":"08","requires":["BCC6.not_taken","BCCA.taken","BCD6.not_taken"]},
+    "BCE1": {"op":"BSET","operand":"$8E,#$01","access":"RW","width":8,"binding":"absolute","bytes":["008E"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["BCC6.not_taken","BCCA.taken","BCD6.taken"]},
+    "BCE4": {"op":"BCLR","operand":"$8F,#$01","access":"RW","width":8,"binding":"absolute","bytes":["008F"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["BCC6.not_taken","BCCA.taken","BCD6.taken"]},
+    "BCEA": {"op":"STAA","operand":"$013D","access":"W","width":8,"binding":"absolute","bytes":["013D"],"windows":["ram"],"write_mask":"FF","requires":["BCC6.not_taken","BCCA.taken","BCD6.taken"]},
+    "BCED": {"op":"STAA","operand":"$013C","access":"W","width":8,"binding":"absolute","bytes":["013C"],"windows":["ram"],"write_mask":"FF","requires":["BCC6.not_taken","BCCA.taken","BCD6.taken"]},
+    "BCF3": {"op":"BRSET","operand":"$8E,#$01,$BCFA","access":"R","width":8,"binding":"absolute","bytes":["008E"],"windows":["ram"],"read_mask":"01","requires":["BCC6.not_taken","BCCA.taken","BCD6.not_taken","BCDA.taken"]},
+    "BCFA": {"op":"LDAB","operand":"$D9","access":"R","width":8,"binding":"absolute","bytes":["00D9"],"windows":["ram"],"read_mask":"FF","requires":["BCC6.not_taken","BCCA.taken","BCD6.not_taken","BCDA.taken","BCF3.taken"]},
+    "BD03": {"op":"LDAA","operand":"$DB","access":"R","width":8,"binding":"absolute","bytes":["00DB"],"windows":["ram"],"read_mask":"FF","requires":["BCC6.not_taken","BCCA.taken","BCD6.not_taken","BCDA.taken","BCF3.taken","BCFD.not_taken"]},
+    "BD05": {"op":"CMPA","operand":"$00,X","access":"R","width":8,"binding":"reviewed_conditional_footprint","expression":"u16((5F2D+u8(byte[00D9]-1)) + $00)","condition":"resident gear1..3; BMI excludes0","role":"shift pressure-origin elapsed bound","bytes":["5F2D","5F2E","5F2F"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["BCC6.not_taken","BCCA.taken","BCD6.not_taken","BCDA.taken","BCF3.taken","BCFD.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "BCC6": {"stack":{"entry":"BCC6","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"6","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"BD2F;F4C6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"BCC6","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"166","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"BCC6","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"581","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

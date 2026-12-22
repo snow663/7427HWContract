@@ -1,0 +1,58 @@
+{
+  "id": "F333",
+  "name": "F333_diagnostic_clear_engine",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/F333_diagnostic_clear_engine.pseudo.c",
+  "source_blob": "4e28bc23686aafb90d0b31d5c5bcdf4f684a48f8",
+  "status": "scoped_verified",
+  "scope": "F333..F376;28 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_diagnostic_clear_engine"],
+  "stream": "instruction",
+  "starts": ["F333","F336","F33A","F33C","F33F","F341","F343","F346","F348","F34A","F34D","F34F","F351","F352","F354","F357","F35A","F35D","F360","F363","F364","F366","F368","F36B","F36E","F371","F374","F376"],
+  "size_bytes": 68,
+  "entry": "F333",
+  "entry_points": ["F333"],
+  "resident_entries": ["F333"],
+  "incoming": ["F74C.call.F333"],
+  "outgoing": ["F371.call.F326"],
+  "branches": {
+    "F352": {"test":"BNE $F33A","predicate":"!Z","taken":"F33A","not_taken":"F354"}
+  },
+  "machine": {
+    "may_read": ["A","CCR.Z","SP","X","Y"],
+    "may_write": ["A","CCR.C","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"F333":["SP"]},
+    "stack_sites": {"F371":"JSR","F376":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F376":"RTS"}
+  },
+  "inputs": ["F33A","F33C","F341","F343","F348","F34A","F354","F357","F35A","F35D","F360"],
+  "outputs": ["F33F","F346","F34D","F354","F357","F35A","F35D","F360","F364","F366","F368","F36B","F36E","F374"],
+  "accesses": {
+    "F33A": {"op":"LDAA","operand":"$0A,X","access":"R","width":8,"binding":"finite_context_union","expression":"$000B;$000C;$000D;$000E;$000F;$0010;$0011;$0012;$0013","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["000B","000C","000D","000E","000F","0010","0011","0012","0013"],"windows":["ram"],"read_mask":"FF"},
+    "F33C": {"op":"ANDA","operand":"$00,Y","access":"R","width":8,"binding":"finite_context_union","expression":"$F377;$F378;$F379;$F37A;$F37B;$F37C;$F37D;$F37E;$F37F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["F377","F378","F379","F37A","F37B","F37C","F37D","F37E","F37F"],"windows":["resident_rom"],"read_mask":"FF"},
+    "F33F": {"op":"STAA","operand":"$0A,X","access":"W","width":8,"binding":"finite_context_union","expression":"$000B;$000C;$000D;$000E;$000F;$0010;$0011;$0012;$0013","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["000B","000C","000D","000E","000F","0010","0011","0012","0013"],"windows":["ram"],"write_mask":"FF","preserve":{"000B":"0E","000C":"0F","000D":"03","000E":"81","000F":"D9","0010":"FF","0011":"FF","0012":"FF","0013":"FF"}},
+    "F341": {"op":"LDAA","operand":"$15,X","access":"R","width":8,"binding":"finite_context_union","expression":"$0016;$0017;$0018;$0019;$001A;$001B;$001C;$001D;$001E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0016","0017","0018","0019","001A","001B","001C","001D","001E"],"windows":["ram"],"read_mask":"FF"},
+    "F343": {"op":"ANDA","operand":"$00,Y","access":"R","width":8,"binding":"finite_context_union","expression":"$F377;$F378;$F379;$F37A;$F37B;$F37C;$F37D;$F37E;$F37F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["F377","F378","F379","F37A","F37B","F37C","F37D","F37E","F37F"],"windows":["resident_rom"],"read_mask":"FF"},
+    "F346": {"op":"STAA","operand":"$15,X","access":"W","width":8,"binding":"finite_context_union","expression":"$0016;$0017;$0018;$0019;$001A;$001B;$001C;$001D;$001E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0016","0017","0018","0019","001A","001B","001C","001D","001E"],"windows":["ram"],"write_mask":"FF","preserve":{"0016":"0E","0017":"0F","0018":"03","0019":"81","001A":"D9","001B":"FF","001C":"FF","001D":"FF","001E":"FF"}},
+    "F348": {"op":"LDAA","operand":"$55,X","access":"R","width":8,"binding":"finite_context_union","expression":"$0056;$0057;$0058;$0059;$005A;$005B;$005C;$005D;$005E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0056","0057","0058","0059","005A","005B","005C","005D","005E"],"windows":["ram"],"read_mask":"FF"},
+    "F34A": {"op":"ANDA","operand":"$00,Y","access":"R","width":8,"binding":"finite_context_union","expression":"$F377;$F378;$F379;$F37A;$F37B;$F37C;$F37D;$F37E;$F37F","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["F377","F378","F379","F37A","F37B","F37C","F37D","F37E","F37F"],"windows":["resident_rom"],"read_mask":"FF"},
+    "F34D": {"op":"STAA","operand":"$55,X","access":"W","width":8,"binding":"finite_context_union","expression":"$0056;$0057;$0058;$0059;$005A;$005B;$005C;$005D;$005E","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["0056","0057","0058","0059","005A","005B","005C","005D","005E"],"windows":["ram"],"write_mask":"FF","preserve":{"0056":"0E","0057":"0F","0058":"03","0059":"81","005A":"D9","005B":"FF","005C":"FF","005D":"FF","005E":"FF"}},
+    "F354": {"op":"BCLR","operand":"$04,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0004"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["F352.not_taken"]},
+    "F357": {"op":"BCLR","operand":"$44,#$80","access":"RW","width":8,"binding":"absolute","bytes":["0044"],"windows":["ram"],"read_mask":"7F","write_mask":"80","requires":["F352.not_taken"]},
+    "F35A": {"op":"BCLR","operand":"$72,#$01","access":"RW","width":8,"binding":"absolute","bytes":["0072"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["F352.not_taken"]},
+    "F35D": {"op":"BCLR","operand":"$6F,#$10","access":"RW","width":8,"binding":"absolute","bytes":["006F"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["F352.not_taken"]},
+    "F360": {"op":"BCLR","operand":"$70,#$01","access":"RW","width":8,"binding":"absolute","bytes":["0070"],"windows":["ram"],"read_mask":"FE","write_mask":"01","requires":["F352.not_taken"]},
+    "F364": {"op":"STAA","operand":"$1F","access":"W","width":8,"binding":"absolute","bytes":["001F"],"windows":["ram"],"write_mask":"FF","requires":["F352.not_taken"]},
+    "F366": {"op":"STAA","operand":"$20","access":"W","width":8,"binding":"absolute","bytes":["0020"],"windows":["ram"],"write_mask":"FF","requires":["F352.not_taken"]},
+    "F368": {"op":"STAA","operand":"$0817","access":"W","width":8,"binding":"absolute","bytes":["0817"],"windows":["external_select"],"write_mask":"FF","requires":["F352.not_taken"]},
+    "F36B": {"op":"STAA","operand":"$021C","access":"W","width":8,"binding":"absolute","bytes":["021C"],"windows":["ram"],"write_mask":"FF","requires":["F352.not_taken"]},
+    "F36E": {"op":"STAA","operand":"$081C","access":"W","width":8,"binding":"absolute","bytes":["081C"],"windows":["external_select"],"write_mask":"FF","requires":["F352.not_taken"]},
+    "F374": {"op":"STAA","operand":"$15","access":"W","width":8,"binding":"absolute","bytes":["0015"],"windows":["ram"],"write_mask":"FF","requires":["F352.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F333": {"stack":{"entry":"F333","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F371","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F333","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"28","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F333","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"644","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

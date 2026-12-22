@@ -1,0 +1,35 @@
+{
+  "id": "EE5F",
+  "name": "EE5F_diagnostic_reserved_ee5f",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/EE5F_diagnostic_reserved_ee5f.pseudo.c",
+  "source_blob": "d92d9bbfa532e29a8bbb30332a6a39b1c408083e",
+  "status": "scoped_verified",
+  "scope": "EE5F..EE5F;1 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["EE5F"],
+  "size_bytes": 1,
+  "entry": "EE5F",
+  "entry_points": ["EE5F"],
+  "resident_entries": ["EE5F"],
+  "incoming": ["C8B1.call.EE5F"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"EE5F":["SP"]},
+    "stack_sites": {"EE5F":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"EE5F":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "EE5F": {"stack":{"entry":"EE5F","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"EE5F","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"1","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"EE5F","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

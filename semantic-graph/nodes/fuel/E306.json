@@ -1,0 +1,37 @@
+{
+  "id": "E306",
+  "name": "E306_slow_fuel_phase",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/E306_slow_fuel_phase.pseudo.c",
+  "source_blob": "46fcf83d9a38b884535d8656953e1afca2d6bc38",
+  "status": "scoped_verified",
+  "scope": "E306..E30A;2 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, physical behavior where applicable, and independent full review remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["E306","E30A"],
+  "size_bytes": 5,
+  "entry": "E306",
+  "entry_points": ["E306"],
+  "resident_entries": [],
+  "incoming": ["E303.fallthrough.E306"],
+  "outgoing": ["E306.branch_taken.E30B"],
+  "branches": {
+    "E306": {"test":"BRCLR $02,#$10,$E30B","predicate":"all selected bits clear","taken":"E30B","not_taken":"E30A"}
+  },
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"E306":["SP"]},
+    "stack_sites": {"E30A":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"E30A":"RTS"}
+  },
+  "inputs": ["E306"],
+  "outputs": [],
+  "accesses": {
+    "E306": {"op":"BRCLR","operand":"$02,#$10,$E30B","access":"R","width":8,"binding":"absolute","bytes":["0002"],"windows":["ram"],"read_mask":"10"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

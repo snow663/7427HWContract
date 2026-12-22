@@ -1,0 +1,41 @@
+{
+  "id": "93C5",
+  "name": "93C5_step_disable",
+  "subsystem": "idle",
+  "source": "Semantically structured pseudo-source/modules/idle/93C5_step_disable.pseudo.c",
+  "source_blob": "7667c91204f66dbd831c39a8a6791374dc39602d",
+  "status": "scoped_verified",
+  "scope": "93C5..93CF;5 rooted starts",
+  "open_scope": "coil state electrical meaning and IRQ histories",
+  "legacy": ["pcm_iac_step_disable"],
+  "stream": "instruction",
+  "starts": ["93C5","93C9","93CB","93CD","93CF"],
+  "size_bytes": 11,
+  "entry": "93C5",
+  "entry_points": ["93C5"],
+  "resident_entries": ["93C5"],
+  "incoming": ["927B.call.93C5"],
+  "outgoing": [],
+  "branches": {
+    "93C5": {"test":"BRSET $09,#$01,$93CF","predicate":"all selected bits set","taken":"93CF","not_taken":"93C9"}
+  },
+  "machine": {
+    "may_read": ["A","SP"],
+    "may_write": ["A","CCR.N","CCR.V","CCR.Z","SP"],
+    "local_live_in": {"93C5":["SP"]},
+    "stack_sites": {"93CF":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"93CF":"RTS"}
+  },
+  "inputs": ["93C5","93C9"],
+  "outputs": ["93CD"],
+  "accesses": {
+    "93C5": {"op":"BRSET","operand":"$09,#$01,$93CF","access":"R","width":8,"binding":"absolute","bytes":["0009"],"windows":["ram"],"read_mask":"01"},
+    "93C9": {"op":"LDAA","operand":"$0A","access":"R","width":8,"binding":"absolute","bytes":["000A"],"windows":["ram"],"read_mask":"FF","requires":["93C5.not_taken"]},
+    "93CD": {"op":"STAA","operand":"$0A","access":"W","width":8,"binding":"absolute","bytes":["000A"],"windows":["ram"],"write_mask":"FF","requires":["93C5.not_taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "93C5": {"stack":{"entry":"93C5","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"93C5","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"5","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"93C5","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"19","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "C4E5",
+  "name": "C4E5_transmission_spark",
+  "subsystem": "transmission",
+  "source": "Semantically structured pseudo-source/modules/transmission/C4E5_transmission_spark.pseudo.c",
+  "source_blob": "d16bf6d2d37ad05a1a7d76c380f2968fcf151b55",
+  "status": "scoped_verified",
+  "scope": "C4E5..C4F4;6 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_transmission_spark"],
+  "stream": "instruction",
+  "starts": ["C4E5","C4E8","C4EB","C4EE","C4F1","C4F4"],
+  "size_bytes": 16,
+  "entry": "C4E5",
+  "entry_points": ["C4E5"],
+  "resident_entries": ["C4E5"],
+  "incoming": ["7A3C.call.C4E5"],
+  "outgoing": ["C4E5.call.B0E4","C4E8.call.D9B7","C4EB.call.DA6F","C4EE.call.DAE2","C4F1.call.C40A"],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"C4E5":["SP"]},
+    "stack_sites": {"C4E5":"JSR","C4E8":"JSR","C4EB":"JSR","C4EE":"JSR","C4F1":"JSR","C4F4":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"C4F4":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "C4E5": {"stack":{"entry":"C4E5","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"13","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"C4EB;DA9E;F502","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"C4E5","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"6","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"C4E5","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"1857","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

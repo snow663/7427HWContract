@@ -1,0 +1,53 @@
+{
+  "id": "CC35",
+  "name": "CC35_slow_register_service",
+  "subsystem": "system",
+  "source": "Semantically structured pseudo-source/modules/system/CC35_slow_register_service.pseudo.c",
+  "source_blob": "2b42ae2d7988a18c664d4adbb47a622951fd8ea0",
+  "status": "scoped_verified",
+  "scope": "CC35..CC79;27 rooted starts",
+  "open_scope": "Additional interrupt and peripheral histories and independent full equivalence remain open.",
+  "legacy": ["pcm_slow_register_service"],
+  "stream": "instruction",
+  "starts": ["CC35","CC39","CC3B","CC3E","CC3F","CC42","CC45","CC48","CC4B","CC4E","CC50","CC53","CC56","CC59","CC5A","CC5D","CC5F","CC63","CC68","CC6A","CC6C","CC6E","CC70","CC72","CC75","CC78","CC79"],
+  "size_bytes": 71,
+  "entry": "CC35",
+  "entry_points": ["CC35"],
+  "resident_entries": ["CC35"],
+  "incoming": ["7B44.call.CC35"],
+  "outgoing": ["CC72.call.F3ED","CC79.fallthrough.CC7C"],
+  "branches": {
+    "CC35": {"test":"BRSET $4F,#$80,$CC48","predicate":"all selected bits set","taken":"CC48","not_taken":"CC39"},
+    "CC4E": {"test":"BEQ $CC53","predicate":"Z","taken":"CC53","not_taken":"CC50"},
+    "CC63": {"test":"BRSET $00,Y,#$01,$CC6E","predicate":"all selected bits set","taken":"CC6E","not_taken":"CC68"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.Z","SP","X","Y"],
+    "may_write": ["A","B","CCR.C","CCR.I","CCR.N","CCR.V","CCR.Z","SP","X","Y"],
+    "local_live_in": {"CC35":["SP"]},
+    "stack_sites": {"CC72":"JSR"},
+    "mask_sites": {"CC59":"SEI","CC78":"CLI"},
+    "exits_and_waits": {}
+  },
+  "inputs": ["CC35","CC39","CC3F","CC4B","CC50","CC56","CC5A","CC63","CC79"],
+  "outputs": ["CC3B","CC42","CC45","CC50","CC56","CC75","CC79"],
+  "accesses": {
+    "CC35": {"op":"BRSET","operand":"$4F,#$80,$CC48","access":"R","width":8,"binding":"absolute","bytes":["004F"],"windows":["ram"],"read_mask":"80"},
+    "CC39": {"op":"LDAA","operand":"$06","access":"R","width":8,"binding":"absolute","bytes":["0006"],"windows":["ram"],"read_mask":"FF","requires":["CC35.not_taken"]},
+    "CC3B": {"op":"STAA","operand":"$0282","access":"W","width":8,"binding":"absolute","bytes":["0282"],"windows":["ram"],"write_mask":"FF","requires":["CC35.not_taken"]},
+    "CC3F": {"op":"LDAA","operand":"$48BE","access":"R","width":8,"binding":"absolute","bytes":["48BE"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["CC35.not_taken"]},
+    "CC42": {"op":"STD","operand":"$01D0","access":"W","width":16,"binding":"absolute","bytes":["01D0","01D1"],"windows":["ram"],"write_mask":"FF","requires":["CC35.not_taken"]},
+    "CC45": {"op":"STAA","operand":"$01D5","access":"W","width":8,"binding":"absolute","bytes":["01D5"],"windows":["ram"],"write_mask":"FF","requires":["CC35.not_taken"]},
+    "CC4B": {"op":"LDAA","operand":"$03B0","access":"R","width":8,"binding":"absolute","bytes":["03B0"],"windows":["ram"],"read_mask":"FF"},
+    "CC50": {"op":"BSET","operand":"$3A,#$10","access":"RW","width":8,"binding":"absolute","bytes":["003A"],"windows":["ram"],"read_mask":"EF","write_mask":"10","requires":["CC4E.not_taken"]},
+    "CC56": {"op":"BSET","operand":"$22,X,#$A0","access":"RW","width":8,"binding":"finite_context_union","expression":"$3022","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["3022"],"windows":["cpu_register"],"read_mask":"5F","write_mask":"A0"},
+    "CC5A": {"op":"LDD","operand":"$3FFC","access":"R","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"read_mask":"FF"},
+    "CC63": {"op":"BRSET","operand":"$00,Y,#$01,$CC6E","access":"R","width":8,"binding":"finite_context_union","expression":"$400B","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400B"],"windows":["calibration_or_header"],"read_mask":"01"},
+    "CC75": {"op":"STD","operand":"$3FFC","access":"W","width":16,"binding":"absolute","bytes":["3FFC","3FFD"],"windows":["io2"],"write_mask":"FF"},
+    "CC79": {"op":"BCLR","operand":"$4C,#$80","access":"RW","width":8,"binding":"absolute","bytes":["004C"],"windows":["ram"],"read_mask":"7F","write_mask":"80"}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "CC35": {"stack":{"entry":"CC35","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"2","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"CC72","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"CC35","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"0","classification":"returns_I_clear","local_instruction_starts":"61","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"CC35","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"217","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

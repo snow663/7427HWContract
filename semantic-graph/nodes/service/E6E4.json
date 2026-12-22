@@ -1,0 +1,35 @@
+{
+  "id": "E6E4",
+  "name": "E6E4_fault_reserved_return",
+  "subsystem": "service",
+  "source": "Semantically structured pseudo-source/modules/service/E6E4_fault_reserved_return.pseudo.c",
+  "source_blob": "e9df690e6d78c0c35b3f40dbad632e7e223361a1",
+  "status": "scoped_verified",
+  "scope": "E6E4..E6E4;1 rooted starts",
+  "open_scope": "Additional interrupt and bus histories, electrical behavior and independent full equivalence remain open.",
+  "legacy": [],
+  "stream": "instruction",
+  "starts": ["E6E4"],
+  "size_bytes": 1,
+  "entry": "E6E4",
+  "entry_points": ["E6E4"],
+  "resident_entries": ["E6E4"],
+  "incoming": ["B0DD.call.E6E4"],
+  "outgoing": [],
+  "branches": {},
+  "machine": {
+    "may_read": ["SP"],
+    "may_write": ["SP"],
+    "local_live_in": {"E6E4":["SP"]},
+    "stack_sites": {"E6E4":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"E6E4":"RTS"}
+  },
+  "inputs": [],
+  "outputs": [],
+  "accesses": {},
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "E6E4": {"stack":{"entry":"E6E4","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"0","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"E6E4","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"1","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"E6E4","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"5","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "84F5",
+  "name": "84F5_fuel_publication",
+  "subsystem": "fuel",
+  "source": "Semantically structured pseudo-source/modules/fuel/84F5_fuel_publication.pseudo.c",
+  "source_blob": "230545dabc3f02a5554b5d7a345242fc2d9777bd",
+  "status": "scoped_verified",
+  "scope": "84F5..8529;21 rooted starts",
+  "open_scope": "Physical input/output behavior, additional asynchronous histories and independent full review remain open.",
+  "legacy": ["pcm_fuel_publish"],
+  "stream": "instruction",
+  "starts": ["84F5","84F8","84FA","84FD","84FF","8503","8505","8508","850B","850E","8512","8515","8517","851A","851D","8520","8521","8523","8524","8526","8529"],
+  "size_bytes": 55,
+  "entry": "84F5",
+  "entry_points": ["84F5"],
+  "resident_entries": [],
+  "incoming": ["7EA3.jump.84F5","7EAF.jump.84F5","84CB.branch_taken.84F5","84ED.branch_taken.84F5","84F2.fallthrough.84F5"],
+  "outgoing": ["8515.jump.852C","851D.call.F550","8529.fallthrough.852C"],
+  "branches": {
+    "84F8": {"test":"BEQ $8508","predicate":"Z","taken":"8508","not_taken":"84FA"},
+    "8503": {"test":"BCS $8508","predicate":"C","taken":"8508","not_taken":"8505"},
+    "850E": {"test":"BRSET $00,X,#$01,$8517","predicate":"all selected bits set","taken":"8517","not_taken":"8512"},
+    "8521": {"test":"BCS $8526","predicate":"C","taken":"8526","not_taken":"8523"},
+    "8524": {"test":"BCC $8529","predicate":"!C","taken":"8529","not_taken":"8526"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","CCR.Z","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"84F5":["A","B","SP"]},
+    "stack_sites": {"851D":"JSR"},
+    "mask_sites": {},
+    "exits_and_waits": {}
+  },
+  "inputs": ["84FA","850E","8517"],
+  "outputs": ["84F5","8508","8512","8529"],
+  "accesses": {
+    "84F5": {"op":"STD","operand":"$024C","access":"W","width":16,"binding":"absolute","bytes":["024C","024D"],"windows":["ram"],"write_mask":"FF"},
+    "84FA": {"op":"ADDB","operand":"$0256","access":"R","width":8,"binding":"absolute","bytes":["0256"],"windows":["ram"],"read_mask":"FF","requires":["84F8.not_taken"]},
+    "8508": {"op":"STD","operand":"$0250","access":"W","width":16,"binding":"absolute","bytes":["0250","0251"],"windows":["ram"],"write_mask":"FF"},
+    "850E": {"op":"BRSET","operand":"$00,X,#$01,$8517","access":"R","width":8,"binding":"finite_context_union","expression":"$400B","condition":"union of listed generic procedure contexts; instantiate entry parameters with call bindings","role":"ROM-derived local register/stack flow","bytes":["400B"],"windows":["calibration_or_header"],"read_mask":"01"},
+    "8512": {"op":"STD","operand":"$3FCE","access":"W","width":16,"binding":"absolute","bytes":["3FCE","3FCF"],"windows":["io2"],"write_mask":"FF","requires":["850E.not_taken"]},
+    "8517": {"op":"LDAA","operand":"$4973","access":"R","width":8,"binding":"absolute","bytes":["4973"],"windows":["calibration_or_header"],"read_mask":"FF","requires":["850E.taken"]},
+    "8529": {"op":"STD","operand":"$081F","access":"W","width":16,"binding":"absolute","bytes":["081F","0820"],"windows":["external_select"],"write_mask":"FF","requires":["850E.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {}
+}

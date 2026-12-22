@@ -1,0 +1,43 @@
+{
+  "id": "F4BD",
+  "name": "F4BD_offset_lookup16",
+  "subsystem": "math",
+  "source": "Semantically structured pseudo-source/modules/math/F4BD_offset_lookup16.pseudo.c",
+  "source_blob": "8038579244821f4111a51996c64ebc6cacc3a84c",
+  "status": "scoped_verified",
+  "scope": "F4BD..F4DD;25 rooted starts",
+  "open_scope": "ordered bus/read replay for changing knots, live stack/CCR proof, other caller entries and interrupt histories; F499/F49A not migrated",
+  "legacy": ["pcm_lookup16"],
+  "stream": "instruction",
+  "starts": ["F4BD","F4BE","F4C0","F4C1","F4C2","F4C3","F4C5","F4C6","F4C7","F4C8","F4C9","F4CB","F4CC","F4CD","F4CF","F4D0","F4D1","F4D3","F4D5","F4D6","F4D8","F4D9","F4DB","F4DC","F4DD"],
+  "size_bytes": 33,
+  "entry": "F4BD",
+  "entry_points": ["F4BD","F4C1","F4C5"],
+  "resident_entries": ["F4BD","F4C1"],
+  "incoming": ["7557.call.F4C1","7663.call.F4C1","7673.call.F4C1","7E16.call.F4C1","7E7A.call.F4C1","7E92.call.F4C1","7F42.call.F4C1","829B.call.F4C1","82A5.call.F4C1","8374.call.F4C1","84D9.call.F4BD","855D.call.F4BD","85B7.call.F4C1","85D7.call.F4C1","85E9.call.F4BD","8696.call.F4C1","87C5.call.F4C1","8819.call.F4C1","8846.call.F4C1","8857.call.F4C1","8B62.call.F4C1","8C48.call.F4C1","9071.call.F4C1","9417.call.F4C1","9423.call.F4C1","944F.call.F4C1","9458.call.F4C1","94BB.call.F4C1","94CB.call.F4C1","94DB.call.F4C1","97FE.call.F4C1","98C9.call.F4C1","9AD9.call.F4C1","9C8F.call.F4C1","9CBC.call.F4C1","9D22.call.F4C1","9D54.call.F4C1","9DB0.call.F4C1","9E3D.call.F4C1","A04F.call.F4C1","A05F.call.F4C1","A783.call.F4C1","A82B.call.F4C1","A8E4.call.F4C1","A936.call.F4C1","AD87.call.F4BD","AD93.call.F4BD","ADBE.call.F4C1","AE30.call.F4BD","B5D6.call.F4C1","B6D3.call.F4C1","B738.call.F4C1","B8CA.call.F4C1","B90B.call.F4C1","B955.call.F4C1","BAA4.call.F4C1","BAD8.call.F4C1","BBFD.call.F4C1","BC0C.call.F4C1","BD2F.call.F4C1","BD47.call.F4C1","BD69.call.F4C1","BD7F.call.F4C1","BD96.call.F4C1","BDB2.call.F4C1","BDC8.call.F4C1","BDEC.call.F4C1","BDFF.call.F4C1","BE2D.call.F4C1","BE72.call.F4C1","C099.call.F4C1","C1D5.call.F4C1","C216.call.F4C1","C232.call.F4C1","C285.call.F4C1","C293.call.F4C1","C637.call.F4BD","C645.call.F4BD","C653.call.F4BD","C661.call.F4BD","C7B7.call.F4C1","C7C8.call.F4C1","C87E.call.F4C1","C9FD.call.F4C1","CA0A.call.F4C1","CA1B.call.F4C1","CA39.call.F4C1","CAC9.call.F4C1","CADB.call.F4C1","CAE6.call.F4C1","CAF8.call.F4BD","CB0E.call.F4BD","CEC4.call.F4C1","D0DB.call.F4C1","D129.call.F4BD","D13F.call.F4C1","D36C.call.F4C1","D387.call.F4C1","D399.call.F4C1","D3F3.call.F4C1","D415.call.F4C1","D7F5.call.F4C1","D818.call.F4C1","DC78.call.F4C1","E2D7.call.F4C1","E2F0.call.F4C1","E300.call.F4C1","E31B.call.F4C1","E325.call.F4C1","E336.call.F4C1","E349.call.F4C1","E36A.call.F4C1","E37B.call.F4C1","E3F0.call.F4C1","E402.call.F4C1","E467.call.F4C1","F17B.call.F4C1","F4A1.call.F4BD","F4BB.jump.F4C5"],
+  "outgoing": [],
+  "branches": {
+    "F4BE": {"test":"BCC $F4C1","predicate":"!C","taken":"F4C1","not_taken":"F4C0"},
+    "F4CD": {"test":"BCC $F4D5","predicate":"!C","taken":"F4D5","not_taken":"F4CF"}
+  },
+  "machine": {
+    "may_read": ["A","B","CCR.C","SP","X"],
+    "may_write": ["A","B","CCR.C","CCR.H","CCR.N","CCR.V","CCR.Z","SP","X"],
+    "local_live_in": {"F4BD":["A","B","SP","X"],"F4C1":["A","B","SP","X"],"F4C5":["A","B","SP","X"]},
+    "stack_sites": {"F4C1":"PSHX","F4C2":"PSHB","F4C6":"PSHB","F4CC":"PULB","F4DB":"PULB","F4DC":"PULX","F4DD":"RTS"},
+    "mask_sites": {},
+    "exits_and_waits": {"F4DD":"RTS"}
+  },
+  "inputs": ["F4C9","F4D1","F4D9"],
+  "outputs": [],
+  "accesses": {
+    "F4C9": {"op":"LDD","operand":"$00,X","access":"R","width":16,"binding":"address_formula","expression":"u16((curve_data_base+hi(u8(coordinate)*u8(step))) + $00)","condition":"F4C1 step16/data=entryX; F4BD subtractsB with floor0; F4B6 step=byte[X],data=X+1; F4A4 header atX,data=X+3","role":"one-dimensional interpolation knot","bytes":[],"windows":[],"read_mask":"FF"},
+    "F4D1": {"op":"ADCA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((curve_data_base+hi(u8(coordinate)*u8(step))) + $00)","condition":"F4C1 step16/data=entryX; F4BD subtractsB with floor0; F4B6 step=byte[X],data=X+1; F4A4 header atX,data=X+3","role":"one-dimensional interpolation knot","bytes":[],"windows":[],"read_mask":"FF","requires":["F4CD.not_taken"]},
+    "F4D9": {"op":"ADDA","operand":"$00,X","access":"R","width":8,"binding":"address_formula","expression":"u16((curve_data_base+hi(u8(coordinate)*u8(step))) + $00)","condition":"F4C1 step16/data=entryX; F4BD subtractsB with floor0; F4B6 step=byte[X],data=X+1; F4A4 header atX,data=X+3","role":"one-dimensional interpolation knot","bytes":[],"windows":[],"read_mask":"FF","requires":["F4CD.taken"]}
+  },
+  "order_witnesses": [],
+  "procedure_contracts": {
+    "F4BD": {"stack":{"entry":"F4BD","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"4","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F4C6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F4BD","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"25","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F4BD","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"81","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}},
+    "F4C1": {"stack":{"entry":"F4C1","status":"finite_resident_no_async_envelope","peak_bytes_below_entry_SP":"4","pre_RTS_depths":"0","pre_RTI_depths":"","peak_call_and_leaf_pcs":"F4C6","nonlocal_call_sites":"","boundary_sites":"","qualification":"branch overapproximation; resident prefixes; valid frames; entry frame and async nesting excluded"},"mask":{"entry":"F4C1","input_I0_possible_RTS_I":"0","input_I1_possible_RTS_I":"1","classification":"preserves_I","local_instruction_starts":"22","transitive_opaque_call_pcs":"","qualification":"structural may-result; normal returns; both branch arms; no timing or feasible-interleaving proof"},"nominal_cycles":{"entry":"F4C1","scope":"procedure_resident_own_work","conditional_nominal_own_upper_E":"74","status":"conditional_finite","boundaries":"","supplied_call_coefficient_bounds":"","premises":"listed loop entry domains; no interrupt changes to termination counters; valid frames/addresses; nominal costs; cuts are not assigned zero elapsed time"}}
+  }
+}
