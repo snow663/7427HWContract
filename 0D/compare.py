@@ -305,6 +305,61 @@ def compare_site(drow, erow, ins, shift_d):
     return "other operand"
 
 
+# Compare selected engine operations independently of the stored calibration.
+# First/last BMHM instruction starts, expected count. The first three ranges
+# are consecutive. They span VE selection through the end of O2 control.
+ENGINE_RUNS = [
+    (0x7F86, 0x858A, 632), (0x858B, 0x8612, 67), (0x8613, 0x891D, 315),
+    (0x8C88, 0x8EB3, 225), (0x989C, 0x99C4, 125), (0xA466, 0xA5E2, 156),
+    (0xA84E, 0xAADB, 279), (0xCE7C, 0xCEBA, 34), (0xF420, 0xF563, 213),
+]
+
+
+def engine_address(n, bdwm):
+    # Only valid for the operands observed inside ENGINE_RUNS. Keep numeric
+    # arithmetic constants and X/Y displacements outside this mapping.
+    if 0x01B2 <= n <= 0x02F4:
+        return n + (0x23 if bdwm else -1)
+    if 0x4132 <= n <= 0x4144:
+        return n + (1 if bdwm else 0)
+    if 0x414E <= n <= 0x4165:
+        return n - (1 if bdwm else 2)
+    if 0x44F0 <= n <= 0x5159:
+        return n - (10 if bdwm else 2)
+    if bdwm:
+        return {0x86: 0x82, 0x99: 0x93, 0xA7: 0xA1, 0xFD: 0xF8, 0x391: 0x393}.get(n, n)
+    return n
+
+
+def check_engine_runs(d, e, stock, shift_d):
+    count = 0
+    for first, last, size in ENGINE_RUNS:
+        pcs = [pc for pc in range(first, last+1) if pc in stock]
+        require(len(pcs) == size and (pcs[0], pcs[-1]) == (first, last), hx(first))
+        for src, targets in [(d, shift_d), (e, ref.INVERSE)]:
+            for pc in pcs:
+                i = stock[pc]
+                fields = tokens(i.operand)
+                if i.target is not None:
+                    # External hook address stays fixed. Its body is out of scope.
+                    dest = 0x1812 if i.target == 0x1812 else targets[i.target]
+                    fields[-1] = ("", dest)
+                if (i.op not in ("JSR", "JMP") and
+                        (i.mode in ("direct", "extended") or
+                         (i.mode == "immediate" and i.op in ("LDX", "LDY")))):
+                    fields[0] = (fields[0][0], engine_address(i.value, src is d))
+                op, arg = one(src, targets[pc])
+                require((op, tokens(arg)) == (i.op, fields), f"Engine difference at {hx(pc)}")
+        count += size
+    # Check for missing and additional starts in the consecutive fuel range.
+    pcs = [pc for pc in range(0x7F86, 0x891E) if pc in stock]
+    require(all(stock[p].next_pc == q for p, q in zip(pcs, pcs[1:])), "Fuel gap")
+    for src, targets in [(d, shift_d), (e, ref.INVERSE)]:
+        starts = [p for p in sorted(src) if targets[pcs[0]] <= p <= targets[pcs[-1]]]
+        require(starts == [targets[p] for p in pcs], "Listing start mismatch")
+    print("Matching engine instruction sites after address translation", count)
+
+
 def alignment_reports(d, e, stock):
     cols = ["equal", "mapped control", "other target", "memory", "immediate",
             "missing or ambiguous", "mnemonic", "parse", "syntax", "other operand"]
@@ -316,6 +371,7 @@ def alignment_reports(d, e, stock):
             if r in stock:
                 require(r in ref.INVERSE and r not in shift_d, hx(r))
                 shift_d[r] = lo + r - base
+    check_engine_runs(d, e, stock, shift_d)
     summary, changes = [], []
     for lo, hi, base in SPANS:
         count = Counter()
@@ -389,9 +445,72 @@ def verify_selector(code, data, start, base, bpw, load):
     return asynchronous(False, False, 100, 120, 60)
 
 
+def check_scheduler(d, e, z, image):
+    # The HAC prints the dispatch table as instructions. Re-encode them and
+    # check the proposed words by decoding the entire overlap, including RTS.
+    table = bytes.fromhex("7C0B 7C12 7C1C 7C22 7C35 7C6B 7C7C 7C83 "
+                          "7C9C 7CA0 7CAA 7CAE 7CBE 7CC2 7CCC 7CDD 39")
+    start = pc = 0x7BEA
+    while pc < start + len(table):
+        ins = ref.decode(lambda addr, n: table[addr-start:addr-start+n], pc)
+        expect(d, pc, ins.op, ins.operand)
+        pc = ins.next_pc
+    require(pc == 0x7C0B, "Dispatch boundary")
+    for code, load, base in [(d, 0x7B80, start), (e, 0x7B48, 0x7B85), (z, 0x7A48, 0x7A85)]:
+        expect(code, load, "LDX", "#" + hx(base))
+        expect(code, load+7, "JSR", "0,X")
+    # Slots 3, 7, 11, 15. One guarded 0D output call per slot.
+    for slot, entry, call, other, site in [
+        (3, 0x7C22, 0x7C31, 0x7ABD, 0x7AC3), (7, 0x7C83, 0x7C8C, 0x7B1B, 0x7B1B),
+        (11, 0x7CAE, 0x7CBA, 0x7B3D, 0x7B40), (15, 0x7CDD, 0x7CE6, 0x7B5A, 0x7B5A),
+    ]:
+        require(word(table, slot*2) == entry, "BDWM dispatch")
+        expect(d, call-9, "LDX", "#$400F")
+        expect(d, call-6, "BRCLR", "0,X,#$C0," + hx(call))
+        expect(d, call-2, "BRA", hx(call+3))
+        expect(d, call, "JSR", "$C32A")
+        require(logical_value(e, 0x7B85+slot*2)[1] == other+0x100, "BJKZ dispatch")
+        require(word(image, 0x7A85+slot*2) == other, "BMHM dispatch")
+        expect(e, site+0x100, "JSR", "$C609")
+        expect(z, site, "JSR", "$C514")
+    # Distinguish the periodic ADC write from the REF-synchronous writer.
+    for code, read, adc, store, irq, result, fuel, ram in [
+        (d, 0x7A41, 0x7AB3, 0xEEF3, 0x75D8, 0x7A89, 0x7F23, 0x01E9),
+        (e, 0x7CAA, 0x7C97, 0xF2E8, 0x762B, 0x7CF2, 0x7F40, 0x01C5),
+        (z, 0x7BAA, 0x7B97, 0xF256, 0x752B, 0x7BF2, 0x7E40, 0x01C6)
+    ]:
+        expect(code, read, "LDAA", "$082E")
+        expect(code, adc, "JSR", hx(store-17))
+        expect(code, store-6, "BRSET", "$50,#1," + hx(store+3))
+        expect(code, store, "STAA", "$082E")
+        expect(code, irq-16, "BRCLR", "$50,#1," + hx(irq+3))
+        expect(code, irq, "STAA", "$082E")
+        expect(code, result, "STAA", hx(ram))
+        expect(code, fuel, "LDAB", hx(ram))
+    for code, off in [(e, 0x100), (z, 0)]:
+        expect(code, 0x797A+off, "JSR", hx(0x7B6D+off))
+        expect(code, 0x79F2+off, "JSR", hx(0x7BA7+off))
+        expect(code, 0x9EF3+off, "BRCLR", "$3B,#$10," + hx(0x9F00+off))
+        expect(code, 0x9EF7+off, "LDAA", "$038F")
+        expect(code, 0x9EFA+off, "BITA", "#$40")
+    # Follow the two serial service choices through to the output shadow.
+    for code, test, on, off in [(d, 0xA525, 0x9305, 0x931F),
+                                (e, 0xA54F, 0x933C, 0x9322),
+                                (z, 0xA44F, 0x923C, 0x9222)]:
+        expect(code, test, "BITA", "#$40")
+        expect(code, test+2, "BEQ", hx(test+13))
+        expect(code, test+4, "JSR", hx(on))
+        expect(code, test+7, "BSET", "$37,#4")
+        expect(code, test+13, "JSR", hx(off))
+        expect(code, test+16, "BCLR", "$37,#4")
+        expect(code, on, "BSET" if code is d else "BCLR", "$4B,#$80")
+        expect(code, off, "BCLR" if code is d else "BSET", "$4B,#$80")
+
+
 def check_paths(d, e, stock, a, b, image):
     # Normalized comparisons check printed operations, not unprovided ROM bytes.
     z = {pc: [(0, i.op, i.operand)] for pc, i in stock.items()}
+    check_scheduler(d, e, z, image)
     for p, q, r, length in [(0x7200, 0x7200, 0x7100, 13), (0xCA8A, 0xCD71, 0xCC7C, 69)]:
         pc = r
         while pc < r + length:
@@ -448,9 +567,14 @@ def check_paths(d, e, stock, a, b, image):
         (0xA8DC, "SUBB", "$0154"), (0xABA7, "LDD", "$414B"), (0x7B6A, "JSR", "$F081")
     ]:
         expect(d, pc, op, arg)
+    for data, header in [(a, 0x43AE), (b, 0x43AD), (image, 0x43AF)]:
+        require([data[header+j] for j in range(3)] == [16, 0, 9], "Coolant lookup axes")
     for code, addr in [(e, 0xA83E), (z, 0xA73E)]:
         expect(code, addr, "CMPA", "#176")
+        expect(code, addr+2, "BLS", hx(addr+13))
         expect(code, addr+4, "CMPA", "#208")
+        expect(code, addr+6, "BLS", hx(addr+10))
+        expect(code, addr+8, "LDAA", "#208")
         expect(code, addr+10, "SUBA", "#88")
         expect(code, addr+12, "ASLA")
     # The same off-by-one disassembly as the call in BJKZ.
