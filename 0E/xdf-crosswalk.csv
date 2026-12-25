@@ -1,0 +1,888 @@
+ID,type,0E name,0E address,31 name,31 address,delta bytes,bits,rows,columns,mask,type flags,value equation,cells compared,cells different,0E raw scalar,31 raw scalar
+0x70B2,CONSTANT,PROM ID,$4000,PROM ID,$4000,0,16,1,1,,0x0,1 * X,1,1,8075,9495
+0x5A0F,CONSTANT,Platform ID (MSW),$4002,Platform ID (MSW),$4002,0,16,1,1,,0x0,X,1,1,65535,0
+0x7A9D,CONSTANT,Platform ID (LSW),$4004,Platform ID (LSW),$4004,0,16,1,1,,0x0,X,1,1,65535,0
+0x1A0E,CONSTANT,Checksum,$4006,Checksum,$4006,0,16,1,1,,0x0,X,1,1,9644,26764
+0x597D,CONSTANT,Mask ID,$4008,Mask ID,$4008,0,8,1,1,,0x0,X,1,1,14,49
+0x74EB,CONSTANT,Shutdown Timer,$4009,Shutdown Timer,$4009,0,16,1,1,,0x0,0.012474 * X,1,0,401,401
+0x1A02,FLAG,AIR Management,$400B,AIR Management,$400B,0,8,1,1,0x2,0x0,,1,0,0,0
+0x23AA,FLAG,MAT Sensor,$400B,MAT Sensor,$400B,0,8,1,1,0x40,0x0,,1,0,0,0
+0x295,FLAG,CPI/PFI Mode,$400B,CPI/PFI Mode,$400B,0,8,1,1,0x1,0x0,,1,0,0,0
+0x2C9,FLAG,ASDF Crank,$400B,ASDF Crank,$400B,0,8,1,1,0x10,0x0,,1,0,0,0
+0x472D,FLAG,Acceleration Enrichment Limit Option,$400B,Acceleration Enrichment Limit Option,$400B,0,8,1,1,0x8,0x0,,1,0,0,0
+0x6AB,FLAG,Synchronous Fuel At Idle,$400B,Synchronous Fuel At Idle,$400B,0,8,1,1,0x4,0x0,,1,0,4,4
+0x9C6,FLAG,180 Degree Offset,$400B,180 Degree Offset,$400B,0,8,1,1,0x20,0x0,,1,0,0,0
+0xB37,FLAG,De-Latch,$400B,De-Latch,$400B,0,8,1,1,0x80,0x0,,1,0,0,0
+0x21AE,FLAG,Alternate Synchronous Double Fire,$400C,Alternate Synchronous Double Fire,$400C,0,8,1,1,0x8,0x0,,1,0,0,0
+0x2DD1,FLAG,Error 44/45 BLM Limit,$400C,Error 44/45 BLM Limit,$400C,0,8,1,1,0x2,0x0,,1,0,2,2
+0x4AF3,FLAG,Crank Fuel All Injectors Each DRP,$400C,Crank Fuel All Injectors Each DRP,$400C,0,8,1,1,0x4,0x0,,1,0,4,4
+0x4BB5,FLAG,Integrator Reset if BLM Cell Change,$400C,Integrator Reset if BLM Cell Change,$400C,0,8,1,1,0x10,0x0,,1,0,16,16
+0x4E24,FLAG,Synchronous MAP Sensor Reads,$400C,Synchronous MAP Sensor Reads,$400C,0,8,1,1,0x1,0x0,,1,0,1,1
+0x4EE1,FLAG,Charcoal Canister Purge,$400C,Charcoal Canister Purge,$400C,0,8,1,1,0x80,0x0,,1,0,128,128
+0x72C9,FLAG,Integrator Reset if Acceleration Enrichment,$400C,Integrator Reset if Acceleration Enrichment,$400C,0,8,1,1,0x20,0x0,,1,0,32,32
+0x75,FLAG,Conditional Integrator Reset on BLM Cell Change,$400C,Conditional Integrator Reset on BLM Cell Change,$400C,0,8,1,1,0x40,0x0,,1,0,0,0
+0x1315,FLAG,EGR Off in Open Loop,$400D,EGR Off in Open Loop,$400D,0,8,1,1,0x8,0x0,,1,0,0,0
+0x2D17,FLAG,Single Pass EGR Test,$400D,Single Pass EGR Test,$400D,0,8,1,1,0x80,0x0,,1,0,128,128
+0x4D53,FLAG,EGR Off at Idle,$400D,EGR Off at Idle,$400D,0,8,1,1,0x10,0x0,,1,0,0,0
+0x5CEF,FLAG,Linear EGR/EVRV EGR,$400D,Linear EGR/EVRV EGR,$400D,0,8,1,1,0x2,0x0,,1,0,2,2
+0x5D04,FLAG,VATS,$400D,VATS,$400D,0,8,1,1,0x40,0x0,,1,0,0,0
+0x5EAF,FLAG,Use L478B Table for %EGR,$400D,Use L478D Table for %EGR,$400D,0,8,1,1,0x20,0x0,,1,0,0,0
+0x6165,FLAG,Backpressure EGR,$400D,Backpressure EGR,$400D,0,8,1,1,0x4,0x0,,1,0,0,0
+0x776,FLAG,Open Loop AFR Enable,$400D,Open Loop AFR Enable,$400D,0,8,1,1,0x1,0x0,,1,0,0,0
+0x16F1,FLAG,Shift Light Enable,$400E,Shift Light Enable,$400E,0,8,1,1,0x4,0x0,,1,0,0,0
+0x4424,FLAG,Variable Manifold Tuning Control,$400E,Variable Manifold Tuning Control,$400E,0,8,1,1,0x8,0x0,,1,0,0,0
+0x4490,FLAG,Use MAP/ Baro Ratio for DFCO,$400E,Use MAP/ Baro Ratio for DFCO,$400E,0,8,1,1,0x2,0x0,,1,0,2,2
+0x5020,FLAG,Use Async Short BPW Offset vs. BPW Table,$400E,Use Async Short BPW Offset vs. BPW Table,$400E,0,8,1,1,0x10,0x0,,1,0,0,0
+0x7228,FLAG,Latch Error 45,$400E,Latch Error 45,$400E,0,8,1,1,0x20,0x0,,1,0,0,0
+0x782,FLAG,Use MAP/ Baro Ratio for BLM Cell Bounds,$400E,Use MAP/ Baro Ratio for BLM Cell Bounds,$400E,0,8,1,1,0x1,0x0,,1,0,1,1
+0x2386,FLAG,Burst Knock Retard,$400F,Burst Knock Retard,$400F,0,8,1,1,0x8,0x0,,1,0,0,0
+0x269E,FLAG,A/C Clutch Control/Variable Manifold Tune Control,$400F,A/C Clutch Control/Variable Manifold Tune Control,$400F,0,8,1,1,0x4,0x0,,1,0,0,0
+0x5133,FLAG,Manual Transmission,$400F,Manual Transmission,$400F,0,8,1,1,0x80,0x0,,1,0,0,0
+0x57D7,FLAG,Governor Option,$400F,Governor Option,$400F,0,8,1,1,0x1,0x0,,1,0,0,0
+0x581D,FLAG,Catalytic Converter Overheat Protection,$400F,Catalytic Converter Overheat Protection,$400F,0,8,1,1,0x10,0x0,,1,0,16,16
+0xB70,FLAG,Torque Converter Clutch Only,$400F,Torque Converter Clutch Only,$400F,0,8,1,1,0x40,0x0,,1,0,0,0
+0x682E,CONSTANT,A/C Clutch Off to On TPS,$4010,A/C Clutch Off to On TPS,$4010,0,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x1F2D,CONSTANT,A/C Clutch On to Off TPS,$4011,A/C Clutch On to Off TPS,$4011,0,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x5C51,CONSTANT,A/C Clutch Switch Time,$4012,A/C Clutch Switch Time,$4012,0,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x2BB5,CONSTANT,A/C Clutch Minimum Re-enable Time,$4013,A/C Clutch Minimum Re-enable Time,$4013,0,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x6637,CONSTANT,A/C Clutch Time Delay after Launch Mode,$4014,A/C Clutch Time Delay after Launch Mode,$4014,0,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x381B,CONSTANT,A/C Clutch Hi RPM Disable Delay,$4015,A/C Clutch Hi RPM Disable Delay,$4015,0,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x1787,CONSTANT,A/C Clutch Re-enable Time after Hi RPM,$4016,A/C Clutch Re-enable Time after Hi RPM,$4016,0,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x52C0,CONSTANT,A/C Clutch On to Off RPM,$4017,A/C Clutch On to Off RPM,$4017,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x227C,CONSTANT,A/C Clutch Off to On RPM,$4018,A/C Clutch Off to On RPM,$4018,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x7FD8,CONSTANT,A/C Clutch Hi RPM Threshold,$4019,A/C Clutch Hi RPM Threshold,$4019,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x43AB,CONSTANT,A/C Clutch On to Off Temp,$401A,A/C Clutch On to Off Temp,$401A,0,8,1,1,,0x0,0.750 * X + -40,1,0,0,0
+0x341E,CONSTANT,A/C Clutch Off to On Temp,$401B,A/C Clutch Off to On Temp,$401B,0,8,1,1,,0x0,0.750 * X + -40,1,0,0,0
+0x26DD,CONSTANT,"A/C Clutch Launch Mode Lower MPH Limit, A/C On",$401C,"A/C Clutch Launch Mode Lower MPH Limit, A/C On",$401C,0,8,1,1,,0x0,1 * X,1,0,0,0
+0x466D,CONSTANT,"A/C Clutch Launch Mode Lower MPH Limit, A/C Off",$401D,"A/C Clutch Launch Mode Lower MPH Limit, A/C Off",$401D,0,8,1,1,,0x0,1 * X,1,0,0,0
+0x835,CONSTANT,"A/C Clutch Launch Mode Lower TPS Limit, A/C Off",$401E,"A/C Clutch Launch Mode Lower TPS Limit, A/C Off",$401E,0,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x49DD,CONSTANT,"A/C Clutch Launch Mode Lower TPS Limit, A/C On",$401F,"A/C Clutch Launch Mode Lower TPS Limit, A/C On",$401F,0,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x5AFE,CONSTANT,A/C Clutch Re-enable Time after Hi TPS,$4020,A/C Clutch Re-enable Time after Hi TPS,$4020,0,16,1,1,,0x0,0.1 * X,1,0,0,0
+0x1F74,CONSTANT,A/C Clutch Minimum Run Time for A/C On,$4022,A/C Clutch Minimum Run Time for A/C On,$4022,0,16,1,1,,0x0,0.1 * X,1,0,0,0
+0x1C46,CONSTANT,CCP Lower MAP for DC Updates,$4024,CCP Lower MAP for DC Updates,$4024,0,8,1,1,,0x0,0.369000 * X + 10.35,1,0,208,208
+0x7696,CONSTANT,CCP Minimum Time between DC Updates,$4025,CCP Minimum Time between DC Updates,$4025,0,8,1,1,,0x0,0.1 * X,1,0,2,2
+0x3570,CONSTANT,CCP Integrator at which DC Increases,$4026,CCP Integrator at which DC Increases,$4026,0,8,1,1,,0x0,X,1,0,126,126
+0x721E,CONSTANT,CCP Integrator at which DC Decreases,$4027,CCP Integrator at which DC Decreases,$4027,0,8,1,1,,0x0,X,1,0,120,120
+0x2C3F,CONSTANT,CCP Multiplier for Open Loop,$4028,CCP Multiplier for Open Loop,$4028,0,8,1,1,,0x0,0.003906 * X,1,0,0,0
+0x4C71,CONSTANT,CCP DC Increase Factor,$4029,CCP DC Increase Factor,$4029,0,8,1,1,,0x0,0.38823529 * X,1,0,38,38
+0x4C5,CONSTANT,CCP DC Decrease Factor,$402A,CCP DC Decrease Factor,$402A,0,8,1,1,,0x0,0.38823529 * X,1,0,38,38
+0x70E1,CONSTANT,CCP Minimum Temperature,$402B,CCP Minimum Temperature,$402B,0,8,1,1,,0x0,0.750 * X + -40,1,0,120,120
+0x3BDC,CONSTANT,CCP Temperature for Full Purge,$402C,CCP Temperature for Full Purge,$402C,0,8,1,1,,0x0,0.750 * X + -40,1,0,255,255
+0xFCB,CONSTANT,CCP Run Time for Full DC Purge,$402D,CCP Run Time for Full DC Purge,$402D,0,16,1,1,,0x0,1 * X,1,0,0,0
+0x4B54,CONSTANT,CCP MPH to Clear Multiplier,$402F,CCP MPH to Clear Multiplier,$402F,0,8,1,1,,0x0,1 * X,1,0,0,0
+0x19B5,CONSTANT,CCP Off to On MPH,$4030,CCP Off to On MPH,$4030,0,8,1,1,,0x0,1 * X,1,0,2,2
+0x63EF,CONSTANT,CCP Off to On MAP,$4031,CCP Off to On MAP,$4031,0,8,1,1,,0x0,0.369 * X + 10.35,1,0,20,20
+0x59C5,CONSTANT,CCP Off to On TPS,$4032,CCP Off to On TPS,$4032,0,8,1,1,,0x0,0.390625 * X,1,0,10,10
+0x71F3,CONSTANT,CCP On to Off MPH,$4033,CCP On to Off MPH,$4033,0,8,1,1,,0x0,1 * X,1,0,1,1
+0x31F5,CONSTANT,CCP On to Off MAP,$4034,CCP On to Off MAP,$4034,0,8,1,1,,0x0,0.369 * X + 10.35,1,0,20,20
+0x4686,CONSTANT,CCP On to Off TPS,$4035,CCP On to Off TPS,$4035,0,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x78D1,TABLE,CCP DC vs. Air Flow (Closed Loop),$4036,CCP DC vs. Air Flow (Closed Loop),$4036,0,8,17,1,,0x0,0.3905555 * X,17,0,,
+0x75F5,TABLE,CCP DC Minimum vs. Air Flow (Closed Loop),$4047,CCP DC Minimum vs. Air Flow (Closed Loop),$4047,0,8,17,1,,0x0,0.3905555 * X,17,0,,
+0x15B5,TABLE,CCP Purge Allowed vs. BLM Cell,$4058,CCP Purge Allowed vs. BLM Cell,$4058,0,8,21,1,,0x0,X,21,0,,
+0x1E9D,CONSTANT,CAT 1st Hysteresis Pair Upper,$406D,CAT 1st Hysteresis Pair Upper,$406D,0,8,1,1,,0x0,3 * X + 300.00,1,0,162,162
+0x61EE,CONSTANT,CAT 1st Hysteresis Pair Lower,$406E,CAT 1st Hysteresis Pair Lower,$406E,0,8,1,1,,0x0,3 * X + 300.00,1,0,142,142
+0x2605,CONSTANT,CAT 2nd Hysteresis Pair Upper,$406F,CAT 2nd Hysteresis Pair Upper,$406F,0,8,1,1,,0x0,3 * X + 300.00,1,0,173,173
+0x67AD,CONSTANT,CAT 2nd Hysteresis Pair Lower,$4070,CAT 2nd Hysteresis Pair Lower,$4070,0,8,1,1,,0x0,3 * X + 300.00,1,0,142,142
+0x36A0,CONSTANT,CAT Minimum CTS to use Default CAT Temperature,$4071,CAT Minimum CTS to use Default CAT Temperature,$4071,0,8,1,1,,0x0,0.750 * X + -40,1,0,160,160
+0x7495,CONSTANT,CAT Default Temperature,$4072,CAT Default Temperature,$4072,0,8,1,1,,0x0,3 * X + 300.00,1,0,0,0
+0x419E,CONSTANT,CAT Time before use of L4088 Table,$4073,CAT Time before use of L4088 Table,$4073,0,8,1,1,,0x0,1 * X,1,0,60,60
+0x63FA,CONSTANT,CAT Maximum TPS for Overheat Protection,$4074,CAT Maximum TPS for Overheat Protection,$4074,0,8,1,1,,0x0,0.390625 * X,1,0,243,243
+0x2DD2,CONSTANT,CAT Minimum RPM for Overheat Protection,$4075,CAT Minimum RPM for Overheat Protection,$4075,0,8,1,1,,0x0,25 * X,1,0,40,40
+0x9EB,CONSTANT,CAT Hi TPS and Low RPM Disable Time,$4076,CAT Hi TPS and Low RPM Disable Time,$4076,0,8,1,1,,0x0,1 * X,1,0,15,15
+0x4455,TABLE,CAT Temperature Filter Coefficient vs. Air Flow,$4077,CAT Temperature Filter Coefficient vs. Air Flow,$4077,0,8,17,1,,0x0,0.3905555 * X,17,0,,
+0x1EBA,TABLE,CAT Endo/ Exothermic Reaction Temp vs. AFR,$4088,CAT Endo/ Exothermic Reaction Temp vs. AFR,$4088,0,8,7,1,,0x0,3 * X + 300.00,7,0,,
+0x7F1B,TABLE,CAT Reaction Temperature vs. RPM vs. Air Flow,$4092,CAT Reaction Temperature vs. RPM vs. Air Flow,$4092,0,8,9,17,,0x0,X + 300.00,153,0,,
+0x2285,CONSTANT,CPI On to Off Lower RPM,$412B,CPI On to Off Lower RPM,$412B,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x18AE,CONSTANT,CPI Off to On Lower RPM,$412C,CPI Off to On Lower RPM,$412C,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x2037,CONSTANT,CPI On to Off Upper RPM,$412D,CPI On to Off Upper RPM,$412D,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x59D6,CONSTANT,CPI Off to On Upper RPM,$412E,CPI Off to On Upper RPM,$412E,0,8,1,1,,0x0,25 * X,1,0,0,0
+0x3777,CONSTANT,CPI On to Off TPS,$412F,CPI On to Off TPS,$412F,0,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x1D2,CONSTANT,CPI Off to On TPS,$4130,CPI Off to On TPS,$4130,0,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x5ED0,CONSTANT,CPI On Minimum Temperature,$4131,CPI On Minimum Temperature,$4131,0,8,1,1,,0x0,0.750 * X + -40,1,0,0,0
+0x4C3F,CONSTANT,Initial Spark Advance,$4132,Initial Spark Advance,$4132,0,8,1,1,,0x0,0.351563 * X,1,0,11,11
+0x60F5,CONSTANT,Engine Running RPM,$4133,Engine Running RPM,$4133,0,16,1,1,,0x0,((65536 * 120)/8)/X,1,0,2184,2184
+0x66D7,CONSTANT,Crank to Run RPM,$4135,Crank to Run RPM,$4135,0,16,1,1,,0x0,((65536 * 120)/8)/X,1,1,3208,3276
+0xF49,CONSTANT,Standard MAP Filter Coefficient,$4137,Standard MAP Filter Coefficient,$4137,0,8,1,1,,0x0,0.38823529 * X,1,0,64,64
+0x3434,CONSTANT,Transient MAP Filter Coefficient,$4138,Transient MAP Filter Coefficient,$4138,0,8,1,1,,0x0,0.38823529 * X,1,0,240,240
+0x2F5B,CONSTANT,Transient MAP Apply Time,$4139,Transient MAP Apply Time,$4139,0,8,1,1,,0x0,0.0125 * X,1,0,64,64
+0x7475,CONSTANT,RPM Difference for Transient MAP,$413A,RPM Difference for Transient MAP,$413A,0,8,1,1,,0x0,12.5 * X,1,0,8,8
+0xAC9,CONSTANT,Main Spark Bias,$413B,Main Spark Bias,$413B,0,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x73EC,CONSTANT,Coolant Spark Bias,$413C,Coolant Spark Bias,$413C,0,8,1,1,,0x0,0.351563 * X,1,0,57,57
+0x3658,CONSTANT,Altitude Spark Bias,$413D,Altitude Spark Bias,$413D,0,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x6A98,CONSTANT,EGR Spark Bias,$413E,EGR Spark Bias,$413E,0,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x3865,CONSTANT,MAT Spark Bias,$413F,MAT Spark Bias,$413F,0,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x7EE9,CONSTANT,Minimum Temperature for Negative Spark,$4140,Minimum Temperature for Negative Spark,$4140,0,8,1,1,,0x0,0.750 * X + -40,1,0,164,164
+0x41FB,CONSTANT,Number of Cylinders,$4141,Number of Cylinders,$4141,0,8,1,1,,0x0,X,1,0,8,8
+0x78C8,CONSTANT,Number of Counts for Run Flag,$4142,Number of Counts for Run Flag,$4142,0,8,1,1,,0x0,X,1,0,2,2
+0x3B13,CONSTANT,Number of DRP for Crank to Run,$4143,Number of DRP for Crank to Run,$4143,0,8,1,1,,0x0,X,1,0,2,2
+0x5D85,CONSTANT,Maximum Spark Advance,$4144,Maximum Spark Advance,$4144,0,16,1,1,,0x1,0.351563 * X,1,0,119,119
+0x23C8,CONSTANT,Maximum Spark Retard,$4146,Maximum Spark Retard,$4146,0,16,1,1,,0x1,0.351563 * X,1,1,65534,65525
+0x6119,CONSTANT,Maximum Spark Retard for DFCO,$4148,Maximum Spark Retard for DFCO,$4148,0,16,1,1,,0x1,0.351563 * X,1,1,65534,65525
+0x2303,CONSTANT,Maximum Spark Retard for Torque Management,$414A,Maximum Spark Retard for Torque Management,$414A,0,16,1,1,,0x1,0.351563 * X,1,1,65534,65525
+0x62A0,CONSTANT,Crank to Run Spark Multiplier Coefficient,$414C,Crank to Run Spark Multiplier Coefficient,$414E,2,8,1,1,,0x0,0.003906 * X,1,0,160,160
+0xA9D,CONSTANT,DFCO Low TPS Spark Multiplier Coefficient,$414D,DFCO Low TPS Spark Multiplier Coefficient,$414F,2,8,1,1,,0x0,0.003906 * X,1,0,10,10
+0x5D28,CONSTANT,DFCO High TPS Spark Multiplier Coefficient,$414E,DFCO High TPS Spark Multiplier Coefficient,$4150,2,8,1,1,,0x0,0.003906 * X,1,0,128,128
+0x33F7,CONSTANT,TPS to use DFCO High TPS Multiplier,$414F,TPS to use DFCO High TPS Multiplier,$4151,2,8,1,1,,0x0,0.390625 * X,1,0,13,13
+0x1E46,CONSTANT,Maximum DFCO Spark Advance,$4150,Maximum DFCO Spark Advance,$4152,2,8,1,1,,0x0,0.351563 * X,1,0,43,43
+0x6140,CONSTANT,DFCO Spark RPM Filter Time Coefficient,$4151,DFCO Spark RPM Filter Time Coefficient,$4153,2,8,1,1,,0x0,0.003906 * X,1,0,240,240
+0x24CF,CONSTANT,Maximum RPM for Baro Up-Date,$4152,Maximum RPM for Baro Up-Date,$4154,2,8,1,1,,0x0,25 * X,1,0,224,224
+0x6283,CONSTANT,Minimum RPM for Baro Up-Date,$4153,Minimum RPM for Baro Up-Date,$4155,2,8,1,1,,0x0,25 * X,1,0,72,72
+0x2697,CONSTANT,Minimum TPS for Baro Up-Date,$4154,Minimum TPS for Baro Up-Date,$4156,2,8,1,1,,0x0,0.390625 * X,1,0,128,128
+0x6B52,CONSTANT,Minimum TPS Difference for Baro Up-Date,$4155,Minimum TPS Difference for Baro Up-Date,$4157,2,8,1,1,,0x0,0.390625 * X,1,0,8,8
+0x2883,CONSTANT,Baro A/D Filter Coefficient,$4156,Baro A/D Filter Coefficient,$4158,2,8,1,1,,0x0,0.3905555 * X,1,0,128,128
+0x62E6,CONSTANT,Minimum Temperature for Baro Up-Date,$4157,Minimum Temperature for Baro Up-Date,$4159,2,8,1,1,,0x0,0.750 * X + -40,1,0,173,173
+0x2282,CONSTANT,Maximum MPH for Idle Spark,$4158,Maximum MPH for Idle Spark,$415A,2,8,1,1,,0x0,1 * X,1,0,3,3
+0x648C,CONSTANT,TPS to Return to Idle Spark,$4159,TPS to Return to Idle Spark,$415B,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x190D,CONSTANT,Maximum TPS for Idle Spark,$415A,Maximum TPS for Idle Spark,$415C,2,8,1,1,,0x0,0.390625 * X,1,0,4,4
+0x501B,CONSTANT,Minimum Temperature for Idle Spark,$415B,Minimum Temperature for Idle Spark,$415D,2,8,1,1,,0x0,0.750 * X + -40,1,0,0,0
+0x7EE,CONSTANT,Minimum Run Time for Idle Spark,$415C,Minimum Run Time for Idle Spark,$415E,2,16,1,1,,0x0,1 * X,1,0,0,0
+0x478E,CONSTANT,RPM Offset,$415E,RPM Offset,$4160,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x61AD,CONSTANT,Temperature for P/S Spark,$415F,Temperature for P/S Spark,$4161,2,8,1,1,,0x0,0.750 * X + -40,1,0,255,255
+0x32AA,CONSTANT,Spark Advance for P/S,$4160,Spark Advance for P/S,$4162,2,16,1,1,,0x0,0.351563 * X,1,0,0,0
+0x7452,CONSTANT,TPS for P/S Spark On,$4162,TPS for P/S Spark On,$4164,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x2EB5,CONSTANT,TPS for P/S Spark Off,$4163,TPS for P/S Spark Off,$4165,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x6D07,TABLE,Main Spark Table vs. MAP vs. RPM (Open Throttle),$4167,Main Spark Table vs. MAP vs. RPM (Open Throttle),$4169,2,8,17,17,,0x0,0.351563 * ( X - Y ),289,0,,
+0x26C4,TABLE,Main Spark Table vs. MAP vs. RPM (Closed Throttle),$428B,Main Spark Table vs. MAP vs. RPM (Closed Throttle),$428D,2,8,17,17,,0x0,0.351563 * ( X - Y ),289,0,,
+0x5BBE,TABLE,CTS Spark Advance Compensation vs. Vacuum vs. Temperature,$43B0,CTS Spark Advance Compensation vs. Vacuum vs. Temperature,$43B2,2,8,15,9,,0x0,0.351563 * (X - Y),135,0,,
+0x675D,TABLE,MAT Spark Advance Compensation vs. Vacuum vs. Temperature,$443B,MAT Spark Advance Compensation vs. Vacuum vs. Temperature,$443D,2,8,8,12,,0x0,0.351563 * (X - Y),96,0,,
+0x4984,TABLE,MAT Multiplier for Negative Spark Advance vs. MAP,$449B,MAT Multiplier for Negative Spark Advance vs. MAP,$449D,2,8,17,1,,0x0,X / 2.56,17,0,,
+0x2D97,TABLE,MAT Multiplier for Positive Spark Advance vs. MAP,$44AC,MAT Multiplier for Positive Spark Advance vs. MAP,$44AE,2,8,17,1,,0x0,X / 2.56,17,0,,
+0x1699,TABLE,PE Spark vs. RPM,$44BD,PE Spark vs. RPM,$44BF,2,8,17,1,,0x0,0.351563 * X,17,0,,
+0x7BE6,TABLE,Spark Advance Decay Period vs. Air Flow,$44CE,Spark Advance Decay Period vs. Air Flow,$44D0,2,8,5,1,,0x0,0.0125 * X,5,0,,
+0x562C,TABLE,Altitude Spark Advance Correction vs. Baro vs. Vacuum,$44D6,Altitude Spark Advance Correction vs. Baro vs. Vacuum,$44D8,2,8,4,6,,0x0,0.351563 * (X - Y),24,0,,
+0x4328,TABLE,Idle Overspeed Spark Retard vs. RPM Error,$44EF,Idle Overspeed Spark Retard vs. RPM Error,$44F1,2,8,7,1,,0x0,0.351563 * X,7,0,,
+0xF4A,TABLE,Idle Overspeed Spark Multiplier vs. MAP,$44F7,Idle Overspeed Spark Multiplier vs. MAP,$44F9,2,8,9,1,,0x0,0.003906 * X,8,0,,
+0xED8,TABLE,Idle Underspeed Spark Advance vs. RPM Error,$4501,Idle Underspeed Spark Advance vs. RPM Error,$4503,2,8,7,1,,0x0,0.351563 * X,6,0,,
+0x3F8C,TABLE,Idle Underspeed Spark Multiplier vs. MAP,$4509,Idle Underspeed Spark Multiplier vs. MAP,$450B,2,8,9,1,,0x0,0.003906 * X,9,0,,
+0x714F,CONSTANT,Transient RPM Idle Spark Correction Bias,$4512,Transient RPM Idle Spark Correction Bias,$4514,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0xC09,CONSTANT,Maximum Idle Spark Correction,$4513,Maximum Idle Spark Correction,$4515,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x3EC5,CONSTANT,Maximum RPM for Derivative Term,$4514,Maximum RPM for Derivative Term,$4516,2,8,1,1,,0x0,25 * X,1,0,255,255
+0x11B,CONSTANT,"Filter Coefficient, RPM/ 6.25",$4515,"Filter Coefficient, RPM/ 6.25",$4517,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x5486,CONSTANT,"Filter Coefficient, RPM Derivative Term",$4516,"Filter Coefficient, RPM Derivative Term",$4518,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x3B9,CONSTANT,Minimum Value for Transient RPM Ratio,$4517,Minimum Value for Transient RPM Ratio,$4519,2,8,1,1,,0x0,0.00782312295 * X,1,0,128,128
+0x50C3,CONSTANT,Maximum Value for Transient RPM Ratio,$4518,Maximum Value for Transient RPM Ratio,$451A,2,8,1,1,,0x0,0.00782312295 * X,1,0,128,128
+0x54CF,TABLE,Transient RPM Idle Spark Correction vs. RPM Ratio,$4519,Transient RPM Idle Spark Correction vs. RPM Ratio,$451B,2,8,17,1,,0x0,0.351563 * (X - Y),17,0,,
+0x1042,TABLE,Startup Spark vs. Temperature,$452B,Startup Spark vs. Temperature,$452D,2,8,9,1,,0x0,0.351563 * X,9,0,,
+0x49D5,TABLE,Startup Spark Decay Rate vs. Temperature,$4535,Startup Spark Decay Rate vs. Temperature,$4537,2,8,9,1,,0x0,1 * X,9,0,,
+0x5BC5,TABLE,Startup Spark Decay Multiplier vs. Temperature,$453F,Startup Spark Decay Multiplier vs. Temperature,$4541,2,8,9,1,,0x0,0.003906 * X,9,0,,
+0x7BE4,TABLE,Spark Latency Correction vs. RPM,$4549,Spark Latency Correction vs. RPM,$454B,2,8,13,1,,0x0,15.26 * X,13,0,,
+0x73CF,TABLE,Baro Correction Factor vs. RPM vs. TPS,$4559,Baro Correction Factor vs. RPM vs. TPS,$455B,2,8,7,6,,0x0,0.369000 * X,42,0,,
+0x6361,TABLE,Maximum PE Knock Retard vs. RPM,$4583,Maximum PE Knock Retard vs. RPM,$4585,2,8,8,1,,0x0,0.351563 * X,8,0,,
+0x5683,TABLE,Maximum Knock Retard vs. Vacuum,$458B,Maximum Knock Retard vs. Vacuum,$458D,2,8,7,1,,0x0,0.351563 * X,7,0,,
+0x3BDB,TABLE,Knock Retard Attack Rate vs. RPM,$4592,Knock Retard Attack Rate vs. RPM,$4594,2,8,17,1,,0x0,.0225 * X,17,0,,
+0x565C,TABLE,Knock Retard Recovery Rate vs. RPM,$45A3,Knock Retard Recovery Rate vs. RPM,$45A5,2,8,17,1,,0x0,1.953 * X,17,0,,
+0xB7D,CONSTANT,Minimum Temperature for Low Octane Retard,$45B4,Minimum Temperature for Low Octane Retard,$45B6,2,8,1,1,,0x0,0.750 * X + -40,1,0,153,153
+0x43F6,CONSTANT,Minimum MAP for Low Octane Retard,$45B5,Minimum MAP for Low Octane Retard,$45B7,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,112,112
+0x746,CONSTANT,Maximum Rate of MAP Change for Low Octane Retard,$45B6,Maximum Rate of MAP Change for Low Octane Retard,$45B8,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,42,42
+0x459D,CONSTANT,High Knock Activity Threshold,$45B7,High Knock Activity Threshold,$45B9,2,8,1,1,,0x0,0.351563 * X,1,0,12,12
+0x24B,CONSTANT,Low Knock Activity Threshold,$45B8,Low Knock Activity Threshold,$45BA,2,8,1,1,,0x0,0.351563 * X,1,0,10,10
+0x422A,CONSTANT,Ramping Rate for adding Low Octane Retard,$45B9,Ramping Rate for adding Low Octane Retard,$45BB,2,8,1,1,,0x0,1 * X,1,0,52,52
+0x7BA8,CONSTANT,Ramping Rate for removing Low Octane Retard,$45BA,Ramping Rate for removing Low Octane Retard,$45BC,2,8,1,1,,0x0,1 * X,1,0,26,26
+0x3DB2,CONSTANT,Base Low Octane Retard,$45BB,Base Low Octane Retard,$45BD,2,8,1,1,,0x0,0.351563 * X,1,0,23,23
+0x7B4A,TABLE,Low Octane Retard Multiplier vs. RPM,$45BC,Low Octane Retard Multiplier vs. RPM,$45BE,2,8,9,1,,0x0,X / 2.56,9,0,,
+0x2476,TABLE,Low Octane Retard Multiplier vs. MAP,$45C5,Low Octane Retard Multiplier vs. MAP,$45C7,2,8,17,1,,0x0,X / 2.56,17,0,,
+0x4F4B,CONSTANT,Minimum MPH for Knock Retard,$45D6,Minimum MPH for Knock Retard,$45D8,2,8,1,1,,0x0,1 * X,1,0,2,2
+0x1798,CONSTANT,Minimum RPM for Knock Retard,$45D7,Minimum RPM for Knock Retard,$45D9,2,8,1,1,,0x0,25 * X,1,0,64,64
+0x678,CONSTANT,Minimum Temperature for Knock Retard,$45D8,Minimum Temperature for Knock Retard,$45DA,2,8,1,1,,0x0,0.75 * X + -40,1,0,100,100
+0x78A2,TABLE,Minimum Knock Counts vs. RPM,$45D9,Minimum Knock Counts vs. RPM,$45DB,2,8,65,1,,0x0,1 * X,65,0,,
+0x3B3F,TABLE,Knock Count Bias vs. RPM,$461A,Knock Count Bias vs. RPM,$461C,2,8,65,1,,0x0,1 * X,65,0,,
+0x21BF,TABLE,Knock Window Delay Time vs. RPM,$465B,Knock Window Delay Time vs. RPM,$465D,2,16,65,1,,0x0,X / 131.072,65,0,,
+0x3B,CONSTANT,Maximum MAP for Burst Knock Retard,$46DD,Maximum MAP for Burst Knock Retard,$46DF,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,96,96
+0x3872,CONSTANT,Maximum TPS for Burst Knock Retard,$46DE,Maximum TPS for Burst Knock Retard,$46E0,2,8,1,1,,0x0,0.390625 * X,1,0,38,38
+0x6E5A,CONSTANT,Minimum TPS for Burst Knock Retard,$46DF,Minimum TPS for Burst Knock Retard,$46E1,2,8,1,1,,0x0,0.390625 * X,1,0,11,11
+0x2F5F,CONSTANT,Time for Burst Knock Retard,$46E0,Time for Burst Knock Retard,$46E2,2,8,1,1,,0x0,12.5 * X,1,0,21,21
+0x4250,TABLE,Burst Knock Retard vs. Temperature,$46E2,Burst Knock Retard vs. Temperature,$46E4,2,8,8,1,,0x0,0.351563 * X,8,0,,
+0x12C8,CONSTANT,Spark Advance Derivative Gain,$46EA,Spark Advance Derivative Gain,$46EC,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x5019,CONSTANT,Spark Advance Derivative Term Bias,$46EB,Spark Advance Derivative Term Bias,$46ED,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x1F09,CONSTANT,Maximum Spark Advance to be Subtracted,$46EC,Maximum Spark Advance to be Subtracted,$46EE,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x2090,CONSTANT,Spark Advance Derivative Gain,$46ED,Spark Advance Derivative Gain,$46EF,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x7C89,CONSTANT,Spark Advance Derivative Term Bias,$46EE,Spark Advance Derivative Term Bias,$46F0,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x515D,CONSTANT,Maximum Spark Advance to be Added,$46EF,Maximum Spark Advance to be Added,$46F1,2,8,1,1,,0x0,0.351563 * X,1,0,0,0
+0x2735,CONSTANT,Temperature for Dynamic Spark Advance Off,$46F0,Temperature for Dynamic Spark Advance Off,$46F2,2,8,1,1,,0x0,0.75 * X + -40,1,0,0,0
+0x4682,CONSTANT,Temperature for Dynamic Spark Advance On,$46F1,Temperature for Dynamic Spark Advance On,$46F3,2,8,1,1,,0x0,0.75 * X + -40,1,0,0,0
+0x7869,TABLE,Filter Coefficient vs. TPS,$46F2,Filter Coefficient vs. TPS,$46F4,2,8,5,1,,0x0,0.3905555 * X,5,0,,
+0x5AD5,CONSTANT,EGR Enable Startup Temperature,$46F7,EGR Enable Startup Temperature,$46F9,2,8,1,1,,0x0,0.75 * X + -40,1,0,80,80
+0x2118,CONSTANT,Temperature for EGR On,$46F8,Temperature for EGR On,$46FA,2,8,1,1,,0x0,0.75 * X + -40,1,0,106,106
+0x656D,CONSTANT,Temperature for EGR Off,$46F9,Temperature for EGR Off,$46FB,2,8,1,1,,0x0,0.75 * X + -40,1,0,106,106
+0x3335,CONSTANT,MAT for EGR On,$46FA,MAT for EGR On,$46FC,2,8,1,1,,0x0,0.75 * X + -40,1,0,0,0
+0x6589,CONSTANT,MAT for EGR Off,$46FB,MAT for EGR Off,$46FD,2,8,1,1,,0x0,0.75 * X + -40,1,0,0,0
+0x1D04,CONSTANT,Minimum Speed for EGR,$46FC,Minimum Speed for EGR,$46FE,2,8,1,1,,0x0,1 * X,1,0,0,0
+0x3738,CONSTANT,RPM for EGR On,$46FD,RPM for EGR On,$46FF,2,8,1,1,,0x0,25 * X,1,0,44,44
+0x6265,CONSTANT,RPM for EGR Off,$46FE,RPM for EGR Off,$4700,2,8,1,1,,0x0,25 * X,1,0,40,40
+0x241D,CONSTANT,TPS for EGR On,$46FF,TPS for EGR On,$4701,2,8,1,1,,0x0,0.390625 * X,1,0,8,8
+0x6E77,CONSTANT,TPS for EGR Off,$4700,TPS for EGR Off,$4702,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x5B95,CONSTANT,Lower MAP for EGR On,$4701,Lower MAP for EGR On,$4703,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,34,34
+0x1C9E,CONSTANT,Lower MAP for EGR Off,$4702,Lower MAP for EGR Off,$4704,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,30,30
+0x11E9,CONSTANT,Upper MAP for EGR Off,$4703,Upper MAP for EGR Off,$4705,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,244,244
+0x5789,CONSTANT,Upper MAP for EGR On,$4704,Upper MAP for EGR On,$4706,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,232,232
+0x3EF7,CONSTANT,Maximum TPS for EGR Enable,$4705,Maximum TPS for EGR Enable,$4707,2,8,1,1,,0x0,0.390625 * X,1,0,253,253
+0x3754,CONSTANT,Maximum AFR for EGR Enable,$4706,Maximum AFR for EGR Enable,$4708,2,8,1,1,,0x0,0.100 * X,1,0,130,130
+0x660E,CONSTANT,Minimum Desired EGR Duty Cycle/Pintle Position,$4707,Minimum Desired EGR Duty Cycle/Pintle Position,$4709,2,8,1,1,,0x0,X / 2.56,1,0,12,12
+0x32A3,TABLE,Desired EGR vs. RPM vs. Vacuum,$470C,Desired EGR vs. RPM vs. Vacuum,$470E,2,8,9,9,,0x0,X / 2.56,81,0,,
+0x2E2C,TABLE,Desired EGR Gain Factor vs. Temperature,$475E,Desired EGR Gain Factor vs. Temperature,$4760,2,8,7,1,,0x0,X / 128,7,0,,
+0x52C4,TABLE,EGR Gain Factor vs. Baro vs. MAP,$4768,EGR Gain Factor vs. Baro vs. MAP,$476A,2,8,8,4,,0x0,X / 128,32,0,,
+0x5743,TABLE,EGR Fuel Reduction vs. RPM vs. Vacuum,$478B,EGR Fuel Reduction vs. RPM vs. Vacuum,$478D,2,8,5,13,,0x0,0.097660 * X,65,0,,
+0x614F,TABLE,EGR Filter Coefficient vs. Airflow,$47CC,EGR Filter Coefficient vs. Airflow,$47CE,2,8,5,1,,0x0,X / 256,5,0,,
+0x7215,TABLE,EGR Exhaust Backpressure vs. Airflow,$47D1,EGR Exhaust Backpressure vs. Airflow,$47D3,2,8,17,1,,0x0,.3125 * X,17,0,,
+0x49EF,CONSTANT,EGR Flow Scalar,$47E2,EGR Flow Scalar,$47E4,2,8,1,1,,0x0,1.953 * X,1,0,132,132
+0x67E3,TABLE,"EGR % Flow vs. Delta MAP vs. EGR %, (or EVRV Duty Cycle)",$47E6,"EGR % Flow vs. Delta MAP vs. EGR %, (or EVRV Duty Cycle)",$47E8,2,8,11,10,,0x0,X / 2.56,110,0,,
+0xCDB,TABLE,EGR % Altitude Correction Multiplier vs. Baro,$4854,EGR % Altitude Correction Multiplier vs. Baro,$4856,2,8,4,1,,0x0,X / 256,4,0,,
+0x253F,CONSTANT,Minimum Linear EGR Position for EGR Flow,$4858,Minimum Linear EGR Position for EGR Flow,$485A,2,8,1,1,,0x0,X / 2.56,1,0,8,8
+0x3208,CONSTANT,Minimum Time to Enable Linear EGR,$4859,Minimum Time to Enable Linear EGR,$485B,2,16,1,1,,0x0,1 * X,0,0,,5
+0x57DC,CONSTANT,Minimum Standard EGR % for EGR Flow,$485B,Minimum Standard EGR % for EGR Flow,$485D,2,8,1,1,,0x0,X / 2.56,1,0,0,0
+0x5EC7,CONSTANT,Standard EGR Spark Advance Filter Coefficient,$485C,Standard EGR Spark Advance Filter Coefficient,$485E,2,8,1,1,,0x0,X / 256,0,0,,37
+0x6CE7,TABLE,EGR Spark Correction vs. RPM vs. Vacuum,$4861,EGR Spark Correction vs. RPM vs. Vacuum,$4863,2,8,5,13,,0x0,0.351563 * (X - Y),65,0,,
+0x13EA,CONSTANT,A/D Value for EGR Pintle Position Scalar,$48A2,A/D Value for EGR Pintle Position Scalar,$48A4,2,8,1,1,,0x0,X / 2.56,1,0,95,95
+0x764A,CONSTANT,Maximum Allowed Closed EGR Pintle Position,$48A3,Maximum Allowed Closed EGR Pintle Position,$48A5,2,8,1,1,,0x0,X / 2.56,1,0,77,77
+0x1AB7,CONSTANT,Minimum Allowed Closed EGR Pintle Position,$48A4,Minimum Allowed Closed EGR Pintle Position,$48A6,2,8,1,1,,0x0,X / 2.56,1,0,8,8
+0x5620,CONSTANT,Filter Coefficient for EGR Pintle Position,$48A5,Filter Coefficient for EGR Pintle Position,$48A7,2,8,1,1,,0x0,X / 256,1,0,4,4
+0x157F,CONSTANT,Filter Coefficient for EGR %,$48A6,Filter Coefficient for EGR %,$48A8,2,8,1,1,,0x0,X / 256,1,0,176,176
+0x77E6,TABLE,EGR D. C. Integral Initial vs. Desired EGR Position,$48A8,EGR D. C. Integral Initial vs. Desired EGR Position,$48AA,2,8,5,1,,0x0,X / 2.56,5,0,,
+0x171B,TABLE,EGR Integral Gain vs. EGR Error,$48AE,EGR Integral Gain vs. EGR Error,$48B0,2,8,5,1,,0x0,X / 256,5,0,,
+0x953,TABLE,EGR Proportional Gain vs. EGR Error,$48B4,EGR Proportional Gain vs. EGR Error,$48B6,2,8,5,1,,0x0,X / 256,5,0,,
+0x2871,CONSTANT,Lower Limit for Slow Filtered O2,$48B9,Lower Limit for Slow Filtered O2,$48BB,2,8,1,1,,0x0,.00434028 * X,1,0,36,36
+0x5A24,CONSTANT,Upper Limit for Slow Filtered O2,$48BA,Upper Limit for Slow Filtered O2,$48BC,2,8,1,1,,0x0,.00434028 * X,1,0,184,184
+0x7A55,CONSTANT,Slow O2 Filter Coefficient for Idle,$48BB,Slow O2 Filter Coefficient for Idle,$48BD,2,8,1,1,,0x0,.00434028 * X,1,0,2,2
+0x4533,CONSTANT,O2 Initial Value,$48BC,O2 Initial Value,$48BE,2,8,1,1,,0x0,.00434028 * X,1,0,104,104
+0x2A49,CONSTANT,MAP Difference to Enable AE,$48BD,MAP Difference to Enable AE,$48BF,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,21,21
+0x5F0B,CONSTANT,MAP Difference to Enable AE at Idle,$48BE,MAP Difference to Enable AE at Idle,$48C0,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,10,10
+0x1929,CONSTANT,TPS Threshold to Double Delta MAP AE,$48BF,TPS Threshold to Double Delta MAP AE,$48C1,2,8,1,1,,0x0,0.390625 * X,1,0,38,38
+0x5266,CONSTANT,TPS Threshold to Double MAP AE,$48C0,TPS Threshold to Double MAP AE,$48C2,2,8,1,1,,0x0,0.390625 * X,1,0,115,115
+0x75D,CONSTANT,TPS Difference to Enable AE,$48C1,TPS Difference to Enable AE,$48C3,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x3E2D,CONSTANT,TPS AE Off Idle Multiplier,$48C2,TPS AE Off Idle Multiplier,$48C4,2,8,1,1,,0x0,X / 128,1,0,160,160
+0x79D3,CONSTANT,MPH to Apply Off Idle Multiplier,$48C3,MPH to Apply Off Idle Multiplier,$48C5,2,8,1,1,,0x0,1 * X,1,0,30,30
+0x2AB4,CONSTANT,Post DFCO AE Pulse,$48C4,Post DFCO AE Pulse,$48C6,2,8,1,1,,0x0,.06103515625 * X,1,0,33,33
+0x696D,CONSTANT,A/C Off to On AE,$48C5,A/C Off to On AE,$48C7,2,8,1,1,,0x0,.06103515625 * X,1,0,0,0
+0x2411,CONSTANT,Execution Time to Filter MAP/ TPS AE,$48C6,Execution Time to Filter MAP/ TPS AE,$48C8,2,8,1,1,,0x0,0.1 * X,1,0,1,1
+0x5CE9,CONSTANT,TPS Filter Coefficient,$48C7,TPS Filter Coefficient,$48C9,2,8,1,1,,0x0,0.390625 * X,1,0,16,16
+0x15A3,CONSTANT,Integrator Locked Time after AE,$48C8,Integrator Locked Time after AE,$48CA,2,8,1,1,,0x0,0.01 * X,1,0,80,80
+0x4594,CONSTANT,(Cold) Temperature for Closed Loop Delay Timer Start,$48C9,(Cold) Temperature for Closed Loop Delay Timer Start,$48CB,2,8,1,1,,0x0,0.75 * X + -40,1,0,93,93
+0x7FF6,CONSTANT,(Hot) Temperature for Closed Loop Delay Timer Start,$48CA,(Hot) Temperature for Closed Loop Delay Timer Start,$48CC,2,8,1,1,,0x0,0.75 * X + -40,1,0,187,187
+0x31E7,CONSTANT,(Warm) Minimum Time for Closed Loop,$48CB,(Warm) Minimum Time for Closed Loop,$48CD,2,8,1,1,,0x0,2 * X,1,0,15,15
+0x69FE,CONSTANT,(Cold) Minimum Time for Closed Loop,$48CC,(Cold) Minimum Time for Closed Loop,$48CE,2,8,1,1,,0x0,2 * X,1,0,60,60
+0x27B1,CONSTANT,(Hot) Minimum Time for Closed Loop,$48CD,(Hot) Minimum Time for Closed Loop,$48CF,2,8,1,1,,0x0,2 * X,1,0,8,8
+0x5D5,CONSTANT,Minimum Temperature for Closed Loop,$48CE,Minimum Temperature for Closed Loop,$48D0,2,8,1,1,,0x0,0.75 * X + -40,1,0,93,93
+0x4B13,CONSTANT,Maximum Temperature for AFR Lookup in Closed Loop,$48CF,Maximum Temperature for AFR Lookup in Closed Loop,$48D1,2,8,1,1,,0x0,0.75 * X + -40,1,0,0,0
+0xEC7,CONSTANT,Maximum Time for O2 to Dwell in Window,$48D0,Maximum Time for O2 to Dwell in Window,$48D2,2,8,1,1,,0x0,0.2 * X,1,0,104,104
+0x3E20,CONSTANT,Minimum Vacuum for BLM Update,$48D1,Minimum Vacuum for BLM Update,$48D3,2,8,1,1,,0x0,0.08 * X,1,0,255,255
+0x7B2D,CONSTANT,Minimum MAP for BLM Update,$48D2,Minimum MAP for BLM Update,$48D4,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,26,26
+0x38C0,CONSTANT,Maximum MAP for BLM Update,$48D3,Maximum MAP for BLM Update,$48D5,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,255,255
+0x7987,CONSTANT,Minimum Temperature for BLM Update Enable,$48D4,Minimum Temperature for BLM Update Enable,$48D6,2,8,1,1,,0x0,0.75 * X + -40,1,0,100,100
+0x371A,CONSTANT,Maximum RPM for BLM Update Enable,$48D5,Maximum RPM for BLM Update Enable,$48D7,2,8,1,1,,0x0,25 * X,1,0,254,254
+0x64DC,CONSTANT,Maximum MPH for Idle VE,$48D6,Maximum MPH for Idle VE,$48D8,2,8,1,1,,0x0,1 * X,1,0,2,2
+0x2023,CONSTANT,Maximum MPH for Idle Spark Table,$48D7,Maximum MPH for Idle Spark Table,$48D9,2,8,1,1,,0x0,1 * X,1,0,2,2
+0x5EBB,CONSTANT,Maximum TPS for Idle VE,$48D8,Maximum TPS for Idle VE,$48DA,2,8,1,1,,0x0,0.390625 * X,1,0,6,6
+0x1C6F,CONSTANT,Maximum TPS for Derivative RPM Calculation,$48D9,Maximum TPS for Derivative RPM Calculation,$48DB,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x56EF,CONSTANT,Maximum MPH for Derivative RPM Calculation,$48DA,Maximum MPH for Derivative RPM Calculation,$48DC,2,8,1,1,,0x0,1 * X,1,0,0,0
+0x22B1,CONSTANT,Minimum Temperature for Derivative RPM Calculation,$48DB,Minimum Temperature for Derivative RPM Calculation,$48DD,2,8,1,1,,0x0,0.75 * X + -40,1,0,255,255
+0x2DB4,CONSTANT,Open Loop Enable Timer,$48DC,Open Loop Enable Timer,$48DE,2,8,1,1,,0x0,1 * X,1,0,255,255
+0x6440,CONSTANT,Stay in Open Loop Timer,$48DD,Stay in Open Loop Timer,$48DF,2,8,1,1,,0x0,1 * X,1,0,255,255
+0x18E1,CONSTANT,Clear Initial Idle Timer,$48DE,Clear Initial Idle Timer,$48E0,2,16,1,1,,0x0,1 * X,1,0,1,1
+0x4F2C,CONSTANT,Open Loop Idle Temperature Threshold,$48E0,Open Loop Idle Temperature Threshold,$48E2,2,8,1,1,,0x0,0.75 * X + -40,1,0,120,120
+0x56BA,CONSTANT,Temperature for Open Loop Idle AFR Bias,$48E1,Temperature for Open Loop Idle AFR Bias,$48E3,2,8,1,1,,0x0,0.75 * X + -40,1,0,40,40
+0x7EB6,CONSTANT,Lower Temperature for Open Loop Enrichment,$48E2,Lower Temperature for Open Loop Enrichment,$48E4,2,8,1,1,,0x0,0.75 * X + -40,1,1,29,0
+0x115F,CONSTANT,Upper Temperature for Open Loop Enrichment,$48E3,Upper Temperature for Open Loop Enrichment,$48E5,2,8,1,1,,0x0,0.75 * X + -40,1,0,93,93
+0x5C6D,CONSTANT,Timer for Idle Enrichment in Drive,$48E4,Timer for Idle Enrichment in Drive,$48E6,2,8,1,1,,0x0,.05 * X,1,0,160,160
+0x235A,CONSTANT,Stoichiometric AFR,$48E5,Stoichiometric AFR,$48E7,2,8,1,1,,0x0,0.1 * X,1,0,147,147
+0x7566,CONSTANT,Open Loop AFR Bias,$48E6,Open Loop AFR Bias,$48E8,2,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x3D50,CONSTANT,Quasi- Closed Loop Lower AFR Limit,$48E7,Quasi- Closed Loop Lower AFR Limit,$48E9,2,8,1,1,,0x0,0.1 * X,1,0,255,255
+0x5D1F,CONSTANT,Initial AFR Enrichment in Drive,$48E8,Initial AFR Enrichment in Drive,$48EA,2,8,1,1,,0x0,0.1 * X,1,0,20,20
+0x770C,CONSTANT,Initial AFR Enrichment in Park/ Neutral,$48E9,Initial AFR Enrichment in Park/ Neutral,$48EB,2,8,1,1,,0x0,0.1 * X,1,0,0,0
+0x28FF,CONSTANT,Filter Coefficient for Idle Transition,$48EA,Filter Coefficient for Idle Transition,$48EC,2,8,1,1,,0x0,0.3905555 * X,1,0,128,128
+0x3959,CONSTANT,Minimum Time to Update BLM,$48EB,Minimum Time to Update BLM,$48ED,2,8,1,1,,0x0,50 * X + 50,1,0,12,12
+0x53D4,TABLE,RPM Boundaries for BLM Cells,$48EC,RPM Boundaries for BLM Cells,$48EE,2,8,3,1,,0x0,25.000000 * X,3,0,,
+0x59D8,TABLE,MAP Boundaries for BLM Cells,$48EF,MAP Boundaries for BLM Cells,$48F1,2,8,3,1,,0x0,0.369000 * X + 10.35,3,0,,
+0x4A4F,CONSTANT,RPM Hysteresis to Change BLM Cells,$48F2,RPM Hysteresis to Change BLM Cells,$48F4,2,8,1,1,,0x0,25 * X,1,0,3,3
+0x7A7B,CONSTANT,SD MAP Hysteresis to Change BLM Cells,$48F3,SD MAP Hysteresis to Change BLM Cells,$48F5,2,8,1,1,,0x0,0.369 * X,1,0,8,8
+0x4698,FLAG,Separate BLM Park/ Neutral Cells,$48F4,Separate BLM Park/ Neutral Cells,$48F6,2,8,1,1,0x4,0x0,,1,0,4,4
+0x4A4D,FLAG,Separate BLM Idle Cells,$48F4,Separate BLM Idle Cells,$48F6,2,8,1,1,0x1,0x0,,1,0,1,1
+0xAB0,FLAG,Separate BLM A/C Idle Cells,$48F4,Separate BLM A/C Idle Cells,$48F6,2,8,1,1,0x2,0x0,,1,0,2,2
+0x1403,CONSTANT,Delta Integrator Threshold to Update BLM,$48F5,Delta Integrator Threshold to Update BLM,$48F7,2,8,1,1,,0x0,1 * X,1,0,2,2
+0x69BC,CONSTANT,Integrator Threshold to Bar Open Loop Idle,$48F6,Integrator Threshold to Bar Open Loop Idle,$48F8,2,8,1,1,,0x0,1 * X,1,0,4,4
+0x570F,CONSTANT,Minimum BLM,$48F7,Minimum BLM,$48F9,2,8,1,1,,0x0,1 * X,1,0,84,84
+0x6F32,CONSTANT,Minimum BLM at Idle,$48F8,Minimum BLM at Idle,$48FA,2,8,1,1,,0x0,1 * X,1,0,90,90
+0x4260,CONSTANT,BLM Step Value,$48F9,BLM Step Value,$48FB,2,8,1,1,,0x0,1 * X,1,0,1,1
+0x45EF,CONSTANT,Maximum BLM,$48FA,Maximum BLM,$48FC,2,8,1,1,,0x0,1 * X,1,0,172,172
+0x7,CONSTANT,Maximum Initial BLM,$48FB,Maximum Initial BLM,$48FD,2,8,1,1,,0x0,1 * X,1,0,135,135
+0x1CC6,CONSTANT,Minimum Initial BLM,$48FC,Minimum Initial BLM,$48FE,2,8,1,1,,0x0,1 * X,1,0,122,122
+0x6429,TABLE,Closed Loop O2 Window,$48FD,Closed Loop O2 Window,$48FF,2,8,2,1,,0x0,4.340280 * X,2,0,,
+0x2BF9,TABLE,Open Loop O2 Window,$48FF,Open Loop O2 Window,$4901,2,8,2,1,,0x0,4.340280 * X,2,0,,
+0x277,TABLE,Closed Loop Idle O2 Window,$4901,Closed Loop Idle O2 Window,$4903,2,8,2,1,,0x0,4.340280 * X,2,0,,
+0x7429,TABLE,Open Loop Idle O2 Window,$4903,Open Loop Idle O2 Window,$4905,2,8,2,1,,0x0,4.340280 * X,2,0,,
+0x4987,CONSTANT,Lower Integrator Threshold,$4905,Lower Integrator Threshold,$4907,2,8,1,1,,0x0,1 * X,1,0,134,134
+0x6358,CONSTANT,Upper Integrator Threshold,$4906,Upper Integrator Threshold,$4908,2,8,1,1,,0x0,1 * X,1,0,122,122
+0x6629,CONSTANT,Leaner Delta BLM Threshold,$4907,Leaner Delta BLM Threshold,$4909,2,8,1,1,,0x0,1 * X,1,0,6,6
+0x583F,CONSTANT,Richer Delta BLM Threshold,$4908,Richer Delta BLM Threshold,$490A,2,8,1,1,,0x0,1 * X,1,0,6,6
+0xB7A,CONSTANT,Lower MAP Threshold for INT Reset,$4909,Lower MAP Threshold for INT Reset,$490B,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,0,0
+0x575B,CONSTANT,Lower Threshold not to Reset INT,$490A,Lower Threshold not to Reset INT,$490C,2,8,1,1,,0x0,25 * X,1,0,2,2
+0x765,CONSTANT,Upper Threshold not to Reset INT,$490B,Upper Threshold not to Reset INT,$490D,2,8,1,1,,0x0,25 * X,1,0,32,32
+0xE2D,CONSTANT,Speed Threshold to Reset INT,$490C,Speed Threshold to Reset INT,$490E,2,8,1,1,,0x0,1 * X,1,0,15,15
+0x7B44,CONSTANT,VE Table Change INT Threshold,$490D,VE Table Change INT Threshold,$490F,2,8,1,1,,0x0,1 * X,1,0,120,120
+0x1106,CONSTANT,Minimum Integrator,$490E,Minimum Integrator,$4910,2,8,1,1,,0x0,1 * X,1,0,40,40
+0x607B,CONSTANT,Maximum Integrator,$490F,Maximum Integrator,$4911,2,8,1,1,,0x0,1 * X,1,0,158,158
+0x1748,CONSTANT,Integrator Proportional Term Limit,$4910,Integrator Proportional Term Limit,$4912,2,8,1,1,,0x0,1 * X,1,0,7,7
+0x4DB3,CONSTANT,Lean AFR Limit,$4911,Lean AFR Limit,$4913,2,8,1,1,,0x0,0.100 * X,1,0,160,160
+0x21D8,CONSTANT,RPM Difference to Bypass PE Delay,$4912,RPM Difference to Bypass PE Delay,$4914,2,8,1,1,,0x0,12.5 * X,1,0,10,10
+0x480B,CONSTANT,Lower Temperature to Bypass PE Delay,$4913,Lower Temperature to Bypass PE Delay,$4915,2,8,1,1,,0x0,0.75 * X + -40,1,0,127,127
+0x706C,CONSTANT,Upper Temperature to Bypass PE Delay,$4914,Upper Temperature to Bypass PE Delay,$4916,2,8,1,1,,0x0,0.75 * X + -40,1,0,193,193
+0x225F,CONSTANT,Minimum TPS for PE,$4915,Minimum TPS for PE,$4917,2,8,1,1,,0x0,0.390625 * X,1,0,26,26
+0x1AC,CONSTANT,RPM to Bypass PE Delay,$4916,RPM to Bypass PE Delay,$4918,2,8,1,1,,0x0,25 * X,1,0,172,172
+0x789C,CONSTANT,PE Delay Time,$4917,PE Delay Time,$4919,2,8,1,1,,0x0,1 * X,1,0,70,70
+0x54B8,CONSTANT,PE Slew Rate,$4918,PE Slew Rate,$491A,2,8,1,1,,0x0,12.5 * X,1,0,32,32
+0x3EA1,CONSTANT,PE Slew Multiplier,$4919,PE Slew Multiplier,$491B,2,8,1,1,,0x0,0.3905555 * X,1,0,51,51
+0x256,CONSTANT,Minimum Temperature for PE,$491A,Minimum Temperature for PE,$491C,2,8,1,1,,0x0,0.75 * X + -40,1,0,120,120
+0x2680,CONSTANT,Time for Extended PE,$491B,Time for Extended PE,$491D,2,8,1,1,,0x0,1 * X,1,0,10,10
+0x3C39,CONSTANT,Maximum Temperature for PE,$491C,Maximum Temperature for PE,$491E,2,8,1,1,,0x0,0.75 * X + -40,1,0,193,193
+0x4A05,CONSTANT,Minimum RPM for Cold PE,$491D,Minimum RPM for Cold PE,$491F,2,8,1,1,,0x0,25 * X,1,0,80,80
+0x1006,CONSTANT,Minimum MPH for Cold PE,$491E,Minimum MPH for Cold PE,$4920,2,8,1,1,,0x0,1 * X,1,0,25,25
+0x3F6D,CONSTANT,Minimum MPH for Fast PE,$491F,Minimum MPH for Fast PE,$4921,2,8,1,1,,0x0,1 * X,1,0,0,0
+0x2129,CONSTANT,Minimum TPS for Fast PE,$4920,Minimum TPS for Fast PE,$4922,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x5A44,CONSTANT,Minimum Time for Fast PE,$4921,Minimum Time for Fast PE,$4923,2,8,1,1,,0x0,1 * X,1,0,0,0
+0x1983,CONSTANT,Added AFR when Cold PE,$4922,Added AFR when Cold PE,$4924,2,8,1,1,,0x0,0.100 * X,1,0,15,15
+0x23BC,CONSTANT,Base PE AFR,$4923,Base PE AFR,$4925,2,8,1,1,,0x0,0.100 * X,1,0,15,15
+0x1A6A,CONSTANT,Minimum MPH for PE,$4924,Minimum MPH for PE,$4926,2,16,1,1,,0x0,1 * X,1,0,0,0
+0x705,CONSTANT,Choke AFR Decay Multiplier,$4926,Choke AFR Decay Multiplier,$4928,2,8,1,1,,0x0,0.390625 * X,1,0,246,246
+0x7460,CONSTANT,Time Before Choke AFR Decay,$4927,Time Before Choke AFR Decay,$4929,2,8,1,1,,0x0,0.2 * X,1,0,15,15
+0x4F60,CONSTANT,Minimum Async to Sync BPW,$4928,Minimum Async to Sync BPW,$492A,2,16,1,1,,0x0,15.2587890 * X,1,0,33,33
+0x7D5,CONSTANT,Minimum Sync to Async BPW,$492A,Minimum Sync to Async BPW,$492C,2,16,1,1,,0x0,15.2587890 * X,1,0,20,20
+0x3F87,CONSTANT,Async to Sync Fuel MAP Threshold,$492C,Async to Sync Fuel MAP Threshold,$492E,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,255,255
+0x75D4,CONSTANT,Async to Sync Fuel RPM Threshold,$492D,Async to Sync Fuel RPM Threshold,$492F,2,8,1,1,,0x0,25 * X,1,0,255,255
+0x2BFE,CONSTANT,Sync to Async Fuel MAP Threshold,$492E,Sync to Async Fuel MAP Threshold,$4930,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,254,254
+0x607F,CONSTANT,Sync to Async Fuel RPM Threshold,$492F,Sync to Async Fuel RPM Threshold,$4931,2,8,1,1,,0x0,25 * X,1,0,254,254
+0x15C4,CONSTANT,Maximum Async BPW,$4930,Maximum Async BPW,$4932,2,16,1,1,,0x0,.0152587890 * X,1,0,786,786
+0x484,CONSTANT,Minimum Async BPW,$4932,Minimum Async BPW,$4934,2,16,1,1,,0x0,15.2587890 * X,1,0,92,92
+0x43F7,CONSTANT,TPS for Deceleration Enleanment,$4934,TPS for Deceleration Enleanment,$4936,2,8,1,1,,0x0,0.390625 * X,1,0,3,3
+0x797D,CONSTANT,MAP for Deceleration Enleanment,$4935,MAP for Deceleration Enleanment,$4937,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,8,8
+0x3A82,CONSTANT,Deceleration Enleanment Multiplier,$4936,Deceleration Enleanment Multiplier,$4938,2,8,1,1,,0x0,0.390625 * X,1,0,128,128
+0x7567,CONSTANT,MPH for Deceleration Enleanment,$4937,MPH for Deceleration Enleanment,$4939,2,8,1,1,,0x0,1 * X,1,0,6,6
+0x1163,CONSTANT,DFCO RPM Hysteresis,$4938,DFCO RPM Hysteresis,$493A,2,8,1,1,,0x0,25 * X,1,0,20,20
+0x4520,CONSTANT,Minimum MPH to Enter DFCO,$4939,Minimum MPH to Enter DFCO,$493B,2,8,1,1,,0x0,1 * X,1,0,10,10
+0x7C2F,CONSTANT,MPH to Disable DFCO,$493A,MPH to Disable DFCO,$493C,2,8,1,1,,0x0,1 * X,1,0,7,7
+0x3112,CONSTANT,MAP Threshold for Mandatory DFCO,$493B,MAP Threshold for Mandatory DFCO,$493D,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,14,14
+0x64CF,CONSTANT,Maximum MAP for DFCO,$493C,Maximum MAP for DFCO,$493E,2,8,1,1,,0x0,0.369 * X + 10.35,1,0,96,96
+0x1763,CONSTANT,DFCO Additional AE,$493D,DFCO Additional AE,$493F,2,16,1,1,,0x0,.0152587890 * X,1,0,2303,2303
+0x49FA,CONSTANT,Minimum Time before DFCO,$493F,Minimum Time before DFCO,$4941,2,8,1,1,,0x0,0.1 * X,1,0,16,16
+0x44,CONSTANT,Maximum Time for Additional AE,$4940,Maximum Time for Additional AE,$4942,2,8,1,1,,0x0,12.5 * X,1,0,128,128
+0x304B,CONSTANT,Decay Rate for DFCO Multiplier,$4941,Decay Rate for DFCO Multiplier,$4943,2,8,1,1,,0x0,X / 2.56,1,0,160,160
+0x6821,CONSTANT,Minimum Temperature for DFCO,$4942,Minimum Temperature for DFCO,$4944,2,8,1,1,,0x0,0.75 * X + -40,1,0,152,152
+0x1C61,CONSTANT,RPM Drop before DFCO Disabled,$4943,RPM Drop before DFCO Disabled,$4945,2,8,1,1,,0x0,12.5 * X,1,0,8,8
+0x5827,CONSTANT,MAP Drop before DFCO Disabled,$4944,MAP Drop before DFCO Disabled,$4946,2,8,1,1,,0x0,0.315 * X,1,0,32,32
+0x63DD,CONSTANT,O2 mV Hysteresis for Rich/Lean,$4945,O2 mV Hysteresis for Rich/Lean,$4947,2,8,1,1,,0x0,4.340280 * X,1,0,36,36
+0x4A94,CONSTANT,Minimum Slow O2 Error to Update INT,$4946,Minimum Slow O2 Error to Update INT,$4948,2,8,1,1,,0x0,1 * X,1,0,8,8
+0x4D64,CONSTANT,PID Table Airflow Scalar,$4947,PID Table Airflow Scalar,$4949,2,8,1,1,,0x0, X / 65.536,1,0,48,48
+0x1B4A,CONSTANT,Rich Idle O2 Voltage Threshold,$4948,Rich Idle O2 Voltage Threshold,$494A,2,8,1,1,,0x0,4.340280 * X,1,0,129,129
+0x591E,CONSTANT,Lean Idle O2 Voltage Threshold,$4949,Lean Idle O2 Voltage Threshold,$494B,2,8,1,1,,0x0,4.340280 * X,1,0,110,110
+0x1690,CONSTANT,Mean Rich/ Lean Idle O2 Voltage Threshold,$494A,Mean Rich/ Lean Idle O2 Voltage Threshold,$494C,2,8,1,1,,0x0,4.340280 * X,1,0,119,119
+0x3855,CONSTANT,Proportional Duration Offset at Idle,$494B,Proportional Duration Offset at Idle,$494D,2,8,1,1,,0x0,25 * X,1,0,6,6
+0x445D,CONSTANT,Proportional Duration Dead Band,$494C,Proportional Duration Dead Band,$494E,2,8,1,1,,0x0,25 * X,1,0,8,8
+0x5B2,CONSTANT,Proportional Gain if Rich (Unstable),$494D,Proportional Gain if Rich (Unstable),$494F,2,8,1,1,,0x0,X / 256,1,0,6,6
+0xE85,CONSTANT,Proportional Gain if Lean (Unstable),$494E,Proportional Gain if Lean (Unstable),$4950,2,8,1,1,,0x0,X / 256,1,0,6,6
+0x5383,CONSTANT,Proportional Gain if Rich (Stable),$494F,Proportional Gain if Rich (Stable),$4951,2,8,1,1,,0x0,X / 256,1,0,10,10
+0x5F04,CONSTANT,Proportional Gain if Lean (Stable),$4950,Proportional Gain if Lean (Stable),$4952,2,8,1,1,,0x0,X / 256,1,0,14,14
+0x1923,CONSTANT,Integrator Delay for Stable Idle,$4951,Integrator Delay for Stable Idle,$4953,2,8,1,1,,0x0,25 * X,1,0,16,16
+0x4A73,CONSTANT,Delta RPM Threshold for Unstable Idle,$4952,Delta RPM Threshold for Unstable Idle,$4954,2,8,1,1,,0x0,12.500000 * X,1,0,1,1
+0x3626,CONSTANT,Factor Applied to O2 Error if Going Richer,$4953,Factor Applied to O2 Error if Going Richer,$4955,2,8,1,1,,0x0,X / 256,1,0,232,232
+0x4370,CONSTANT,Factor Applied to O2 Error if Idling,$4954,Factor Applied to O2 Error if Idling,$4956,2,8,1,1,,0x0,X / 256,1,0,192,192
+0x5479,CONSTANT,Upper Temperature for Park to Drive AFR,$4955,Upper Temperature for Park to Drive AFR,$4957,2,8,1,1,,0x0,0.750000 * X + -40,1,0,48,48
+0x203C,CONSTANT,Park to Drive AFR Limit,$4956,Park to Drive AFR Limit,$4958,2,8,1,1,,0x0,0.100 * X,1,0,25,25
+0x5E51,CONSTANT,Time for Park to Drive AFR,$4957,Time for Park to Drive AFR,$4959,2,8,1,1,,0x0,0.2 * X,1,0,50,50
+0x17DF,CONSTANT,Minimum Previous Temperature for Hot Restart,$4958,Minimum Previous Temperature for Hot Restart,$495A,2,8,1,1,,0x0,0.750000 * X + -40,1,0,184,184
+0x44B7,CONSTANT,Minimum Temperature for Hot Restart,$4959,Minimum Temperature for Hot Restart,$495B,2,8,1,1,,0x0,0.750000 * X + -40,1,0,156,156
+0x2714,CONSTANT,AFR for Hot Restart,$495A,AFR for Hot Restart,$495C,2,8,1,1,,0x0,0.100 * X,0,0,,15
+0x4A59,CONSTANT,Minimum Time for Hot Restart,$495B,Minimum Time for Hot Restart,$495D,2,16,1,1,,0x0,1.0 * X,0,0,,10
+0x547E,CONSTANT,DRP Before Crank to Run Transition,$495D,DRP Before Crank to Run Transition,$495F,2,8,1,1,,0x0,1 * X,1,0,0,0
+0x2417,CONSTANT,Crank 2nd Injector Firing BPW Multiplier,$495E,Crank 2nd Injector Firing BPW Multiplier,$4960,2,8,1,1,,0x0,X / 128,1,0,0,0
+0x71A1,CONSTANT,Temperature for Transition AFR Added,$495F,Temperature for Transition AFR Added,$4961,2,8,1,1,,0x0,0.750000 * X + -40,1,0,0,0
+0x41DD,CONSTANT,Maximum Time for Fuel Pump Running with No DRP,$4960,Maximum Time for Fuel Pump Running with No DRP,$4962,2,16,1,1,,0x0,0.0125 * X ,1,0,240,240
+0x6ED6,CONSTANT,DRP between Crank to Run Routines,$4962,DRP between Crank to Run Routines,$4964,2,8,1,1,,0x0,1 * X,1,0,2,2
+0x2D9E,CONSTANT,Time Delay for High Speed Fuel Cut Off,$4963,Time Delay for High Speed Fuel Cut Off,$4965,2,8,1,1,,0x0,0.0125 * X ,1,0,120,120
+0x4087,CONSTANT,Fuel Resume RPM after MPH Overspeed,$4964,Fuel Resume RPM after MPH Overspeed,$4966,2,8,1,1,,0x0,25.000000 * X,1,0,48,48
+0x582,CONSTANT,RPM to Enter Fuel Cut Off,$4965,RPM to Enter Fuel Cut Off,$4967,2,8,1,1,,0x0,25.000000 * X,1,0,192,192
+0x3B4A,CONSTANT,RPM to Resume Fueling,$4966,RPM to Resume Fueling,$4968,2,8,1,1,,0x0,25.000000 * X,1,0,190,190
+0x7153,CONSTANT,RPM to Enter Fuel Cut Off if Transmission Error,$4967,RPM to Enter Fuel Cut Off if Transmission Error,$4969,2,8,1,1,,0x0,25.000000 * X,1,0,192,192
+0x27C1,CONSTANT,RPM to Resume Fueling if Transmission Error,$4968,RPM to Resume Fueling if Transmission Error,$496A,2,8,1,1,,0x0,25.000000 * X,1,0,190,190
+0x5CC5,CONSTANT,MPH to Enter Fuel Cut Off,$4969,MPH to Enter Fuel Cut Off,$496B,2,8,1,1,,0x0,1 * X,1,1,85,98
+0x3797,CONSTANT,MPH to Resume Fueling,$496A,MPH to Resume Fueling,$496C,2,8,1,1,,0x0,1 * X,1,1,83,96
+0x764B,CONSTANT,Minimum Synchronous BPW,$496B,Minimum Synchronous BPW,$496D,2,16,1,1,,0x0,15.2587890 * X,1,0,32,32
+0x127,CONSTANT,Minimum Synchronous BPW Allowed,$496D,Minimum Synchronous BPW Allowed,$496F,2,16,1,1,,0x0,15.2587890 * X,1,0,32,32
+0x3800,CONSTANT,Async Short BPW Offset Bias,$496F,Async Short BPW Offset Bias,$4971,2,16,1,1,,0x0,15.2587890 * X,1,0,2,2
+0x60E,CONSTANT,Degrees of Delay from DRP to Injector Firing,$4971,Degrees of Delay from DRP to Injector Firing,$4973,2,8,1,1,,0x0,X / 1.422222,1,0,0,0
+0x4257,CONSTANT,Minimum Time in Double Fire,$4972,Minimum Time in Double Fire,$4974,2,8,1,1,,0x0,X / 1.422222,1,0,0,0
+0x129F,TABLE,RPM for PE vs. Baro kpa,$4973,RPM for PE vs. Baro kpa,$4975,2,8,4,1,,0x0,25.000000 * X,1,0,,
+0x13F2,TABLE,Async Short BPW Offset vs. BPW,$4977,Async Short BPW Offset vs. BPW,$4979,2,8,15,1,,0x0,15.2587890 * X,15,0,,
+0x7A46,TABLE,BPW Multiplier vs. Fuel Pump Voltage,$4986,BPW Multiplier vs. Fuel Pump Voltage,$4988,2,8,17,1,,0x0,X / 128,17,0,,
+0x3809,TABLE,CAT Overheat AFR Limit vs. Airflow,$4997,CAT Overheat AFR Limit vs. Airflow,$4999,2,8,17,1,,0x0,0.100 * X,17,0,,
+0x7F61,TABLE,BPW Altitude Correction Multiplier vs. MAP vs. Baro,$49AB,BPW Altitude Correction Multiplier vs. MAP vs. Baro,$49AD,2,8,9,4,,0x0,X / 128,36,0,,
+0x419C,TABLE,Altitude Compensation Value for MAP,$49CF,Altitude Compensation Value for MAP,$49D1,2,8,4,1,,0x0,.625 * X + 5,4,0,,
+0x4D52,TABLE,Open Throttle VE vs. MAP vs. RPM,$49D6,Open Throttle VE vs. MAP vs. RPM,$49D8,2,8,16,11,,0x0,0.390625 * X,176,0,,
+0x7B87,TABLE,Idle VE vs. MAP vs. RPM,$4A89,Idle VE vs. MAP vs. RPM,$4A8B,2,8,8,11,,0x0,0.390625 * X,87,0,,
+0x17AC,TABLE,MAT & CTS Blend Multiplier vs. Airflow,$4AE1,MAT & CTS Blend Multiplier vs. Airflow,$4AE3,2,8,17,1,,0x0,X / 128,17,0,,
+0x145A,TABLE,Inverse Air Density @ Sea Level vs. Blended Intake Temperature,$4AF2,Inverse Air Density @ Sea Level vs. Blended Intake Temperature,$4AF4,2,8,17,1,,0x0,(X * 128 + 29824) / 45064,17,5,,
+0x146A,TABLE,Injector Offset vs. Battery Voltage,$4B03,Injector Offset vs. Battery Voltage,$4B05,2,8,17,1,,0x0,15.2587890 * X,17,0,,
+0x6E09,TABLE,Deceleration Enleanment Factor vs. Temperature,$4B15,Deceleration Enleanment Factor vs. Temperature,$4B17,2,8,9,1,,0x0,X / 32,9,0,,
+0x13C8,TABLE,Deceleration Enleanment vs. MAP Difference,$4B1E,Deceleration Enleanment vs. MAP Difference,$4B20,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x34B0,TABLE,Deceleration Enleanment vs. TPS Difference,$4B29,Deceleration Enleanment vs. TPS Difference,$4B2B,2,8,17,1,,0x0,0.390625 * X,17,0,,
+0x4D7E,TABLE,MAP Filter Coefficient vs. Temperature,$4B3A,MAP Filter Coefficient vs. Temperature,$4B3C,2,8,13,1,,0x0,X / 256,13,0,,
+0x2E47,TABLE,AE vs. MAP Difference,$4B48,AE vs. MAP Difference,$4B4A,2,8,5,1,,0x0,61.03515625 * X,5,0,,
+0x5828,TABLE,AE vs. TPS Difference,$4B4D,AE vs. TPS Difference,$4B4F,2,8,17,1,,0x0,61.03515625 * X,17,0,,
+0x2506,TABLE,TPS Difference AE Multiplier vs. Baro,$4B5E,TPS Difference AE Multiplier vs. Baro,$4B60,2,8,4,1,,0x0,X / 128,4,0,,
+0x557A,TABLE,TPS Difference AE Coefficient vs. Temperature,$4B62,TPS Difference AE Coefficient vs. Temperature,$4B64,2,8,13,1,,0x0,X / 256,13,0,,
+0x4DD6,TABLE,AE Correction Factor vs. Temperature,$4B6F,AE Correction Factor vs. Temperature,$4B71,2,8,17,1,,0x0,X / 32,17,0,,
+0x7436,TABLE,TPS Difference AE Correction Factor vs. MAT,$4B80,TPS Difference AE Correction Factor vs. MAT,$4B82,2,8,17,1,,0x0,X / 128,17,0,,
+0x47AA,TABLE,MAP Difference AE Correction Factor vs. Temperature,$4B91,MAP Difference AE Correction Factor vs. Temperature,$4B93,2,8,17,1,,0x0,X / 32,17,0,,
+0x1396,TABLE,MAP Difference AE Multiplier vs. RPM,$4BA3,MAP Difference AE Multiplier vs. RPM,$4BA5,2,8,8,1,,0x0,X / 128,8,0,,
+0x4007,TABLE,Open Loop Idle Lean Limit vs. Temperature,$4BAB,Open Loop Idle Lean Limit vs. Temperature,$4BAD,2,8,13,1,,0x0,0.100 * X,13,0,,
+0x2BC3,TABLE,Open Loop AFR vs. Temperature vs. Vacuum,$4BBC,Open Loop AFR vs. Temperature vs. Vacuum,$4BBE,2,8,13,9,,0x0,0.100 * X,117,0,,
+0x28A2,TABLE,Choke AFR vs. Temperature,$4C31,Choke AFR vs. Temperature,$4C33,2,8,17,1,,0x0,0.100 * X,17,0,,
+0x7C57,TABLE,Choke AFR Decay Time vs. Temperature,$4C42,Choke AFR Decay Time vs. Temperature,$4C44,2,8,17,1,,0x0,0.2 * X ,17,0,,
+0x1736,TABLE,Choke AFR Decay Time Multiplier vs. Airflow,$4C53,Choke AFR Decay Time Multiplier vs. Airflow,$4C55,2,8,5,1,,0x0,X / 128,5,0,,
+0x7F6,TABLE,TPS for Fast PE vs. RPM,$4C59,TPS for Fast PE vs. RPM,$4C5B,2,8,9,1,,0x0,0.390625 * X,9,0,,
+0x6ED1,TABLE,TPS for PE vs. RPM,$4C63,TPS for PE vs. RPM,$4C65,2,8,9,1,,0x0,0.390625 * X,9,0,,
+0x3F63,TABLE,PE AFR vs. RPM,$4C6C,PE AFR vs. RPM,$4C6E,2,8,17,1,,0x0,0.100 * X,17,0,,
+0x7148,TABLE,Fast PE Entry Delay Reduction vs. RPM,$4C7E,Fast PE Entry Delay Reduction vs. RPM,$4C80,2,8,9,1,,0x0,1 * X,9,0,,
+0x6118,TABLE,PE TPS Difference vs. Baro,$4C87,PE TPS Difference vs. Baro,$4C89,2,8,4,1,,0x0,0.390625 * X,1,0,,
+0x4109,TABLE,Minimum DFCO RPM vs. Temperature,$4C8B,Minimum DFCO RPM vs. Temperature,$4C8D,2,8,7,1,,0x0,25.000000 * X,7,0,,
+0x7CF4,TABLE,TPS for DFCO vs. RPM,$4C93,TPS for DFCO vs. RPM,$4C95,2,8,8,1,,0x0,0.390625 * X,8,0,,
+0x2B90,TABLE,Crank to Run AFR vs. Temperature,$4C9B,Crank to Run AFR vs. Temperature,$4C9D,2,8,17,1,,0x0,0.100 * X,17,0,,
+0x44C4,TABLE,Crank to Run AFR Decay Rate vs. Temperature,$4CAC,Crank to Run AFR Decay Rate vs. Temperature,$4CAE,2,8,17,1,,0x0,0.100 * X,17,0,,
+0x3AF8,TABLE,Crank to Run AFR Decay DRP vs. Temperature,$4CBD,Crank to Run AFR Decay DRP vs. Temperature,$4CBF,2,8,17,1,,0x0,1 * X,17,0,,
+0x513A,TABLE,Crank to Run AFR Decay Delay Multiplier vs. DRP,$4CCE,Crank to Run AFR Decay Delay Multiplier vs. DRP,$4CD0,2,8,17,1,,0x0,X / 256,17,0,,
+0x368F,TABLE,Integrator Delay vs. Airflow,$4CDF,Integrator Delay vs. Airflow,$4CE1,2,8,9,1,,0x0,25 * X,9,0,,
+0x2460,TABLE,Mean Rich/Lean O2 Voltage Threshold vs Airflow,$4CE8,Mean Rich/Lean O2 Voltage Threshold vs Airflow,$4CEA,2,8,9,1,,0x0,4.340280 * X,9,0,,
+0xB40,TABLE,Rich O2 Voltage Threshold vs Airflow,$4CF1,Rich O2 Voltage Threshold vs Airflow,$4CF3,2,8,9,1,,0x0,4.340280 * X,9,0,,
+0x4DD5,TABLE,Lean O2 Voltage Threshold vs Airflow,$4CFA,Lean O2 Voltage Threshold vs Airflow,$4CFC,2,8,9,1,,0x0,4.340280 * X,9,0,,
+0x417D,TABLE,Slow O2 Filter Coefficient vs. Airflow,$4D03,Slow O2 Filter Coefficient vs. Airflow,$4D05,2,8,9,1,,0x0,X / 256,9,0,,
+0x2299,TABLE,Proportional Counts vs. Slow O2 Error,$4D0C,Proportional Counts vs. Slow O2 Error,$4D0E,2,8,13,1,,0x0,1 * X,13,0,,
+0x2C13,TABLE,Proportional Duration vs. Slow O2 Error,$4D19,Proportional Duration vs. Slow O2 Error,$4D1B,2,8,13,1,,0x0,25 * X,13,0,,
+0x45F2,TABLE,Proportional Duration Offset vs. Airflow,$4D26,Proportional Duration Offset vs. Airflow,$4D28,2,8,9,1,,0x0,25 * X,9,0,,
+0x7358,TABLE,Proportional Flow Gain Factor vs. MAP vs. RPM,$4D32,Proportional Flow Gain Factor vs. MAP vs. RPM,$4D34,2,8,9,9,,0x0,X / 128,81,0,,
+0x38DF,TABLE,Integrator Delay Multiplier vs. O2 Error,$4D83,Integrator Delay Multiplier vs. O2 Error,$4D85,2,8,13,1,,0x0,X / 256,13,0,,
+0x2403,CONSTANT,Injector Flow Rate (TBI gms/sec),$4D90,Injector Flow Rate (TBI gms/sec),$4D92,2,16,1,1,,0x0,X / 819.2,1,0,7008,7008
+0x4D1C,CONSTANT,Injector Flow Rate (TBI lb/hr),$4D90,Injector Flow Rate (TBI lb/hr),$4D92,2,16,1,1,,0x0,(X / 819.2) * 7.93651,1,0,7008,7008
+0x5755,CONSTANT,Injector Flow Rate (CPI lb/hr),$4D90,Injector Flow Rate (CPI lb/hr),$4D92,2,16,1,1,,0x0,(X / 273.1) * 7.93651,1,0,7008,7008
+0x75C6,CONSTANT,Injector Flow Rate (CPI gms/sec),$4D90,Injector Flow Rate (CPI gms/sec),$4D92,2,16,1,1,,0x0,X / 273.1,1,0,7008,7008
+0x7834,CONSTANT,Injector Flow Rate (MPFI gms/sec),$4D90,Injector Flow Rate (MPFI gms/sec),$4D92,2,16,1,1,,0x0,X / 1638.4,1,0,7008,7008
+0x802,CONSTANT,Injector Flow Rate (MPFI lb/hr),$4D90,Injector Flow Rate (MPFI lb/hr),$4D92,2,16,1,1,,0x0,( X / 1638.4) * 7.93651,1,0,7008,7008
+0x78BC,CONSTANT,Cylinder Volume,$4D92,Cylinder Volume,$4D94,2,8,1,1,,0x0,0.275039 * X,1,0,206,206
+0x85F,CONSTANT,Minimum DRP for L4DAB Table,$4D93,Minimum DRP for L4DAD Table,$4D95,2,8,1,1,,0x0,1 * X,1,0,15,15
+0x1950,CONSTANT,Crank DRP Counter after Stall,$4D94,Crank DRP Counter after Stall,$4D96,2,8,1,1,,0x0,1 * X,1,0,5,5
+0x1EF3,CONSTANT,DRP Counter Limit for Fuel Pump Relay Failure,$4D95,DRP Counter Limit for Fuel Pump Relay Failure,$4D97,2,8,1,1,,0x0,1 * X,1,0,8,8
+0x4302,CONSTANT,Fuel Pump Volts to Limit DRP Counter,$4D96,Fuel Pump Volts to Limit DRP Counter,$4D98,2,8,1,1,,0x0,.1 * X,1,0,20,20
+0x346F,CONSTANT,Temperature for Cold Cranking,$4D97,Temperature for Cold Cranking,$4D99,2,8,1,1,,0x0,0.750000 * X + -40,1,0,114,114
+0x6C0D,CONSTANT,Crank BPW vs. Temperature Table Scalar,$4D98,Crank BPW vs. Temperature Table Scalar,$4D9A,2,16,1,1,,0x0,X / 65.536,1,0,8093,8093
+0x1269,TABLE,Crank BPW vs. Temperature,$4D9A,Crank BPW vs. Temperature,$4D9C,2,8,17,1,,0x0,(X/256) * Y,17,0,,
+0x4FFC,TABLE,Crank Fuel Multiplier vs. RPM,$4DAB,Crank Fuel Multiplier vs. RPM,$4DAD,2,8,9,1,,0x0,X / 256,9,0,,
+0x1414,TABLE,Hot Restart Crank Fuel Multiplier vs. RPM,$4DB4,Hot Restart Crank Fuel Multiplier vs. RPM,$4DB6,2,8,9,1,,0x0, X / 256,9,0,,
+0x56A3,TABLE,Crank Fuel Multiplier vs. Baro,$4DBD,Crank Fuel Multiplier vs. Baro,$4DBF,2,8,4,1,,0x0,X / 128,4,0,,
+0xFBC,TABLE,Crank Fuel Multiplier vs. TPS,$4DC2,Crank Fuel Multiplier vs. TPS,$4DC4,2,8,9,1,,0x0,X / 64,9,0,,
+0x4FFD,TABLE,Crank Fuel Delay vs. Temperature,$4DCB,Crank Fuel Delay vs. Temperature,$4DCD,2,8,17,1,,0x0,1 * X,17,0,,
+0xA3F,TABLE,Cold Crank BPW Multiplier vs. DRP,$4DDC,Cold Crank BPW Multiplier vs. DRP,$4DDE,2,8,24,1,,0x0,X / 128,24,0,,
+0x47F2,TABLE,Non Hot Restart Crank BPW Multiplier vs. DRP,$4DF4,Non Hot Restart Crank BPW Multiplier vs. DRP,$4DF6,2,8,24,1,,0x0,X / 128,24,0,,
+0x273,TABLE,Hot Restart Crank BPW Multiplier vs. DRP,$4E0C,Hot Restart Crank BPW Multiplier vs. DRP,$4E0E,2,8,24,1,,0x0, X / 128,24,0,,
+0x3963,TABLE,Cycling Crank BPW Multiplier vs. DRP,$4E24,Cycling Crank BPW Multiplier vs. DRP,$4E26,2,8,8,1,,0x0,X / 128,8,0,,
+0x56F2,CONSTANT,Slow Filtered O2 Coefficient for AIR,$4E87,Slow Filtered O2 Coefficient for AIR,$4E89,2,8,1,1,,0x0,X / 2.56,1,0,32,32
+0x1E5B,CONSTANT,Upper RPM for AIR,$4E88,Upper RPM for AIR,$4E8A,2,8,1,1,,0x0,25.000000 * X,1,0,255,255
+0x52FD,CONSTANT,Minimum Map for AIR,$4E89,Minimum Map for AIR,$4E8B,2,8,1,1,,0x0,0.369000 * X + 10.35,1,0,0,0
+0xA2C,CONSTANT,Minimum Temperature for AIR,$4E8A,Minimum Temperature for AIR,$4E8C,2,8,1,1,,0x0,0.750000 * X + -40,1,0,255,255
+0x450E,CONSTANT,Maximum Time for AIR if PE,$4E8B,Maximum Time for AIR if PE,$4E8D,2,8,1,1,,0x0,0.100000 * X,1,0,0,0
+0x7B3B,CONSTANT,Filter Coefficient for MPH,$4E8C,Filter Coefficient for MPH,$4E8E,2,8,1,1,,0x0,X / 2.56,1,0,255,255
+0x28E2,FLAG,Closed Loop Idle,$4E8D,Closed Loop Idle,$4E8F,2,8,1,1,0x1,0x0,,1,0,0,0
+0x2D46,FLAG,A/C High Pressure Switch,$4E8D,A/C High Pressure Switch,$4E8F,2,8,1,1,0x10,0x0,,1,0,0,0
+0x4B98,FLAG,Use Extended Throttle Cracker in DFCO,$4E8D,Use Extended Throttle Cracker in DFCO,$4E8F,2,8,1,1,0x2,0x0,,1,0,2,2
+0x4F5D,FLAG,Initiate Integral with Calibration Const. Not Running,$4E8D,Initiate Integral with Calibration Const. Not Running,$4E8F,2,8,1,1,0x20,0x0,,1,0,0,0
+0x5C1E,FLAG,MAT Table for A/C Transitions,$4E8D,MAT Table for A/C Transitions,$4E8F,2,8,1,1,0x40,0x0,,1,0,0,0
+0x7140,FLAG,Stall Saver Activation Thresholds,$4E8D,Stall Saver Activation Thresholds,$4E8F,2,8,1,1,0x80,0x0,,1,0,0,0
+0x77A2,FLAG,Use A/C Off Idle Integral Cells,$4E8D,Use A/C Off Idle Integral Cells,$4E8F,2,8,1,1,0x8,0x0,,1,0,8,8
+0xD9F,FLAG,Throttle Kicker Enable,$4E8D,Throttle Kicker Enable,$4E8F,2,8,1,1,0x4,0x0,,1,0,4,4
+0x7116,FLAG,Power Steering Switch,$4E8E,Power Steering Switch,$4E90,2,8,1,1,0x2,0x0,,1,0,0,0
+0x744C,FLAG,Initiate 16 Bit Integrals from 8 Bit Warm Cells,$4E8E,Initiate 16 Bit Integrals from 8 Bit Warm Cells,$4E90,2,8,1,1,0x1,0x0,,1,0,1,1
+0x56A4,CONSTANT,Minimum Temperature for IAC before Startup,$4E8F,Minimum Temperature for IAC before Startup,$4E91,2,8,1,1,,0x0,0.750000 * X + -40,1,0,53,53
+0x6046,TABLE,IAC Counts vs. Desired Airflow,$4E90,IAC Counts vs. Desired Airflow,$4E92,2,8,17,1,,0x0,1 * X,17,0,,
+0x372D,TABLE,IAC Baro Compensation Factor vs. Baro,$4EA4,IAC Baro Compensation Factor vs. Baro,$4EA6,2,8,10,1,,0x0,X / 128,10,0,,
+0x4F80,CONSTANT,Park Position for IAC,$4EAE,Park Position for IAC,$4EB0,2,8,1,1,,0x0,1 * X,0,0,,145
+0x303F,CONSTANT,Default Value for P/N Idle if Memory Failure,$4EAF,Default Value for P/N Idle if Memory Failure,$4EB1,2,8,1,1,,0x0,0.390625 * X,1,0,28,28
+0x2BE9,CONSTANT,Default Value for Drive Idle if Memory Failure,$4EB0,Default Value for Drive Idle if Memory Failure,$4EB2,2,8,1,1,,0x0,0.390625 * X,1,0,38,38
+0xA8A,CONSTANT,Added Airflow for A/C On if Memory Failure and High Temp,$4EB1,Added Airflow for A/C On if Memory Failure and High Temp,$4EB3,2,8,1,1,,0x0,0.390625 * X,1,0,36,36
+0x1FB,CONSTANT,Added Airflow for A/C On if Memory Failure and Normal Temp,$4EB2,Added Airflow for A/C On if Memory Failure and Normal Temp,$4EB4,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x7E1,CONSTANT,IAC High Engine Temperature,$4EB3,IAC High Engine Temperature,$4EB5,2,8,1,1,,0x0,0.750000 * X + -40,1,0,166,166
+0x9EF,CONSTANT,Minimum Volts for IAC Operation,$4EB4,Minimum Volts for IAC Operation,$4EB6,2,8,1,1,,0x0,.1 * X,1,0,105,105
+0x26D5,CONSTANT,MPH for IAC Reset if Memory Failure,$4EB5,MPH for IAC Reset if Memory Failure,$4EB7,2,8,1,1,,0x0,1.0 * X,1,0,30,30
+0x1D26,CONSTANT,IAC Added Air after Startup,$4EB6,IAC Added Air after Startup,$4EB8,2,8,1,1,,0x0,0.390625 * X,1,0,60,60
+0x7802,CONSTANT,Decay Period for Initial IAC Flow,$4EB7,Decay Period for Initial IAC Flow,$4EB9,2,8,1,1,,0x0,100 * X,1,0,1,1
+0x58FF,CONSTANT,Time until Initial Idle Speed Decay,$4EB8,Time until Initial Idle Speed Decay,$4EBA,2,8,1,1,,0x0,1.0 * X,1,0,10,10
+0x1530,CONSTANT,Initial Idle Speed Decay Period,$4EB9,Initial Idle Speed Decay Period,$4EBB,2,8,1,1,,0x0,100 * X,1,0,5,5
+0x6887,CONSTANT,Initial Idle Speed Multiplier if in P/N,$4EBA,Initial Idle Speed Multiplier if in P/N,$4EBC,2,8,1,1,,0x0,X / 128,1,0,128,128
+0x7E92,CONSTANT,Decay Multiplier for Initial IAC Flow,$4EBB,Decay Multiplier for Initial IAC Flow,$4EBD,2,8,1,1,,0x0,0.390625 * X,1,0,250,250
+0x6D56,CONSTANT,"Decay Multiplier for Coupled Flow, P/N",$4EBC,"Decay Multiplier for Coupled Flow, P/N",$4EBE,2,8,1,1,,0x0,0.390625 * X,1,0,245,245
+0x7F9D,CONSTANT,"Decay Multiplier for Coupled Flow, Drive",$4EBD,"Decay Multiplier for Coupled Flow, Drive",$4EBF,2,8,1,1,,0x0,0.390625 * X,1,0,245,245
+0x182F,CONSTANT,Upper MPH to Decay Initial IAC Flow,$4EBE,Upper MPH to Decay Initial IAC Flow,$4EC0,2,8,1,1,,0x0,1.0 * X,1,0,255,255
+0x78A3,CONSTANT,Initial IAC Flow vs. Temperature Kickdown Multiplier,$4EBF,Initial IAC Flow vs. Temperature Kickdown Multiplier,$4EC1,2,8,1,1,,0x0,0.390625 * X,1,0,255,255
+0x8E5,TABLE,IAC % Flow vs. Temperature (P/N),$4EC0,IAC % Flow vs. Temperature (P/N),$4EC2,2,8,13,1,,0x0,0.390625 * X,13,0,,
+0x4D23,TABLE,IAC % Flow vs. Temperature (Drive),$4ECD,IAC % Flow vs. Temperature (Drive),$4ECF,2,8,13,1,,0x0,0.390625 * X,13,0,,
+0x4CE9,TABLE,IAC Cold Offset Delay vs. Temperature,$4EDA,IAC Cold Offset Delay vs. Temperature,$4EDC,2,8,13,1,,0x0,X / 10,13,0,,
+0x7C98,TABLE,Decay Delay Multiplier vs. Airflow,$4EE7,Decay Delay Multiplier vs. Airflow,$4EE9,2,8,5,1,,0x0,X / 128,3,0,,
+0x3183,CONSTANT,Maximum Allowable Difference (P/N to Drive),$4EEC,Maximum Allowable Difference (P/N to Drive),$4EEE,2,8,1,1,,0x0,0.390625 * X,0,0,,0
+0x1D95,CONSTANT,Minimum Allowable Difference (P/N to Drive),$4EED,Minimum Allowable Difference (P/N to Drive),$4EEF,2,8,1,1,,0x0,0.390625 * X,0,0,,0
+0x19D,CONSTANT,Maximum Allowable Difference (Drive to P/N),$4EEE,Maximum Allowable Difference (Drive to P/N),$4EF0,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x585B,CONSTANT,Minimum Allowable Difference (Drive to P/N),$4EEF,Minimum Allowable Difference (Drive to P/N),$4EF1,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x152E,CONSTANT,Upper Limit for Closed Throttle,$4EF0,Upper Limit for Closed Throttle,$4EF2,2,8,1,1,,0x0,0.390625 * X,1,0,4,4
+0x3270,CONSTANT,Upper MPH Limit for Closed Loop Idle,$4EF1,Upper MPH Limit for Closed Loop Idle,$4EF3,2,8,1,1,,0x0,1.0 * X,1,0,2,2
+0x6507,CONSTANT,Closed Loop Enable Delay,$4EF2,Closed Loop Enable Delay,$4EF4,2,8,1,1,,0x0,25 * X,1,0,20,20
+0x32E3,TABLE,Closed Loop Idle Enable Delay vs. Temperature (High RPM),$4EF3,Closed Loop Idle Enable Delay vs. Temperature (High RPM),$4EF5,2,8,13,1,,0x0,X / 10,13,0,,
+0x5EF9,TABLE,Closed Loop Idle Enable Delay vs. Temperature (Low RPM),$4F00,Closed Loop Idle Enable Delay vs. Temperature (Low RPM),$4F02,2,8,13,1,,0x0,X / 10,13,0,,
+0x779,CONSTANT,IAC Flow Multiplier for A/C On to Off Transition,$4F0D,IAC Flow Multiplier for A/C On to Off Transition,$4F0F,2,8,1,1,,0x0,0.390625 * X,1,0,51,51
+0x4FA8,CONSTANT,Minimum IAC A/C On to Off Transition Flow,$4F0E,Minimum IAC A/C On to Off Transition Flow,$4F10,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x4926,CONSTANT,Maximum IAC A/C On to Off Transition Flow,$4F0F,Maximum IAC A/C On to Off Transition Flow,$4F11,2,8,1,1,,0x0,0.390625 * X,1,0,51,51
+0x6627,CONSTANT,A/C On to Off Transition Period,$4F10,A/C On to Off Transition Period,$4F12,2,8,1,1,,0x0,25 * X,1,0,20,20
+0x14CA,CONSTANT,Additional Added Delay for Closed Loop Idle during A/C Transition,$4F11,Additional Added Delay for Closed Loop Idle during A/C Transition,$4F13,2,8,1,1,,0x0,25 * X,1,0,20,20
+0x7EBE,TABLE,IAC Flow Difference for A/C Transition vs. MAT,$4F15,IAC Flow Difference for A/C Transition vs. MAT,$4F17,2,8,5,1,,0x0,X / 2.56,5,0,,
+0x46B2,CONSTANT,Flow Transition Multiplier for A/C Transition,$4F1A,Flow Transition Multiplier for A/C Transition,$4F1C,2,8,1,1,,0x0,X / 2.56,1,0,51,51
+0xA4A,CONSTANT,Minimum Allowed Airflow Change for A/C Transition,$4F1B,Minimum Allowed Airflow Change for A/C Transition,$4F1D,2,8,1,1,,0x0,X / 2.56,1,0,5,5
+0x798F,CONSTANT,Maximum Allowed Airflow Change for A/C Transition,$4F1C,Maximum Allowed Airflow Change for A/C Transition,$4F1E,2,8,1,1,,0x0,X / 2.56,1,0,51,51
+0x6293,CONSTANT,Idle Transition Period for A/C Transition,$4F1E,Idle Transition Period for A/C Transition,$4F20,2,8,1,1,,0x0,25 * X,1,0,20,20
+0x59E3,CONSTANT,Delay for Closed Loop Idle after A/C Transition,$4F1F,Delay for Closed Loop Idle after A/C Transition,$4F21,2,8,1,1,,0x0,25 * X,1,0,5,5
+0x48A6,CONSTANT,A/C Transition Flow Decay Rate,$4F20,A/C Transition Flow Decay Rate,$4F22,2,8,1,1,,0x0,X * 2.56,1,0,1,1
+0x31EA,CONSTANT,A/C Transition Flow Decay Period,$4F21,A/C Transition Flow Decay Period,$4F23,2,8,1,1,,0x0,100 * X,1,0,8,8
+0x497,CONSTANT,Added IAC Flow for P to D Shift,$4F22,Added IAC Flow for P to D Shift,$4F24,2,8,1,1,,0x0,X / 2.56,1,0,20,20
+0x3C6C,CONSTANT,Transition Period for P to D Shift,$4F23,Transition Period for P to D Shift,$4F25,2,8,1,1,,0x0,25 * X,1,0,60,60
+0x8D3,CONSTANT,Added IAC Flow for D to P Shift,$4F24,Added IAC Flow for D to P Shift,$4F26,2,8,1,1,,0x0,X / 2.56,1,0,5,5
+0x3EBE,CONSTANT,Transition Period for D to P Shift,$4F25,Transition Period for D to P Shift,$4F27,2,8,1,1,,0x0,25 * X,1,0,20,20
+0x1EAF,CONSTANT,Closed Loop Idle Delay for D to P Shift,$4F26,Closed Loop Idle Delay for D to P Shift,$4F28,2,8,1,1,,0x0,25 * X,1,0,60,60
+0x3759,CONSTANT,Temperature for Cold Idle Added Delay during P/N or Drive Transition,$4F27,Temperature for Cold Idle Added Delay during P/N or Drive Transition,$4F29,2,8,1,1,,0x0,0.750000 * X + -40,1,0,0,0
+0x1FDC,CONSTANT,Added Idle Delay for P to D Transition,$4F28,Added Idle Delay for P to D Transition,$4F2A,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x5BE7,CONSTANT,Addition Delay for P to D Transition,$4F29,Addition Delay for P to D Transition,$4F2B,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x117,CONSTANT,Added Idle Delay for D to P Transition,$4F2A,Added Idle Delay for D to P Transition,$4F2C,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x6044,CONSTANT,Addition Delay for D to P Transition,$4F2B,Addition Delay for D to P Transition,$4F2D,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x55,CONSTANT,Added Flow for P/S Compensation,$4F2C,Added Flow for P/S Compensation,$4F2E,2,8,1,1,,0x0,X / 2.56,1,0,0,0
+0x5EFF,CONSTANT,Closed Loop Idle Delay if P/S Compensation in Affect,$4F2D,Closed Loop Idle Delay if P/S Compensation in Affect,$4F2F,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x56D4,CONSTANT,P/S Compensation IAC Flow Decay Period,$4F2E,P/S Compensation IAC Flow Decay Period,$4F30,2,8,1,1,,0x0,25 * X,1,0,0,0
+0x380C,CONSTANT,P/S Compensation Flow Decay Rate,$4F2F,P/S Compensation Flow Decay Rate,$4F31,2,8,1,1,,0x0,X / 2.56,1,0,0,0
+0x3345,TABLE,"Idle Speed vs. Temperature (P/N, A/C Off)",$4F30,"Idle Speed vs. Temperature (P/N, A/C Off)",$4F32,2,8,15,1,,0x0,12.500000 * X,15,0,,
+0x62B0,TABLE,"Idle Speed vs. Temperature (P/N, A/C On)",$4F3F,"Idle Speed vs. Temperature (P/N, A/C On)",$4F41,2,8,15,1,,0x0,12.500000 * X,15,0,,
+0x7A7E,TABLE,"Idle Speed vs. Temperature (Drive, A/C Off)",$4F4E,"Idle Speed vs. Temperature (Drive, A/C Off)",$4F50,2,8,15,1,,0x0,12.500000 * X,15,0,,
+0x5750,TABLE,"Idle Speed vs. Temperature (Drive, A/C On)",$4F5D,"Idle Speed vs. Temperature (Drive, A/C On)",$4F5F,2,8,15,1,,0x0,12.500000 * X,15,0,,
+0x535,TABLE,Added Initial Idle Speed vs. Temperature,$4F6C,Added Initial Idle Speed vs. Temperature,$4F6E,2,8,15,1,,0x0,12.500000 * X,15,0,,
+0x582A,CONSTANT,Error Gain Factor for Rough Idle,$4F7B,Error Gain Factor for Rough Idle,$4F7D,2,8,1,1,,0x0,0.00390625 * X,1,0,255,255
+0x3EA3,CONSTANT,Coefficient for RPM Variations,$4F7C,Coefficient for RPM Variations,$4F7E,2,8,1,1,,0x0,X / .256,1,0,5,5
+0x2585,CONSTANT,Upper Default RPM Error (Open Throttle),$4F7D,Upper Default RPM Error (Open Throttle),$4F7F,2,8,1,1,,0x0,12.500000 * X,1,0,40,40
+0x56FB,CONSTANT,Default RPM Error for P/N to Drive Transition,$4F7E,Default RPM Error for P/N to Drive Transition,$4F80,2,8,1,1,,0x0,12.500000 * X,1,0,0,0
+0xD66,CONSTANT,Default RPM Error for A/C Transition,$4F7F,Default RPM Error for A/C Transition,$4F81,2,8,1,1,,0x0,12.500000 * X,1,0,0,0
+0x26DB,CONSTANT,Default RPM Error for P/S Active,$4F80,Default RPM Error for P/S Active,$4F82,2,8,1,1,,0x0,12.500000 * X,1,0,0,0
+0x27C2,CONSTANT,RPM Error Threshold for Rough Idle,$4F81,RPM Error Threshold for Rough Idle,$4F83,2,8,1,1,,0x0,12.500000 * X,1,0,3,3
+0x3C49,CONSTANT,Lower Volts to Begin Raising RPM,$4F82,Lower Volts to Begin Raising RPM,$4F84,2,8,1,1,,0x0,.1 * X,1,0,120,120
+0x33E0,CONSTANT,RPM Gain Per Volt,$4F83,RPM Gain Per Volt,$4F85,2,8,1,1,,0x0,X * (125/256),1,0,100,100
+0x5EB0,CONSTANT,Maximum Added RPM for Low Volts,$4F84,Maximum Added RPM for Low Volts,$4F86,2,8,1,1,,0x0,12.500000 * X,1,0,5,5
+0x69F9,CONSTANT,Upper BLM Limit for Idle Purge Compensation,$4F85,Upper BLM Limit for Idle Purge Compensation,$4F87,2,8,1,1,,0x0,1 * X,1,0,118,118
+0x4345,CONSTANT,Minimum Time before Idle Purge Compensation,$4F86,Minimum Time before Idle Purge Compensation,$4F88,2,8,1,1,,0x0,1.0 * X,1,0,5,5
+0x13C,CONSTANT,Lower Temperature for Idle Purge Compensation,$4F87,Lower Temperature for Idle Purge Compensation,$4F89,2,8,1,1,,0x0,0.750000 * X + -40,1,0,193,193
+0x7DF1,CONSTANT,"Idle Purge Compensation (P/N, A/C Off)",$4F88,"Idle Purge Compensation (P/N, A/C Off)",$4F8A,2,8,1,1,,0x0,12.500000 * X,1,0,4,4
+0x4D68,CONSTANT,"Idle Purge Compensation (P/N, A/C On)",$4F89,"Idle Purge Compensation (P/N, A/C On)",$4F8B,2,8,1,1,,0x0,12.500000 * X,1,0,4,4
+0x484F,CONSTANT,"Idle Purge Compensation (Drive, A/C Off)",$4F8A,"Idle Purge Compensation (Drive, A/C Off)",$4F8C,2,8,1,1,,0x0,12.500000 * X,1,0,2,2
+0x3878,CONSTANT,"Idle Purge Compensation (Drive, A/C On)",$4F8B,"Idle Purge Compensation (Drive, A/C On)",$4F8D,2,8,1,1,,0x0,12.500000 * X,1,0,2,2
+0x4B2A,CONSTANT,Desired RPM for High A/C Pressure (P/N),$4F8C,Desired RPM for High A/C Pressure (P/N),$4F8E,2,8,1,1,,0x0,12.500000 * X,1,0,0,0
+0x49C2,CONSTANT,Desired RPM for High A/C Pressure (Drive),$4F8D,Desired RPM for High A/C Pressure (Drive),$4F8F,2,8,1,1,,0x0,12.500000 * X,1,0,0,0
+0x554B,CONSTANT,Added RPM Delay if High Load,$4F8E,Added RPM Delay if High Load,$4F90,2,8,1,1,,0x0,1.0 * X,1,0,0,0
+0x4263,CONSTANT,Added RPM Delay if not High Load,$4F8F,Added RPM Delay if not High Load,$4F91,2,8,1,1,,0x0,1.0 * X,1,0,0,0
+0x721B,TABLE,"Idle Integral Gain vs. RPM Error (Low RPM, P/N)",$4F90,"Idle Integral Gain vs. RPM Error (Low RPM, P/N)",$4F92,2,8,11,1,,0x0,X * 2.05,11,0,,
+0x59EB,TABLE,"Idle Integral Gain vs. RPM Error (High RPM, P/N)",$4F9B,"Idle Integral Gain vs. RPM Error (High RPM, P/N)",$4F9D,2,8,11,1,,0x0,X * 2.05,11,0,,
+0x1EF4,TABLE,"Idle Integral Gain vs. RPM Error (Low RPM, Drive)",$4FA6,"Idle Integral Gain vs. RPM Error (Low RPM, Drive)",$4FA8,2,8,11,1,,0x0,X * 2.05,11,0,,
+0x622A,TABLE,"Idle Integral Gain vs. RPM Error (High RPM, Drive)",$4FB1,"Idle Integral Gain vs. RPM Error (High RPM, Drive)",$4FB3,2,8,11,1,,0x0,X * 2.05,11,0,,
+0x16CC,CONSTANT,Upper RPM Error Limit,$4FBC,Upper RPM Error Limit,$4FBE,2,8,1,1,,0x0,12.500000 * X,1,0,2,2
+0xFCA,CONSTANT,Lower Temperature Threshold,$4FBD,Lower Temperature Threshold,$4FBF,2,8,1,1,,0x0,0.750000 * X + -40,1,0,167,167
+0x7BC0,CONSTANT,Upper Temperature Threshold,$4FBE,Upper Temperature Threshold,$4FC0,2,8,1,1,,0x0,0.750000 * X + -40,1,0,187,187
+0x2DC1,CONSTANT,Minimum Allowable Difference (P/N),$4FBF,Minimum Allowable Difference (P/N),$4FC1,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x1EB2,CONSTANT,Maximum Allowable Difference (P/N),$4FC0,Maximum Allowable Difference (P/N),$4FC2,2,8,1,1,,0x0,0.390625 * X,1,0,51,51
+0x20A2,CONSTANT,Minimum Allowable Difference (Drive),$4FC1,Minimum Allowable Difference (Drive),$4FC3,2,8,1,1,,0x0,0.390625 * X,1,0,5,5
+0x1815,CONSTANT,Maximum Allowable Difference (Drive),$4FC2,Maximum Allowable Difference (Drive),$4FC4,2,8,1,1,,0x0,0.390625 * X,1,0,51,51
+0x7BE1,CONSTANT,Maximum Allowable Difference (P/N and Drive),$4FC3,Maximum Allowable Difference (P/N and Drive),$4FC5,2,8,1,1,,0x0,0.390625 * X,1,0,77,77
+0x28DB,CONSTANT,Minimum Allowable Difference (P/N and Drive),$4FC4,Minimum Allowable Difference (P/N and Drive),$4FC6,2,8,1,1,,0x0,0.390625 * X,1,0,17,17
+0x74C0,CONSTANT,Maximum Allowable Difference (No A/C),$4FC5,Maximum Allowable Difference (No A/C),$4FC7,2,8,1,1,,0x0,0.390625 * X,1,0,15,15
+0x4A7B,CONSTANT,Minimum Allowable Difference (A/C),$4FC6,Minimum Allowable Difference (A/C),$4FC8,2,8,1,1,,0x0,0.390625 * X,1,0,17,17
+0x296C,CONSTANT,Lower MPH to Limit Proportional Action,$4FC7,Lower MPH to Limit Proportional Action,$4FC9,2,8,1,1,,0x0,1.0 * X,1,0,255,255
+0x4DD7,CONSTANT,Upper MPH to Restore Proportional Action,$4FC8,Upper MPH to Restore Proportional Action,$4FCA,2,8,1,1,,0x0,1.0 * X,1,0,100,100
+0x41D9,CONSTANT,Upper Limit for RPM Error,$4FC9,Upper Limit for RPM Error,$4FCB,2,8,1,1,,0x0,12.500000 * X,1,0,0,0
+0x4EB2,TABLE,"Idle Proportional Term vs. RPM Error (Low RPM, P/N)",$4FCA,"Idle Proportional Term vs. RPM Error (Low RPM, P/N)",$4FCC,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x18B2,TABLE,"Idle Proportional Term vs. RPM Error (High RPM, P/N)",$4FD5,"Idle Proportional Term vs. RPM Error (High RPM, P/N)",$4FD7,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x4010,TABLE,"Idle Proportional Term vs. RPM Error (Low RPM, D, O/L Idle)",$4FE0,"Idle Proportional Term vs. RPM Error (Low RPM, D, O/L Idle)",$4FE2,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x8AA,TABLE,"Idle Proportional Term vs. RPM Error (High RPM, D, O/L Idle)",$4FEB,"Idle Proportional Term vs. RPM Error (High RPM, D, O/L Idle)",$4FED,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x49A,TABLE,"Idle Proportional Term vs. RPM Error (Low RPM, D, C/L Idle)",$4FF6,"Idle Proportional Term vs. RPM Error (Low RPM, D, C/L Idle)",$4FF8,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x23EC,TABLE,"Idle Proportional Term vs. RPM Error (High RPM, D, C/L Idle)",$5001,"Idle Proportional Term vs. RPM Error (High RPM, D, C/L Idle)",$5003,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x6990,TABLE,"Idle Proportional Term vs. RPM Error (Low RPM, A/C On, D, O/L Idle)",$500C,"Idle Proportional Term vs. RPM Error (Low RPM, A/C On, D, O/L Idle)",$500E,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x2E2F,TABLE,"Idle Proportional Term vs. RPM Error (High RPM, A/C On, D, O/L Idle)",$5017,"Idle Proportional Term vs. RPM Error (High RPM, A/C On, D, O/L Idle)",$5019,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x2CA,TABLE,"Idle Proportional Term vs. RPM Error (Low RPM, A/C On, D, C/L)",$5022,"Idle Proportional Term vs. RPM Error (Low RPM, A/C On, D, C/L)",$5024,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x658C,TABLE,"Idle Proportional Term vs. RPM Error (High RPM, A/C On, D, C/L)",$502D,"Idle Proportional Term vs. RPM Error (High RPM, A/C On, D, C/L)",$502F,2,8,11,1,,0x0,0.390625 * X,11,0,,
+0x63F0,CONSTANT,Coefficient for Positive Action,$5038,Coefficient for Positive Action,$503A,2,8,1,1,,0x0,X / 256,1,0,255,255
+0x3A09,CONSTANT,Coefficient for Negative Action,$5039,Coefficient for Negative Action,$503B,2,8,1,1,,0x0,X / 256,1,0,255,255
+0x6234,TABLE,Idle Derivative Term vs. Transient RPM Ratio,$503A,Idle Derivative Term vs. Transient RPM Ratio,$503C,2,8,17,1,,0x0,(X - 128) / 4,17,0,,
+0x1EF,CONSTANT,"Stall Saver Activation (P/N, A/C Off) (%)",$504B,"Stall Saver Activation (P/N, A/C Off) (%)",$504D,2,8,1,1,,0x0,0.390625 * X,1,0,192,192
+0x69FA,CONSTANT,Stall Saver Activation (P/N) (Lower RPM),$504B,Stall Saver Activation (P/N) (Lower RPM),$504D,2,8,1,1,,0x0,12.500000 * X,1,0,192,192
+0x2FD1,CONSTANT,"Stall Saver Activation (P/N, A/C On) (%)",$504C,"Stall Saver Activation (P/N, A/C On) (%)",$504E,2,8,1,1,,0x0,0.390625 * X,1,0,192,192
+0x394D,CONSTANT,Stall Saver Activation (P/N) (Upper RPM),$504C,Stall Saver Activation (P/N) (Upper RPM),$504E,2,8,1,1,,0x0,12.500000 * X,1,0,192,192
+0x415B,CONSTANT,Stall Saver Activation (Drive) (Lower RPM),$504D,Stall Saver Activation (Drive) (Lower RPM),$504F,2,8,1,1,,0x0,12.500000 * X,1,0,218,218
+0x51D0,CONSTANT,"Stall Saver Activation (Drive, A/C Off) (%)",$504D,"Stall Saver Activation (Drive, A/C Off) (%)",$504F,2,8,1,1,,0x0,0.390625 * X,1,0,218,218
+0x1FBF,CONSTANT,"Stall Saver Activation (Drive, A/C On) (%)",$504E,"Stall Saver Activation (Drive, A/C On) (%)",$5050,2,8,1,1,,0x0,0.390625 * X,1,0,218,218
+0x50D0,CONSTANT,Stall Saver Activation (Drive) ( Upper RPM),$504E,Stall Saver Activation (Drive) ( Upper RPM),$5050,2,8,1,1,,0x0,12.500000 * X,1,0,218,218
+0x537D,CONSTANT,"Added Airflow (P/N, A/C Off)",$504F,"Added Airflow (P/N, A/C Off)",$5051,2,8,1,1,,0x0,0.390625 * X,1,0,8,8
+0x7CC1,CONSTANT,"Added Airflow (P/N, A/C On)",$5050,"Added Airflow (P/N, A/C On)",$5052,2,8,1,1,,0x0,0.390625 * X,1,0,10,10
+0x4E1F,CONSTANT,"Added Airflow (Drive, A/C Off)",$5051,"Added Airflow (Drive, A/C Off)",$5053,2,8,1,1,,0x0,0.390625 * X,1,0,15,15
+0x77,CONSTANT,"Added Airflow (Drive, A/C On)",$5052,"Added Airflow (Drive, A/C On)",$5054,2,8,1,1,,0x0,0.390625 * X,1,0,18,18
+0x237B,CONSTANT,Delay before Re-Enabling (P/N),$5053,Delay before Re-Enabling (P/N),$5055,2,8,1,1,,0x0,0.025 * X,1,0,60,60
+0x70A4,CONSTANT,Delay before Re-Enabling (Drive),$5054,Delay before Re-Enabling (Drive),$5056,2,8,1,1,,0x0,0.025 * X,1,0,60,60
+0x57DF,TABLE,IAC Throttle Follower Gain vs. Temperature,$5055,IAC Throttle Follower Gain vs. Temperature,$5057,2,8,13,1,,0x0,X / 64,13,0,,
+0x2A6E,TABLE,IAC Throttle Follower Gain vs. RPM,$5063,IAC Throttle Follower Gain vs. RPM,$5065,2,8,9,1,,0x0,X / 64,9,0,,
+0x276E,CONSTANT,Maximum TPS for Throttle Follower (P/N),$506C,Maximum TPS for Throttle Follower (P/N),$506E,2,8,1,1,,0x0,0.390625 * X,1,0,32,32
+0x66AC,CONSTANT,Maximum TPS for Throttle Follower (Drive),$506D,Maximum TPS for Throttle Follower (Drive),$506F,2,8,1,1,,0x0,0.390625 * X,1,0,128,128
+0x7663,CONSTANT,TPS Throttle Follower Coefficient (P/N),$506E,TPS Throttle Follower Coefficient (P/N),$5070,2,8,1,1,,0x0,X / 256,1,0,160,160
+0x2D70,TABLE,TPS Filtering Period vs. MPH,$506F,TPS Filtering Period vs. MPH,$5071,2,8,11,1,,0x0,X / 40,11,0,,
+0xCC4,TABLE,TPS Filtering Coefficient vs. MPH,$507A,TPS Filtering Coefficient vs. MPH,$507C,2,8,11,1,,0x0,X / 25.6,11,0,,
+0x1516,CONSTANT,Minimum Flow Difference to Update Throttle Follower Flow,$5085,Minimum Flow Difference to Update Throttle Follower Flow,$5087,2,8,1,1,,0x0,0.390625 * X,1,0,8,8
+0x1FF7,CONSTANT,MAP for Scaling Down TPS Filter Coefficient,$5086,MAP for Scaling Down TPS Filter Coefficient,$5088,2,8,1,1,,0x0,0.369000 * X + 10.35,1,0,128,128
+0x444D,CONSTANT,Multiplier for Reducing Filter Coefficient,$5087,Multiplier for Reducing Filter Coefficient,$5089,2,8,1,1,,0x0,X / 256,1,0,128,128
+0x25FA,TABLE,Lower Limit for TPS to Ensure Throttle Follower,$5088,Lower Limit for TPS to Ensure Throttle Follower,$508A,2,8,13,1,,0x0,X * .0977,13,0,,
+0x645A,CONSTANT,Time for Limiting Throttle Follower,$5095,Time for Limiting Throttle Follower,$5097,2,8,1,1,,0x0,X / 10,1,0,100,100
+0x684B,CONSTANT,"Flow Added to Steady State Integral (A/C Off, Drive)",$5096,"Flow Added to Steady State Integral (A/C Off, Drive)",$5098,2,8,1,1,,0x0,0.390625 * X,1,0,10,10
+0x2C03,CONSTANT,"Flow Added to Steady State Integral (A/C On, Drive)",$5097,"Flow Added to Steady State Integral (A/C On, Drive)",$5099,2,8,1,1,,0x0,0.390625 * X,1,0,8,8
+0x190E,CONSTANT,Lower Temperature for Cold Engine Mode,$5098,Lower Temperature for Cold Engine Mode,$509A,2,8,1,1,,0x0,0.750000 * X + -40,1,0,73,73
+0x478D,CONSTANT,Upper Temperature for Cold Engine Mode,$5099,Upper Temperature for Cold Engine Mode,$509B,2,8,1,1,,0x0,0.750000 * X + -40,1,0,73,73
+0x785C,CONSTANT,Maximum Time for Cold Engine Mode,$509A,Maximum Time for Cold Engine Mode,$509C,2,16,1,1,,0x0,1.0 * X,0,0,,50
+0x64D5,CONSTANT,Multiplier for Reducing Throttle Follower Action (Cold),$509C,Multiplier for Reducing Throttle Follower Action (Cold),$509E,2,8,1,1,,0x0,0.390625 * X,1,0,192,192
+0x19FA,CONSTANT,Multiplier for Reducing Throttle Follower Action (Warm),$509D,Multiplier for Reducing Throttle Follower Action (Warm),$509F,2,8,1,1,,0x0,0.390625 * X,1,0,192,192
+0x2A79,CONSTANT,Multiplier for Lower TPS Limit,$509E,Multiplier for Lower TPS Limit,$50A0,2,8,1,1,,0x0,X / 64,1,0,64,64
+0x7269,CONSTANT,Added Throttle Follower Gain,$509F,Added Throttle Follower Gain,$50A1,2,8,1,1,,0x0,X / 64,1,0,64,64
+0x3063,TABLE,AE vs. % IAC Flow Difference,$50A1,AE vs. % IAC Flow Difference,$50A3,2,8,5,1,,0x0,15.2587890 * X,5,0,,
+0x520,CONSTANT,Lower Threshold for IAC AE,$50A6,Lower Threshold for IAC AE,$50A8,2,8,1,1,,0x0,0.390625 * X,1,0,10,10
+0x2016,CONSTANT,Upper Threshold for IAC AE,$50A7,Upper Threshold for IAC AE,$50A9,2,8,1,1,,0x0,0.390625 * X,1,0,26,26
+0x2B,CONSTANT,Maximum IAC % Flow in PE,$50A8,Maximum IAC % Flow in PE,$50AA,2,16,1,1,,0x0,.00152587 * X,0,0,,65535
+0x5076,CONSTANT,Flow Bias for Added IAC Flow in DFCO,$50AA,Flow Bias for Added IAC Flow in DFCO,$50AC,2,8,1,1,,0x0,0.390625 * X,0,0,,128
+0x1F0C,TABLE,Additional IAC Flow vs. RPM for DFCO,$50AC,Additional IAC Flow vs. RPM for DFCO,$50AE,2,8,16,1,,0x0,0.390625 * X,15,0,,
+0x2A51,CONSTANT,DFCO Decay Amount,$50BC,DFCO Decay Amount,$50BE,2,8,1,1,,0x0,3.90625 * X,1,0,3,3
+0x7618,CONSTANT,DFCO Decay Rate,$50BD,DFCO Decay Rate,$50BF,2,8,1,1,,0x0,100 * X,1,0,1,1
+0x2CF6,CONSTANT,Temperature to Enable Throttle Kicker,$50C5,Temperature to Enable Throttle Kicker,$50C7,2,8,1,1,,0x0,0.750000 * X + -40,1,0,126,126
+0x4416,CONSTANT,Throttle Kicker Bias,$50C6,Throttle Kicker Bias,$50C8,2,8,1,1,,0x0,0.390625 * X,1,0,85,85
+0x1AD3,CONSTANT,Throttle Kicker Airflow Multiplier (Factor),$50C7,Throttle Kicker Airflow Multiplier (Factor),$50C9,2,8,1,1,,0x0,X / 256,1,0,128,128
+0x6AEE,CONSTANT,MPH to Enable Throttle Kicker (Low Baro),$50C8,MPH to Enable Throttle Kicker (Low Baro),$50CA,2,8,1,1,,0x0,1.0 * X,1,0,10,10
+0x217D,CONSTANT,TPS to Enable Throttle Kicker (Low Baro),$50C9,TPS to Enable Throttle Kicker (Low Baro),$50CB,2,8,1,1,,0x0,0.390625 * X,1,0,25,25
+0x4211,CONSTANT,Minimum Time for Throttle Kicker,$50CA,Minimum Time for Throttle Kicker,$50CC,2,8,1,1,,0x0,1.0 * X,1,0,180,180
+0x10C3,CONSTANT,Upper Baro to Disable Throttle Kicker,$50CB,Upper Baro to Disable Throttle Kicker,$50CD,2,8,1,1,,0x0,0.369000 * X,1,0,175,175
+0x640D,CONSTANT,Lower Baro to Enable Throttle Kicker,$50CC,Lower Baro to Enable Throttle Kicker,$50CE,2,8,1,1,,0x0,0.369000 * X,1,0,156,156
+0x155E,CONSTANT,Idle Integrator for Disabling Throttle Kicker,$50CD,Idle Integrator for Disabling Throttle Kicker,$50CF,2,8,1,1,,0x0,0.390625 * X,1,0,128,128
+0x2F2C,CONSTANT,Lower Idle Integrator for Enabling Throttle Kicker (Low Baro),$50CE,Lower Idle Integrator for Enabling Throttle Kicker (Low Baro),$50D0,2,8,1,1,,0x0,0.390625 * X,1,0,128,128
+0x406E,CONSTANT,RPM Error to Disable Throttle Kicker (Drive),$50CF,RPM Error to Disable Throttle Kicker (Drive),$50D1,2,8,1,1,,0x0,25.000000 * X,1,0,8,8
+0x537A,CONSTANT,RPM Error to Disable Throttle Kicker (P/N),$50D0,RPM Error to Disable Throttle Kicker (P/N),$50D2,2,8,1,1,,0x0,25.000000 * X,1,0,8,8
+0x4F,CONSTANT,Minimum Time for Throttle Kicker to be Active,$50D1,Minimum Time for Throttle Kicker to be Active,$50D3,2,8,1,1,,0x0,1.0 * X,1,0,32,32
+0x48C1,CONSTANT,Default Base TPS for Throttle Kicker,$50D2,Default Base TPS for Throttle Kicker,$50D4,2,8,1,1,,0x0,0.390625 * X,1,0,37,37
+0x11D3,CONSTANT,Base TPS Offset for Throttle Kicker,$50D3,Base TPS Offset for Throttle Kicker,$50D5,2,8,1,1,,0x0,0.390625 * X,1,0,6,6
+0x1C0C,CONSTANT,Minimum TPS Difference for Error,$50D4,Minimum TPS Difference for Error,$50D6,2,8,1,1,,0x0,0.390625 * X,1,0,2,2
+0x6F17,CONSTANT,Minimum Time before Re-enabling Throttle Kicker,$50D5,Minimum Time before Re-enabling Throttle Kicker,$50D7,2,8,1,1,,0x0,(1.0 * X) + 255,1,0,96,96
+0xCBE,CONSTANT,RPM Threshold for Engine Overspeed,$50D6,RPM Threshold for Engine Overspeed,$50D8,2,8,1,1,,0x0,25.000000 * X,1,0,0,0
+0x6173,CONSTANT,Minimum Governor RPM,$50D7,Minimum Governor RPM,$50D9,2,8,1,1,,0x0,25.000000 * X,1,0,0,0
+0x7563,CONSTANT,MPH Threshold for Governor,$50D8,MPH Threshold for Governor,$50DA,2,8,1,1,,0x0,1.0 * X,1,0,0,0
+0x6F84,CONSTANT,MPH Error Threshold to Exit Governing,$50D9,MPH Error Threshold to Exit Governing,$50DB,2,8,1,1,,0x0,1.0 * X,1,0,0,0
+0x6362,CONSTANT,RPM Threshold for Governor Overspeed Light,$50DA,RPM Threshold for Governor Overspeed Light,$50DC,2,8,1,1,,0x0,25.000000 * X,1,0,0,0
+0x33FF,CONSTANT,RPM Proportional Gain Term,$50DB,RPM Proportional Gain Term,$50DD,2,8,1,1,,0x0,X / 64,1,0,0,0
+0x20B5,CONSTANT,MPH Proportional Gain Term,$50DC,MPH Proportional Gain Term,$50DE,2,8,1,1,,0x0,X / 64,1,0,0,0
+0x7F3F,CONSTANT,Desired TPS Integral Gain Term for MPH Overspeed,$50DD,Desired TPS Integral Gain Term for MPH Overspeed,$50DF,2,8,1,1,,0x0,X / 64,1,0,0,0
+0x3CD2,CONSTANT,Desired TPS Integral Gain Term for RPM Overspeed,$50DE,Desired TPS Integral Gain Term for RPM Overspeed,$50E0,2,8,1,1,,0x0,X / 64,1,0,0,0
+0x15FD,CONSTANT,Upper Limit for Governor TPS,$50DF,Upper Limit for Governor TPS,$50E1,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x59D7,CONSTANT,Minimum Desired TPS for Overspeed,$50E0,Minimum Desired TPS for Overspeed,$50E2,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x5727,CONSTANT,Minimum Desired TPS for Derivative Action,$50E1,Minimum Desired TPS for Derivative Action,$50E3,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x6F70,CONSTANT,Filter Coefficient for Governor RPM,$50E2,Filter Coefficient for Governor RPM,$50E4,2,8,1,1,,0x0,X / 256,1,0,0,0
+0x3883,CONSTANT,TPS Threshold for Return Gain Factors,$50E3,TPS Threshold for Return Gain Factors,$50E5,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x5B85,CONSTANT,High Desired TPS Return Gain,$50E4,High Desired TPS Return Gain,$50E6,2,8,1,1,,0x0,X / 64,1,0,0,0
+0x2FF5,CONSTANT,Low Desired TPS Return Gain,$50E5,Low Desired TPS Return Gain,$50E7,2,8,1,1,,0x0,X / 64,1,0,0,0
+0x1E8D,TABLE,Governor Integral Gain Factor vs. Desired TPS,$50E7,Governor Integral Gain Factor vs. Desired TPS,$50E9,2,8,5,1,,0x0,X / 32,5,0,,
+0x6B79,TABLE,Governor Derivative Action Thresholds vs. Delta RPM,$50ED,Governor Derivative Action Thresholds vs. Delta RPM,$50EF,2,8,11,1,,0x0,25.000000 * X,11,0,,
+0x5256,TABLE,TPS Derivative Gain vs. Temperature,$50F8,TPS Derivative Gain vs. Temperature,$50FA,2,8,5,1,,0x0,X / 64,5,0,,
+0x6BC7,TABLE,Governor Actuator Proportional Gain vs. TPS Error,$50FE,Governor Actuator Proportional Gain vs. TPS Error,$5100,2,8,9,1,,0x0,X / 64,9,0,,
+0x50BA,TABLE,Governor Actuator Integral Gain vs. TPS Error,$5108,Governor Actuator Integral Gain vs. TPS Error,$510A,2,8,9,1,,0x0,X / 64,9,0,,
+0x173,TABLE,Upper Engine/ Trans RPM Ratio vs. Gear,$5111,Upper Engine/ Trans RPM Ratio vs. Gear,$5113,2,8,4,1,,0x0,X / 10,4,0,,
+0x4A90,TABLE,Minimum RPM Thresholds vs. Gear,$5115,Minimum RPM Thresholds vs. Gear,$5117,2,8,4,1,,0x0,25.000000 * X,4,0,,
+0x4E8E,TABLE,TPS Load Scalar vs. Gear,$5119,TPS Load Scalar vs. Gear,$511B,2,8,4,1,,0x0,X / 128,4,0,,
+0x6058,CONSTANT,Minimum Temperature for Shift Light,$511D,Minimum Temperature for Shift Light,$511F,2,8,1,1,,0x0,0.750000 * X + -40,1,0,0,0
+0x1D6C,CONSTANT,TPS Lower Limit for Shift Light (Low Gears),$511E,TPS Lower Limit for Shift Light (Low Gears),$5120,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x7C58,CONSTANT,TPS Lower Limit for Shift Light (High Gears),$511F,TPS Lower Limit for Shift Light (High Gears),$5121,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x707C,CONSTANT,RPM for Mandatory Shift Light,$5120,RPM for Mandatory Shift Light,$5122,2,8,1,1,,0x0,25.000000 * X,1,0,0,0
+0x3476,CONSTANT,Shift Light Activation Delay (Low Gears),$5121,Shift Light Activation Delay (Low Gears),$5123,2,8,1,1,,0x0,X / 10,1,0,0,0
+0x54A9,CONSTANT,Shift Light Activation Delay (High Gears),$5122,Shift Light Activation Delay (High Gears),$5124,2,8,1,1,,0x0,X / 10,1,0,0,0
+0x794D,TABLE,"TPS Load Threshold vs. RPM (Low Gears, Light On)",$5123,"TPS Load Threshold vs. RPM (Low Gears, Light On)",$5125,2,8,11,1,,0x0,X / 2.56,11,0,,
+0x43D2,TABLE,"TPS Load Threshold vs. RPM (Low Gears, Light Off)",$512E,"TPS Load Threshold vs. RPM (Low Gears, Light Off)",$5130,2,8,11,1,,0x0,X / 2.56,11,0,,
+0xB42,TABLE,"TPS Load Threshold vs. RPM (High Gears, Light On)",$5139,"TPS Load Threshold vs. RPM (High Gears, Light On)",$513B,2,8,11,1,,0x0,X / 2.56,11,0,,
+0x7C54,TABLE,"TPS Load Threshold vs. RPM (High Gears, Light Off)",$5144,"TPS Load Threshold vs. RPM (High Gears, Light Off)",$5146,2,8,11,1,,0x0,X / 2.56,11,0,,
+0x794E,TABLE,TPS Shift Light Threshold Correction vs. Baro,$514F,TPS Shift Light Threshold Correction vs. Baro,$5151,2,8,4,1,,0x0,X / 128,4,0,,
+0x54F,CONSTANT,Time for Anti-Abuse Routine,$5153,Time for Anti-Abuse Routine,$5155,2,8,1,1,,0x0,12.5 * X,1,0,2,2
+0x6937,CONSTANT,Maximum Speed for Park to Drive,$5154,Maximum Speed for Park to Drive,$5156,2,8,1,1,,0x0,1.0 * X,1,0,16,16
+0x7313,CONSTANT,RPM Threshold to Flag Abuse,$5155,RPM Threshold to Flag Abuse,$5157,2,8,1,1,,0x0,(X - 64) * 25,1,0,160,160
+0x3E31,CONSTANT,RPM Threshold to Clear Abuse Flag,$5156,RPM Threshold to Clear Abuse Flag,$5158,2,8,1,1,,0x0,(X - 64) * 25,1,0,152,152
+0x47C1,CONSTANT,Minimum TPS for Anti-Abuse Routine,$5157,Minimum TPS for Anti-Abuse Routine,$5159,2,8,1,1,,0x0,0.390625 * X,1,0,192,192
+0x13A7,CONSTANT,Lower Temperature Limit for TCC Lockup,$5158,Lower Temperature Limit for TCC Lockup,$515A,2,8,1,1,,0x0,0.750000 * X + -40,1,0,0,0
+0x273B,CONSTANT,TPS Hysteresis,$5159,TPS Hysteresis,$515B,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x352E,CONSTANT,Throttle Closing Limit,$515A,Throttle Closing Limit,$515C,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x1C70,CONSTANT,Throttle Opening Limit,$515B,Throttle Opening Limit,$515D,2,8,1,1,,0x0,0.390625 * X,1,0,0,0
+0x65A7,CONSTANT,Relock Delay after Qualifiers Not Met,$515C,Relock Delay after Qualifiers Not Met,$515E,2,8,1,1,,0x0,X / 10,1,0,0,0
+0x2A85,CONSTANT,Coast Relock Delay,$515D,Coast Relock Delay,$515F,2,8,1,1,,0x0,X / 10,1,0,0,0
+0x6FA9,CONSTANT,MPH to Lock TCC,$515E,MPH to Lock TCC,$5160,2,8,1,1,,0x0,1.0 * X,1,0,0,0
+0x46EA,CONSTANT,MPH to Unlock TCC,$515F,MPH to Unlock TCC,$5161,2,8,1,1,,0x0,1.0 * X,1,0,0,0
+0x1395,CONSTANT,RPM to Lock TCC,$5160,RPM to Lock TCC,$5162,2,8,1,1,,0x0,25.000000 * X,1,0,0,0
+0x752E,CONSTANT,RPM to Unlock TCC,$5161,RPM to Unlock TCC,$5163,2,8,1,1,,0x0,25.000000 * X,1,0,0,0
+0x4CDD,TABLE,Lower TPS for TCC to Lock vs. MPH,$5162,Lower TPS for TCC to Lock vs. MPH,$5164,2,8,9,1,,0x0,0.390625 * X,9,0,,
+0x6427,TABLE,Upper TPS for TCC to Unlock vs. MPH,$516F,Upper TPS for TCC to Unlock vs. MPH,$5171,2,8,13,1,,0x0,0.390625 * X,13,0,,
+0x6B12,TABLE,Upper TPS for TCC to Lock vs. MPH,$517C,Upper TPS for TCC to Lock vs. MPH,$517E,2,8,13,1,,0x0,0.390625 * X,13,0,,
+0x24FE,CONSTANT,Lower Frequency Limit,$5189,Lower Frequency Limit,$518B,2,16,1,1,,0x0,(X * .00076293) * 10,0,0,,0
+0x5954,CONSTANT,Upper Frequency Limit,$518B,Upper Frequency Limit,$518D,2,16,1,1,,0x0,(X * .00076293) * 10,0,0,,0
+0x3024,CONSTANT,Desired AFR,$5214,Desired AFR,$5216,2,16,1,1,,0x0,X,1,0,167,167
+0x391D,FLAG,Code 15 Coolant Sensor Low Temp,$5B00,Code 15 Coolant Sensor Low Temp,$5B00,0,8,1,1,0x20,0x0,,1,0,32,32
+0x3DF7,FLAG,Code 14 Coolant Sensor High Temp,$5B00,Code 14 Coolant Sensor High Temp,$5B00,0,8,1,1,0x40,0x0,,1,0,64,64
+0x6035,FLAG,Code 16 Vehical Speed Sensor Failure,$5B00,Code 16 Vehical Speed Sensor Failure,$5B00,0,8,1,1,0x10,0x0,,1,0,16,16
+0x6EE7,FLAG,Code 21 TPS Sensor High,$5B00,Code 21 TPS Sensor High,$5B00,0,8,1,1,0x1,0x0,,1,0,1,1
+0xBC2,FLAG,Code 13 O2 Sensor Failure,$5B00,Code 13 O2 Sensor Failure,$5B00,0,8,1,1,0x80,0x0,,1,0,128,128
+0x215F,FLAG,Code 25 MAT Sensor High,$5B01,Code 25 MAT Sensor High,$5B01,0,8,1,1,0x10,0x0,,1,0,0,0
+0x2DE2,FLAG,Code 22 TPS Sensor Low,$5B01,Code 22 TPS Sensor Low,$5B01,0,8,1,1,0x80,0x0,,1,0,128,128
+0x64F2,FLAG,Code 28 Transmission Pressure Manifold,$5B01,Code 28 Transmission Pressure Manifold,$5B01,0,8,1,1,0x2,0x0,,1,0,2,2
+0x6553,FLAG,Code 24 Transmission Output Speed Low,$5B01,Code 24 Transmission Output Speed Low,$5B01,0,8,1,1,0x20,0x0,,1,0,32,32
+0x6E44,FLAG,Code 23 MAT Sensor Low,$5B01,Code 23 MAT Sensor Low,$5B01,0,8,1,1,0x40,0x0,,1,0,0,0
+0x1354,FLAG,Code 35 IAC Failure,$5B02,Code 35 IAC Failure,$5B02,0,8,1,1,0x8,0x0,,1,0,8,8
+0x14BC,FLAG,Code 34 MAP Sensor Low,$5B02,Code 34 MAP Sensor Low,$5B02,0,8,1,1,0x10,0x0,,1,0,16,16
+0x1ABA,FLAG,Code 31 Governor Failure,$5B02,Code 31 Governor Failure,$5B02,0,8,1,1,0x80,0x0,,1,0,0,0
+0x1BC3,FLAG,Code 37 TCC Brake Switch Stuck On,$5B02,Code 37 TCC Brake Switch Stuck On,$5B02,0,8,1,1,0x2,0x0,,1,0,2,2
+0x34CA,FLAG,Code 33 MAP Sensor High,$5B02,Code 33 MAP Sensor High,$5B02,0,8,1,1,0x20,0x0,,1,0,32,32
+0x630C,FLAG,Code 36 Throttle Kicker Failure,$5B02,Code 36 Throttle Kicker Failure,$5B02,0,8,1,1,0x4,0x0,,1,0,4,4
+0x6F73,FLAG,Code 38 TCC Brake Switch Stuck Off,$5B02,Code 38 TCC Brake Switch Stuck Off,$5B02,0,8,1,1,0x1,0x0,,1,0,1,1
+0x78C2,FLAG,Code 32 EGR Failure,$5B02,Code 32 EGR Failure,$5B02,0,8,1,1,0x40,0x0,,1,0,64,64
+0x2416,FLAG,Code 45 O2 Sensor Rich,$5B03,Code 45 O2 Sensor Rich,$5B03,0,8,1,1,0x4,0x0,,1,0,4,4
+0x2AF9,FLAG,Code 41 Cam Pulse Sensor Failure,$5B03,Code 41 Cam Pulse Sensor Failure,$5B03,0,8,1,1,0x40,0x0,,1,0,0,0
+0x4409,FLAG,Code 39 TCC Stuck Off,$5B03,Code 39 TCC Stuck Off,$5B03,0,8,1,1,0x80,0x0,,1,1,0,128
+0x444A,FLAG,Code 46 VATS Failure,$5B03,Code 46 VATS Failure,$5B03,0,8,1,1,0x2,0x0,,1,0,0,0
+0x5379,FLAG,Code 43 Knock Sensor Circuit Failure,$5B03,Code 43 Knock Sensor Circuit Failure,$5B03,0,8,1,1,0x10,0x0,,1,0,16,16
+0x71,FLAG,Code 42 Ignition Error,$5B03,Code 42 Ignition Error,$5B03,0,8,1,1,0x20,0x0,,1,0,32,32
+0x89F,FLAG,Code 44 O2 Sensor Lean,$5B03,Code 44 O2 Sensor Lean,$5B03,0,8,1,1,0x8,0x0,,1,0,8,8
+0x21B,FLAG,Code 51 EPROM Checksum Failure,$5B04,Code 51 EPROM Checksum Failure,$5B04,0,8,1,1,0x20,0x0,,1,0,32,32
+0x3A14,FLAG,Code 55 PCM Failure,$5B04,Code 55 PCM Failure,$5B04,0,8,1,1,0x2,0x0,,1,0,0,0
+0x3CA0,FLAG,Code 52 System Voltage High (Long Test),$5B04,Code 52 System Voltage High (Long Test),$5B04,0,8,1,1,0x10,0x0,,1,0,16,16
+0x537C,FLAG,Code 53 System Voltage High,$5B04,Code 53 System Voltage High,$5B04,0,8,1,1,0x8,0x0,,1,0,8,8
+0x615,FLAG,Code 54 Fuel Pump Relay Failure,$5B04,Code 54 Fuel Pump Relay Failure,$5B04,0,8,1,1,0x4,0x0,,1,0,4,4
+0x4056,FLAG,Code 63 Barometric Pressure Sensor High,$5B05,Code 63 Barometric Pressure Sensor High,$5B05,0,8,1,1,0x4,0x0,,1,0,0,0
+0x4F28,FLAG,Code 58 Transmission Temperature High,$5B05,Code 58 Transmission Temperature High,$5B05,0,8,1,1,0x40,0x0,,1,0,64,64
+0x6626,FLAG,Code 64 Barometric Pressure Sensor Low,$5B05,Code 64 Barometric Pressure Sensor Low,$5B05,0,8,1,1,0x2,0x0,,1,0,0,0
+0x6D2C,FLAG,Code 59 Transmission Temperature Low,$5B05,Code 59 Transmission Temperature Low,$5B05,0,8,1,1,0x20,0x0,,1,0,32,32
+0x2A40,FLAG,Code 71 Transmission Input Speed Low,$5B06,Code 71 Transmission Input Speed Low,$5B06,0,8,1,1,0x8,0x0,,1,0,8,8
+0x2C4D,FLAG,Code 74 Transmission Input Speed Sensor,$5B06,Code 74 Transmission Input Speed Sensor,$5B06,0,8,1,1,0x1,0x0,,1,0,1,1
+0x2E99,FLAG,Code 68 Transmission Slipping,$5B06,Code 68 Transmission Slipping,$5B06,0,8,1,1,0x20,0x0,,1,0,32,32
+0x6294,FLAG,Code 67 TCC Solenoid Failure,$5B06,Code 67 TCC Solenoid Failure,$5B06,0,8,1,1,0x40,0x0,,1,0,0,0
+0x637C,FLAG,Code 73 Pressure Control Solenoid,$5B06,Code 73 Pressure Control Solenoid,$5B06,0,8,1,1,0x2,0x0,,1,0,2,2
+0x7126,FLAG,Code 69 TCC Stuck On,$5B06,Code 69 TCC Stuck On,$5B06,0,8,1,1,0x10,0x0,,1,0,16,16
+0x7418,FLAG,Code 72 Transmission Output Speed Loss,$5B06,Code 72 Transmission Output Speed Loss,$5B06,0,8,1,1,0x4,0x0,,1,0,4,4
+0xEE8,FLAG,Code 66 3 -> 2 Shift Solenoid Failure,$5B06,Code 66 3 -> 2 Shift Solenoid Failure,$5B06,0,8,1,1,0x80,0x0,,1,0,0,0
+0x119D,FLAG,Code 82 1 -> 2 Shift Solenoid Failure,$5B07,Code 82 1 -> 2 Shift Solenoid Failure,$5B07,0,8,1,1,0x2,0x0,,1,0,2,2
+0x374C,FLAG,Code 83 TCC PWM Solenoid Failure,$5B07,Code 83 TCC PWM Solenoid Failure,$5B07,0,8,1,1,0x1,0x0,,1,0,1,1
+0x4247,FLAG,Code 77 MNP Switch,$5B07,Code 77 MNP Switch,$5B07,0,8,1,1,0x20,0x0,,1,0,0,0
+0x5573,FLAG,Code 81 2 -> 3 Shift Solenoid Failure,$5B07,Code 81 2 -> 3 Shift Solenoid Failure,$5B07,0,8,1,1,0x4,0x0,,1,0,4,4
+0x5D9E,FLAG,Code 75 System Voltage Low,$5B07,Code 75 System Voltage Low,$5B07,0,8,1,1,0x80,0x0,,1,0,128,128
+0x778D,FLAG,Code 79 Transmission Overheat,$5B07,Code 79 Transmission Overheat,$5B07,0,8,1,1,0x8,0x0,,1,0,8,8
+0x1FAD,FLAG,Code 87 2 -> 3 Shift Solenoid Stuck Off,$5B08,Code 87 2 -> 3 Shift Solenoid Stuck Off,$5B08,0,8,1,1,0x10,0x0,,1,0,16,16
+0x29A3,FLAG,Code 86 2 -> 3 Shift Solenoid Stuck On,$5B08,Code 86 2 -> 3 Shift Solenoid Stuck On,$5B08,0,8,1,1,0x20,0x0,,1,0,32,32
+0x3C4A,FLAG,Code 89 Maximum Adaptive Long Shift,$5B08,Code 89 Maximum Adaptive Long Shift,$5B08,0,8,1,1,0x4,0x0,,1,0,0,0
+0x72B5,FLAG,Code 85 Undefined Shift Solenoid Failure,$5B08,Code 85 Undefined Shift Solenoid Failure,$5B08,0,8,1,1,0x40,0x0,,1,0,64,64
+0x19AF,CONSTANT,Transmission PROM ID,$5D00,Transmission PROM ID,$5D00,0,16,1,1,,0x0,1.000000 * X,1,1,8075,9495
+0x4AA9,FLAG,Output Speed Not from DRAC,$5D02,Output Speed Not from DRAC,$5D02,0,8,1,1,0x10,0x0,,1,0,0,0
+0x58DB,FLAG,Baro and MAP Sensor Used,$5D02,Baro and MAP Sensor Used,$5D02,0,8,1,1,0x4,0x0,,1,0,0,0
+0x5AB1,FLAG,Force 2nd Gear if in D2 and not Manual,$5D02,Force 2nd Gear if in D2 and not Manual,$5D02,0,8,1,1,0x20,0x0,,1,0,0,0
+0x71F,FLAG,Allow TPS Hysteresis buffer every 25 msec.,$5D02,Allow TPS Hysteresis buffer every 25 msec.,$5D02,0,8,1,1,0x1,0x0,,1,0,1,1
+0x484A,FLAG,Filter 4WD Low Input,$5D03,Filter 4WD Low Input,$5D03,0,8,1,1,0x10,0x0,,1,0,16,16
+0x52CC,FLAG,Filter Shifter Pattern Inputs,$5D03,Filter Shifter Pattern Inputs,$5D03,0,8,1,1,0x2,0x0,,1,0,2,2
+0x6D5B,FLAG,Filter A/C Input,$5D03,Filter A/C Input,$5D03,0,8,1,1,0x4,0x0,,1,0,0,0
+0x6FA3,FLAG,Filter Cruise Control Input,$5D03,Filter Cruise Control Input,$5D03,0,8,1,1,0x8,0x0,,1,0,0,0
+0x787D,FLAG,Filter Range Shifter Inputs,$5D03,Filter Range Shifter Inputs,$5D03,0,8,1,1,0x1,0x0,,1,0,1,1
+0x7D40,CONSTANT,Brake Switch Filter Time,$5D06,Brake Switch Filter Time,$5D06,0,8,1,1,,0x0,X / 160,1,0,4,4
+0x1F81,CONSTANT,Transmission Baro Scalar,$5D07,Transmission Baro Scalar,$5D07,0,8,1,1,,0x0,.00434028 * X,1,0,121,121
+0x2E36,CONSTANT,Transmission Baro Bias,$5D08,Transmission Baro Bias,$5D08,0,16,1,1,,0x0,1 * X,1,0,3513,3513
+0x4D3A,CONSTANT,Transmission Baro Filter Coefficient,$5D0A,Transmission Baro Filter Coefficient,$5D0A,0,8,1,1,,0x0,X / 256,1,0,10,10
+0x42C,CONSTANT,Transmission Temperature Filter Coefficient,$5D0B,Transmission Temperature Filter Coefficient,$5D0B,0,8,1,1,,0x0,X / 256,1,0,101,101
+0x6D73,CONSTANT,Temperature Filter Coefficient,$5D0C,Temperature Filter Coefficient,$5D0C,0,8,1,1,,0x0,X / 256,1,0,101,101
+0x666E,CONSTANT,Torque Converter Slip Filter Coefficient,$5D0D,Torque Converter Slip Filter Coefficient,$5D0D,0,8,1,1,,0x0,X / 256,1,0,55,55
+0x128,CONSTANT,Powertrain in Motion Flag Reset Time,$5D0E,Powertrain in Motion Flag Reset Time,$5D0E,0,8,1,1,,0x0,22.5 * X,1,0,80,80
+0x4AAA,CONSTANT,Disable Manual Shift Pattern,$5D0F,Disable Manual Shift Pattern,$5D0F,0,8,1,1,,0x0,1 * X,1,0,1,1
+0x6480,CONSTANT,Change in RPM Sample Rate,$5D10,Change in RPM Sample Rate,$5D10,0,8,1,1,,0x0,1 * X,1,0,252,252
+0x4EC6,CONSTANT,Maximum Time between Transmission and Input Pulses,$5D11,Maximum Time between Transmission and Input Pulses,$5D11,0,8,1,1,,0x0, X / 40,1,0,80,80
+0x3705,CONSTANT,PLS/ REV Input Speed Callibration,$5D12,PLS/ REV Input Speed Callibration,$5D12,0,16,1,1,,0x0,X,1,0,16930,16930
+0x409C,CONSTANT,Transmission Input Speed Filter Coefficient,$5D14,Transmission Input Speed Filter Coefficient,$5D14,0,8,1,1,,0x0,X / 256,1,0,252,252
+0x5608,CONSTANT,Overdrive Ratio,$5D15,Overdrive Ratio,$5D15,0,16,1,1,,0x0,0.000977 * X,1,0,43691,43691
+0x7C1B,CONSTANT,Transmission Output Speed Filter Coefficient,$5D17,Transmission Output Speed Filter Coefficient,$5D17,0,8,1,1,,0x0,X / 256,1,0,252,252
+0xDCB,CONSTANT,Maximum Time for TOS Signal,$5D18,Maximum Time for TOS Signal,$5D18,0,8,1,1,,0x0,25 * X,1,0,2,2
+0x13EC,CONSTANT,RPM/VSS Ratio,$5D19,RPM/VSS Ratio,$5D19,0,16,1,1,,0x0,0.000977 * X,1,0,43691,43691
+0x27E3,CONSTANT,VSS Filter Time Const.,$5D1B,VSS Filter Time Const.,$5D1B,0,8,1,1,,0x0,X / 256,1,0,255,255
+0x46CD,CONSTANT,4wd Low Reduction Ratio,$5D1C,4wd Low Reduction Ratio,$5D1C,0,16,1,1,,0x0,0.000977 * X,1,0,44236,44236
+0x1816,CONSTANT,Scan Tool Speed Value,$5D1E,Scan Tool Speed Value,$5D1E,0,16,1,1,,0x0,0.000977 * X,1,0,47616,47616
+0x242C,CONSTANT,MPH Filter Coefficient,$5D20,MPH Filter Coefficient,$5D20,0,8,1,1,,0x0,X / 256,1,0,252,252
+0x4F72,CONSTANT,TPS to Enable Kickdown Mode,$5D21,TPS to Enable Kickdown Mode,$5D21,0,8,1,1,,0x0,0.390625 * X,1,0,223,223
+0x6A65,CONSTANT,TPS to Disable Kickdown Mode,$5D22,TPS to Disable Kickdown Mode,$5D22,0,8,1,1,,0x0,0.390625 * X,1,0,220,220
+0x4FCD,CONSTANT,Minimum Engine RPM,$5D23,Minimum Engine RPM,$5D23,0,16,1,1,,0x0,(1 * X) / 8,1,0,2400,2400
+0x6FBD,CONSTANT,Minimum TOS RPM,$5D25,Minimum TOS RPM,$5D25,0,16,1,1,,0x0,(1 * X) / 8,1,0,80,80
+0x4C1C,CONSTANT,Minimum TIS RPM,$5D27,Minimum TIS RPM,$5D27,0,16,1,1,,0x0,(1 * X) / 8,1,0,80,80
+0x28,CONSTANT,Time to Limit Shifts after TCC Action,$5D30,Time to Limit Shifts after TCC Action,$5D30,0,8,1,1,,0x0,X / 10,1,0,0,0
+0xC0B,CONSTANT,Maximum Time to Limit 3 -> 2 Shift when Limiting 4 -> 2 Shift,$5D31,Maximum Time to Limit 3 -> 2 Shift when Limiting 4 -> 2 Shift,$5D31,0,8,1,1,,0x0,X / 10,1,0,0,0
+0x5975,CONSTANT,Lower 4 -> 2 Shift Limiting Time,$5D32,Lower 4 -> 2 Shift Limiting Time,$5D32,0,8,1,1,,0x0,X / 10,1,0,0,0
+0x1F16,CONSTANT,Upper 4 -> 2 Shift Limiting Time,$5D33,Upper 4 -> 2 Shift Limiting Time,$5D33,0,8,1,1,,0x0,X / 10,1,0,0,0
+0x6185,CONSTANT,Lower Temperature for Preventing Shifts,$5D34,Lower Temperature for Preventing Shifts,$5D34,0,8,1,1,,0x0,0.750000 * X + -40,1,0,40,40
+0x2249,CONSTANT,Upper Temperature for Preventing Shifts,$5D35,Upper Temperature for Preventing Shifts,$5D35,0,8,1,1,,0x0,0.750000 * X + -40,1,0,40,40
+0x367B,CONSTANT,Lower Cold Shift Temperature,$5D36,Lower Cold Shift Temperature,$5D36,0,8,1,1,,0x0,0.750000 * X + -40,1,0,40,40
+0x620C,CONSTANT,Upper Cold Shift Temperature,$5D37,Upper Cold Shift Temperature,$5D37,0,8,1,1,,0x0,0.750000 * X + -40,1,0,40,40
+0x2FD9,CONSTANT,Baro Shift Point Gain,$5D38,Baro Shift Point Gain,$5D38,0,8,1,1,,0x0,(X - 128) / 128,1,0,128,128
+0x65BA,CONSTANT,"Downshift MPH 4 -> 3, 3 -> 2 Shift",$5D3A,"Downshift MPH 4 -> 3, 3 -> 2 Shift",$5D3A,0,8,1,1,,0x0,0.5 * X,1,0,0,0
+0xBAD,CONSTANT,"Upshift MPH 2 -> 3, 3 -> 4 Shift",$5D3B,"Upshift MPH 2 -> 3, 3 -> 4 Shift",$5D3B,0,8,1,1,,0x0,0.5 * X,1,0,255,255
+0x1D7,CONSTANT,MPH for Forced 1 -> 2 Shift,$5D3C,MPH for Forced 1 -> 2 Shift,$5D3C,0,8,1,1,,0x0,0.5 * X,1,1,75,90
+0x170D,CONSTANT,MPH for Forced 2 -> 1 Shift,$5D3D,MPH for Forced 2 -> 1 Shift,$5D3D,0,8,1,1,,0x0,0.5 * X,1,0,70,70
+0x3F4B,TABLE,Upshift MPH vs. Shift,$5D3E,Upshift MPH vs. Shift,$5D3E,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x2314,TABLE,Downshift MPH vs. Shift,$5D41,Downshift MPH vs. Shift,$5D41,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x64BE,TABLE,Upshift MPH for Hot Engine Mode vs. Shift,$5D44,Upshift MPH for Hot Engine Mode vs. Shift,$5D44,0,8,3,1,,0x0, 0.5 * X,3,0,,
+0x5DD7,TABLE,Downshift MPH for Hot Engine Mode vs. Shift,$5D47,Downshift MPH for Hot Engine Mode vs. Shift,$5D47,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x4EC9,TABLE,Upshift MPH for Hot Mode vs. Shift,$5D4A,Upshift MPH for Hot Mode vs. Shift,$5D4A,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x4DE7,TABLE,Downshift MPH for Hot Mode vs. Shift,$5D4D,Downshift MPH for Hot Mode vs. Shift,$5D4D,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x3179,TABLE,Upshift MPH Cold Modifier vs. Shift,$5D50,Upshift MPH Cold Modifier vs. Shift,$5D50,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x3D7E,TABLE,Downshift MPH Cold Modifier vs. Shift,$5D53,Downshift MPH Cold Modifier vs. Shift,$5D53,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x40E6,TABLE,Upshift RPM vs. Shift,$5D56,Upshift RPM vs. Shift,$5D56,0,16,3,1,,0x0,(1 * X) / 8,3,0,,
+0x46CC,TABLE,Upshift RPM Cold Modifier vs. Shift,$5D5C,Upshift RPM Cold Modifier vs. Shift,$5D5C,0,16,3,1,,0x1,(1 * X) / 8,0,0,,
+0x7713,TABLE,Upshift RPM for Hot Mode vs. Shift,$5D62,Upshift RPM for Hot Mode vs. Shift,$5D62,0,16,3,1,,0x0,(1 * X) / 8,0,0,,
+0x55F,TABLE,Upshift RPM for Hot Engine Mode vs. Shift,$5D68,Upshift RPM for Hot Engine Mode vs. Shift,$5D68,0,16,3,1,,0x0,(1 * X) / 8,0,0,,
+0x76AE,TABLE,Manual Upshift/ Downshift MPH vs. TPS,$5D6E,Manual Upshift/ Downshift MPH vs. TPS,$5D6E,0,8,17,6,,0x4,0.5 * X,102,0,,
+0xD0D,TABLE,Cruise Control Upshift/ Downshift MPH vs. TPS,$5DD4,Cruise Control Upshift/ Downshift MPH vs. TPS,$5DD4,0,8,17,6,,0x4,0.5 * X,102,0,,
+0xC69,TABLE,Upshift/ Downshift MPH vs. TPS,$5E3A,Upshift/ Downshift MPH vs. TPS,$5E3A,0,8,17,6,,0x4,0.5 * X,102,0,,
+0x50E,TABLE,Cold Engine Shift MPH vs. TPS,$5EA0,Cold Engine Shift MPH vs. TPS,$5EA0,0,8,17,6,,0x4,0.5 * X,102,0,,
+0x4B23,CONSTANT,Maximum MPH for Low Speed Line Pressure Handling (P/N),$5F11,Maximum MPH for Low Speed Line Pressure Handling (P/N),$5F11,0,8,1,1,,0x0,0.5 * X,1,0,16,16
+0x7945,CONSTANT,Maximum MPH for Low Speed Line Pressure Handling (Drive),$5F12,Maximum MPH for Low Speed Line Pressure Handling (Drive),$5F12,0,8,1,1,,0x0,0.5 * X,1,0,16,16
+0x2E6A,CONSTANT,Added Low Speed Line Pressure (P/N),$5F13,Added Low Speed Line Pressure (P/N),$5F13,0,8,1,1,,0x0,1 * X,1,0,5,5
+0x3057,CONSTANT,Added Low Speed Line Pressure (Drive),$5F14,Added Low Speed Line Pressure (Drive),$5F14,0,8,1,1,,0x0,1 * X,1,0,5,5
+0x13DE,CONSTANT,Added Low Speed Line Pressure (Reverse),$5F15,Added Low Speed Line Pressure (Reverse),$5F15,0,8,1,1,,0x0,1 * X,1,0,5,5
+0x7204,TABLE,Line Pressure Offset for A/C On vs. Gear,$5F21,Line Pressure Offset for A/C On vs. Gear,$5F21,0,8,4,1,,0x0,1 * X,4,0,,
+0x6456,TABLE,TPS Break Points vs. Table Offset,$5F28,TPS Break Points vs. Table Offset,$5F28,0,8,4,1,,0x0,0.390625 * X,4,0,,
+0xC0F,CONSTANT,Maximum Allowed Line Pressure,$5F2C,Maximum Allowed Line Pressure,$5F2C,0,8,1,1,,0x0,1 * X,1,0,90,90
+0x2E39,TABLE,Line Pressure Modulation Time vs. Shift,$5F2D,Line Pressure Modulation Time vs. Shift,$5F2D,0,8,3,1,,0x0,X / 40,3,0,,
+0x2A0B,TABLE,PE Line Pressure vs. Input Speed,$5F30,PE Line Pressure vs. Input Speed,$5F30,0,8,17,1,,0x0,(1 * X) - 128,16,5,,
+0x69B0,TABLE,Line Pressure Offset vs. MAT,$5F41,Line Pressure Offset vs. MAT,$5F41,0,8,17,1,,0x0,(1 * X) - 128,17,0,,
+0x462F,TABLE,Desired Shift Time Altitude Gain vs. TPS vs. Shift,$5F52,Desired Shift Time Altitude Gain vs. TPS vs. Shift,$5F52,0,8,17,3,,0x4,X / 64,51,23,,
+0x5AD8,TABLE,Engine Braking Line Pressure vs. MPH vs. Gear,$5F85,Engine Braking Line Pressure vs. MPH vs. Gear,$5F85,0,8,17,3,,0x4,1 * X,35,0,,
+0x5A26,TABLE,Line Pressure Compensation vs. Temperature vs. RPM (Drive),$5FBB,Line Pressure Compensation vs. Temperature vs. RPM (Drive),$5FBB,0,8,17,8,,0x4,1 * X,136,0,,
+0x2D83,TABLE,Line Pressure Compensation vs. Temperature vs. RPM (Reverse),$6046,Line Pressure Compensation vs. Temperature vs. RPM (Reverse),$6046,0,8,17,8,,0x4,1 * X,136,0,,
+0x7794,TABLE,Low Speed Line Pressure vs. MPH vs. TPS,$60D1,Low Speed Line Pressure vs. MPH vs. TPS,$60D1,0,8,17,5,,0x0,1 * X,85,0,,
+0x65C8,TABLE,Line Pressure Correction vs. % TPS vs. Temperature (2nd Gear),$6129,Line Pressure Correction vs. % TPS vs. Temperature (2nd Gear),$6129,0,8,11,4,,0x4,(1 * X) - 128,44,20,,
+0xE34,TABLE,Line Pressure Correction vs. % TPS vs. Temperature (3rd Gear),$6158,Line Pressure Correction vs. % TPS vs. Temperature (3rd Gear),$6158,0,8,11,4,,0x4,(1 * X) - 128,44,21,,
+0x7A2D,TABLE,Line Pressure Correction vs. % TPS vs. Temperature (4th Gear),$6187,Line Pressure Correction vs. % TPS vs. Temperature (4th Gear),$6187,0,8,11,4,,0x4,(1 * X) - 128,44,0,,
+0x1BEF,TABLE,Added Line Pressure vs. TPS vs. 0 - 64 MPH,$61B6,Added Line Pressure vs. TPS vs. 0 - 64 MPH,$61B6,0,8,17,17,,0x0,1 * X,289,0,,
+0x3217,TABLE,Added Line Pressure vs. TPS vs. 64 - 128 MPH,$62DA,Added Line Pressure vs. TPS vs. 64 - 128 MPH,$62DA,0,8,17,17,,0x0,1 * X,289,0,,
+0x2CB,TABLE,Load Based Pressure Offset vs. TPS vs. Gear,$6643,Load Based Pressure Offset vs. TPS vs. Gear,$6643,0,8,17,3,,0x4,(1 * X) - 128,51,39,,
+0x51ED,TABLE,2 -> 1 Line Pressure Modifier vs. MPH,$66DF,2 -> 1 Line Pressure Modifier vs. MPH,$66DF,0,8,17,1,,0x0,(1 * X) - 128,17,0,,
+0x759B,TABLE,3 -> 2 Line Pressure Modifier vs. MPH,$66F3,3 -> 2 Line Pressure Modifier vs. MPH,$66F3,0,8,17,1,,0x0,(1 * X) - 128,17,0,,
+0x51FA,TABLE,4 -> 3 Line Pressure Modifier vs. MPH,$6707,4 -> 3 Line Pressure Modifier vs. MPH,$6707,0,8,17,1,,0x0,(1 * X) - 128,17,0,,
+0x54B,TABLE,Engage MPH vs. Gear,$6AEE,Engage MPH vs. Gear,$6AEE,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x398E,TABLE,Release MPH vs. Gear,$6AF1,Release MPH vs. Gear,$6AF1,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x16AF,TABLE,Hot Transmission Engage MPH vs. Gear,$6AF4,Hot Transmission Engage MPH vs. Gear,$6AF4,0,8,3,1,,0x0,0.5 * X,3,0,,
+0xDA0,TABLE,Hot Transmission Release MPH vs. Gear,$6AF7,Hot Transmission Release MPH vs. Gear,$6AF7,0,8,3,1,,0x0,0.5 * X,3,0,,
+0x7672,TABLE,Normal Mode Release MPH vs. TPS vs. Gear,$6AFA,Normal Mode Release MPH vs. TPS vs. Gear,$6AFA,0,8,17,3,,0x4,0.5 * X,51,0,,
+0x50EE,TABLE,Hot Mode Release MPH vs. TPS vs. Gear,$6B71,Hot Mode Release MPH vs. TPS vs. Gear,$6B71,0,8,17,3,,0x4,0.5 * X,51,0,,
+0x4E06,TABLE,Cruise Control On Release MPH vs. TPS vs. Gear,$6BA4,Cruise Control On Release MPH vs. TPS vs. Gear,$6BA4,0,8,17,2,,0x4,0.5 * X,34,0,,
+0x5255,TABLE,Normal Mode Engage MPH vs. TPS vs. Gear,$6BC6,Normal Mode Engage MPH vs. TPS vs. Gear,$6BC6,0,8,17,3,,0x4,0.5 * X,51,0,,
+0x573A,TABLE,Hot Mode Engage MPH vs. TPS vs. Gear,$6C3D,Hot Mode Engage MPH vs. TPS vs. Gear,$6C3D,0,8,17,3,,0x4,0.5 * X,51,0,,
+0x6C97,TABLE,Cruise Control On Engage MPH vs. TPS vs. Gear,$6C70,Cruise Control On Engage MPH vs. TPS vs. Gear,$6C70,0,8,17,2,,0x4,0.5 * X,34,0,,
+0x2428,TABLE,Line Pressure Rising,$6E5C,Line Pressure Rising,$6E5C,0,8,17,17,,0x0,X * 19.53,289,176,,
+0x64BC,TABLE,Line Pressure Falling,$6F80,Line Pressure Falling,$6F80,0,8,17,17,,0x0,X * 19.53,289,245,,
+0x3441,FLAG,,,Force OL Idle,$FE9F,,8,1,1,0x1,0x0,,0,0,,
+0x7E35,FLAG,,,Disable CL Fuelling Globally,$FE9F,,8,1,1,0x2,0x0,,0,0,,

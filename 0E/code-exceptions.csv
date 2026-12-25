@@ -1,0 +1,102 @@
+0E PC,source line,0E listing,31 PC,31 bytes,31 instruction,reason,BMHM span,review note
+$72B0,20147,CMPA 5,$71B0,81 05,CMPA #$05,check operand,boot_diagnostic_and_adaptive_validation;boot_serial_and_factory_admission,Immediate marker missing or different addressing
+$72E1,20186,CMPA #$0E,$71E1,81 31,CMPA #$31,check operand,boot_diagnostic_and_adaptive_validation,Mask ID compare
+$7316,20231,LDD #$0012,$7216,CC 00 0B,LDD #$000B,check operand,boot_diagnostic_and_adaptive_validation;retained_area_validation,Startup clear length as printed
+$7328,20239,LDD #115,$7228,CC 00 B1,LDD #$00B1,check operand,boot_diagnostic_and_adaptive_validation;retained_area_validation,Startup clear length as printed
+$7E8D,,,$7D8D,CF,STOP,no listing row,fuel_mode_and_AE,Inspect source text and instruction boundary
+$8A4D,24684,LDAA #190,$894D,86 C0,LDAA #$C0,check operand,AFR_base,High coolant clamp as printed
+$8BFF,,,$8AFF,14 3F 20,"BSET $3F,#$20",no listing row,PE_state,BSET appears without PC
+$8CB5,25127,SBA ' A - B REG,$8BB5,10,SBA,unparsed operand,PE_state,Inspect source text and instruction boundary
+$8D02,,,$8C02,5C,INCB,no listing row,PE_state,Inspect source text and instruction boundary
+$8D7C,25293,SUBD L081A				OLD MPH,$8C7C,B3 08 1A,SUBD $081A,unparsed operand,BLM_cell_selection,Inspect source text and instruction boundary
+$8D7F,25294,BCC L8D85				BR IF POS RESULT,$8C7F,24 04,BCC $8C85,unparsed operand,BLM_cell_selection,Inspect source text and instruction boundary
+$8D81,25296,NEGA HANDLE NEG VSS DIFF,$8C81,40,NEGA,unparsed operand,BLM_cell_selection,Inspect source text and instruction boundary
+$8D83,25298,SBCA #$00				ROUND,$8C83,82 00,SBCA #$00,unparsed operand,BLM_cell_selection,Inspect source text and instruction boundary
+$8D85,25299,STD L0818				DIFF VSS,$8C85,FD 08 18,STD $0818,unparsed operand,BLM_cell_selection,Inspect source text and instruction boundary
+$92DF,26156,ORAB #$01				' SET B0,$91DF,CA 01,ORAB #$01,unparsed operand,IAC_step_service,Inspect source text and instruction boundary
+$9647,26770,"BRSET LS,#$40,L9671",$9547,12 A2 40 26,"BRSET $A2,#$40,$9571",unparsed operand,IAC_transition_and_error,Malformed IAC branch operands
+$964B,26772,"BRSET L4F21,#$10,L9671",$954B,12 A2 10 22,"BRSET $A2,#$10,$9571",check operand,IAC_transition_and_error,Malformed IAC branch operands
+$9DA6,,,$9CA6,CE 50 3C,LDX #$503C,no listing row,IAC_derivative,Inspect source text and instruction boundary
+,,,$AAE4,12 A4 08 07,"BRSET $A4,#$08,$AAEF",31 insertion,spark_limits_override,Select second torque retard limit
+,,,$AAE8,13 A4 17 0B,"BRCLR $A4,#$17,$AAF7",31 insertion,spark_limits_override,Select second torque retard limit
+,,,$AAEC,FC 41 4C,LDD $414C,31 insertion,spark_limits_override,Select second torque retard limit
+$B10D,,FCB $96 | LDAA L009F,$B018,96 9F,LDAA $9F,ambiguous label,pattern_request,Inspect source text and instruction boundary
+$B422,,,$B32D,BD B3 34,JSR $B334,no listing row,shift_observation_and_qualifiers,Alternate entry inside listed BRCLR
+$B425,,,$B330,BD B3 67,JSR $B367,no listing row,shift_observation_and_qualifiers,Alternate entry inside listed BRCLR
+$B428,,,$B333,39,RTS,no listing row,shift_observation_and_qualifiers,Alternate entry inside listed BRCLR
+$BA94,32946,FCB $F6,$B99F,F6 01 1A,LDAB $011A,different mnemonic,adaptive_restore_and_neutralize,Entry printed as data
+$BA97,32949,FCB $C5,$B9A2,C5 80,BITB #$80,different mnemonic,adaptive_restore_and_neutralize,Entry printed as data
+$BA99,32951,FCB $27,$B9A4,27 47,BEQ $B9ED,different mnemonic,adaptive_restore_and_neutralize,Entry printed as data
+$BAC5,32978,LDAB L032A,$B9D0,B6 03 2B,LDAA $032B,different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BAC8,32979,"SUBB 0,X",$B9D3,AB 00,"ADDA $00,X",different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BACA,32980,"LDAA 0,Y",$B9D5,18 E6 00,"LDAB $00,Y",different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BACE,32983,"STAA 0,X",$B9D9,E7 00,"STAB $00,X",different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BAD0,32984,ABA,$B9DB,10,SBA,different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BB10,33027,"SUBB 0,X",$BA1B,EB 00,"ADDB $00,X",different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BB12,33028,ADDB #128,$BA1D,C0 80,SUBB #$80,different mnemonic,adaptive_restore_and_neutralize,Adaptive checksum arithmetic
+$BCFC,33355,"LDX 0,Y",$BC07,CD EE 06,"LDX $06,Y",check operand,adaptive_shift_learning,Adaptive limit pointer offset
+$C53C,34738,"BRCLR L00A4,#$07,LC577",$C447,13 A4 17 37,"BRCLR $A4,#$17,$C482",check operand,transmission_spark_limit,Include bit 4 in limit gate
+$CB8E,,,$CA99,C0 50,SUBB #$50,no listing row,spark_lookup_inputs,Inspect source text and instruction boundary
+$DABF,38900,"BCLR L00A4,#$02",$D9CA,15 A4 12,"BCLR $A4,#$12",check operand,transmission_spark_requests,Clear bit 4 on entry
+,,,$D9D0,12 A2 20 07,"BRSET $A2,#$20,$D9DB",31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9D4,CE 70 D4,LDX #$70D4,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9D7,1F 00 01 11,"BRCLR $00,X,#$01,$D9EC",31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9DB,96 D9,LDAA $D9,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9DD,81 03,CMPA #$03,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9DF,27 0B,BEQ $D9EC,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9E1,81 02,CMPA #$02,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9E3,27 07,BEQ $D9EC,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9E5,96 D7,LDAA $D7,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9E7,B1 70 D3,CMPA $70D3,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9EA,23 03,BLS $D9EF,31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+,,,$D9EC,15 A4 01,"BCLR $A4,#$01",31 insertion,transmission_spark_requests,"Qualify entry by range, gear and threshold"
+$DAEE,38923,BCS LDAF8,$DA18,25 08,BCS $DA22,check operand,transmission_spark_requests,Branch to countdown admission
+,,,$DA22,13 A4 02 09,"BRCLR $A4,#$02,$DA2F",31 insertion,transmission_spark_requests,Arm bit 4 and load countdown
+,,,$DA26,14 A4 10,"BSET $A4,#$10",31 insertion,transmission_spark_requests,Arm bit 4 and load countdown
+,,,$DA29,B6 70 D2,LDAA $70D2,31 insertion,transmission_spark_requests,Arm bit 4 and load countdown
+,,,$DA2C,B7 01 5E,STAA $015E,31 insertion,transmission_spark_requests,Arm bit 4 and load countdown
+,,,$DA7F,12 A4 10 25,"BRSET $A4,#$10,$DAA8",31 insertion,transmission_spark_requests,Dispatch bit 4
+,,,$DAA8,5F,CLRB,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAA9,B6 70 D2,LDAA $70D2,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAAC,8F,XGDX,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAAD,5F,CLRB,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAAE,B6 01 5E,LDAA $015E,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAB1,03,FDIV,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAB2,8F,XGDX,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAB3,F6 55 F3,LDAB $55F3,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAB6,3D,MUL,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAB7,B7 01 5A,STAA $015A,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DABA,7A 01 5E,DEC $015E,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DABD,13 A4 04 10,"BRCLR $A4,#$04,$DAD1",31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAC1,B6 01 5A,LDAA $015A,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAC4,B1 55 F4,CMPA $55F4,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAC7,22 08,BHI $DAD1,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAC9,B6 55 F4,LDAA $55F4,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DACC,B7 01 5A,STAA $015A,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DACF,20 05,BRA $DAD6,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAD1,B6 01 5E,LDAA $015E,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAD4,26 0B,BNE $DAE1,31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAD6,15 A4 10,"BCLR $A4,#$10",31 insertion,transmission_spark_requests,Scale request and release bit 4
+,,,$DAD9,20 06,BRA $DAE1,31 insertion,transmission_spark_requests,Scale request and release bit 4
+$DB74,39018,"BRCLR L00A4,#$07,LDB7B",$DAE2,13 A4 17 03,"BRCLR $A4,#$17,$DAE9",check operand,transmission_spark_requests,Include bit 4 in alternate path gate
+$DC8D,,,$DBFB,CE 30 00,LDX #$3000,no listing row,MAT_acquisition_diagnostics,Inspect source text and instruction boundary
+$E79D,41213,"ANDA #$20				: B5, XMISH COMPONET SLIPPING",$E70B,84 20,ANDA #$20,unparsed operand,fault_aggregation,Inspect source text and instruction boundary
+$E7F1,,,$E75F,12 3B 04 2F,"BRSET $3B,#$04,$E792",no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E7F5,,,$E763,CE 5B 00,LDX #$5B00,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E7F8,,,$E766,1F 00 40 24,"BRCLR $00,X,#$40,$E78E",no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E7FC,,,$E76A,B6 01 60,LDAA $0160,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E7FF,,,$E76D,F6 08 2D,LDAB $082D,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E802,,,$E770,E1 13,"CMPB $13,X",no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E804,,,$E772,25 0E,BCS $E782,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E806,,,$E774,13 16 40 16,"BRCLR $16,#$40,$E78E",no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E80A,,,$E778,4C,INCA,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E80B,,,$E779,A1 14,"CMPA $14,X",no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E80D,,,$E77B,25 12,BCS $E78F,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E80F,,,$E77D,15 16 40,"BCLR $16,#$40",no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$E812,,,$E780,20 0C,BRA $E78E,no listing row,local_DTCs_and_long_shift,Listing skips start of diagnostic routine
+$EE88,42376,"CMPA $06,X",$EDF6,A1 A6,"CMPA $A6,X",check operand,local_DTCs_and_long_shift,DTC counter threshold offset as printed
+$F412,,,$F380,CE 00 09,LDX #$0009,no listing row,clear_B,Inspect source text and instruction boundary
+$F476,,,$F3E4,B6 30 66,LDAA $3066,no listing row,heartbeat_and_board_flush,Alternate entry at F476 implies 3066 toggle
+$F479,,,$F3E7,88 80,EORA #$80,no listing row,heartbeat_and_board_flush,Alternate entry at F476 implies 3066 toggle
+$F47B,,,$F3E9,B7 30 66,STAA $3066,no listing row,heartbeat_and_board_flush,Alternate entry at F476 implies 3066 toggle
+$F47E,,,$F3EC,39,RTS,no listing row,heartbeat_and_board_flush,Alternate entry at F476 implies 3066 toggle
