@@ -13,6 +13,22 @@ established behavior. Record port-specific assumptions and pending checks with
 the image they apply to. For address and RAM comparisons between the two stock
 programs, see [BAMW and BMHM bus selections](../docs/investigations/BAMW_BMHM_SELECT_AND_RAM.md).
 
+## Hardware mapping for V6 R4
+
+These references document the historical V6 R4 port. They separate the HC11
+register move to `$3000` from board-specific I/O remaps, changes to interrupt
+handling and output requests that stop in RAM.
+
+- [Hardware map (PDF)](D8-7427-Hardware-Map.pdf) covers initialization, port
+  masks, ADC routing, fuel and spark commands, and knock processing.
+- [Searchable hardware index (HTML)](D8-7427-Hardware-Index.html) includes
+  97 entries with instruction traces. Download the file and open it locally
+  to search by signal, address or program counter.
+
+The comparison uses R4 and reconstructed BMHM bytes, plus the BAMW listing
+and ROM-derived address records. The checks cover software behavior only.
+The V3 async-idle trial below uses separate images.
+
 ## Async-idle trial
 
 The current candidate changes the BPW thresholds so the port can select steady
