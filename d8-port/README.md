@@ -13,6 +13,14 @@ established behavior. Record port-specific assumptions and pending checks with
 the image they apply to. For address and RAM comparisons between the two stock
 programs, see [BAMW and BMHM bus selections](../docs/investigations/BAMW_BMHM_SELECT_AND_RAM.md).
 
+## Code history
+
+[Trace the D8 port changes](D8-Code-History.md) from the 0.4.3 builds
+through V6 R4. The [hook list](D8-Code-History.md#hook-list) pairs each
+displaced D8 operation with its 7427 destination. The
+[build comparison](D8-Code-History.md#identify-a-saved-build) identifies
+code and ALDL layouts independently of routine tuning edits.
+
 ## Hardware mapping for V6 R4
 
 These references document the historical V6 R4 port. They separate the HC11
