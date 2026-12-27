@@ -1,0 +1,3814 @@
+{
+  "decode_configuration": {
+    "CSCTL": "AC",
+    "CSGADR": "00",
+    "CSGSIZ": "CB",
+    "CSSTRH": "00",
+    "INIT": "03",
+    "relocated_register_base": "3000",
+    "reset_INIT_address": "103D",
+    "status": "F1 interpretation of programmed stock configuration; not proof of fitted device wiring"
+  },
+  "default_unknown_register_policy": "deny read/write/reuse until explicitly bound; absent entry is unknown",
+  "provenance": [
+    {
+      "commit": "6eb6512afb698684d28f41c567dbe4641e4c9125",
+      "path": "pseudo-source/reference/physical_bus_contract.md"
+    },
+    {
+      "commit": "6eb6512afb698684d28f41c567dbe4641e4c9125",
+      "path": "docs/analysis/FACTORY_EXTENSION_MEMORY_INTERFACE.md"
+    },
+    {
+      "commit": "6eb6512afb698684d28f41c567dbe4641e4c9125",
+      "path": "docs/investigations/REVB_CS_EN_ADDRESS_MAP.md"
+    },
+    {
+      "commit": "6eb6512afb698684d28f41c567dbe4641e4c9125",
+      "path": "docs/ASIC_HARDWARE_REGISTER_CONTRACT.md"
+    },
+    {
+      "commit": "6eb6512afb698684d28f41c567dbe4641e4c9125",
+      "path": "hac31_romsim/romsim/profiles/gm_16197427_31.json"
+    },
+    {
+      "commit": "6eb6512afb698684d28f41c567dbe4641e4c9125",
+      "path": "semantic-graph/indexes/hardware.json"
+    }
+  ],
+  "regions": [
+    {
+      "allocation": "unproven; denied",
+      "end": "03FF",
+      "kind": "internal_ram",
+      "restriction": "F1 1 KiB, INIT03; occupied by firmware, no automatic grants",
+      "start": "0000"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "0DFF",
+      "kind": "external_general_select",
+      "restriction": "fitted backing/aliases unproven",
+      "start": "0400"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "0FFF",
+      "kind": "conditional_eeprom_or_external",
+      "restriction": "conditional CONFIG overlay; no writes granted",
+      "start": "0E00"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "1FFF",
+      "kind": "external_general_select",
+      "restriction": "fitted backing/aliases unproven",
+      "start": "1000"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "2FFF",
+      "kind": "program_select_unknown",
+      "restriction": "backing unproven",
+      "start": "2000"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "305F",
+      "kind": "hc11_registers",
+      "restriction": "INIT03 relocated internal register page",
+      "start": "3000"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "37FF",
+      "kind": "external_io1",
+      "restriction": "CSIO1",
+      "start": "3060"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "3FBF",
+      "kind": "external_io2",
+      "restriction": "CSIO2",
+      "start": "3800"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "3FFF",
+      "kind": "asic_window",
+      "restriction": "within CSIO2",
+      "start": "3FC0"
+    },
+    {
+      "allocation": "unproven; denied",
+      "end": "FFFF",
+      "kind": "program_image",
+      "restriction": "runtime writes prohibited",
+      "start": "4000"
+    }
+  ],
+  "registers": {
+    "3000": {
+      "address": "3000",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "77E2",
+          "7812",
+          "787C",
+          "78E0",
+          "AEA7"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7120"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "storage",
+      "model_name": "PORTA / timer pin status",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_CORE"
+    },
+    "3001": {
+      "address": "3001",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC97",
+            "argument": "$3000",
+            "bytes": [
+              "3001"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+1",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC97",
+            "argument": "$3000",
+            "bytes": [
+              "3001"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+1",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC97",
+            "argument": "$3000",
+            "bytes": [
+              "3001"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+1",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC97"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3002": {
+      "address": "3002",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AEB1"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "input",
+      "model_name": "PORTG",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_CORE"
+    },
+    "3003": {
+      "address": "3003",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC8B",
+            "argument": "$3000",
+            "bytes": [
+              "3003"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+3",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC8B",
+            "argument": "$3000",
+            "bytes": [
+              "3003"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+3",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC8B",
+            "argument": "$3000",
+            "bytes": [
+              "3003"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+3",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC8B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3008": {
+      "address": "3008",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "9251",
+          "D162",
+          "D168",
+          "F275",
+          "F27B"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "C574",
+            "caller": "C56F",
+            "context": "C56F",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "C574",
+            "caller": "C56F",
+            "context": "C56F",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "C574",
+            "caller": "C56F",
+            "context": "C56F",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "C590",
+            "caller": "C583",
+            "context": "C583",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "C590",
+            "caller": "C583",
+            "context": "C583",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "C590",
+            "caller": "C583",
+            "context": "C583",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "CEE7",
+            "caller": "CEDB",
+            "context": "CEBB",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "CEE7",
+            "caller": "CEDB",
+            "context": "CEBB",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "CEE7",
+            "caller": "CEDB",
+            "context": "CEBB",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "DC01",
+            "caller": "DBFB",
+            "context": "DBFB",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "DC01",
+            "caller": "DBFB",
+            "context": "DBFB",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "DC01",
+            "caller": "DBFB",
+            "context": "DBFB",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F212",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F212",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F212",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F221",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F221",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F221",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F230",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F230",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "F230",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "FA63",
+            "caller": "FA5B",
+            "context": "793D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F275",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "FA63",
+            "caller": "FA5B",
+            "context": "FA5B",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "FA63",
+            "caller": "FA5B",
+            "context": "793D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27B",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "FA63",
+            "caller": "FA5B",
+            "context": "FA5B",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "FA63",
+            "caller": "FA5B",
+            "context": "793D",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          },
+          {
+            "access_pc": "F27D",
+            "argument": "$3000",
+            "bytes": [
+              "3008"
+            ],
+            "call": "FA63",
+            "caller": "FA5B",
+            "context": "FA5B",
+            "expression": "entry_X+8",
+            "helper": "F275",
+            "target": "F275"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "7122",
+          "D162",
+          "D16A",
+          "F275",
+          "F27D"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "input_selector",
+      "model_name": "PORTD / sensor-interface control candidate",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SENSOR_ADC"
+    },
+    "3009": {
+      "address": "3009",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC9B",
+            "argument": "$3000",
+            "bytes": [
+              "3009"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+9",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC9B",
+            "argument": "$3000",
+            "bytes": [
+              "3009"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+9",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC9B",
+            "argument": "$3000",
+            "bytes": [
+              "3009"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+9",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC9B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "300B": {
+      "address": "300B",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "75CE",
+          "7601"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC83",
+            "argument": "$3000",
+            "bytes": [
+              "300B"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+11",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC83",
+            "argument": "$3000",
+            "bytes": [
+              "300B"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+11",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC83",
+            "argument": "$3000",
+            "bytes": [
+              "300B"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+11",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "75CE",
+          "7601",
+          "CC83"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "300C": {
+      "address": "300C",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC7D",
+            "argument": "$3000",
+            "bytes": [
+              "300C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+12",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC7D",
+            "argument": "$3000",
+            "bytes": [
+              "300C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+12",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC7D",
+            "argument": "$3000",
+            "bytes": [
+              "300C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+12",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC7D"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "300D": {
+      "address": "300D",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC7F",
+            "argument": "$3000",
+            "bytes": [
+              "300D"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+13",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC7F",
+            "argument": "$3000",
+            "bytes": [
+              "300D"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+13",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC7F",
+            "argument": "$3000",
+            "bytes": [
+              "300D"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+13",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC7F"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "300E": {
+      "address": "300E",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "745E",
+          "74F1",
+          "75DD",
+          "75E5",
+          "7610",
+          "7618",
+          "77D6",
+          "7806",
+          "78B5",
+          "78C8",
+          "7919",
+          "792C",
+          "7A62"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "counter",
+      "model_name": "TCNT free-running counter",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_TIMER"
+    },
+    "300F": {
+      "address": "300F",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "745E",
+          "74F1",
+          "75DD",
+          "75E5",
+          "7610",
+          "7618",
+          "77D6",
+          "7806",
+          "78B5",
+          "78C8",
+          "7919",
+          "792C",
+          "7A62"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3010": {
+      "address": "3010",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AF7B",
+          "AF83"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "capture",
+      "model_name": "TIC1",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_TIMER"
+    },
+    "3011": {
+      "address": "3011",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AF7B",
+          "AF83"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3012": {
+      "address": "3012",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7425",
+          "AE67"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "capture",
+      "model_name": "TIC2",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_TIMER"
+    },
+    "3013": {
+      "address": "3013",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7425",
+          "AE67"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3016": {
+      "address": "3016",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7503"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "timer_output",
+      "model_name": "TOC1",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "FUEL_SCHED_TIMER"
+    },
+    "3017": {
+      "address": "3017",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7503"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "301A": {
+      "address": "301A",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "793D",
+          "7A65"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7464",
+          "7943"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "timer_output",
+      "model_name": "TOC3",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SCHEDULER"
+    },
+    "301B": {
+      "address": "301B",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "793D",
+          "7A65"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7464",
+          "7943"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "301C": {
+      "address": "301C",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7819",
+          "78FC",
+          "7914"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7626",
+          "7824",
+          "793A"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "timer_output",
+      "model_name": "TOC4 compare",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "FUEL_SCHED_TIMER"
+    },
+    "301D": {
+      "address": "301D",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7819",
+          "78FC",
+          "7914"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7626",
+          "7824",
+          "793A"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "301E": {
+      "address": "301E",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "77E9",
+          "7898",
+          "78B0"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "75F3",
+          "77F4",
+          "78D6"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "timer_output",
+      "model_name": "TOC5/TIC4 compare",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "FUEL_SCHED_TIMER"
+    },
+    "301F": {
+      "address": "301F",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "77E9",
+          "7898",
+          "78B0"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "75F3",
+          "77F4",
+          "78D6"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3020": {
+      "address": "3020",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "75CB",
+          "75E2",
+          "75FE",
+          "7615",
+          "77EE",
+          "781E",
+          "7883",
+          "78C5",
+          "78E7",
+          "7929"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "75CB",
+          "75E2",
+          "75FE",
+          "7615",
+          "77EE",
+          "781E",
+          "7883",
+          "78C5",
+          "78E7",
+          "7929"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "timer_output",
+      "model_name": "TCTL1 output compare action",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "FUEL_SCHED_TIMER"
+    },
+    "3021": {
+      "address": "3021",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC8F",
+            "argument": "$3000",
+            "bytes": [
+              "3021"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+33",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC8F",
+            "argument": "$3000",
+            "bytes": [
+              "3021"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+33",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC8F",
+            "argument": "$3000",
+            "bytes": [
+              "3021"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+33",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC8F"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3022": {
+      "address": "3022",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "77DF",
+          "780F",
+          "7880",
+          "78E4",
+          "CC56"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7469",
+          "77DF",
+          "780F",
+          "7880",
+          "78E4",
+          "CC56",
+          "FC31"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "mask",
+      "model_name": "TMSK1 timer interrupt mask",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_TIMER"
+    },
+    "3023": {
+      "address": "3023",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7597",
+          "772B"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "745B",
+          "754D",
+          "75F9",
+          "76E1",
+          "7731",
+          "77DD",
+          "780D",
+          "787A",
+          "78DE",
+          "7948",
+          "CE7E",
+          "FC16",
+          "FC36"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "w1c",
+      "model_name": "TFLG1 write-one-clear flags",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_TIMER"
+    },
+    "3024": {
+      "address": "3024",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7113",
+          "FC3C"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "mask",
+      "model_name": "TMSK2",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "BOOT_WATCHDOG_CPU"
+    },
+    "3025": {
+      "address": "3025",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "FC41"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "w1c",
+      "model_name": "TFLG2",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_TIMER"
+    },
+    "3026": {
+      "address": "3026",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC93",
+            "argument": "$3000",
+            "bytes": [
+              "3026"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+38",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC93",
+            "argument": "$3000",
+            "bytes": [
+              "3026"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+38",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC93",
+            "argument": "$3000",
+            "bytes": [
+              "3026"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+38",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC93"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3027": {
+      "address": "3027",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AF78",
+          "AF7E"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3028": {
+      "address": "3028",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC85",
+            "argument": "$3000",
+            "bytes": [
+              "3028"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+40",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC85",
+            "argument": "$3000",
+            "bytes": [
+              "3028"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+40",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC85",
+            "argument": "$3000",
+            "bytes": [
+              "3028"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+40",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC85"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "302B": {
+      "address": "302B",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC9F",
+            "argument": "$3000",
+            "bytes": [
+              "302B"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+43",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC9F",
+            "argument": "$3000",
+            "bytes": [
+              "302B"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+43",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC9F",
+            "argument": "$3000",
+            "bytes": [
+              "302B"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+43",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC9F"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "sci",
+      "model_name": "SCI BAUD",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ALDL_SCI"
+    },
+    "302C": {
+      "address": "302C",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC81",
+            "argument": "$3000",
+            "bytes": [
+              "302C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+44",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC81",
+            "argument": "$3000",
+            "bytes": [
+              "302C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+44",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC81",
+            "argument": "$3000",
+            "bytes": [
+              "302C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+44",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC81"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "sci",
+      "model_name": "SCI SCCR1",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ALDL_SCI"
+    },
+    "302D": {
+      "address": "302D",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "F7ED",
+          "F7FA",
+          "F807"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7154",
+          "F645",
+          "F7AF",
+          "F811",
+          "F907",
+          "F950",
+          "FA48",
+          "FA57"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "sci",
+      "model_name": "SCI SCCR2",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ALDL_SCI"
+    },
+    "302E": {
+      "address": "302E",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7150",
+          "F608",
+          "F7F1",
+          "F7FE",
+          "F80B",
+          "F8FF",
+          "F90B",
+          "FA2B"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "sci",
+      "model_name": "SCI SCSR",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ALDL_SCI"
+    },
+    "302F": {
+      "address": "302F",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7150",
+          "F902",
+          "F90E"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "F60B",
+          "F8E6",
+          "FA30"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "sci",
+      "model_name": "SCI SCDR",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ALDL_SCI"
+    },
+    "3030": {
+      "address": "3030",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7B79",
+          "D176",
+          "F267"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "C57A",
+            "caller": "C56F",
+            "context": "C56F",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "C595",
+            "caller": "C583",
+            "context": "C583",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "CEED",
+            "caller": "CEDB",
+            "context": "CEBB",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "DC06",
+            "caller": "DBFB",
+            "context": "DBFB",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "F217",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "F226",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "F234",
+            "caller": "F20D",
+            "context": "F20D",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "F24A",
+            "caller": "F245",
+            "context": "F245",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "FA68",
+            "caller": "FA5B",
+            "context": "793D",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "FA68",
+            "caller": "FA5B",
+            "context": "FA5B",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "FA78",
+            "caller": "FA5B",
+            "context": "793D",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          },
+          {
+            "access_pc": "F267",
+            "argument": "$3000",
+            "bytes": [
+              "3030"
+            ],
+            "call": "FA78",
+            "caller": "FA5B",
+            "context": "FA5B",
+            "expression": "entry_X+48",
+            "helper": "F25F",
+            "target": "F25F"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "7521",
+          "7B73",
+          "D171",
+          "F262"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "adc",
+      "model_name": "ADCTL",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SENSOR_ADC"
+    },
+    "3031": {
+      "address": "3031",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7528",
+          "7B7E",
+          "F24C",
+          "FA6B",
+          "FA7B"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "adc",
+      "model_name": "ADR1",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SENSOR_ADC"
+    },
+    "3032": {
+      "address": "3032",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7B81",
+          "F236",
+          "F254"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "adc",
+      "model_name": "ADR2",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SENSOR_ADC"
+    },
+    "3033": {
+      "address": "3033",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7B86",
+          "F23B",
+          "F259"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "adc",
+      "model_name": "ADR3",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SENSOR_ADC"
+    },
+    "3034": {
+      "address": "3034",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7B8B",
+          "C57D",
+          "C599",
+          "CEF1",
+          "D184",
+          "DC0A",
+          "F21A",
+          "F229",
+          "F23F"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "adc",
+      "model_name": "ADR4",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SENSOR_ADC"
+    },
+    "3035": {
+      "address": "3035",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "711A"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3038": {
+      "address": "3038",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7115"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7115"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "storage",
+      "model_name": "OPT2",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "BOOT_WATCHDOG_CPU"
+    },
+    "3039": {
+      "address": "3039",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "710F",
+          "7D89"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "storage",
+      "model_name": "OPTION",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "BOOT_WATCHDOG_CPU"
+    },
+    "303A": {
+      "address": "303A",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "COP service register",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": [
+          "7443",
+          "7448",
+          "79EA",
+          "79ED",
+          "7DB3",
+          "9169",
+          "F2EF",
+          "F2F3",
+          "FA87",
+          "FA8A"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "watchdog",
+      "model_name": "COPRST watchdog service",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "BOOT_WATCHDOG_CPU"
+    },
+    "303C": {
+      "address": "303C",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CCA3",
+            "argument": "$3000",
+            "bytes": [
+              "303C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+60",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCA3",
+            "argument": "$3000",
+            "bytes": [
+              "303C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+60",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCA3",
+            "argument": "$3000",
+            "bytes": [
+              "303C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+60",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CCA3"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "303D": {
+      "address": "303D",
+      "authorization": "deny_by_default",
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "relocation",
+      "model_name": "INIT relocation register",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "HC11_CORE"
+    },
+    "303E": {
+      "address": "303E",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC87",
+            "argument": "$3000",
+            "bytes": [
+              "303E"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+62",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC87",
+            "argument": "$3000",
+            "bytes": [
+              "303E"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+62",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC87",
+            "argument": "$3000",
+            "bytes": [
+              "303E"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+62",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC87"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "303F": {
+      "address": "303F",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "71C6"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "cpu_register",
+        "writers": []
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "storage",
+      "model_name": "CONFIG / EPROM config candidate",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "BOOT_WATCHDOG_CPU"
+    },
+    "305C": {
+      "address": "305C",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CC89",
+            "argument": "$3000",
+            "bytes": [
+              "305C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+92",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC89",
+            "argument": "$3000",
+            "bytes": [
+              "305C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+92",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CC89",
+            "argument": "$3000",
+            "bytes": [
+              "305C"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+92",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CC89"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "305D": {
+      "address": "305D",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CCA7",
+            "argument": "$3000",
+            "bytes": [
+              "305D"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+93",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCA7",
+            "argument": "$3000",
+            "bytes": [
+              "305D"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+93",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCA7",
+            "argument": "$3000",
+            "bytes": [
+              "305D"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+93",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CCA7"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "305E": {
+      "address": "305E",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CCAF",
+            "argument": "$3000",
+            "bytes": [
+              "305E"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+94",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCAF",
+            "argument": "$3000",
+            "bytes": [
+              "305E"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+94",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCAF",
+            "argument": "$3000",
+            "bytes": [
+              "305E"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+94",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CCAF"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "305F": {
+      "address": "305F",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "via_call": [
+          {
+            "access_pc": "CCAB",
+            "argument": "$3000",
+            "bytes": [
+              "305F"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "7100",
+            "expression": "entry_X+95",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCAB",
+            "argument": "$3000",
+            "bytes": [
+              "305F"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC1F",
+            "expression": "entry_X+95",
+            "helper": "CC7C",
+            "target": "CC7C"
+          },
+          {
+            "access_pc": "CCAB",
+            "argument": "$3000",
+            "bytes": [
+              "305F"
+            ],
+            "call": "711C",
+            "caller": "7100",
+            "context": "FC29",
+            "expression": "entry_X+95",
+            "helper": "CC7C",
+            "target": "CC7C"
+          }
+        ],
+        "window": "cpu_register",
+        "writers": [
+          "CCAB"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3060": {
+      "address": "3060",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "A5D4",
+          "AEB7",
+          "F400",
+          "FB4A"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "A5D4",
+          "F409",
+          "FB51"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "RW",
+      "model_behavior": "storage",
+      "model_name": "Board I/O 3060",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "3061": {
+      "address": "3061",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "CCB3"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3062": {
+      "address": "3062",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7509",
+          "750C",
+          "AEBA",
+          "FB14",
+          "FB39",
+          "FB54"
+        ],
+        "role_hint": "shared board hardware latch;shared solenoid/IAC latch",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "7509",
+          "750C",
+          "F411",
+          "FB28",
+          "FB3E",
+          "FB5B"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "RW",
+      "model_behavior": "latch",
+      "model_name": "External 306x latch/status candidate",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "3063": {
+      "address": "3063",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "CCB8"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3064": {
+      "address": "3064",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "F414",
+          "FAD4"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": []
+      },
+      "confidence": "contract_test_item",
+      "model_access": "R",
+      "model_behavior": "input",
+      "model_name": "Board I/O PORT C hypothesis",
+      "model_width_bits": 8,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "3065": {
+      "address": "3065",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "CCBD"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3066": {
+      "address": "3066",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "F3E4"
+        ],
+        "role_hint": "heartbeat port",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "F3E9"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3067": {
+      "address": "3067",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "F41B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3068": {
+      "address": "3068",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "force current hardware command word",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "7BA3",
+          "FB93",
+          "FBCB"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "W",
+      "model_behavior": "latch",
+      "model_name": "External 306x output command candidate",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "3069": {
+      "address": "3069",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "7BA3",
+          "FB93",
+          "FBCB"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "306A": {
+      "address": "306A",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "TCC hardware command word",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "C56B",
+          "CDF3",
+          "FB8A",
+          "FBB9"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "W",
+      "model_behavior": "latch",
+      "model_name": "Unknown board register 306A",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "306B": {
+      "address": "306B",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "C56B",
+          "CDF3",
+          "FB8A",
+          "FBB9"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "306C": {
+      "address": "306C",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "shared governor/TCC hardware command",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "9163",
+          "CDDF",
+          "FB8D",
+          "FBBF"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "W",
+      "model_behavior": "latch",
+      "model_name": "Unknown board register 306C",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "306D": {
+      "address": "306D",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "9163",
+          "CDDF",
+          "FB8D",
+          "FBBF"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "306E": {
+      "address": "306E",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "7128",
+          "FB90",
+          "FBC5"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "W",
+      "model_behavior": "latch",
+      "model_name": "External 306x I/O latch candidate",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "UNKNOWN_306X_BOARD_IO"
+    },
+    "306F": {
+      "address": "306F",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io1",
+        "writers": [
+          "7128",
+          "7518",
+          "A5AA",
+          "FB90",
+          "FBC5"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC0": {
+      "address": "3FC0",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "842C",
+          "858B",
+          "A551",
+          "A581",
+          "A5E5",
+          "A6EF",
+          "AB8E",
+          "AC58"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "reference_period",
+      "model_name": "ASIC last DRP/reference period counter",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_STATUS_REF"
+    },
+    "3FC1": {
+      "address": "3FC1",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "842C",
+          "858B",
+          "A551",
+          "A581",
+          "A5E5",
+          "A6EF",
+          "AB8E",
+          "AC58"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC2": {
+      "address": "3FC2",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AFCC",
+          "AFDC"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC3": {
+      "address": "3FC3",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AFCC",
+          "AFDC"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC4": {
+      "address": "3FC4",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7C00"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "R",
+      "model_behavior": "storage",
+      "model_name": "ASIC period/status latch candidate",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_STATUS_REF"
+    },
+    "3FC5": {
+      "address": "3FC5",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7C00"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC6": {
+      "address": "3FC6",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AFC5",
+          "AFD2"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC7": {
+      "address": "3FC7",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AFC5",
+          "AFD2"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FC8": {
+      "address": "3FC8",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "CE81"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "R",
+      "model_behavior": "storage",
+      "model_name": "ASIC timing/status candidate",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_STATUS_REF"
+    },
+    "3FC9": {
+      "address": "3FC9",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "CE81"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FCA": {
+      "address": "3FCA",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "741F",
+          "8629",
+          "ABD3",
+          "E01E"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "counter",
+      "model_name": "ASIC 16-bit RPM/event counter",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_STATUS_REF"
+    },
+    "3FCB": {
+      "address": "3FCB",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "741F",
+          "8629",
+          "ABD3",
+          "E01E"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FCC": {
+      "address": "3FCC",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "74D6",
+          "FADC"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC fuel/scheduler command A",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_COMMAND_OUTPUT"
+    },
+    "3FCD": {
+      "address": "3FCD",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "74D6",
+          "FADC"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FCE": {
+      "address": "3FCE",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "8426",
+          "8512",
+          "FAEE",
+          "FB44"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC EFI pulse-width handoff",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "FUEL"
+    },
+    "3FCF": {
+      "address": "3FCF",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "8426",
+          "8512",
+          "FAEE",
+          "FB44"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD0": {
+      "address": "3FD0",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD1": {
+      "address": "3FD1",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD2": {
+      "address": "3FD2",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD3": {
+      "address": "3FD3",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD4": {
+      "address": "3FD4",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "shared AC/manifold/governor command word",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CDCB",
+          "FB78",
+          "FB9B"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC output compare slot D4",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_COMMAND_OUTPUT"
+    },
+    "3FD5": {
+      "address": "3FD5",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CDCB",
+          "FB78",
+          "FB9B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD6": {
+      "address": "3FD6",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "purge hardware command word",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CD8D",
+          "FB7D",
+          "FBA3"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC output compare slot D6",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_COMMAND_OUTPUT"
+    },
+    "3FD7": {
+      "address": "3FD7",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CD8D",
+          "FB7D",
+          "FBA3"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FD8": {
+      "address": "3FD8",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "EGR hardware command word",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CE0C",
+          "FB82",
+          "FBAB"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC output compare slot D8",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_COMMAND_OUTPUT"
+    },
+    "3FD9": {
+      "address": "3FD9",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CE0C",
+          "FB82",
+          "FBAB"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FDA": {
+      "address": "3FDA",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "role_hint": "AIR hardware command word",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CD71",
+          "FB87",
+          "FBB3"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC output compare slot DA",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_COMMAND_OUTPUT"
+    },
+    "3FDB": {
+      "address": "3FDB",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "CD71",
+          "FB87",
+          "FBB3"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FDC": {
+      "address": "3FDC",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "ABB0"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABC0",
+          "FAF7"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "output",
+      "model_name": "ASIC spark dwell/work-period handoff",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SPARK_EST"
+    },
+    "3FDD": {
+      "address": "3FDD",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "ABB0"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABC0",
+          "FAF7"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FDE": {
+      "address": "3FDE",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FDF": {
+      "address": "3FDF",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE0": {
+      "address": "3FE0",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "ACD3",
+          "AFC5",
+          "AFD2"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE1": {
+      "address": "3FE1",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "ACD3",
+          "AFC5",
+          "AFD2"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE2": {
+      "address": "3FE2",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE3": {
+      "address": "3FE3",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE4": {
+      "address": "3FE4",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "AC2E"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC ignition/output companion",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SPARK_EST"
+    },
+    "3FE5": {
+      "address": "3FE5",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "AC2E"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE6": {
+      "address": "3FE6",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABBA"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC spark handoff path",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SPARK_EST"
+    },
+    "3FE7": {
+      "address": "3FE7",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABBA"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FE8": {
+      "address": "3FE8",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABAA"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC EST/spark timing output engine",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SPARK_EST"
+    },
+    "3FE9": {
+      "address": "3FE9",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABAA"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FEA": {
+      "address": "3FEA",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "74DF",
+          "FAE5"
+        ]
+      },
+      "confidence": "contract_test_item",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC fuel/scheduler command B",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_COMMAND_OUTPUT"
+    },
+    "3FEB": {
+      "address": "3FEB",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "74DF",
+          "FAE5"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FEC": {
+      "address": "3FEC",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AC28"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "R",
+      "model_behavior": "storage",
+      "model_name": "ASIC hardware status/source",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_STATUS_REF"
+    },
+    "3FED": {
+      "address": "3FED",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AC28"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FEE": {
+      "address": "3FEE",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FEF": {
+      "address": "3FEF",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF0": {
+      "address": "3FF0",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF1": {
+      "address": "3FF1",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF2": {
+      "address": "3FF2",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "8571"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "W",
+      "model_behavior": "output",
+      "model_name": "ASIC async fuel/output scheduler candidate",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "FUEL"
+    },
+    "3FF3": {
+      "address": "3FF3",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "8571"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF4": {
+      "address": "3FF4",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF5": {
+      "address": "3FF5",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF6": {
+      "address": "3FF6",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AB97",
+          "ABA4"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABC8",
+          "FB03"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "output",
+      "model_name": "ASIC EST fall counter/output scheduler",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "SPARK_EST"
+    },
+    "3FF7": {
+      "address": "3FF7",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AB97",
+          "ABA4"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B",
+          "ABC8",
+          "FB03"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF8": {
+      "address": "3FF8",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AFCC",
+          "AFDC"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FF9": {
+      "address": "3FF9",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "AFCC",
+          "AFDC"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "715B"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FFA": {
+      "address": "3FFA",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7765",
+          "7BF6"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": []
+      },
+      "confidence": "contract_test_item",
+      "model_access": "R",
+      "model_behavior": "operator_storage",
+      "model_name": "ASIC packed hardware status",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "ASIC_STATUS_REF"
+    },
+    "3FFB": {
+      "address": "3FFB",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7765",
+          "7BF6"
+        ],
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": []
+      },
+      "confidence": "unresolved_identity"
+    },
+    "3FFC": {
+      "address": "3FFC",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7140",
+          "71EF",
+          "8577",
+          "CC5A",
+          "F3EF",
+          "F637",
+          "F7A2",
+          "F813",
+          "FA3B",
+          "FB5F"
+        ],
+        "role_hint": "board control high byte",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "713A",
+          "714A",
+          "71BD",
+          "71F7",
+          "857F",
+          "8587",
+          "CC75",
+          "F3FD",
+          "F63F",
+          "F7AA",
+          "F81B",
+          "FA43",
+          "FB69"
+        ]
+      },
+      "confidence": "contract_high",
+      "model_access": "RW",
+      "model_behavior": "latch",
+      "model_name": "ASIC I/O D external output latch",
+      "model_notes": "Stock TBI startup writes B93A; low-byte bit2 is ALDL, high-byte bit2 is async-fuel related.",
+      "model_width_bits": 16,
+      "source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "subsystem": "IO_LATCH_OUTPUT"
+    },
+    "3FFD": {
+      "address": "3FFD",
+      "authorization": "deny_by_default",
+      "bmhm_static_evidence": {
+        "readers": [
+          "7140",
+          "71EF",
+          "8577",
+          "CC5A",
+          "F3EF",
+          "F637",
+          "F7A2",
+          "F813",
+          "FA3B",
+          "FB5F"
+        ],
+        "role_hint": "board control low byte; serial driver bit2",
+        "source": "semantic-graph/indexes/hardware.json",
+        "window": "io2",
+        "writers": [
+          "713A",
+          "714A",
+          "71BD",
+          "71F7",
+          "857F",
+          "8587",
+          "CC75",
+          "F3FD",
+          "F63F",
+          "F7AA",
+          "F81B",
+          "FA43",
+          "FB69"
+        ]
+      },
+      "confidence": "unresolved_identity"
+    }
+  },
+  "schema": "7427.hal.v1",
+  "source_conflicts": [
+    {
+      "issue": "older simulator ranges classify 0000-01FF as internal RAM and 0200-2FFF as external working RAM",
+      "older_source": "hac31_romsim/romsim/profiles/gm_16197427_31.json",
+      "resolution": "physical_bus_contract and F1 selection evidence take precedence; no generic external backing"
+    }
+  ],
+  "target": "GM 16197427 / F1-style decode",
+  "transaction_policy": {
+    "bit_ownership": "explicit masks, no all-zero safe default",
+    "byte_order": "big",
+    "non_internal_ram_write": "explicit authorization required",
+    "physical_free_IO": "not established",
+    "rom_write": "reject",
+    "word": "one logical transaction, high then low; register-specific latching unresolved"
+  }
+}
