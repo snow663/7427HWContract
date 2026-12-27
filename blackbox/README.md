@@ -1,0 +1,44 @@
+# GM Black Box · 1998 L31
+
+**Bench target** — GM service number **16250279**, reported from a 1998 K1500 HD with the L31 5.7 L. The board photo shows an Intel **AB28F400BX** with GM marking **16236995**. The large controller marking appears to read **16223642**. The exact Motorola derivative and any on-chip ROM remain open questions.
+
+**Reference image** — `BlackBox_512KiB_16263425.bin`, 524,288 bytes. OS **16263425** is the big-endian longword at file offset `0x020004`. The ASCII tag `VCM98A` appears at `0x023B82`. Use the [SHA-256 in the manifest](reference.json) to identify this donor. The physical truck controller has yet to be read and compared. Service number, software ID and calibration IDs are separate identifiers.
+
+This folder keeps the Black Box work independent of the 7427 and 7060 firmware maps. The first comparison point is the path from an interrupt vector to a register access. Reusing the older controllers' address labels would obscure the evidence.
+
+## What is already mapped
+
+- [Reset and interrupts](startup.md) follows the boot entry at `0x000800`, the application entry at `0x020800`, and the relocation of the vector base to `0x040000`. The reference contains executable startup and application code along with the calibration data. This establishes that the image is more than a calibration dump. It leaves the boot source and any additional internal code on the physical processor unverified.
+- [Segment directory](segments.csv) lists seven pairs of inclusive bounds at `0x02000C + 8 × (segment − 1)`. Each pair is two big-endian 32-bit offsets. A 16-bit segment number at start + 2 matches the slot in all seven cases. The sum of all big-endian 16-bit words in each span, including the first word, is zero modulo 65,536. This is an integrity observation for this donor only.
+- [Two vector tables](vectors.csv) compares 256 longwords per table. Add the relative offset to the appropriate table base. Slot 0 is a stack value. Slot 1 is the reset PC, even in the second table. The application enters at a different address.
+- [Selected CPU accesses](accesses.csv) records the first eight writes at each entry and the bit-3-set paths for slot 25. Numeric values have a source and width. Physical device identities remain open.
+
+In physical order the contiguous low spans are **2, 3, 4, 5, 7, 6** from `0x008000` through `0x01491B`. Span 1 runs from `0x020000` through `0x066F13`. Together they cover 342,064 bytes. Unlisted ranges include live reset code. Do not infer free space from the directory. Segment 6 contains vehicle-specific data and its ID field is intentionally blank.
+
+## Reproduce
+
+Use Python 3.9+ with the standard library. From the repository root, run the snapshot tests with no BIN present.
+
+```sh
+python3 -m unittest discover -s blackbox -v
+```
+
+For full verification, keep the private donor locally in the ignored `blackbox/private/` directory. The public tree contains only derived evidence. The verifier checks size and exact SHA-256 before decoding any fields. It opens the image read-only.
+
+```sh
+export BLACKBOX_BIN=blackbox/private/BlackBox_512KiB_16263425.bin
+python3 blackbox/reference.py "$BLACKBOX_BIN"
+python3 -m unittest discover -s blackbox -v
+```
+
+Use `--emit blackbox/private/new-reports` to write a separate set of reports into a new folder. Without that option the verifier compares all four checked-in reports. The optional fifth test also changes a word in each span in memory to check that the sum test detects each change.
+
+## Next comparison
+
+Trace the bit-3-clear paths beginning at `0x0013BC` and `0x049C06`. Collect every reader and writer of the same operand, keeping read and write widths distinct. Compare against a read from the actual unit before transferring any OS-specific conclusions. Keep raw captures, scan logs and VINs private.
+
+### Architecture references
+
+- [Motorola MC68332 user manual](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/coldfire/13972/1/MC68332UM.pdf) for CPU32 exception processing and absolute short addressing. Used as an interpretation aid, without assigning a specific MCU to the board.
+- [Intel 28F400BX family data sheet](https://downloads.bl4ckb0x.de/download.intel.com/design/archives/flash/docs/29050101.pdf) for the external memory organization.
+- [PCM Hammer Black Box controller definition](https://github.com/PcmHammer/PcmHammer/blob/2.0.0/Apps/PcmLibrary/ECU/Controllers/BlackBox.cs) for the tool's model of this family.
