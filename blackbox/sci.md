@@ -1,6 +1,6 @@
 # OS 16263425 · SCI and queued SPI
 
-**SCI is initialized with both directions disabled.** The application changes the divider from the value in the boot table. Both paths write zero to SCCR1. No direct SCI byte service was found in the [reference donor](reference.json). The neighboring interrupt services queued SPI (QSPI). The message interface on vector 25 uses another address range.
+**SCI is initialized with both directions disabled.** The application changes the divider from the value in the boot table. Both paths write zero to SCCR1. No direct SCI byte service was found in the [reference donor](reference.json). The neighboring interrupt services queued SPI (QSPI). The [J1850 path on vector 25](vpw.md) uses another address range.
 
 These are static traces. The register names follow the [MC68332 user manual](https://www.nxp.com/docs/en/user-guide/MC68332UM.pdf), §§6.2–6.4 and Appendix D.4, as a comparison model. They do not identify the exact silicon in service number 16250279. File PCs are hexadecimal. An absolute short operand such as `$FC08.W` sign-extends to `$FFFFFC08`. [qsm_init.csv](qsm_init.csv) shows the low 24 bits to compare with the boot pointer `$00FFFC00`. Equality of physical decoding is conditional on the hardware.
 
@@ -25,6 +25,8 @@ QILR `$08` gives QSPI level 1 and SCI level 0. With QIVR `$40`, hardware supplie
 |---|---:|---|---|---|
 | SCI | 64 | `$000A50` | `$040100 → $056C2E` | Default RESET instruction, then JMP `$020800` |
 | QSPI | 65 | `$000A50` | `$040104 → $056BB6` | A0 loaded with `$05EB86` at `$056BC0`, shared JSR (A0) at `$056C00` |
+
+Before the interrupt, the two submission helpers `$063B3E` and `$063B76` test `$ACE0` with interrupts masked. If it is zero, they install the descriptor and call `$05EC0E` at `$063B58` or `$063B90`. Otherwise they pass the descriptor to `$063E14` or `$063FC4` with the same queue object at `$FFACCC`. The [call index](serial_calls.csv) lists 41 and 2 direct callers of the two submission helpers.
 
 1. At `$05EB8A / 90`, clear bit 7 in `$FC1A` and `$FC1F` (SPE and SPIF). A4 loads the current descriptor from `$ACE0`. A1 loads its configuration pointer at +12. A zero destination at +8 skips the receive copy.
 2. Configuration byte +8 selects receive RAM at `$FFFD00` or `$FFFD02`. Byte +9 selects a copy of low bytes (`$066294`) or whole words (`$0662B6`). Both entries land on DBRA before their first move. Descriptor byte +22 gives the count, including a zero-count skip.

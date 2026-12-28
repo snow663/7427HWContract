@@ -114,12 +114,139 @@ def check_qspi(data):
     expect(data, 0x5EC74, "11f9 00023baa fc1e 31ee fffe fc1c 31e9 0006 fc1a 08f8 0007 fc1a")
 
 
+
+# PC and operand widths matter. A word at $9000 also accesses lane $9001.
+# These are explicit accesses only. Do not interpret a 9001 SUB.B opcode as an EA.
+OTHER_9000 = {0xA370, 0xAAA2, 0x22C54, 0x22C9E, 0x22CD2, 0x23748, 0x63FBC}
+OTHER_9001 = {0x2A6F6, 0x2AFA2, 0x2B050, 0x38D22, 0x3A944, 0x40EE0,
+              0x4FECA, 0x4FEF6, 0x57068, 0x5AF32, 0x5E682}
+
+
+def port_accesses(data):
+    rows = []
+    for ea, reject in [(0x9000, OTHER_9000), (0x9001, OTHER_9001)]:
+        found = set(hits(data, ea))
+        ref.require(reject <= found, "review non-address hits")
+        for p in sorted(found - reject):
+            before = word(data, p-2)
+            cpu_ea = 0xFFFF0000 | ea
+            value = ""
+            if ea == 0x9001:
+                ref.require(before in (0x11C0, 0x11C1, 0x11C2), "FIFO byte move")
+                pc, rw, bits, other = p-2, "write", 8, "D" + str(before & 7)
+            elif before in (0x1038, 0x1238):
+                pc, rw, bits, other = p-2, "read", 8, "D" + str((before >> 9) & 7)
+            elif before == 0x3078:
+                pc, rw, bits, other = p-2, "read", 16, "A0"
+            elif before == 0x3D78:
+                pc, rw, bits = p-2, "read", 16
+                other = f"{struct.unpack_from('>h', data, p+2)[0]}(A6)"
+            elif word(data, p-4) == 0x31EE:
+                pc, rw, bits = p-4, "write", 16
+                other = f"{struct.unpack_from('>h', data, p-2)[0]}(A6)"
+            elif word(data, p-6) == 0x31F9:
+                pc, rw, bits = p-6, "write", 16
+                src = longword(data, pc+2)
+                other, value = ref.addr(src), f"0x{word(data, src):04X}"
+            else:
+                pc, rw, bits = p-6, "write", 16
+                expect(data, pc, "33fc 0200 00ff9000")
+                cpu_ea = longword(data, pc+4)
+                other, value = "immediate", f"0x{word(data, pc+2):04X}"
+            rows.append(dict(image_region="boot" if pc < 0x8000 else "application",
+                             pc=ref.addr(pc), operand_low_at=ref.addr(p), access=rw, bits=bits,
+                             cpu_ea=f"0x{cpu_ea:08X}", bus24=ref.addr(cpu_ea & 0xFFFFFF),
+                             other_operand=other, constant_word=value))
+    return sorted(rows, key=lambda r: r["pc"])
+
+
+def check_message_path(data):
+    # Boot and application use the same top-three-bit dispatch, with separate buffers.
+    expect(data, 0x13BC, "082e 0002 fffc 6708 23f8 9854 00ff985e")
+    expect(data, 0x13CC, "162e fffc ea0b 6616 162e fffc 0203 0003 0c03 0001 "
+                          "6614 4eb9 00001556 600c 0c03 0003 6606 4eb9 000005de")
+    expect(data, 0x49C06, "4238 b2fc 4238 b2fd 102e fffa ea08 661a 162e fffa "
+                           "0203 0003 0c03 0001 6600 0146 4eb9 0005dfe4")
+    for pc, local in [(0x1400, "fffe"), (0x49D7A, "fffc")]:
+        expect(data, pc, f"1600 ea0b 7202 b203 6724 162e {local} ea0b 7405 b403 6718 "
+                         f"162e {local} ea0b 7406 b403 670c 162e {local} ea0b 7407 b403")
+    expect(data, 0x142E, "4eb9 0000147c 4a00 6706 4eb9 00001992")
+    expect(data, 0x14FC, "5201 3d78 9000 fffe 182e ffff 0c01 000c")
+    expect(data, 0x49C64, "082e 0002 fffe 6700 00f8 0c2e 0010 ffff 6600 00ee")
+    expect(data, 0x49DA8, "4eb9 00051f84 40e7 007c 0700 1038 9000")
+
+    # Queue initialization, extraction, commit, notification and consumption.
+    expect(data, 0x426EA, "31f9 00023b48 9000 4eb9 0005cf5c")
+    expect(data, 0x5CF88, "4eb9 000649d2")
+    expect(data, 0x5CFAC, "41f8 b318 761d 4258 51cb fffc 207c 00ffb318 "
+                          "21c8 b35a 21c8 b35e 21c8 b362 4238 b366")
+    expect(data, 0x51F9A, "4eb9 00058bee 3d40 fffe 082e 0007 fffe 6700 010c "
+                          "082e 0006 fffe 6700 00d6")
+    expect(data, 0x58BF6, "4eb9 0005f654 1d40 fffc 082e 0007 fffc 6700 00d0")
+    expect(data, 0x58C1A, "102e fffe ea08 0c00 0005 670c 0c00 0006 6706 0c00 0007 6608")
+    expect(data, 0x5208C, "2078 b362 5288 21c8 b362 4a38 b366 660a "
+                          "2038 b362 b0b8 b35a 660c 7401 4eb9 00063c1e 6000 ff1c 10ae ffff")
+    expect(data, 0x52042, "2078 b35e 2248 2009 2638 b362 9600 1083 2038 b362 "
+                          "5280 21c0 b362 207c 00ffb318 762f d688 b680 6404 21c8 b362 "
+                          "2638 b362 b6b8 b35a 6606 11fc 0001 b366 21f8 b362 b35e 4eb9 000660a0")
+    expect(data, 0x660A0, "2f08 207c 00ffb300 4eb9 00063cc6 205f 4e75")
+    expect(data, 0x63210, "42b8 b300 4278 b304 227c 00065ebc")
+    expect(data, 0x65EBC, "2f08 207c 00ffb300 4eb9 000627f0 4eb9 000399d2 60ec")
+    expect(data, 0x39C40, "2070 15b0 0002330e 4ed0")
+    ref.require([longword(data, x) for x in (0x23312, 0x23316)] == [0x39C4A, 0x39C82],
+                "consumer dispatch entries")
+    expect(data, 0x39C74, "102c 0004 4eb9 00023be8")
+    expect(data, 0x39C9E, "102c 0004 4eb9 0004f3d8")
+    expect(data, 0x39ED0, "2078 b35a 4283 1610 2008 d083 5280 21c0 b35a "
+                          "207c 00ffb318 762f d688 b680 6404 21c8 b35a 4238 b366")
+
+    # First/continuation/final transfer and shared TX state.
+    expect(data, 0x61516, "1238 b317 0c01 0001 6230 6708 11fc 0001 b317 603c")
+    expect(data, 0x61530, "1238 b316 1d79 00023be1 fffe 1d41 ffff 31ee fffe 9000 "
+                          "46df 11fc 0002 b317 6016")
+    expect(data, 0x61556, "1238 b316 4eb9 000651f8 11c1 9001 46df 11c0 b316")
+    expect(data, 0x64D9C, "1638 b316 1d79 00023be0 fffe 1d43 ffff 31ee fffe 9000 46df 4238 b317")
+    expect(data, 0x23BE0, "0c14")
+    ref.require(callers(data, 0x64D92) == [0x49D5E, 0x5E04A, 0x5E0EA], "finish sites")
+    ref.require(callers(data, 0x5DFE4) == [0x49C26, 0x5BB44], "stream sites")
+
+
+# Selected destinations only. Emit individual absolute-long JSR sites, even for
+# heavily shared helpers. This is a cross-reference index, not a reachability claim.
+ROUTINES = {
+    0x16DC: "boot_io_init", 0x208E: "boot_status", 0x147C: "boot_receive",
+    0x1556: "boot_stream", 0x05DE: "boot_class3", 0x1992: "boot_record_consumer",
+    0x63104: "qsm_init", 0x63B3E: "qspi_submit_a", 0x63B76: "qspi_submit_b",
+    0x5EC0E: "qspi_start", 0x66294: "copy_word_low_bytes", 0x662B6: "copy_words",
+    0x5CF5C: "message_init", 0x649D2: "port_init", 0x5F654: "status_flags",
+    0x58BEE: "read_event", 0x51F84: "drain_events", 0x660A0: "post_rx",
+    0x399D2: "consume_records", 0x63C1E: "port_control_0300",
+    0x5DFE4: "stream_tx", 0x5E078: "build_message",
+    0x61510: "stage_byte", 0x64D92: "finish_tx", 0x65110: "clear_tx",
+    0x639AA: "port_control_1803", 0x64E8E: "port_control_2000",
+    0x654F8: "port_control_4000",
+}
+
+
+def direct_calls(data):
+    rows = []
+    for dest, name in sorted(ROUTINES.items()):
+        sites = callers(data, dest)
+        ref.require(sites, "missing callers for " + name)
+        for pc in sites:
+            rows.append(dict(target=ref.addr(dest), role=name, jsr_pc=ref.addr(pc)))
+    return rows
+
+
 def extract(data):
     ref.extract(data)  # Enforce size, identity, startup and dispatcher invariants first.
     rows = qsm_init(data)
     check_sci(data)
     check_qspi(data)
-    return {"qsm_init.csv": ref.table(rows)}
+    check_message_path(data)
+    return {"qsm_init.csv": ref.table(rows),
+            "vpw_accesses.csv": ref.table(port_accesses(data)),
+            "serial_calls.csv": ref.table(direct_calls(data))}
 
 
 def main():

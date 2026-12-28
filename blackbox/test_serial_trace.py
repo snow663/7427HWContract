@@ -1,4 +1,5 @@
 """Snapshot and optional donor tests for OS 16263425 serial paths."""
+from collections import Counter
 import csv
 import os
 from pathlib import Path
@@ -31,6 +32,34 @@ class SerialTrace(unittest.TestCase):
                          ["0x056C2E", "0x056BB6", "0x056BA2"])
         self.assertEqual([v[i]["boot_value"] for i in (64, 65)], ["0x000A50"]*2)
 
+    def test_port_widths_and_aliases(self):
+        accesses = rows("vpw_accesses.csv")
+        counts = Counter((r["image_region"], r["access"], int(r["bits"])) for r in accesses)
+        self.assertEqual(counts, {("boot", "write", 16): 20, ("boot", "read", 16): 8,
+                                  ("boot", "write", 8): 5, ("boot", "read", 8): 1,
+                                  ("application", "write", 16): 11, ("application", "read", 16): 10,
+                                  ("application", "write", 8): 1, ("application", "read", 8): 4})
+        pcs = [r["pc"] for r in accesses]
+        self.assertEqual(pcs, sorted(set(pcs)))
+        for r in accesses:
+            self.assertEqual(int(r["cpu_ea"], 16) & 0xFFFFFF, int(r["bus24"], 16))
+            if r["bus24"] == "0xFF9001":
+                self.assertEqual((r["bits"], r["access"]), ("8", "write"))
+        self.assertEqual([(r["pc"], r["constant_word"]) for r in accesses
+                          if r["cpu_ea"] == "0x00FF9000"], [("0x001ADC", "0x0200")])
+
+    def test_call_sites(self):
+        calls = rows("serial_calls.csv")
+        self.assertEqual(len({r["jsr_pc"] for r in calls}), 246)
+        counts = Counter(r["role"] for r in calls)
+        self.assertEqual(counts["stage_byte"], 135)
+        self.assertEqual(counts["finish_tx"], 3)
+        self.assertEqual(counts["qspi_submit_a"] + counts["qspi_submit_b"], 43)
+        self.assertEqual({r["jsr_pc"] for r in calls if r["role"] == "qspi_start"},
+                         {"0x05EC02", "0x063B58", "0x063B90"})
+        for r in calls:
+            self.assertEqual(st.ROUTINES[int(r["target"], 16)], r["role"])
+
     def test_admission_and_alignment(self):
         self.assertEqual(list(st.hits(bytes.fromhex("00fc0e00fc0e"), 0xFC0E)), [4])
         with self.assertRaisesRegex(ValueError, "different image"):
@@ -49,6 +78,12 @@ class SerialTrace(unittest.TestCase):
         broken[0x23B78] |= 1
         with self.assertRaisesRegex(ValueError, "QILR"):
             st.check_qspi(broken)
+        broken = bytearray(data)
+        broken[0x61563] ^= 1
+        with self.assertRaisesRegex(ValueError, "instruction mismatch"):
+            st.check_message_path(broken)
+        with self.assertRaisesRegex(ValueError, "instruction mismatch"):
+            st.port_accesses(broken)
 
 
 if __name__ == "__main__":

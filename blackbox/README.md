@@ -9,6 +9,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 ## What is already mapped
 
 - [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
+- [J1850 message path](vpw.md) follows vector 25 through the receive queue, worker, dispatch and transmit routines. [Port accesses](vpw_accesses.csv) and [serial call sites](serial_calls.csv) give the individual PCs. An [offline replay](replay_serial.py) checks the selected paths with synthetic events.
 - [Reset and interrupts](startup.md) follows the boot entry at `0x000800`, the application entry at `0x020800`, and the relocation of the vector base to `0x040000`. The reference contains executable startup and application code along with the calibration data. This establishes that the image is more than a calibration dump. It leaves the boot source and any additional internal code on the physical processor unverified.
 - [Segment directory](segments.csv) lists seven pairs of inclusive bounds at `0x02000C + 8 × (segment − 1)`. Each pair is two big-endian 32-bit offsets. A 16-bit segment number at start + 2 matches the slot in all seven cases. The sum of all big-endian 16-bit words in each span, including the first word, is zero modulo 65,536. This is an integrity observation for this donor only.
 - [Two vector tables](vectors.csv) compares 256 longwords per table. Add the relative offset to the appropriate table base. Slot 0 is a stack value. Slot 1 is the reset PC, even in the second table. The application enters at a different address.
@@ -35,9 +36,18 @@ python3 -m unittest discover -s blackbox -v
 
 Use `--emit blackbox/private/new-reports` to write a separate set of reports into a new folder. Without that option each verifier compares its checked-in reports. The optional reference-image test also changes a word in each span in memory to check that the sum test detects each change.
 
+### Optional offline serial replay
+
+The static tests above require only the standard library. The replay additionally requires Unicorn 2.1.4 and the same private donor. Run it in a disposable Python environment.
+
+```sh
+python3 -m pip install unicorn==2.1.4
+python3 blackbox/replay_serial.py "$BLACKBOX_BIN"
+```
+
 ## Next comparison
 
-Trace the bit-3-clear paths beginning at `0x0013BC` and `0x049C06`. Collect every reader and writer of the same operand, keeping read and write widths distinct. Compare against a read from the actual unit before transferring any OS-specific conclusions. Keep raw captures, scan logs and VINs private.
+Compare the physical unit's read against the donor before transferring OS-specific addresses. The [PCM Hammer controller list](https://github.com/PcmHammer/PcmHammer/blob/2.0.0/Apps/PcmLibrary/ECU/Controllers/BlackBox.cs#L31) associates this OS with different service numbers. A passive capture can help check the inferred status classes and the link between CPU-side events and frames. Keep raw captures, scan logs and VINs private.
 
 ### Architecture references
 
