@@ -23,6 +23,41 @@ The delayed boots already emitted `A8 53 10 04` at round 7. The comparison keeps
 3. Application vector 25 entered `$056BA2` and called `$049BC0`. The firmware wrote the length-prefixed record at `$FFB318`. After the interrupt returned, the scheduler resumed the worker at its wait, and `$0399D2` dispatched the record. The ten-byte case reached `$0241CE`. All three queue pointers advanced from `$FFB318` to `$FFB323` and the worker waited again.
 4. An early request already reached its handler before the first timer round. The first visit to the transmit scheduler at `$058114` in round 3 produced no frame. The second visit in round 7 led to `$05E078`, eleven calls to `$061510` and a finish at `$064D92`. The CPU wrote word `$146C` to `$9000`, nine bytes to `$9001` and word `$0C33` to `$9000`. The final low byte is the observed status. No block data stream started.
 
+## Interpreting the final byte
+
+**The response reports security access denied.** [SAE J2190, June 1993](https://doi.org/10.4271/J2190_199306), §5.28.1–2 and Figure 35 place the response code last in a `$7F` general response. Section 5.28.4, Figure 37B assigns that meaning to `$33`. The standard allows the intervening bytes to echo part of the request. This gives a period reference for interpreting the observed frame.
+
+| Frame bytes | Interpretation |
+|---|---|
+| `6C F0 10` | Response header |
+| `7F` | General response |
+| `35 01 00 04 02 00` | First six request data bytes echoed in order |
+| `33` | Response code |
+
+The receive record contained the complete ten-byte request, including its trailing `04`. That byte falls outside the six-byte echo. The replay checks the full receive record and the echoed prefix independently.
+
+### Transmit trace
+
+On the last call to the shared byte stager at `$061510`, D0.B already held `$33`. The pending byte was `$00` and the phase was 2. The CPU sent that pending byte to `$9001` and held the new byte at `$B316`. The replay then observed all eleven instructions of the common frame finisher in order.
+
+| PC | Operation | Effect on this reply |
+|---|---|---|
+| `$064D92` | `LINK.W A6,#-2` | Reserve a two-byte local |
+| `$064D96` | `MOVE.W SR,-(A7)` | Save the status register |
+| `$064D98` | `ORI.W #$0700,SR` | Raise the interrupt mask |
+| `$064D9C` | `MOVE.B $B316.W,D3` | D3.B receives `$33` |
+| `$064DA0` | `MOVE.B $023BE0.L,-2(A6)` | Write the high control byte `$0C` |
+| `$064DA8` | `MOVE.B D3,-1(A6)` | Write the low data byte `$33` |
+| `$064DAC` | `MOVE.W -2(A6),$9000.W` | Write `$0C33` to the port |
+| `$064DB2` | `MOVE.W (A7)+,SR` | Restore the status register |
+| `$064DB4` | `CLR.B $B317.W` | Return transmit phase to zero |
+| `$064DB8` | `UNLK A6` | Release the local |
+| `$064DBA` | `RTS` | Return to the caller |
+
+The identifier replies used the same instructions and ended with `$0C01`. Background frames ended with `$0C04`. The high byte is port control, while the low byte comes from the staged data. In all five boots the input bytes to the transmitter matched the decoded port frames, including the earlier background traffic in the delayed runs.
+
+This establishes the origin of the port word and the meaning of the status. The trace starts at the shared transmitter. It leaves the internal service decision and any CPU register return value from the service unresolved.
+
 ## Hardware model
 
 [replay_reset.py](replay_reset.py) uses the read-only ROM mapping and shared address aliases from [replay_serial.py](replay_serial.py). The new harness starts with zeroed memory and supervisor SR `$2700`. It uses the initial stack and PC from image offsets 0 and 4. Each interrupt saves the actual idle SR, PC and vector offset in a four-word frame. The destination comes from the application vector table. The host checks that the same frame returns intact, then executes the interrupted instruction and lets the scheduler run to its next idle.

@@ -8,6 +8,8 @@ These are [donor](reference.json) results. The physical 16250279 has not been ma
 
 The table describes the original queue-only replay. The [separate reset experiment](reset.md) repeats the two ordinary requests through the application vector and factory scheduler. It reproduces both replies and includes a no-request control.
 
+The [general response fields and transmit trace](reset.md#interpreting-the-final-byte) explain the partial request echo, the final `$33` response code and the CPU-side `$0C33` port write.
+
 | Request bytes | Offline result with the ordinary application queue |
 |---|---|
 | `6C 10 F0 3C 0A` | `6C F0 10 7C 0A 00 F8 29 01`. Identifier report. The last four bytes equal 16263425 in decimal |

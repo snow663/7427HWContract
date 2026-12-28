@@ -47,6 +47,18 @@ class ResetTests(unittest.TestCase):
                                                   for vector in (25, 65, 66, 87)))
             self.assertEqual(int(row["tbl"]), 1790 if late else 383)
 
+    def test_general_response_fields(self):
+        # SAE J2190 (1993) section 5.28 permits a partial request echo.
+        with boot.TABLE.open(encoding="utf-8", newline="") as f:
+            replies = [bytes.fromhex(r["frame"]) for r in csv.DictReader(f)
+                       if r["case"] == "block"]
+        self.assertEqual(len(replies), 2)
+        request_body = boot.REQUESTS["block"][3:]
+        for reply in replies:
+            self.assertEqual(reply[3], 0x7F)
+            self.assertEqual(reply[4:-1], request_body[:6])
+            self.assertEqual(reply[-1], 0x33)
+
     def test_reject_unidentified_image(self):
         with self.assertRaises(ValueError):
             boot.results(bytes(0x80000))

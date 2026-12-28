@@ -21,12 +21,15 @@ REQUESTS = {
     "block": bytes.fromhex("6C 10 F0 35 01 00 04 02 00 04"),
 }
 HANDLERS = {"id": 0x24B5E, "block": 0x241CE}
+FINISH = (0x64D92, 0x64D96, 0x64D98, 0x64D9C, 0x64DA0, 0x64DA8,
+          0x64DAC, 0x64DB2, 0x64DB4, 0x64DB8, 0x64DBA)
 BOOT = (0x800, 0x1AF0, 0x1B24, 0x8B0, 0x20800, 0x2084E, 0x20852,
         0x42542, 0x5CF5C, 0x66344, 0x6340A, 0x6320C, 0x65EBC)
-WATCH = set(BOOT) | {0x1B06, 0x1B1C, 0x20808, 0x63104, 0x65EC4, 0x56BA2,
-                     0x49BC0, 0x399D2, 0x241CE, 0x24B5E, 0x58114, 0x5E078,
-                     0x61510, 0x64D92, 0x5BA90, 0x5DFE4, 0x5EB86, 0x500F2,
-                     0x65CB4}
+WATCH = set(BOOT + FINISH) | {
+    0x1B06, 0x1B1C, 0x20808, 0x63104, 0x65EC4, 0x56BA2,
+    0x49BC0, 0x399D2, 0x241CE, 0x24B5E, 0x58114, 0x5E078,
+    0x61510, 0x5BA90, 0x5DFE4, 0x5EB86, 0x500F2, 0x65CB4,
+}
 
 
 def interpolate(first, second, x, width, raw):
@@ -111,6 +114,9 @@ class ColdBoot(Fixture):
         self.irqs = Counter()
         self.round = self.polled = self.tables = self.returns = 0
         self.passes = []
+        self.staged = bytearray()
+        self.sent = []
+        self.finish_step = 0
         self.frame = None
         self.resuming = False
         for page in (0x94000, 0xC8000, 0xCC000):
@@ -138,6 +144,32 @@ class ColdBoot(Fixture):
                 self.vbr = cpu.reg_read(self.reg.UC_M68K_REG_A0)
             elif pc == 0x58114:
                 self.passes.append(self.round)
+            elif pc == 0x61510:
+                self.staged.append(cpu.reg_read(self.reg.UC_M68K_REG_D0) & 255)
+            elif pc in FINISH:
+                self.observe_finish(pc)
+
+    def observe_finish(self, pc):
+        """Sample before each instruction of the shared frame finisher."""
+        ref.require(self.staged and pc == FINISH[self.finish_step], "TX finish sequence")
+        last = self.staged[-1]
+        if pc == 0x64D92:
+            ref.require(self.read(0xB316) == last and self.read(0xB317) == 2, "held TX byte")
+        elif pc == 0x64DA0:
+            ref.require((self.cpu.reg_read(self.reg.UC_M68K_REG_D3) & 255) == last, "TX D3")
+        elif pc == 0x64DA8:
+            local = self.cpu.reg_read(self.reg.UC_M68K_REG_A6) - 2
+            ref.require(self.cpu.mem_read(local, 1) == b"\x0c", "TX control byte")
+        elif pc == 0x64DAC:
+            local = self.cpu.reg_read(self.reg.UC_M68K_REG_A6) - 2
+            ref.require(self.cpu.mem_read(local, 2) == bytes((0x0C, last)), "TX word")
+        elif pc == 0x64DB2:
+            ref.require(self.port()[-1] == (0x9000, 2, 0x0C00 | last), "TX word write")
+        elif pc == 0x64DBA:
+            ref.require(self.read(0xB317) == 0, "TX phase after finish")
+            self.sent.append((self.round, bytes(self.staged)))
+            self.staged.clear()
+        self.finish_step = (self.finish_step + 1) % len(FINISH)
 
     def exception(self, cpu, number, context):
         pc = self.pc()
@@ -294,6 +326,11 @@ def compare(data, case, delay):
         if len(f.port()) > start:
             break
     payload = port_frame(f.port()[start:])
+    # Check the bytes entering the transmitter independently of the port decoder.
+    observed = [(7, background)] if delay else []
+    observed.append((f.round, payload))
+    ref.require(f.sent == observed and not f.staged and not f.finish_step,
+                "TX input vs port frames")
     expected_rx = int(case != "quiet")
     for pc in (0x56BA2, 0x49BC0, 0x399D2):
         ref.require(f.visits[pc] == expected_rx, "receive path")
