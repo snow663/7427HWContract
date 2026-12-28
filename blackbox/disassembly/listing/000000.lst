@@ -1,0 +1,346 @@
+; GM OS 16263425   |   CPU32   |   file PCs   |   big endian
+; R = quiet replay   S = static only   N = instruction length in bytes
+; Only instruction starts in this 16 KiB window are listed.
+; PC   M  N  Instruction
+
+; Initial supervisor entry from slot 1
+reset_entry:
+000800 R  6  move.w   #$acf, $fa44.w
+000806 R  6  move.w   #$a2, $fa46.w
+00080C R  6  move.w   #$6, $fa48.w
+000812 R  6  move.w   #$6820, $fa4a.w
+000818 R  6  move.w   #$6, $fa4c.w
+00081E R  6  move.w   #$1060, $fa4e.w
+000824 R  6  move.w   #$241, $fa00.w
+00082A R  6  move.w   #$7f00, $fa04.w
+000830 R  6  movea.l  $0.l, a7  ; Reload the initial supervisor stack from slot 0
+000836 R  2  suba.l   a6, a6
+000838 R  6  move.l   #$ff9800, d0
+00083E R  2  asr.l    #$8, d0
+000840 R  4  move.w   d0, $fb04.w
+000844 R  6  move.l   #$ffb000, d0
+00084A R  4  move.l   d0, $fb44.w
+00084E R  4  move.w   #$200, d0
+000852 R  4  move.w   d0, $fb40.w
+000856 R  6  movea.l  $2428.l, a0
+00085C R  4  cmpi.w   #$4afc, (a0)
+000860 R  2  beq.b    loc_000866
+000862 S  2  clr.l    d2
+000864 S  2  bra.b    $0008B6
+loc_000866:
+000866 R  6  movea.l  $2430.l, a0
+00086C R  4  cmpi.w   #$4afc, (a0)
+000870 R  2  beq.b    loc_000876
+000872 S  2  moveq    #$1, d2
+000874 S  2  bra.b    $0008B6
+loc_000876:
+000876 R  6  move.w   $ffbffe.l, d2
+00087C R  4  btst.b   #$1, d2
+000880 R  2  bne.b    boot_enter_app  ; $0008B0
+000882 R  6  jsr      boot_check_segments  ; Check the seven directory spans / $001AF0
+000888 R  2  tst.w    d0
+00088A R  4  beq.w    loc_00089E
+00088E S  6  movea.l  $20046.l, a0
+000894 S  2  tst.b    (a0)
+000896 S  2  beq.b    boot_enter_app  ; $0008B0
+000898 S  2  moveq    #$54, d0
+00089A S  4  bra.w    $0009FA
+loc_00089E:
+00089E R  4  bset.b   #$1, d2
+0008A2 R  4  bset.b   #$8, d2
+0008A6 R  4  bset.b   #$9, d2
+0008AA R  6  move.w   d2, $ffbffe.l
+
+; Transfer to the application startup code
+boot_enter_app:
+0008B0 R  6  jmp      application_start  ; $020800
+
+; $0008B6 through $000A35 omitted
+
+; Set bit 1 of the saved SR before returning
+boot_divide_zero:
+000A36 S  4  ori.w    #$700, sr
+000A3A S  4  ori.w    #$2, (a7)
+000A3E S  2  rte
+
+; $000A40 through $000A4F omitted
+
+; Reset instruction then jump back to reset entry
+boot_default_exception:
+000A50 S  2  reset
+000A52 S  4  jmp      reset_entry  ; $000800
+
+; $000A56 through $001395 omitted
+
+; Boot level 1 autovector
+boot_irq_vpw:
+001396 S  4  link.w   a6, #$fffc
+00139A S  4  movem.l  d0-d5/a2-a3, -(a7)
+00139E S  6  jsr      boot_status  ; $00208E
+0013A4 S  4  move.b   d0, -$4(a6)
+0013A8 S  6  btst.b   #$3, -$4(a6)
+0013AE S  2  beq.b    loc_0013BC
+0013B0 S  8  move.w   $24ca.l, $9000.w  ; VPW status / data / control
+0013B8 S  4  bra.w    loc_001474
+loc_0013BC:
+0013BC S  6  btst.b   #$2, -$4(a6)
+0013C2 S  2  beq.b    loc_0013CC
+0013C4 S  8  move.l   $9854.w, $ff985e.l
+loc_0013CC:
+0013CC S  4  move.b   -$4(a6), d3
+0013D0 S  2  lsr.b    #$5, d3
+0013D2 S  2  bne.b    loc_0013EA
+0013D4 S  4  move.b   -$4(a6), d3
+0013D8 S  4  andi.b   #$3, d3
+0013DC S  4  cmpi.b   #$1, d3
+0013E0 S  2  bne.b    loc_0013F6
+0013E2 S  6  jsr      boot_stream  ; $001556
+0013E8 S  2  bra.b    loc_0013F6
+loc_0013EA:
+0013EA S  4  cmpi.b   #$3, d3
+0013EE S  2  bne.b    loc_0013F6
+0013F0 S  6  jsr      boot_class3  ; $0005DE
+loc_0013F6:
+0013F6 S  6  jsr      boot_status  ; $00208E
+0013FC S  4  move.b   d0, -$2(a6)
+001400 S  2  move.b   d0, d3
+001402 S  2  lsr.b    #$5, d3
+001404 S  2  moveq    #$2, d1
+001406 S  2  cmp.b    d3, d1
+001408 S  2  beq.b    loc_00142E
+00140A S  4  move.b   -$2(a6), d3
+00140E S  2  lsr.b    #$5, d3
+001410 S  2  moveq    #$5, d2
+001412 S  2  cmp.b    d3, d2
+001414 S  2  beq.b    loc_00142E
+001416 S  4  move.b   -$2(a6), d3
+00141A S  2  lsr.b    #$5, d3
+00141C S  2  moveq    #$6, d2
+00141E S  2  cmp.b    d3, d2
+001420 S  2  beq.b    loc_00142E
+001422 S  4  move.b   -$2(a6), d3
+001426 S  2  lsr.b    #$5, d3
+001428 S  2  moveq    #$7, d2
+00142A S  2  cmp.b    d3, d2
+loc_00142C:
+00142C S  2  bne.b    loc_001474
+loc_00142E:
+00142E S  6  jsr      boot_receive  ; $00147C
+001434 S  2  tst.b    d0
+001436 S  2  beq.b    loc_00143E
+001438 S  6  jsr      boot_record_consumer  ; $001992
+loc_00143E:
+00143E S  6  jsr      boot_status  ; $00208E
+001444 S  4  move.b   d0, -$2(a6)
+001448 S  2  move.b   d0, d3
+00144A S  2  lsr.b    #$5, d3
+00144C S  2  cmp.b    d3, d1
+00144E S  2  beq.b    loc_00142E
+001450 S  4  move.b   -$2(a6), d3
+001454 S  2  lsr.b    #$5, d3
+001456 S  4  cmpi.b   #$5, d3
+00145A S  2  beq.b    loc_00142E
+00145C S  4  move.b   -$2(a6), d3
+001460 S  2  lsr.b    #$5, d3
+001462 S  4  cmpi.b   #$6, d3
+001466 S  2  beq.b    loc_00142E
+001468 S  4  move.b   -$2(a6), d3
+00146C S  2  lsr.b    #$5, d3
+00146E S  4  cmpi.b   #$7, d3
+001472 S  2  bra.b    loc_00142C
+loc_001474:
+001474 S  4  movem.l  (a7)+, d0-d5/a2-a3
+001478 S  2  unlk     a6
+00147A S  2  rte
+
+; Consume status and data into a boot receive record
+boot_receive:
+00147C S  4  link.w   a6, #$fffc
+001480 S  4  movem.l  d1-d2/d6, -(a7)
+001484 S  2  clr.b    d6
+001486 S  2  move.l   d6, d1
+001488 S  2  move.l   d1, d2
+loc_00148A:
+00148A S  6  jsr      boot_status  ; $00208E
+001490 S  4  move.b   d0, -$3(a6)
+001494 S  2  move.b   d0, d4
+001496 S  2  lsr.b    #$5, d4
+001498 S  4  cmpi.b   #$2, d4
+00149C S  2  beq.b    loc_0014FC
+00149E S  4  cmpi.b   #$4, d4
+0014A2 S  4  bls.w    loc_00152A
+0014A6 S  6  move.w   $9000.w, -$2(a6)  ; VPW status / data / control
+0014AC S  4  move.b   -$1(a6), d3
+0014B0 S  4  move.b   d3, -$4(a6)
+0014B4 S  4  move.b   d3, -$2(a6)
+0014B8 S  6  btst.b   #$7, -$2(a6)
+0014BE S  4  bne.w    loc_001544
+0014C2 S  6  btst.b   #$6, -$2(a6)
+0014C8 S  2  bne.b    loc_001544
+0014CA S  4  move.b   -$2(a6), d2
+0014CE S  2  lsr.b    #$2, d2
+0014D0 S  2  moveq    #$3, d3
+0014D2 S  2  and.b    d3, d2
+0014D4 S  2  bne.b    loc_001544
+0014D6 S  2  tst.b    d1
+0014D8 S  2  bls.b    loc_001544
+0014DA S  4  move.b   -$4(a6), d6
+0014DE S  2  lsr.b    #$4, d6
+0014E0 S  2  moveq    #$3, d3
+0014E2 S  2  and.b    d3, d6
+0014E4 S  2  cmp.b    d6, d3
+0014E6 S  2  bne.b    loc_0014F0
+0014E8 S  6  move.b   #$1, $980d.w
+0014EE S  2  bra.b    loc_0014F4
+loc_0014F0:
+0014F0 S  4  clr.b    $980d.w
+loc_0014F4:
+0014F4 S  4  move.b   d1, $980c.w
+0014F8 S  2  moveq    #$1, d6
+0014FA S  2  bra.b    loc_001544
+loc_0014FC:
+0014FC S  2  addq.b   #$1, d1
+0014FE S  6  move.w   $9000.w, -$2(a6)  ; VPW status / data / control
+001504 S  4  move.b   -$1(a6), d4
+001508 S  4  cmpi.b   #$c, d1
+00150C S  2  bhi.b    loc_001518
+00150E S  4  cmpi.b   #$1, d1
+001512 S  2  bcs.b    loc_00151C
+001514 S  2  move.b   d1, d3
+001516 S  2  bra.b    loc_00151E
+loc_001518:
+001518 S  2  moveq    #$c, d3
+00151A S  2  bra.b    loc_00151E
+loc_00151C:
+00151C S  2  moveq    #$1, d3
+loc_00151E:
+00151E S  4  andi.w   #$ff, d3
+001522 S  6  move.b   d4, $97ff(d3.w)
+001528 S  2  bra.b    loc_001546
+loc_00152A:
+00152A S  8  move.w   $24c8.l, $9000.w  ; VPW status / data / control
+001532 S  2  moveq    #$1, d0
+loc_001534:
+001534 S  6  jsr      ext_001EEC
+00153A S  2  addq.b   #$1, d0
+00153C S  4  cmpi.b   #$5, d0
+001540 S  2  bls.b    loc_001534
+001542 S  2  clr.b    d1
+loc_001544:
+001544 S  2  moveq    #$1, d2
+loc_001546:
+001546 S  2  tst.b    d2
+001548 S  4  beq.w    loc_00148A
+00154C S  2  move.l   d6, d0
+00154E S  4  movem.l  (a7)+, d1-d2/d6
+001552 S  2  unlk     a6
+001554 S  2  rts
+
+; $001556 through $0016DB omitted
+
+; Copy hardware initialization tables
+boot_io_init:
+0016DC S  6  jsr      ext_001E3C
+0016E2 S  6  movea.l  $2464.l, a2
+0016E8 S  6  lea.l    $2370.l, a3
+0016EE S  2  moveq    #$3b, d3
+loc_0016F0:
+0016F0 S  2  move.w   (a3)+, (a2)+
+0016F2 S  4  dbra     d3, loc_0016F0
+
+; Copy sixteen QSM words by postincrement
+boot_qsm_copy:
+0016F6 S  6  movea.l  $2460.l, a2  ; Destination pointer comes from the boot table
+0016FC S  6  lea.l    $23e8.l, a3
+001702 S  2  moveq    #$f, d3
+loc_001704:
+001704 S  2  move.w   (a3)+, (a2)+  ; Sixteen QSM words, including reserved offsets
+001706 S  4  dbra     d3, loc_001704
+00170A S  6  movea.l  $244c.l, a2
+001710 S  4  lea.l    $20dc.w, a3
+001714 S  2  moveq    #$7, d3
+loc_001716:
+001716 S  2  move.w   (a3)+, (a2)+
+001718 S  4  dbra     d3, loc_001716
+00171C S  6  movea.l  $2450.l, a2
+001722 S  6  lea.l    $2408.l, a3
+001728 S  2  moveq    #$7, d3
+loc_00172A:
+00172A S  2  move.w   (a3)+, (a2)+
+00172C S  4  dbra     d3, loc_00172A
+001730 S  6  jsr      ext_001EEC
+001736 S  6  jsr      ext_001C9A
+00173C S  8  move.w   $24a4.l, $ff00.w
+001744 S  8  move.w   $24a4.l, $ff10.w
+00174C S  8  move.w   $24a4.l, $ff20.w
+001754 S  8  move.w   $24a4.l, $ff30.w
+00175C S  8  move.w   $24a4.l, $ff90.w
+001764 S  8  move.w   $24a4.l, $ffb0.w
+00176C S  8  move.w   $24a4.l, $ffc0.w
+001774 S  8  move.w   $24a4.l, $ffd0.w
+loc_00177C:
+00177C S  4  tst.l    $fe18.w  ; TPU host requests
+001780 S  2  bne.b    loc_00177C
+001782 S  6  move.l   $20c0.w, $fe18.w  ; TPU host requests
+001788 S  6  move.l   $20c4.w, $fe1c.w
+00178E S  6  jsr      ext_001F74
+001794 S  2  rts
+
+; $001796 through $001AEF omitted
+
+; Check seven segment numbers and 16 bit sums
+boot_check_segments:
+001AF0 R  2  clr.l    d7
+001AF2 R  2  moveq    #$7, d6
+loc_001AF4:
+001AF4 R  2  addq.l   #$1, d7
+001AF6 R  2  move.l   d7, d0
+001AF8 R  6  jsr      boot_get_bounds  ; $001B2C
+001AFE R  2  bne.b    loc_001B28
+001B00 R  2  clr.l    d1
+001B02 R  2  asr.l    #$1, d0
+001B04 R  2  bra.b    loc_001B18
+
+; Service watchdog periodically while summing words
+boot_sum_loop:
+001B06 R  2  tst.b    d0
+001B08 R  2  bne.b    loc_001B16
+001B0A R  6  move.b   #$55, $fa27.w  ; SWSR
+001B10 R  6  move.b   #$aa, $fa27.w  ; SWSR
+loc_001B16:
+001B16 R  2  add.w    (a0)+, d1  ; Accumulate the low 16 bits of the word sum
+loc_001B18:
+001B18 R  2  subq.l   #$1, d0
+001B1A R  2  bpl.b    boot_sum_loop  ; $001B06
+001B1C R  2  tst.w    d1
+001B1E R  2  bne.b    loc_001B28
+001B20 R  2  cmp.l    d7, d6
+001B22 R  2  bhi.b    loc_001AF4
+001B24 R  2  clr.l    d0
+001B26 R  2  bra.b    loc_001B2A
+loc_001B28:
+001B28 S  2  moveq    #$1, d0
+loc_001B2A:
+001B2A R  2  rts
+
+; Read the start and inclusive end of a directory entry
+boot_get_bounds:
+001B2C R  6  movea.l  #$2000c, a0  ; Directory stride is eight bytes
+001B32 R  4  subi.w   #$1, d0
+001B36 R  4  lea.l    (a0, d0.w * 8), a0
+001B3A R  4  move.l   $4(a0), d0
+001B3E R  2  movea.l  (a0), a0
+001B40 R  2  sub.l    a0, d0
+001B42 R  2  addq.l   #$1, d0
+001B44 R  4  cmp.w    $2(a0), d7
+001B48 R  2  rts
+
+; $001B4A through $00208D omitted
+
+; Read a status byte with the interrupt mask raised
+boot_status:
+00208E S  2  move.w   sr, -(a7)
+002090 S  4  ori.w    #$700, sr
+002094 S  4  move.b   $9000.w, d0  ; VPW status / data / control
+002098 S  2  move.w   (a7)+, sr
+00209A S  2  rts

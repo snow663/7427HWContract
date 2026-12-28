@@ -1,0 +1,2260 @@
+; GM OS 16263425   |   CPU32   |   file PCs   |   big endian
+; R = quiet replay   S = static only   N = instruction length in bytes
+; Only instruction starts in this 16 KiB window are listed.
+; PC   M  N  Instruction
+044002 R  4  or.b     d5, $a773.w
+044006 R  6  btst.b   #$6, $ad87.w
+04400C R  2  beq.b    loc_04402C
+04400E S  4  move.w   $a780.w, d0
+044012 S  2  moveq    #$50, d4
+044014 S  2  add.w    d4, d0
+044016 S  4  move.w   d0, $a780.w
+04401A S  4  cmpi.w   #$a0, d0
+04401E S  2  bcs.b    loc_044024
+044020 S  4  clr.w    $a780.w
+loc_044024:
+044024 S  4  cmp.w    $a780.w, d4
+044028 S  2  shi.b    d5
+04402A S  2  neg.b    d5
+loc_04402C:
+04402C R  4  move.b   d5, $a77a.w
+044030 R  2  tst.b    d6
+044032 R  2  beq.b    loc_04403E
+044034 S  4  clr.w    $a786.w
+044038 S  4  move.b   d3, $a774.w
+04403C S  2  bra.b    loc_04405C
+loc_04403E:
+04403E R  4  move.w   $a786.w, d0
+044042 R  4  addi.w   #$50, d0
+044046 R  2  bcc.b    loc_04404C
+044048 S  4  move.w   #$ffff, d0
+loc_04404C:
+04404C R  4  move.w   d0, $a786.w
+044050 R  6  cmp.w    $a5d2.l, d0
+044056 R  2  bcs.b    loc_04405C
+044058 S  4  clr.b    $a774.w
+loc_04405C:
+04405C R  6  btst.b   #$3, $ba76.w
+044062 R  2  beq.b    loc_04409A
+044064 S  6  btst.b   #$0, $ba76.w
+04406A S  2  beq.b    loc_04409A
+04406C S  6  btst.b   #$6, $ba76.w
+044072 S  2  bne.b    loc_04409A
+044074 S  6  bclr.b   #$4, $ba76.w
+04407A S  6  bclr.b   #$3, $ba76.w
+044080 S  6  bclr.b   #$5, $ba76.w
+044086 S  4  clr.b    $ba77.w
+04408A S  6  cmpi.b   #$3b, $bb5b.w
+044090 S  2  bne.b    loc_04409A
+044092 S  4  clr.w    $bb38.w
+044096 S  4  clr.b    $bb5b.w
+loc_04409A:
+04409A R  4  movem.l  (a7)+, d0-d2/d5-d6/a0
+04409E R  2  unlk     a6
+0440A0 R  2  rts
+
+; $0440A2 through $04493D omitted
+
+sub_04493E:
+04493E R  4  link.w   a6, #$fffc
+044942 R  4  movem.l  d0-d1/a0, -(a7)
+044946 R  4  tst.b    $9a96.w
+04494A R  2  beq.b    loc_044952
+04494C S  2  moveq    #$1, d1
+04494E S  4  move.b   d1, $ae72.w
+loc_044952:
+044952 R  6  jsr      sub_060C08
+044958 R  2  clr.b    d0
+04495A R  6  jsr      sub_056E64
+044960 R  2  moveq    #$1, d0
+044962 R  6  jsr      sub_056E64
+044968 R  8  btst.b   #$6, $ffb787.l
+044970 R  2  sne.b    d3
+044972 R  2  neg.b    d3
+044974 R  4  move.b   d3, -$2(a6)
+044978 R  8  btst.b   #$5, $ffb787.l
+044980 R  2  sne.b    d3
+044982 R  2  neg.b    d3
+044984 R  4  move.b   d3, -$1(a6)
+044988 R  4  movea.w  -$2(a6), a0
+04498C R  4  move.w   a0, -$4(a6)
+044990 R  4  tst.b    -$4(a6)
+044994 R  2  beq.b    loc_0449A2
+044996 S  4  tst.b    -$3(a6)
+04499A S  4  bne.w    loc_044AB4
+04499E S  4  bra.w    loc_044A98
+loc_0449A2:
+0449A2 R  4  tst.b    $9a96.w
+0449A6 R  2  beq.b    loc_0449EE
+0449A8 S  2  clr.b    d0
+0449AA S  6  btst.b   #$5, $ba20.w
+0449B0 S  2  bne.b    loc_0449DA
+0449B2 S  6  btst.b   #$5, $ba3a.w
+0449B8 S  2  bne.b    loc_0449DA
+0449BA S  6  btst.b   #$5, $ba22.w
+0449C0 S  2  bne.b    loc_0449DA
+0449C2 S  6  btst.b   #$5, $ba3c.w
+0449C8 S  2  bne.b    loc_0449DA
+0449CA S  6  btst.b   #$6, $ba26.w
+0449D0 S  2  bne.b    loc_0449DA
+0449D2 S  6  btst.b   #$6, $ba40.w
+0449D8 S  2  beq.b    loc_0449DC
+loc_0449DA:
+0449DA S  2  addq.b   #$1, d0
+loc_0449DC:
+0449DC S  2  tst.b    d0
+0449DE S  2  bne.b    loc_0449EE
+0449E0 S  6  btst.b   #$1, $bb2f.w
+0449E6 S  2  beq.b    loc_044A36
+0449E8 S  4  tst.b    $9d4a.w
+0449EC S  2  bne.b    loc_044A36
+loc_0449EE:
+0449EE R  4  clr.b    $ae64.w
+0449F2 R  2  clr.b    d0
+0449F4 R  6  btst.b   #$5, $ba20.w
+0449FA R  2  bne.b    loc_044A24
+0449FC R  6  btst.b   #$5, $ba3a.w
+044A02 R  2  bne.b    loc_044A24
+044A04 R  6  btst.b   #$5, $ba22.w
+044A0A R  2  bne.b    loc_044A24
+044A0C R  6  btst.b   #$5, $ba3c.w
+044A12 R  2  bne.b    loc_044A24
+044A14 R  6  btst.b   #$6, $ba26.w
+044A1A R  2  bne.b    loc_044A24
+044A1C R  6  btst.b   #$6, $ba40.w
+044A22 R  2  beq.b    loc_044A26
+loc_044A24:
+044A24 S  2  addq.b   #$1, d0
+loc_044A26:
+044A26 R  2  tst.b    d0
+044A28 R  4  beq.w    loc_044AB8
+044A2C S  6  jsr      sub_060478
+044A32 S  4  bra.w    loc_044AB8
+loc_044A36:
+044A36 S  6  tst.b    $b01c.l
+044A3C S  2  bne.b    loc_044AB4
+044A3E S  4  tst.b    $9d76.w
+044A42 S  2  bne.b    loc_044AB4
+044A44 S  4  tst.b    $9d4b.w
+044A48 S  2  bne.b    loc_044AB4
+044A4A S  2  moveq    #$2, d1
+044A4C S  4  cmp.b    $9d4a.w, d1
+044A50 S  2  beq.b    loc_044AB4
+044A52 S  4  tst.b    $ae62.w
+044A56 S  2  beq.b    loc_044AB4
+044A58 S  4  tst.b    $ae63.w
+044A5C S  2  beq.b    loc_044AB4
+044A5E S  6  jsr      ext_065E4E
+044A64 S  2  tst.b    d0
+044A66 S  2  bne.b    loc_044AB4
+044A68 S  4  tst.b    $9d48.w
+044A6C S  2  bne.b    loc_044AB4
+044A6E S  4  tst.b    $ae68.w
+044A72 S  2  beq.b    loc_044AA4
+044A74 S  4  move.b   $be84.w, d0
+044A78 S  6  cmp.b    $b01a.l, d0
+044A7E S  2  bcc.b    loc_044A98
+044A80 S  6  cmp.b    $b019.l, d0
+044A86 S  2  bcs.b    loc_044AA0
+044A88 S  6  tst.b    $b01b.l
+044A8E S  2  beq.b    loc_044A98
+044A90 S  6  move.b   #$3, $ae64.w
+044A96 S  2  bra.b    loc_044AB8
+loc_044A98:
+044A98 S  2  moveq    #$4, d1
+loc_044A9A:
+044A9A S  4  move.b   d1, $ae64.w
+044A9E S  2  bra.b    loc_044AB8
+loc_044AA0:
+044AA0 S  2  moveq    #$2, d1
+044AA2 S  2  bra.b    loc_044A9A
+loc_044AA4:
+044AA4 S  4  move.b   $be84.w, d3
+044AA8 S  6  cmp.b    $b018.l, d3
+044AAE S  2  bcs.b    loc_044AB4
+044AB0 S  2  moveq    #$1, d1
+044AB2 S  2  bra.b    loc_044A9A
+loc_044AB4:
+044AB4 S  4  clr.b    $ae64.w
+loc_044AB8:
+044AB8 R  6  btst.b   #$1, $a54e.w
+044ABE R  2  beq.b    loc_044AFE
+044AC0 S  4  tst.b    $ae64.w
+044AC4 S  2  beq.b    loc_044AFE
+044AC6 S  4  tst.b    $9d4b.w
+044ACA S  2  bne.b    loc_044AFE
+044ACC S  4  tst.b    $9d76.w
+044AD0 S  2  bne.b    loc_044AFE
+044AD2 S  2  moveq    #$2, d1
+044AD4 S  4  cmp.b    $9d4a.w, d1
+044AD8 S  2  beq.b    loc_044AFE
+044ADA S  4  tst.b    $ae62.w
+044ADE S  2  beq.b    loc_044AFE
+044AE0 S  4  tst.b    $ae63.w
+044AE4 S  2  beq.b    loc_044AFE
+044AE6 S  6  jsr      ext_065E4E
+044AEC S  2  tst.b    d0
+044AEE S  2  bne.b    loc_044AFE
+044AF0 S  4  tst.b    $9d48.w
+044AF4 S  2  bne.b    loc_044AFE
+044AF6 S  6  move.b   #$1, $ae69.w
+044AFC S  2  bra.b    loc_044B02
+loc_044AFE:
+044AFE R  4  clr.b    $ae69.w
+loc_044B02:
+044B02 R  2  moveq    #$4, d3
+044B04 R  4  cmp.b    $ae64.w, d3
+044B08 R  2  bne.b    loc_044B10
+044B0A S  6  bset.b   #$2, $b458.w
+loc_044B10:
+044B10 R  4  tst.b    $ae69.w
+044B14 R  2  bne.b    loc_044B1C
+044B16 R  4  tst.b    $a5b0.w
+044B1A R  2  beq.b    loc_044B34
+loc_044B1C:
+044B1C S  6  andi.b   #$e0, $ae66.w
+044B22 S  4  or.b     d3, $ae66.w
+044B26 S  6  andi.b   #$e0, $ae67.w
+044B2C S  4  or.b     d3, $ae67.w
+044B30 S  4  bra.w    loc_044BF8
+loc_044B34:
+044B34 R  4  cmp.b    $ae64.w, d3
+044B38 R  2  bne.b    loc_044B76
+044B3A S  6  tst.b    $b026.l
+044B40 S  2  bne.b    loc_044B5A
+044B42 S  2  moveq    #$1, d0
+044B44 S  6  jsr      ext_05F25A
+044B4A S  2  tst.b    d0
+044B4C S  2  bne.b    loc_044B6E
+044B4E S  2  clr.b    d0
+044B50 S  6  jsr      ext_05F25A
+044B56 S  2  tst.b    d0
+044B58 S  2  bne.b    loc_044B6E
+loc_044B5A:
+044B5A S  6  tst.b    $b026.l
+044B60 S  2  beq.b    loc_044B72
+044B62 S  2  moveq    #$1, d0
+044B64 S  6  jsr      ext_05F25A
+044B6A S  2  tst.b    d0
+044B6C S  2  beq.b    loc_044B72
+loc_044B6E:
+044B6E S  2  moveq    #$10, d3
+044B70 S  2  bra.b    loc_044B1C
+loc_044B72:
+044B72 S  2  moveq    #$2, d3
+044B74 S  2  bra.b    loc_044B1C
+loc_044B76:
+044B76 R  2  clr.b    d0
+044B78 R  6  btst.b   #$5, $ba20.w
+044B7E R  2  bne.b    loc_044BA8
+044B80 R  6  btst.b   #$5, $ba3a.w
+044B86 R  2  bne.b    loc_044BA8
+044B88 R  6  btst.b   #$5, $ba22.w
+044B8E R  2  bne.b    loc_044BA8
+044B90 R  6  btst.b   #$5, $ba3c.w
+044B96 R  2  bne.b    loc_044BA8
+044B98 R  6  btst.b   #$6, $ba26.w
+044B9E R  2  bne.b    loc_044BA8
+044BA0 R  6  btst.b   #$6, $ba40.w
+044BA6 R  2  beq.b    loc_044BAA
+loc_044BA8:
+044BA8 S  2  addq.b   #$1, d0
+loc_044BAA:
+044BAA R  2  tst.b    d0
+044BAC R  2  beq.b    loc_044BB2
+loc_044BAE:
+044BAE S  2  moveq    #$8, d4
+044BB0 S  2  bra.b    loc_044BE4
+loc_044BB2:
+044BB2 R  6  btst.b   #$1, $bb2f.w
+044BB8 R  2  beq.b    loc_044BC0
+044BBA S  4  tst.b    $9d4a.w
+044BBE S  2  beq.b    loc_044BAE
+loc_044BC0:
+044BC0 R  4  tst.b    $9d4b.w
+044BC4 R  4  bne.w    loc_044B1C
+044BC8 R  4  tst.b    $9d76.w
+044BCC R  4  bne.w    loc_044B1C
+044BD0 R  6  cmpi.b   #$2, $9d4a.w
+044BD6 R  4  beq.w    loc_044B1C
+044BDA R  4  tst.b    $9d48.w
+044BDE R  4  bne.w    loc_044B1C
+044BE2 R  2  moveq    #$1, d4
+loc_044BE4:
+044BE4 R  6  andi.b   #$e0, $ae66.w
+044BEA R  4  or.b     d4, $ae66.w
+044BEE R  6  andi.b   #$e0, $ae67.w
+044BF4 R  4  or.b     d4, $ae67.w
+loc_044BF8:
+044BF8 R  4  movem.l  (a7)+, d0-d1/a0
+044BFC R  2  unlk     a6
+044BFE R  2  rts
+
+; $044C00 through $044EBF omitted
+
+sub_044EC0:
+044EC0 R  4  movem.l  d1-d2/d5-d6, -(a7)
+044EC4 R  4  move.b   $be84.w, d6
+044EC8 R  4  move.w   $aa50.w, d5
+044ECC R  4  tst.b    $9a96.w
+044ED0 R  4  beq.w    loc_04514E
+044ED4 S  4  move.b   $aa4b.w, d4
+044ED8 S  2  lsr.b    #$6, d4
+044EDA S  4  cmpi.b   #$2, d4
+044EDE S  4  bhi.w    loc_045028
+044EE2 S  4  beq.w    loc_044FAA
+044EE6 S  2  tst.b    d4
+044EE8 S  2  bne.b    loc_044F2E
+044EEA S  4  move.b   $9c96.w, d4
+044EEE S  2  bhi.b    loc_044EF4
+044EF0 S  2  clr.w    d4
+044EF2 S  2  bra.b    loc_044F04
+loc_044EF4:
+044EF4 S  4  andi.w   #$ff, d4
+044EF8 S  2  asl.w    #$4, d4
+044EFA S  4  cmpi.w   #$1000, d4
+044EFE S  2  bls.b    loc_044F04
+044F00 S  4  move.w   #$1000, d4
+loc_044F04:
+044F04 S  8  tblu.w   $00A958.l, d4
+044F0C S  4  move.w   d4, $aa52.w
+044F10 S  6  andi.l   #$ffff, d4
+044F16 S  4  cmp.l    $aa54.w, d4
+044F1A S  4  bhi.w    loc_04514E
+044F1E S  6  andi.b   #$3f, $aa4b.w
+044F24 S  6  ori.b    #$40, $aa4b.w
+044F2A S  4  bra.w    loc_04514E
+loc_044F2E:
+044F2E S  4  move.w   $9a94.w, d4
+044F32 S  4  cmpi.w   #$800, d4
+044F36 S  2  bcc.b    loc_044F3C
+044F38 S  2  clr.w    d4
+044F3A S  2  bra.b    loc_044F4C
+loc_044F3C:
+044F3C S  2  lsr.w    #$3, d4
+044F3E S  4  subi.w   #$100, d4
+044F42 S  4  cmpi.w   #$1300, d4
+044F46 S  2  bls.b    loc_044F4C
+044F48 S  4  move.w   #$1300, d4
+loc_044F4C:
+044F4C S  8  tblu.w   $00A97A.l, d4
+044F54 S  6  andi.l   #$ffff, d4
+044F5A S  6  mulu.l   $aa5c.w, d4
+044F60 S  2  bvs.b    loc_044F6C
+044F62 S  4  divu.w   #$180, d4
+044F66 S  2  bvs.b    loc_044F6C
+044F68 S  2  tst.w    d4
+044F6A S  2  bge.b    loc_044F70
+loc_044F6C:
+044F6C S  4  move.w   #$7fff, d4
+loc_044F70:
+044F70 S  2  add.w    d5, d4
+044F72 S  2  bvc.b    loc_044F80
+044F74 S  2  bpl.b    loc_044F7C
+044F76 S  4  move.w   #$7fff, d4
+044F7A S  2  bra.b    loc_044F80
+loc_044F7C:
+044F7C S  4  move.w   #$8000, d4
+loc_044F80:
+044F80 S  4  move.w   d4, $aa50.w
+044F84 S  2  clr.w    d3
+044F86 S  4  move.b   $aa3d.w, d3
+044F8A S  6  cmp.b    $aa3e(d3.w), d6
+044F90 S  2  bcc.b    loc_04500A
+044F92 S  6  cmp.b    $a927.l, d6
+044F98 S  2  bls.b    loc_04500A
+044F9A S  6  andi.b   #$3f, $aa4b.w
+044FA0 S  6  ori.b    #$80, $aa4b.w
+044FA6 S  4  bra.w    loc_04514E
+loc_044FAA:
+044FAA S  4  move.w   $9a94.w, d4
+044FAE S  4  cmpi.w   #$800, d4
+044FB2 S  2  bcc.b    loc_044FB8
+044FB4 S  2  clr.w    d4
+044FB6 S  2  bra.b    loc_044FC8
+loc_044FB8:
+044FB8 S  2  lsr.w    #$3, d4
+044FBA S  4  subi.w   #$100, d4
+044FBE S  4  cmpi.w   #$1300, d4
+044FC2 S  2  bls.b    loc_044FC8
+044FC4 S  4  move.w   #$1300, d4
+loc_044FC8:
+044FC8 S  8  tblu.w   $00A97A.l, d4
+044FD0 S  6  mulu.w   $a938.l, d4
+044FD6 S  2  lsr.l    #$8, d4
+044FD8 S  2  lsr.l    #$8, d4
+044FDA S  6  andi.l   #$ffff, d4
+044FE0 S  6  mulu.l   $aa5c.w, d4
+044FE6 S  2  bvs.b    loc_044FF2
+044FE8 S  4  divu.w   #$180, d4
+044FEC S  2  bvs.b    loc_044FF2
+044FEE S  2  tst.w    d4
+044FF0 S  2  bge.b    loc_044FF6
+loc_044FF2:
+044FF2 S  4  move.w   #$7fff, d4
+loc_044FF6:
+044FF6 S  2  add.w    d5, d4
+044FF8 S  2  bvc.b    loc_045006
+044FFA S  2  bpl.b    loc_045002
+044FFC S  4  move.w   #$7fff, d4
+045000 S  2  bra.b    loc_045006
+loc_045002:
+045002 S  4  move.w   #$8000, d4
+loc_045006:
+045006 S  4  move.w   d4, $aa50.w
+loc_04500A:
+04500A S  2  clr.w    d1
+04500C S  6  move.b   $a927.l, d1
+045012 S  4  subi.w   #$36, d1
+045016 S  2  asl.w    #$7, d1
+045018 S  2  cmp.w    d1, d4
+04501A S  4  blt.w    loc_04514E
+04501E S  6  ori.b    #$c0, $aa4b.w
+045024 S  4  bra.w    loc_04514E
+loc_045028:
+045028 S  4  move.l   $a40c.w, d4
+04502C S  2  bge.b    loc_045032
+04502E S  2  clr.w    d4
+045030 S  2  bra.b    loc_045056
+loc_045032:
+045032 S  6  cmpi.l   #$7d00, d4
+045038 S  2  blt.b    loc_045040
+loc_04503A:
+04503A S  4  move.w   #$500, d4
+04503E S  2  bra.b    loc_045056
+loc_045040:
+045040 S  2  tst.l    d4
+045042 S  2  bmi.b    loc_04504E
+045044 S  8  divu.l   #$19, d4
+04504C S  2  bra.b    loc_045050
+loc_04504E:
+04504E S  2  clr.l    d4
+loc_045050:
+045050 S  4  cmpi.w   #$500, d4
+045054 S  2  bhi.b    loc_04503A
+loc_045056:
+045056 S  8  tblu.w   $00A93A.l, d4
+04505E S  2  clr.l    d1
+045060 S  4  move.w   $9a8e.w, d1
+045064 S  8  muls.l   $a92c.l, d2:d1
+04506C S  8  divs.l   #$18000, d2:d1
+045074 S  6  cmpi.l   #$ffff8000, d1
+04507A S  2  blt.b    loc_04508A
+04507C S  6  cmpi.l   #$7fff, d1
+045082 S  2  ble.b    loc_04508E
+045084 S  4  move.w   #$7fff, d1
+045088 S  2  bra.b    loc_04508E
+loc_04508A:
+04508A S  4  move.w   #$8000, d1
+loc_04508E:
+04508E S  4  mulu.w   $9a94.w, d4
+045092 S  2  moveq    #$19, d2
+045094 S  4  mulu.l   d4, d2
+045098 S  2  bvs.b    loc_0450A4
+04509A S  4  divu.w   #$c000, d2
+04509E S  2  bvs.b    loc_0450A4
+0450A0 S  2  tst.w    d2
+0450A2 S  2  bge.b    loc_0450A8
+loc_0450A4:
+0450A4 S  4  move.w   #$7fff, d2
+loc_0450A8:
+0450A8 S  2  move.l   d1, d4
+0450AA S  2  add.w    d2, d4
+0450AC S  2  bvs.b    loc_0450FA
+0450AE S  2  clr.l    d1
+0450B0 S  6  move.w   $a92a.l, d1
+0450B6 S  2  clr.l    d2
+0450B8 S  2  move.b   d6, d2
+0450BA S  2  moveq    #$36, d3
+0450BC S  2  sub.w    d3, d2
+0450BE S  2  ext.l    d2
+0450C0 S  4  muls.l   d1, d2
+0450C4 S  2  bpl.b    loc_0450CC
+0450C6 S  6  addi.l   #$1ff, d2
+loc_0450CC:
+0450CC S  2  asr.l    #$8, d2
+0450CE S  2  asr.l    #$1, d2
+0450D0 S  2  add.w    d2, d4
+0450D2 S  2  bvs.b    loc_0450FA
+0450D4 S  2  clr.l    d2
+0450D6 S  6  move.w   $a928.l, d2
+0450DC S  2  clr.w    d1
+0450DE S  4  move.b   $9c92.w, d1
+0450E2 S  2  sub.w    d3, d1
+0450E4 S  2  ext.l    d1
+0450E6 S  4  muls.l   d2, d1
+0450EA S  2  bpl.b    loc_0450F2
+0450EC S  6  addi.l   #$1ff, d1
+loc_0450F2:
+0450F2 S  2  asr.l    #$8, d1
+0450F4 S  2  asr.l    #$1, d1
+0450F6 S  2  add.w    d1, d4
+0450F8 S  2  bvc.b    loc_045106
+loc_0450FA:
+0450FA S  2  bpl.b    loc_045102
+0450FC S  4  move.w   #$7fff, d4
+045100 S  2  bra.b    loc_045106
+loc_045102:
+045102 S  4  move.w   #$8000, d4
+loc_045106:
+045106 S  2  cmp.w    d5, d4
+045108 S  2  blt.b    loc_045112
+04510A S  6  move.l   $a904.l, d1
+045110 S  2  bra.b    loc_045118
+loc_045112:
+045112 S  6  move.l   $a900.l, d1
+loc_045118:
+045118 S  2  sub.w    d5, d4
+04511A S  2  bvc.b    loc_045128
+04511C S  2  bpl.b    loc_045124
+04511E S  4  move.w   #$7fff, d4
+045122 S  2  bra.b    loc_045128
+loc_045124:
+045124 S  4  move.w   #$8000, d4
+loc_045128:
+045128 S  2  ext.l    d4
+04512A S  4  muls.l   d1, d4
+04512E S  2  bpl.b    loc_045136
+045130 S  6  addi.l   #$ffff, d4
+loc_045136:
+045136 S  2  asr.l    #$8, d4
+045138 S  2  asr.l    #$8, d4
+04513A S  2  add.w    d5, d4
+04513C S  2  bvc.b    loc_04514A
+04513E S  2  bpl.b    loc_045146
+045140 S  4  move.w   #$7fff, d4
+045144 S  2  bra.b    loc_04514A
+loc_045146:
+045146 S  4  move.w   #$8000, d4
+loc_04514A:
+04514A S  4  move.w   d4, $aa50.w
+loc_04514E:
+04514E R  4  move.b   $aa3d.w, d4
+045152 R  2  clr.l    d3
+045154 R  2  move.b   d4, d3
+045156 R  6  move.b   d6, $aa3e(d3.w)
+04515C R  2  addq.b   #$1, d4
+04515E R  6  andi.l   #$ff, d4
+045164 R  8  divu.l   #$5, d4
+04516C R  4  move.b   d3, $aa3d.w
+045170 R  4  movem.l  (a7)+, d1-d2/d5-d6
+045174 R  2  rts
+
+sub_045176:
+045176 R  4  movem.l  d1-d2/d5/a1, -(a7)
+04517A R  4  tst.b    $ab58.w
+04517E R  2  beq.b    loc_0451C8
+045180 S  6  move.b   $af50.w, $af51.w
+045186 S  4  clr.b    $af50.w
+04518A S  6  bclr.b   #$6, $af48.w
+045190 S  6  bclr.b   #$5, $af48.w
+045196 S  4  move.w   $a356.w, d1
+04519A S  6  cmp.w    $117b2.l, d1
+0451A0 S  2  bcc.b    loc_0451C0
+0451A2 S  6  cmpi.b   #$2, $a358.w
+0451A8 S  2  bcc.b    loc_0451C0
+0451AA S  6  bset.b   #$7, $af48.w
+0451B0 S  4  clr.w    $af4a.w
+0451B4 S  4  clr.w    $af4c.w
+0451B8 S  6  move.b   $ab57.w, $af52.w
+0451BE S  2  bra.b    loc_0451DE
+loc_0451C0:
+0451C0 S  6  bclr.b   #$7, $af48.w
+0451C6 S  2  bra.b    loc_0451DE
+loc_0451C8:
+0451C8 R  4  movea.l  $ce86.w, a3  ; scheduled task
+0451CC R  4  move.w   $a(a3), d4
+0451D0 R  4  add.w    $af4a.w, d4
+0451D4 R  2  bcc.b    loc_0451DA
+0451D6 S  4  move.w   #$ffff, d4
+loc_0451DA:
+0451DA R  4  move.w   d4, $af4a.w
+loc_0451DE:
+0451DE R  6  btst.b   #$7, $af48.w
+0451E4 R  4  beq.w    loc_04541A
+0451E8 S  4  move.w   $a31a.w, d1
+0451EC S  4  addi.b   #$36, d1
+0451F0 S  4  move.b   $af52.w, d5
+0451F4 S  2  clr.l    d3
+0451F6 S  2  move.b   d5, d3
+0451F8 S  8  movea.l  $2343e(d3.w * 4), a3
+045200 S  4  movea.w  #$fef, a1
+045204 S  4  movea.w  #$10ef, a1
+045208 S  2  clr.b    d4
+04520A S  4  andi.w   #$ff, d1
+04520E S  2  asl.w    #$4, d1
+045210 S  4  tblu.w   (a3), d1
+045214 S  4  tst.b    $af50.w
+045218 S  2  bne.b    loc_045266
+04521A S  4  move.w   $a340.w, d4
+04521E S  6  cmp.w    $117aa.l, d4
+045224 S  2  bhi.b    loc_045232
+045226 S  4  move.w   $a30c.w, d4
+04522A S  6  cmp.w    $117ae.l, d4
+045230 S  2  bls.b    loc_045266
+loc_045232:
+045232 S  6  tst.b    $148f7.l
+045238 S  2  beq.b    loc_04524E
+04523A S  6  tst.b    $148f7.l
+045240 S  2  beq.b    loc_045266
+045242 S  4  move.w   $a33a.w, d4
+045246 S  6  cmp.w    $117ac.l, d4
+04524C S  2  bcs.b    loc_045266
+loc_04524E:
+04524E S  4  cmp.w    $af4a.w, d1
+045252 S  2  bls.b    loc_045266
+045254 S  2  moveq    #$1, d3
+045256 S  4  move.b   d3, $af50.w
+04525A S  4  tst.b    $af51.w
+04525E S  2  bne.b    loc_045266
+045260 S  6  bset.b   #$4, $af48.w
+loc_045266:
+045266 S  4  tst.b    $af50.w
+04526A S  4  beq.w    loc_0453F8
+04526E S  2  tst.b    d5
+045270 S  4  beq.w    loc_0453F8
+045274 S  4  move.w   $a340.w, d4
+045278 S  4  movea.w  #$1100, a3
+04527C S  4  cmpi.w   #$6a40, d4
+045280 S  2  bcc.b    loc_045290
+045282 S  6  andi.l   #$ffff, d4
+045288 S  2  asl.l    #$2, d4
+04528A S  4  divu.w   #$19, d4
+04528E S  2  bra.b    loc_045294
+loc_045290:
+045290 S  4  move.w   #$1100, d4
+loc_045294:
+045294 S  8  tblu.w   $0117B4.l, d4
+04529C S  2  move.w   d4, d2
+04529E S  6  btst.b   #$5, $af48.w
+0452A4 S  2  beq.b    loc_0452AE
+0452A6 S  6  btst.b   #$6, $af48.w
+0452AC S  2  beq.b    loc_0452FA
+loc_0452AE:
+0452AE S  6  tst.b    $148f7.l
+0452B4 S  2  beq.b    loc_0452FA
+0452B6 S  4  move.w   $a33a.w, d4
+0452BA S  6  cmp.w    $117ac.l, d4
+0452C0 S  2  bcc.b    loc_0452FA
+0452C2 S  6  bset.b   #$6, $af48.w
+0452C8 S  4  movea.l  $ce86.w, a2  ; scheduled task
+0452CC S  4  move.w   $a(a2), d4
+0452D0 S  4  add.w    $af4c.w, d4
+0452D4 S  2  bcc.b    loc_0452DA
+0452D6 S  4  move.w   #$ffff, d4
+loc_0452DA:
+0452DA S  4  move.w   d4, $af4c.w
+0452DE S  6  tst.w    $117b0.l
+0452E4 S  4  beq.w    loc_045398
+0452E8 S  2  clr.l    d4
+0452EA S  4  move.w   $af4c.w, d4
+0452EE S  2  asl.l    #$8, d4
+0452F0 S  2  asl.l    #$7, d4
+0452F2 S  6  divu.w   $117b0.l, d4
+loc_0452F8:
+0452F8 S  2  bra.b    loc_045342
+loc_0452FA:
+0452FA S  4  cmpi.b   #$3, d5
+0452FE S  2  beq.b    loc_045306
+045300 S  4  cmpi.b   #$1, d5
+045304 S  2  bne.b    loc_045362
+loc_045306:
+045306 S  4  cmp.w    $af4a.w, d1
+04530A S  4  bhi.w    loc_0453B0
+04530E S  6  bset.b   #$5, $af48.w
+045314 S  4  movea.l  $ce86.w, a2  ; scheduled task
+045318 S  4  move.w   $a(a2), d4
+04531C S  4  add.w    $af4c.w, d4
+045320 S  2  bcc.b    loc_045326
+045322 S  4  move.w   #$ffff, d4
+loc_045326:
+045326 S  4  move.w   d4, $af4c.w
+04532A S  6  tst.w    $117a6.l
+045330 S  2  beq.b    loc_045398
+045332 S  2  clr.l    d4
+045334 S  4  move.w   $af4c.w, d4
+045338 S  2  asl.l    #$8, d4
+04533A S  2  asl.l    #$7, d4
+04533C S  6  divu.w   $117a6.l, d4
+loc_045342:
+045342 S  2  bvc.b    loc_045348
+045344 S  4  move.w   #$ffff, d4
+loc_045348:
+045348 S  4  move.w   #$8000, d3
+04534C S  2  cmp.w    d4, d3
+04534E S  2  bcc.b    loc_045352
+045350 S  2  move.l   d3, d4
+loc_045352:
+045352 S  2  sub.w    d4, d3
+045354 S  2  move.w   d3, d4
+loc_045356:
+045356 S  2  mulu.w   d2, d4
+045358 S  2  lsr.l    #$8, d4
+04535A S  2  lsr.l    #$7, d4
+04535C S  4  move.w   d4, $b432.w
+045360 S  2  bra.b    loc_0453B4
+loc_045362:
+045362 S  4  cmpi.b   #$4, d5
+045366 S  2  beq.b    loc_04536E
+045368 S  4  cmpi.b   #$2, d5
+04536C S  2  bne.b    loc_0453B4
+loc_04536E:
+04536E S  4  cmp.w    $af4a.w, d1
+045372 S  2  bhi.b    loc_0453B0
+045374 S  6  bset.b   #$5, $af48.w
+04537A S  4  movea.l  $ce86.w, a2  ; scheduled task
+04537E S  4  move.w   $a(a2), d4
+045382 S  4  add.w    $af4c.w, d4
+045386 S  2  bcc.b    loc_04538C
+045388 S  4  move.w   #$ffff, d4
+loc_04538C:
+04538C S  4  move.w   d4, $af4c.w
+045390 S  6  tst.w    $117a8.l
+045396 S  2  bne.b    loc_04539C
+loc_045398:
+045398 S  2  clr.w    d4
+04539A S  2  bra.b    loc_045356
+loc_04539C:
+04539C S  2  clr.l    d4
+04539E S  4  move.w   $af4c.w, d4
+0453A2 S  2  asl.l    #$8, d4
+0453A4 S  2  asl.l    #$7, d4
+0453A6 S  6  divu.w   $117a8.l, d4
+0453AC S  4  bra.w    loc_0452F8
+loc_0453B0:
+0453B0 S  4  move.w   d2, $b432.w
+loc_0453B4:
+0453B4 S  6  btst.b   #$6, $af48.w
+0453BA S  2  bne.b    loc_0453C4
+0453BC S  6  btst.b   #$5, $af48.w
+0453C2 S  2  beq.b    loc_045422
+loc_0453C4:
+0453C4 S  4  move.w   $b432.w, d3
+0453C8 S  4  cmp.w    $b434.w, d3
+0453CC S  2  bhi.b    loc_045422
+0453CE S  4  clr.b    $af52.w
+0453D2 S  8  move.w   $117a4.l, $b432.w
+0453DA S  4  clr.b    $af50.w
+0453DE S  6  bclr.b   #$7, $af48.w
+0453E4 S  6  bclr.b   #$4, $af48.w
+0453EA S  6  bclr.b   #$6, $af48.w
+0453F0 S  6  bclr.b   #$5, $af48.w
+0453F6 S  2  bra.b    loc_045422
+loc_0453F8:
+0453F8 S  8  move.w   $117a4.l, $b432.w
+045400 S  4  cmp.w    $af4a.w, d1
+045404 S  2  bls.b    loc_04540E
+045406 S  6  btst.b   #$6, $ab5a.w
+04540C S  2  beq.b    loc_045422
+loc_04540E:
+04540E S  4  clr.b    $af52.w
+045412 S  6  bclr.b   #$7, $af48.w
+045418 S  2  bra.b    loc_045422
+loc_04541A:
+04541A R  8  move.w   $117a4.l, $b432.w
+loc_045422:
+045422 R  4  movem.l  (a7)+, d1-d2/d5/a1
+045426 R  2  rts
+
+; $045428 through $046169 omitted
+
+sub_04616A:
+04616A R  4  movem.l  d1-d2/d5/a1, -(a7)
+04616E R  6  btst.b   #$4, $aa88.w
+046174 R  4  beq.w    loc_0463FE
+046178 R  6  cmpi.b   #$4, $a362.w
+04617E R  4  beq.w    loc_0463FE
+046182 R  4  move.b   $a362.w, d0
+046186 R  4  cmpi.b   #$5, d0
+04618A R  4  beq.w    loc_0463FE
+04618E R  4  cmpi.b   #$6, d0
+046192 R  4  beq.w    loc_0463FE
+046196 R  6  btst.b   #$5, $bb14.w
+04619C R  4  bne.w    loc_0463FE
+0461A0 R  4  movea.l  $ce86.w, a3  ; scheduled task
+0461A4 R  4  move.w   $a(a3), d0
+0461A8 R  4  add.w    $b488.w, d0
+0461AC R  2  bcc.b    loc_0461B2
+0461AE S  4  move.w   #$ffff, d0
+loc_0461B2:
+0461B2 R  4  move.w   d0, $b488.w
+0461B6 R  6  btst.b   #$7, $aa89.w
+0461BC R  4  bne.w    loc_04626E
+0461C0 R  2  clr.w    d1
+0461C2 R  4  move.b   $a367.w, d1
+0461C6 R  2  moveq    #$3, d3
+0461C8 R  2  mulu.w   d3, d1
+0461CA R  4  add.b    $a358.w, d1
+0461CE R  4  andi.w   #$ff, d1
+0461D2 R  8  movea.l  $22b48(d1.w * 4), a3
+0461DA R  4  move.w   $aeb8.w, d1
+0461DE R  2  asl.w    #$1, d1
+0461E0 R  6  andi.l   #$ffff, d1
+0461E6 R  2  divu.w   d3, d1
+0461E8 R  4  tblu.w   (a3), d1
+0461EC R  4  cmp.w    $aa94.w, d1
+0461F0 R  2  bhi.b    loc_04626E
+0461F2 R  2  clr.w    d0
+0461F4 R  4  move.b   $a367.w, d0
+0461F8 R  2  moveq    #$3, d3
+0461FA R  2  mulu.w   d3, d0
+0461FC R  4  add.b    $a358.w, d0
+046200 R  4  andi.w   #$ff, d0
+046204 R  8  movea.l  $22ae8(d0.w * 4), a3
+04620C R  4  move.w   $aeb8.w, d0
+046210 R  2  asl.w    #$1, d0
+046212 R  6  andi.l   #$ffff, d0
+046218 R  2  divu.w   d3, d0
+04621A R  4  tbls.w   (a3), d0
+04621E R  2  ext.l    d0
+046220 R  2  move.l   d0, d1
+046222 R  4  movea.l  $ce86.w, a2  ; scheduled task
+046226 R  2  clr.l    d0
+046228 R  4  move.w   $a(a2), d0
+04622C R  4  muls.l   d1, d0
+046230 R  4  move.w   #$80, d4
+046234 R  2  divs.w   d4, d0
+046236 R  2  bvc.b    loc_046240
+046238 S  2  swap     d0
+04623A S  2  eor.w    d4, d0
+04623C S  2  bmi.b    loc_04625E
+04623E S  2  bra.b    loc_046258
+loc_046240:
+046240 R  4  add.w    $b486.w, d0
+046244 R  2  bvc.b    loc_04624A
+046246 S  2  bmi.b    loc_046258
+046248 S  2  bra.b    loc_04625E
+loc_04624A:
+04624A R  4  cmpi.w   #$1800, d0
+04624E R  2  bgt.b    loc_046258
+046250 R  4  cmpi.w   #$e800, d0
+046254 R  2  blt.b    loc_04625E
+046256 R  2  bra.b    loc_046262
+loc_046258:
+046258 S  4  move.w   #$1800, d0
+04625C S  2  bra.b    loc_046262
+loc_04625E:
+04625E S  4  move.w   #$e800, d0
+loc_046262:
+046262 R  4  move.w   d0, $b486.w
+046266 R  4  clr.w    $b488.w
+04626A R  4  bra.w    loc_046402
+loc_04626E:
+04626E R  6  btst.b   #$7, $aa89.w
+046274 R  4  beq.w    loc_046330
+046278 R  2  clr.w    d1
+04627A R  4  move.b   $a358.w, d1
+04627E R  6  move.w   $afb2(d1.w * 2), d1
+046284 R  2  clr.w    d2
+046286 R  4  move.b   $a367.w, d2
+04628A R  2  moveq    #$3, d3
+04628C R  2  mulu.w   d3, d2
+04628E R  4  add.b    $a358.w, d2
+046292 R  4  andi.w   #$ff, d2
+046296 R  8  movea.l  $22b18(d2.w * 4), a3
+04629E R  4  move.w   $aeb8.w, d2
+0462A2 R  2  asl.w    #$1, d2
+0462A4 R  6  andi.l   #$ffff, d2
+0462AA R  2  divu.w   d3, d2
+0462AC R  4  tblu.w   (a3), d2
+0462B0 R  2  add.w    d2, d1
+0462B2 R  2  bcc.b    loc_0462B8
+0462B4 S  4  move.w   #$ffff, d1
+loc_0462B8:
+0462B8 R  4  cmp.w    $aa94.w, d1
+0462BC R  2  bls.b    loc_046330
+0462BE S  2  clr.w    d0
+0462C0 S  4  move.b   $a367.w, d0
+0462C4 S  2  moveq    #$3, d3
+0462C6 S  2  mulu.w   d3, d0
+0462C8 S  4  add.b    $a358.w, d0
+0462CC S  4  andi.w   #$ff, d0
+0462D0 S  8  movea.l  $22ae8(d0.w * 4), a3
+0462D8 S  4  move.w   $aeb8.w, d0
+0462DC S  2  asl.w    #$1, d0
+0462DE S  6  andi.l   #$ffff, d0
+0462E4 S  2  divu.w   d3, d0
+0462E6 S  4  tbls.w   (a3), d0
+0462EA S  2  ext.l    d0
+0462EC S  2  move.l   d0, d1
+0462EE S  4  movea.l  $ce86.w, a2  ; scheduled task
+0462F2 S  2  clr.l    d0
+0462F4 S  4  move.w   $a(a2), d0
+0462F8 S  4  muls.l   d1, d0
+0462FC S  4  move.w   #$80, d4
+046300 S  2  divs.w   d4, d0
+046302 S  2  bvc.b    loc_04630E
+loc_046304:
+046304 S  2  swap     d0
+046306 S  2  eor.w    d4, d0
+046308 S  2  bmi.b    loc_046324
+04630A S  4  bra.w    loc_0463F6
+loc_04630E:
+04630E S  4  add.w    $b486.w, d0
+046312 S  4  bvs.w    loc_0463DE
+046316 S  4  cmpi.w   #$1800, d0
+04631A S  4  bgt.w    loc_0463F6
+04631E S  4  cmpi.w   #$e800, d0
+046322 S  2  bge.b    loc_046328
+loc_046324:
+046324 S  4  move.w   #$e800, d0
+loc_046328:
+046328 R  4  move.w   d0, $b486.w
+04632C R  4  bra.w    loc_046402
+loc_046330:
+046330 R  2  clr.w    d1
+046332 R  4  move.b   $a358.w, d1
+046336 R  6  move.w   $afb2(d1.w * 2), d1
+04633C R  2  clr.w    d2
+04633E R  4  move.b   $a367.w, d2
+046342 R  2  moveq    #$3, d3
+046344 R  2  mulu.w   d3, d2
+046346 R  4  add.b    $a358.w, d2
+04634A R  4  andi.w   #$ff, d2
+04634E R  8  movea.l  $22b18(d2.w * 4), a3
+046356 R  4  move.w   $aeb8.w, d2
+04635A R  2  asl.w    #$1, d2
+04635C R  6  andi.l   #$ffff, d2
+046362 R  2  divu.w   d3, d2
+046364 R  4  tblu.w   (a3), d2
+046368 R  2  add.w    d2, d1
+04636A R  2  bcc.b    loc_046370
+04636C S  4  move.w   #$ffff, d1
+loc_046370:
+046370 R  4  cmp.w    $aa94.w, d1
+046374 R  4  bhi.w    loc_0463FE
+046378 R  4  move.w   $aeb8.w, d1
+04637C R  2  asl.w    #$1, d1
+04637E R  6  andi.l   #$ffff, d1
+046384 R  2  divu.w   d3, d1
+046386 R  8  tblu.w   $0110F2.l, d1
+04638E R  2  cmp.w    d1, d0
+046390 R  2  bcc.b    loc_046402
+046392 R  2  clr.w    d0
+046394 R  4  move.b   $a367.w, d0
+046398 R  2  mulu.w   d3, d0
+04639A R  4  add.b    $a358.w, d0
+04639E R  4  andi.w   #$ff, d0
+0463A2 R  8  movea.l  $22ab8(d0.w * 4), a3
+0463AA R  4  move.w   $aeb8.w, d0
+0463AE R  2  asl.w    #$1, d0
+0463B0 R  6  andi.l   #$ffff, d0
+0463B6 R  2  divu.w   d3, d0
+0463B8 R  4  tbls.w   (a3), d0
+0463BC R  2  ext.l    d0
+0463BE R  2  move.l   d0, d1
+0463C0 R  4  movea.l  $ce86.w, a2  ; scheduled task
+0463C4 R  2  clr.l    d0
+0463C6 R  4  move.w   $a(a2), d0
+0463CA R  4  muls.l   d1, d0
+0463CE R  4  move.w   #$80, d4
+0463D2 R  2  divs.w   d4, d0
+0463D4 R  4  bvs.w    loc_046304
+0463D8 R  4  add.w    $b486.w, d0
+0463DC R  2  bvc.b    loc_0463E4
+loc_0463DE:
+0463DE S  2  bmi.b    loc_0463F6
+0463E0 S  4  bra.w    loc_046324
+loc_0463E4:
+0463E4 R  4  cmpi.w   #$1800, d0
+0463E8 R  2  bgt.b    loc_0463F6
+0463EA R  4  cmpi.w   #$e800, d0
+0463EE R  4  blt.w    loc_046324
+0463F2 R  4  bra.w    loc_046328
+loc_0463F6:
+0463F6 S  4  move.w   #$1800, d0
+0463FA S  4  bra.w    loc_046328
+loc_0463FE:
+0463FE S  4  clr.w    $b486.w
+loc_046402:
+046402 R  4  move.w   $b486.w, d0
+046406 R  4  movem.l  (a7)+, d1-d2/d5/a1
+04640A R  2  rts
+
+sub_04640C:
+04640C R  4  link.w   a6, #$fff4
+046410 R  4  movem.l  d0-d2/a0-a1, -(a7)
+046414 R  8  btst.b   #$1, $ffb78a.l
+04641C R  2  sne.b    d0
+04641E R  2  neg.b    d0
+046420 R  4  move.b   d0, -$2(a6)
+046424 R  6  move.b   $a9fd.w, -$1(a6)
+04642A R  6  move.w   -$2(a6), -$4(a6)
+046430 R  4  tst.b    -$4(a6)
+046434 R  2  beq.b    loc_04645A
+046436 S  8  btst.b   #$1, $ffb78a.l
+04643E S  2  sne.b    d0
+046440 S  2  neg.b    d0
+046442 S  4  move.b   d0, -$2(a6)
+046446 S  6  move.b   $a9fd.w, -$1(a6)
+04644C S  6  move.w   -$2(a6), -$4(a6)
+046452 S  6  move.b   -$3(a6), $9840.w
+046458 S  2  bra.b    loc_04647E
+loc_04645A:
+04645A R  4  tst.b    $afc1.w
+04645E R  2  beq.b    loc_046492
+046460 S  4  lea.l    -$c(a6), a1
+046464 S  6  movea.l  #$c8008, a0
+04646A S  6  jsr      ext_0643DC
+046470 S  2  moveq    #$1, d1
+046472 S  4  cmp.b    -$c(a6), d1
+046476 S  2  bne.b    loc_046486
+046478 S  6  move.b   -$a(a6), $9840.w
+loc_04647E:
+04647E S  6  bset.b   #$3, $9bc7.w
+046484 S  2  bra.b    loc_0464A4
+loc_046486:
+046486 S  6  bclr.b   #$3, $9bc7.w
+04648C S  4  clr.b    $9840.w
+046490 S  2  bra.b    loc_0464A4
+loc_046492:
+046492 R  6  btst.b   #$3, $9bc7.w
+046498 R  2  beq.b    loc_0464A4
+04649A S  4  clr.b    $9840.w
+04649E S  6  bclr.b   #$3, $9bc7.w
+loc_0464A4:
+0464A4 R  8  btst.b   #$5, $ffb78a.l
+0464AC R  2  sne.b    d0
+0464AE R  2  neg.b    d0
+0464B0 R  4  move.b   d0, -$2(a6)
+0464B4 R  8  btst.b   #$4, $ffb78a.l
+0464BC R  2  sne.b    d0
+0464BE R  2  neg.b    d0
+0464C0 R  4  move.b   d0, -$1(a6)
+0464C4 R  6  move.w   -$2(a6), -$4(a6)
+0464CA R  4  tst.b    -$4(a6)
+0464CE R  2  bne.b    loc_046508
+0464D0 R  8  btst.b   #$0, $ffb78a.l
+0464D8 R  2  sne.b    d0
+0464DA R  2  neg.b    d0
+0464DC R  4  move.b   d0, -$2(a6)
+0464E0 R  8  btst.b   #$7, $ffb78b.l
+0464E8 R  2  sne.b    d0
+0464EA R  2  neg.b    d0
+0464EC R  4  move.b   d0, -$1(a6)
+0464F0 R  6  move.w   -$2(a6), -$4(a6)
+0464F6 R  4  tst.b    -$4(a6)
+0464FA R  2  bne.b    loc_046508
+0464FC R  4  tst.b    $afc1.w
+046500 R  2  beq.b    loc_046518
+046502 S  4  tst.b    $9860.w
+046506 S  2  beq.b    loc_046510
+loc_046508:
+046508 S  6  bset.b   #$6, $9bc7.w
+04650E S  2  bra.b    loc_04652A
+loc_046510:
+046510 S  6  bclr.b   #$6, $9bc7.w
+046516 S  2  bra.b    loc_04652A
+loc_046518:
+046518 R  6  btst.b   #$6, $9bc7.w
+04651E R  2  beq.b    loc_04652A
+046520 S  6  bclr.b   #$6, $9bc7.w
+046526 S  4  clr.b    $9860.w
+loc_04652A:
+04652A R  8  btst.b   #$6, $ffb78b.l
+046532 R  2  sne.b    d0
+046534 R  2  neg.b    d0
+046536 R  4  move.b   d0, -$2(a6)
+04653A R  6  move.b   $a9fe.w, -$1(a6)
+046540 R  6  move.w   -$2(a6), -$4(a6)
+046546 R  4  tst.b    -$4(a6)
+04654A R  2  beq.b    loc_046552
+04654C S  4  clr.w    $988e.w
+046550 S  2  bra.b    loc_046564
+loc_046552:
+046552 R  4  tst.b    $afc1.w
+046556 R  2  beq.b    loc_046574
+046558 S  4  tst.w    $988c.w
+04655C S  2  bne.b    loc_046564
+04655E S  4  tst.w    $988e.w
+046562 S  2  beq.b    loc_04656C
+loc_046564:
+046564 S  6  bset.b   #$7, $9bc7.w
+04656A S  2  bra.b    loc_04658A
+loc_04656C:
+04656C S  6  bclr.b   #$7, $9bc7.w
+046572 S  2  bra.b    loc_04658A
+loc_046574:
+046574 R  6  btst.b   #$7, $9bc7.w
+04657A R  2  beq.b    loc_04658A
+04657C S  6  bclr.b   #$7, $9bc7.w
+046582 S  4  clr.w    $988c.w
+046586 S  4  clr.w    $988e.w
+loc_04658A:
+04658A R  8  btst.b   #$4, $ffb78b.l
+046592 R  2  sne.b    d0
+046594 R  2  neg.b    d0
+046596 R  8  bclr.b   #$4, $ffb78b.l
+04659E R  2  tst.b    d0
+0465A0 R  2  beq.b    loc_0465BC
+0465A2 S  6  move.b   #$2, $988a.w
+0465A8 S  6  andi.b   #$cf, $9bc7.w
+0465AE S  6  ori.b    #$20, $9bc7.w
+loc_0465B4:
+0465B4 S  6  jsr      ext_0600FC
+0465BA S  2  bra.b    loc_046616
+loc_0465BC:
+0465BC R  4  tst.b    $afc1.w
+0465C0 R  2  beq.b    loc_046600
+0465C2 S  4  lea.l    -$c(a6), a1
+0465C6 S  6  movea.l  #$c8020, a0
+0465CC S  6  jsr      ext_0643DC
+0465D2 S  2  moveq    #$1, d1
+0465D4 S  4  cmp.b    -$c(a6), d1
+0465D8 S  2  bne.b    loc_0465F4
+0465DA S  4  move.b   -$a(a6), d0
+0465DE S  4  move.b   d0, $988a.w
+0465E2 S  2  lsl.b    #$4, d0
+0465E4 S  2  moveq    #$30, d2
+0465E6 S  2  and.b    d2, d0
+0465E8 S  6  andi.b   #$cf, $9bc7.w
+0465EE S  4  or.b     d0, $9bc7.w
+0465F2 S  2  bra.b    loc_0465B4
+loc_0465F4:
+0465F4 S  4  clr.b    $988a.w
+0465F8 S  6  andi.b   #$cf, $9bc7.w
+0465FE S  2  bra.b    loc_0465B4
+loc_046600:
+046600 R  4  move.b   $9bc7.w, d0
+046604 R  2  lsr.b    #$4, d0
+046606 R  2  moveq    #$3, d1
+046608 R  2  and.b    d1, d0
+04660A R  2  beq.b    loc_046616
+04660C S  4  clr.b    $988a.w
+046610 S  6  andi.b   #$cf, $9bc7.w
+loc_046616:
+046616 R  8  btst.b   #$5, $ffb78b.l
+04661E R  2  sne.b    d0
+046620 R  2  neg.b    d0
+046622 R  8  bclr.b   #$5, $ffb78b.l
+04662A R  2  tst.b    d0
+04662C R  2  beq.b    loc_046648
+04662E S  6  move.b   #$1, $988a.w
+046634 S  6  andi.b   #$cf, $9bc7.w
+04663A S  6  ori.b    #$10, $9bc7.w
+loc_046640:
+046640 S  6  jsr      ext_0600FC
+046646 S  2  bra.b    loc_0466A2
+loc_046648:
+046648 R  4  tst.b    $afc1.w
+04664C R  2  beq.b    loc_04668C
+04664E S  4  lea.l    -$c(a6), a1
+046652 S  6  movea.l  #$c8020, a0
+046658 S  6  jsr      ext_0643DC
+04665E S  6  cmpi.b   #$1, -$c(a6)
+046664 S  2  bne.b    loc_046680
+046666 S  4  move.b   -$a(a6), d0
+04666A S  4  move.b   d0, $988a.w
+04666E S  2  lsl.b    #$4, d0
+046670 S  4  andi.b   #$30, d0
+046674 S  6  andi.b   #$cf, $9bc7.w
+04667A S  4  or.b     d0, $9bc7.w
+04667E S  2  bra.b    loc_046640
+loc_046680:
+046680 S  4  clr.b    $988a.w
+046684 S  6  andi.b   #$cf, $9bc7.w
+04668A S  2  bra.b    loc_046640
+loc_04668C:
+04668C R  4  move.b   $9bc7.w, d3
+046690 R  2  lsr.b    #$4, d3
+046692 R  4  andi.b   #$3, d3
+046696 R  2  beq.b    loc_0466A2
+046698 S  4  clr.b    $988a.w
+04669C S  6  andi.b   #$cf, $9bc7.w
+loc_0466A2:
+0466A2 R  4  movem.l  (a7)+, d0-d2/a0-a1
+0466A6 R  2  unlk     a6
+0466A8 R  2  rts
+
+; $0466AA through $046945 omitted
+
+sub_046946:
+046946 R  4  link.w   a6, #$fffa
+04694A R  4  movem.l  d0-d2/d5-d7/a0, -(a7)
+04694E R  6  cmpi.b   #$4, $ae64.w
+046954 R  2  bne.b    loc_04695A
+046956 S  2  moveq    #$1, d0
+046958 S  2  bra.b    loc_04695C
+loc_04695A:
+04695A R  2  clr.b    d0
+loc_04695C:
+04695C R  2  tst.b    d0
+04695E R  4  beq.w    loc_0469F4
+046962 S  6  tst.b    $84e4.l
+046968 S  4  beq.w    loc_0469F4
+04696C S  4  tst.b    $9d7b.w
+046970 S  4  beq.w    loc_0469F4
+046974 S  2  moveq    #$2, d6
+046976 S  4  cmp.b    $9d4a.w, d6
+04697A S  2  beq.b    loc_0469F4
+04697C S  4  move.w   $9d08.w, d1
+046980 S  4  move.w   #$800, d6
+046984 S  2  cmp.w    d1, d6
+046986 S  2  bls.b    loc_046998
+046988 S  6  cmpi.b   #$2, $9d4a.w
+04698E S  2  beq.b    loc_046996
+046990 S  4  tst.b    $9d76.w
+046994 S  2  beq.b    loc_046998
+loc_046996:
+046996 S  2  move.l   d6, d1
+loc_046998:
+046998 S  2  lsr.w    #$1, d1
+04699A S  4  move.w   $9d06.w, d0
+04699E S  2  cmp.w    d0, d6
+0469A0 S  2  bls.b    loc_0469B2
+0469A2 S  6  cmpi.b   #$2, $9d4a.w
+0469A8 S  2  beq.b    loc_0469B0
+0469AA S  4  tst.b    $9d76.w
+0469AE S  2  beq.b    loc_0469B2
+loc_0469B0:
+0469B0 S  2  move.l   d6, d0
+loc_0469B2:
+0469B2 S  2  lsr.w    #$1, d0
+0469B4 S  2  add.w    d1, d0
+0469B6 S  2  move.w   d0, d1
+0469B8 S  4  move.b   $9d0a.w, d2
+0469BC S  2  asl.b    #$1, d2
+0469BE S  4  andi.w   #$ff, d2
+0469C2 S  6  move.w   $bc30(d2.w * 2), d0
+0469C8 S  2  lsr.w    #$1, d0
+0469CA S  6  move.w   $bc2e(d2.w * 2), d7
+0469D0 S  2  lsr.w    #$1, d7
+0469D2 S  2  add.w    d0, d7
+0469D4 S  2  move.w   d7, d0
+0469D6 S  2  bne.b    loc_0469DE
+loc_0469D8:
+0469D8 S  4  move.w   #$1000, d1
+0469DC S  2  bra.b    loc_0469F8
+loc_0469DE:
+0469DE S  6  andi.l   #$ffff, d1
+0469E4 S  2  asl.l    #$8, d1
+0469E6 S  2  asl.l    #$3, d1
+0469E8 S  2  divu.w   d0, d1
+0469EA S  2  bvs.b    loc_0469D8
+0469EC S  4  cmpi.w   #$1000, d1
+0469F0 S  2  bls.b    loc_0469F8
+0469F2 S  2  bra.b    loc_0469D8
+loc_0469F4:
+0469F4 R  4  move.w   #$800, d1
+loc_0469F8:
+0469F8 R  4  mulu.w   $9b8e.w, d1
+0469FC R  4  move.w   #$800, d6
+046A00 R  2  divu.w   d6, d1
+046A02 R  2  bvc.b    loc_046A08
+046A04 S  4  move.w   #$ffff, d1
+loc_046A08:
+046A08 R  4  move.w   #$ccd, d7
+046A0C R  2  cmp.w    d1, d7
+046A0E R  2  bls.b    loc_046A14
+046A10 S  2  clr.w    d1
+046A12 S  2  bra.b    loc_046A2C
+loc_046A14:
+046A14 R  2  sub.w    d7, d1
+046A16 R  6  andi.l   #$ffff, d1
+046A1C R  2  asl.l    #$7, d1
+046A1E R  4  divu.w   #$cd, d1
+046A22 R  4  cmpi.w   #$700, d1
+046A26 R  2  bls.b    loc_046A2C
+046A28 S  4  move.w   #$700, d1
+loc_046A2C:
+046A2C R  6  lea.l    $e032.l, a0
+046A32 R  4  move.w   $a438.w, d0
+046A36 R  2  moveq    #$20, d2
+046A38 R  6  jsr      sub_06536C
+046A3E R  4  mulu.w   $9cd2.w, d0
+046A42 R  2  lsr.l    #$8, d0
+046A44 R  2  lsr.l    #$3, d0
+046A46 R  4  move.w   $9a94.w, d1
+046A4A R  2  beq.b    loc_046A60
+046A4C S  6  andi.l   #$ffff, d0
+046A52 S  2  asl.l    #$8, d0
+046A54 S  2  asl.l    #$4, d0
+046A56 S  2  divu.w   d1, d0
+046A58 S  2  bvc.b    loc_046A62
+046A5A S  4  move.w   #$ffff, d0
+046A5E S  2  bra.b    loc_046A62
+loc_046A60:
+046A60 R  2  clr.w    d0
+loc_046A62:
+046A62 R  4  mulu.w   #$660b, d0
+046A66 R  4  divu.w   #$4ee, d0
+046A6A R  2  bvc.b    loc_046A70
+046A6C S  4  move.w   #$ffff, d0
+loc_046A70:
+046A70 R  4  move.w   d0, $a462.w
+046A74 R  4  tst.b    $9d4c.w
+046A78 R  2  bne.b    loc_046A82
+046A7A R  6  cmpi.b   #$2, $9d48.w
+046A80 R  2  bne.b    loc_046A88
+loc_046A82:
+046A82 S  4  clr.w    $a42e.w
+046A86 S  2  bra.b    loc_046AA2
+loc_046A88:
+046A88 R  6  cmpi.b   #$1, $9d48.w
+046A8E R  2  bne.b    loc_046A9C
+046A90 S  4  move.w   $b4ae.w, d1
+046A94 S  2  lsr.w    #$1, d1
+046A96 S  4  move.w   d1, $a42e.w
+046A9A S  2  bra.b    loc_046AA2
+loc_046A9C:
+046A9C R  6  move.w   $b4ae.w, $a42e.w
+loc_046AA2:
+046AA2 R  2  move.l   d0, d1
+046AA4 R  4  mulu.w   $a42e.w, d1
+046AA8 R  2  lsr.l    #$8, d1
+046AAA R  2  lsr.l    #$3, d1
+046AAC R  4  move.w   d1, $a464.w
+046AB0 R  6  move.w   $a43c.w, -$4(a6)
+046AB6 R  4  move.w   d1, -$2(a6)
+046ABA R  6  move.w   $e20c.l, d2
+046AC0 R  2  move.l   d2, d1
+046AC2 R  6  tblu.w   -4(a6), d1
+046AC8 R  4  move.w   d1, $a43c.w
+046ACC R  6  move.w   $a43e.w, -$4(a6)
+046AD2 R  4  move.w   d0, -$2(a6)
+046AD6 R  2  move.l   d2, d0
+046AD8 R  6  tblu.w   -4(a6), d0
+046ADE R  4  move.w   d0, $a43e.w
+046AE2 R  4  move.b   $9c92.w, d1
+046AE6 R  2  moveq    #$36, d5
+046AE8 R  2  cmp.b    d1, d5
+046AEA R  2  bls.b    loc_046AF0
+046AEC S  2  clr.w    d1
+046AEE S  2  bra.b    loc_046B0C
+loc_046AF0:
+046AF0 R  4  andi.w   #$ff, d1
+046AF4 R  2  sub.w    d5, d1
+046AF6 R  4  cmpi.w   #$7fff, d1
+046AFA R  2  bhi.b    loc_046B00
+046AFC R  2  asl.w    #$4, d1
+046AFE R  2  bra.b    loc_046B02
+loc_046B00:
+046B00 S  2  clr.w    d1
+loc_046B02:
+046B02 R  4  cmpi.w   #$600, d1
+046B06 R  2  bls.b    loc_046B0C
+046B08 R  4  move.w   #$600, d1
+loc_046B0C:
+046B0C R  2  clr.l    d0
+046B0E R  4  move.w   $9a8e.w, d0
+046B12 R  4  divu.w   #$5, d0
+046B16 R  4  move.w   #$500, d6
+046B1A R  2  cmp.w    d0, d6
+046B1C R  2  bcc.b    loc_046B20
+046B1E S  2  move.l   d6, d0
+loc_046B20:
+046B20 R  6  lea.l    $deb2.l, a0
+046B26 R  2  moveq    #$c, d2
+046B28 R  6  jsr      sub_06536C
+046B2E R  2  move.w   d0, d5
+046B30 R  4  move.w   d5, $a41c.w
+046B34 R  4  move.w   $9ca4.w, d0
+046B38 R  2  lsr.w    #$4, d0
+046B3A R  2  cmp.w    d0, d6
+046B3C R  2  bcc.b    loc_046B40
+046B3E S  2  move.l   d6, d0
+loc_046B40:
+046B40 R  6  lea.l    $df06.l, a0
+046B46 R  4  move.w   $a43a.w, d7
+046B4A R  2  move.l   d7, d1
+046B4C R  2  moveq    #$c, d2
+046B4E R  6  jsr      sub_06536C
+046B54 R  4  move.w   d0, -$6(a6)
+046B58 R  2  clr.w    d1
+046B5A R  4  move.b   $9caa.w, d1
+046B5E R  4  cmpi.w   #$7fff, d1
+046B62 R  2  bhi.b    loc_046B68
+046B64 R  2  asl.w    #$2, d1
+046B66 R  2  bra.b    loc_046B6A
+loc_046B68:
+046B68 S  2  clr.w    d1
+loc_046B6A:
+046B6A R  4  cmpi.w   #$300, d1
+046B6E R  2  bls.b    loc_046B74
+046B70 S  4  move.w   #$300, d1
+loc_046B74:
+046B74 R  6  lea.l    $dfba.l, a0
+046B7A R  2  move.l   d7, d0
+046B7C R  2  moveq    #$1e, d2
+046B7E R  6  jsr      sub_06536C
+046B84 R  2  move.w   d0, d6
+046B86 R  4  move.w   -$6(a6), d0
+046B8A R  2  mulu.w   d6, d0
+046B8C R  4  divu.w   #$800, d0
+046B90 R  2  bvc.b    loc_046B96
+046B92 S  4  move.w   #$ffff, d0
+loc_046B96:
+046B96 R  8  tblu.w   $00E20E.l, d7
+046B9E R  4  tst.b    $9bc8.w
+046BA2 R  2  bne.b    loc_046BA6
+046BA4 R  2  clr.w    d5
+loc_046BA6:
+046BA6 R  6  andi.l   #$ffff, d7
+046BAC R  6  andi.l   #$ffff, d0
+046BB2 R  2  add.l    d7, d0
+046BB4 R  6  andi.l   #$ffff, d5
+046BBA R  2  add.l    d5, d0
+046BBC R  6  cmpi.l   #$ffff, d0
+046BC2 R  2  bls.b    loc_046BC8
+046BC4 S  4  move.w   #$ffff, d0
+loc_046BC8:
+046BC8 R  4  move.w   d0, $a442.w
+046BCC R  6  tst.b    $148ed.l
+046BD2 R  2  bne.b    loc_046BDA
+046BD4 R  6  jsr      sub_03BF42
+loc_046BDA:
+046BDA R  4  movem.l  (a7)+, d0-d2/d5-d7/a0
+046BDE R  2  unlk     a6
+046BE0 R  2  rts
+
+sub_046BE2:
+046BE2 R  4  movem.l  d0-d2/d5-d6, -(a7)
+046BE6 R  4  tst.b    $9a96.w
+046BEA R  4  beq.w    loc_046E70
+046BEE S  4  move.b   $9c92.w, d0
+046BF2 S  4  cmpi.b   #$c0, d0
+046BF6 S  2  bls.b    loc_046BFE
+loc_046BF8:
+046BF8 S  4  move.w   #$c00, d0
+046BFC S  2  bra.b    loc_046C0A
+loc_046BFE:
+046BFE S  4  andi.w   #$ff, d0
+046C02 S  2  asl.w    #$4, d0
+046C04 S  4  cmpi.w   #$c00, d0
+046C08 S  2  bhi.b    loc_046BF8
+loc_046C0A:
+046C0A S  2  move.w   d0, d5
+046C0C S  4  move.w   d5, $ae42.w
+046C10 S  4  move.b   $9bc8.w, d2
+046C14 S  4  move.b   d2, $ae3f.w
+046C18 S  6  tst.b    $dea2.l
+046C1E S  2  beq.b    loc_046C34
+046C20 S  4  tst.b    $98cc.w
+046C24 S  2  beq.b    loc_046C34
+046C26 S  4  move.b   $a41a.w, d0
+046C2A S  4  or.b     $ae3e.w, d0
+046C2E S  4  move.b   d0, $ae41.w
+046C32 S  2  bra.b    loc_046C3A
+loc_046C34:
+046C34 S  6  move.b   #$1, $ae41.w
+loc_046C3A:
+046C3A S  4  move.b   $9bca.w, d0
+046C3E S  4  move.b   $ae40.w, d1
+046C42 S  4  eori.b   #$1, d1
+046C46 S  2  and.b    d0, d1
+046C48 S  2  move.l   d2, d6
+046C4A S  2  or.b     d0, d6
+046C4C S  4  move.b   d6, $ae40.w
+046C50 S  2  tst.b    d1
+046C52 S  4  beq.w    loc_046CDC
+046C56 S  6  jsr      ext_05E850
+046C5C S  4  tst.b    $ae41.w
+046C60 S  2  beq.b    loc_046C72
+046C62 S  2  move.l   d5, d6
+046C64 S  8  tblu.w   $00C192.l, d6
+046C6C S  4  move.w   d6, $98c0.w
+046C70 S  2  bra.b    loc_046CA2
+loc_046C72:
+046C72 S  4  move.w   $a410.w, d0
+046C76 S  6  mulu.w   $c170.l, d0
+046C7C S  4  divu.w   #$200, d0
+046C80 S  2  bvs.b    loc_046C88
+046C82 S  4  cmpi.w   #$7fff, d0
+046C86 S  2  bls.b    loc_046C8C
+loc_046C88:
+046C88 S  4  move.w   #$7fff, d0
+loc_046C8C:
+046C8C S  4  move.w   $98c4.w, d1
+046C90 S  4  sub.w    $be60.w, d1
+046C94 S  2  bcc.b    loc_046C98
+046C96 S  2  clr.w    d1
+loc_046C98:
+046C98 S  2  sub.w    d1, d0
+046C9A S  2  bcc.b    loc_046C9E
+046C9C S  2  clr.w    d0
+loc_046C9E:
+046C9E S  4  move.w   d0, $98c0.w
+loc_046CA2:
+046CA2 S  6  move.w   $c1ae.l, d0
+046CA8 S  6  add.w    $c1ac.l, d0
+046CAE S  2  tst.w    d0
+046CB0 S  2  bls.b    loc_046CB8
+046CB2 S  6  move.b   #$1, $98c2.w
+loc_046CB8:
+046CB8 S  2  clr.l    d1
+046CBA S  6  move.w   $c1ac.l, d1
+046CC0 S  4  add.l    $9d6c.w, d1
+046CC4 S  4  move.l   d1, $ae48.w
+046CC8 S  6  andi.l   #$ffff, d0
+046CCE S  4  add.l    $9d6c.w, d0
+046CD2 S  4  move.l   d0, $ae4c.w
+046CD6 S  6  move.l   $9d6c.w, $ae44.w
+loc_046CDC:
+046CDC S  4  and.b    $9bcb.w, d2
+046CE0 S  2  move.l   d2, d0
+046CE2 S  4  and.b    $98c3.w, d0
+046CE6 S  4  eori.b   #$1, d2
+046CEA S  4  and.b    $ae40.w, d2
+046CEE S  4  move.b   d2, $98c3.w
+046CF2 S  2  tst.b    d0
+046CF4 S  2  beq.b    loc_046D4C
+046CF6 S  4  tst.b    $ae41.w
+046CFA S  2  beq.b    loc_046D4C
+046CFC S  6  jsr      ext_05FF34
+046D02 S  2  move.l   d5, d3
+046D04 S  8  tblu.w   $00C172.l, d3
+046D0C S  2  neg.w    d3
+046D0E S  4  move.w   d3, $98c0.w
+046D12 S  6  move.w   $c18e.l, d0
+046D18 S  6  add.w    $c18c.l, d0
+046D1E S  2  tst.w    d0
+046D20 S  2  bls.b    loc_046D28
+046D22 S  6  move.b   #$1, $98c2.w
+loc_046D28:
+046D28 S  2  clr.l    d1
+046D2A S  6  move.w   $c18c.l, d1
+046D30 S  4  add.l    $9d6c.w, d1
+046D34 S  4  move.l   d1, $ae48.w
+046D38 S  6  andi.l   #$ffff, d0
+046D3E S  4  add.l    $9d6c.w, d0
+046D42 S  4  move.l   d0, $ae4c.w
+046D46 S  6  move.l   $9d6c.w, $ae44.w
+loc_046D4C:
+046D4C S  4  tst.b    $ae41.w
+046D50 S  4  beq.w    loc_046DDA
+046D54 S  4  tst.b    $98c3.w
+046D58 S  2  beq.b    loc_046D66
+046D5A S  4  move.w   $98c0.w, d0
+046D5E S  4  cmpi.w   #$7fff, d0
+046D62 S  2  bls.b    loc_046D6E
+046D64 S  2  bra.b    loc_046D6C
+loc_046D66:
+046D66 S  4  move.w   $98c0.w, d0
+046D6A S  2  ble.b    loc_046D6E
+loc_046D6C:
+046D6C S  2  clr.w    d0
+loc_046D6E:
+046D6E S  4  move.w   d0, $98c0.w
+046D72 S  2  beq.b    loc_046DD4
+046D74 S  6  move.b   #$1, $ae3e.w
+046D7A S  4  move.l   $9d6c.w, d0
+046D7E S  4  cmp.l    $ae48.w, d0
+046D82 S  4  bcs.w    loc_046E54
+046D86 S  4  move.l   $9d6c.w, d0
+046D8A S  4  cmp.l    $ae44.w, d0
+046D8E S  4  bcs.w    loc_046E54
+046D92 S  4  tst.w    $98c0.w
+046D96 S  2  bgt.b    loc_046E02
+loc_046D98:
+046D98 S  4  tst.b    $98c9.w
+046D9C S  2  beq.b    loc_046DAA
+046D9E S  4  move.w   $a286.w, d0
+046DA2 S  6  cmp.w    $ba16.l, d0
+046DA8 S  2  bgt.b    loc_046DC0
+loc_046DAA:
+046DAA S  4  move.w   $98c0.w, d0
+046DAE S  6  add.w    $c190.l, d0
+046DB4 S  2  bvs.b    loc_046DBA
+046DB6 S  2  tst.w    d0
+046DB8 S  2  ble.b    loc_046DBC
+loc_046DBA:
+046DBA S  2  clr.w    d0
+loc_046DBC:
+046DBC S  4  move.w   d0, $98c0.w
+loc_046DC0:
+046DC0 S  2  clr.l    d0
+046DC2 S  6  move.w   $c1ca.l, d0
+046DC8 S  4  add.l    $9d6c.w, d0
+046DCC S  4  move.l   d0, $ae44.w
+046DD0 S  4  bra.w    loc_046E54
+loc_046DD4:
+046DD4 S  4  clr.b    $ae3e.w
+046DD8 S  2  bra.b    loc_046E54
+loc_046DDA:
+046DDA S  4  clr.b    $ae3e.w
+046DDE S  4  tst.b    $98c3.w
+046DE2 S  2  beq.b    loc_046E28
+046DE4 S  4  move.w   $98c0.w, d0
+046DE8 S  2  beq.b    loc_046E54
+046DEA S  4  move.l   $9d6c.w, d3
+046DEE S  4  cmp.l    $ae48.w, d3
+046DF2 S  2  bcs.b    loc_046E54
+046DF4 S  4  move.l   $9d6c.w, d3
+046DF8 S  4  cmp.l    $ae44.w, d3
+046DFC S  2  bcs.b    loc_046E54
+046DFE S  2  tst.w    d0
+046E00 S  2  ble.b    loc_046D98
+loc_046E02:
+046E02 S  6  move.w   $ba18.l, d0
+046E08 S  2  neg.w    d0
+046E0A S  4  cmp.w    $a286.w, d0
+046E0E S  2  bgt.b    loc_046DC0
+046E10 S  8  tblu.w   $00C1B0.l, d5
+046E18 S  4  move.w   $98c0.w, d0
+046E1C S  2  sub.w    d5, d0
+046E1E S  2  bvs.b    loc_046DBA
+046E20 S  4  cmpi.w   #$7fff, d0
+046E24 S  2  bls.b    loc_046DBC
+046E26 S  2  bra.b    loc_046DBA
+loc_046E28:
+046E28 S  4  tst.b    $9bcb.w
+046E2C S  2  beq.b    loc_046E50
+046E2E S  4  move.b   $a408.w, d0
+046E32 S  4  cmpi.b   #$4, d0
+046E36 S  2  beq.b    loc_046E3E
+046E38 S  4  cmpi.b   #$5, d0
+046E3C S  2  bne.b    loc_046E50
+loc_046E3E:
+046E3E S  4  move.w   $98c4.w, d0
+046E42 S  4  sub.w    $be60.w, d0
+046E46 S  2  bcc.b    loc_046E4A
+046E48 S  2  clr.w    d0
+loc_046E4A:
+046E4A S  4  move.w   d0, $98c0.w
+046E4E S  2  bra.b    loc_046E54
+loc_046E50:
+046E50 S  4  clr.w    $98c0.w
+loc_046E54:
+046E54 S  4  move.l   $9d6c.w, d0
+046E58 S  4  cmp.l    $ae4c.w, d0
+046E5C S  2  bcs.b    loc_046E62
+046E5E S  4  clr.b    $98c2.w
+loc_046E62:
+046E62 S  4  tst.w    $98c0.w
+046E66 S  2  sne.b    d0
+046E68 S  2  neg.b    d0
+046E6A S  4  move.b   d0, $a28c.w
+046E6E S  2  bra.b    loc_046E76
+loc_046E70:
+046E70 R  6  jsr      sub_065098
+loc_046E76:
+046E76 R  4  movem.l  (a7)+, d0-d2/d5-d6
+046E7A R  2  rts
+
+sub_046E7C:
+046E7C R  4  link.w   a6, #$fffc
+046E80 R  4  movem.l  d0-d2/d5-d6/a0, -(a7)
+046E84 R  6  jsr      sub_051992
+046E8A R  6  jsr      sub_0336C6
+046E90 R  6  jsr      sub_02BEDC
+046E96 R  2  move.w   d0, d6
+046E98 R  4  move.w   d6, $afe6.w
+046E9C R  6  jsr      sub_05A3E6
+046EA2 R  2  move.w   d0, d5
+046EA4 R  4  move.w   d5, $afe4.w
+046EA8 R  4  move.w   $a33c.w, d0
+046EAC R  2  move.w   d0, d1
+046EAE R  2  lsr.w    #$3, d1
+046EB0 R  8  tblu.w   $01006A.l, d1
+046EB8 R  4  move.b   $a358.w, d2
+046EBC R  2  moveq    #$2, d3
+046EBE R  2  cmp.b    d2, d3
+046EC0 R  2  bne.b    loc_046ECA
+046EC2 R  6  tst.b    $10068.l
+046EC8 R  2  bne.b    loc_046ED8
+loc_046ECA:
+046ECA R  4  cmpi.b   #$3, d2
+046ECE R  2  bne.b    loc_046EDE
+046ED0 S  6  tst.b    $10069.l
+046ED6 S  2  beq.b    loc_046EDE
+loc_046ED8:
+046ED8 S  4  move.w   d1, $afe8.w
+046EDC S  2  bra.b    loc_046F08
+loc_046EDE:
+046EDE R  2  moveq    #$1, d4
+046EE0 R  2  cmp.b    d2, d4
+046EE2 R  2  bne.b    loc_046F04
+046EE4 S  4  move.b   $a362.w, d2
+046EE8 S  2  cmp.b    d2, d4
+046EEA S  2  beq.b    loc_046EF0
+046EEC S  2  tst.b    d2
+046EEE S  2  bne.b    loc_046F04
+loc_046EF0:
+046EF0 S  2  lsr.w    #$3, d0
+046EF2 S  8  tblu.w   $01008C.l, d0
+046EFA S  2  cmp.w    d1, d0
+046EFC S  2  bls.b    loc_046ED8
+046EFE S  4  move.w   d0, $afe8.w
+046F02 S  2  bra.b    loc_046F08
+loc_046F04:
+046F04 R  4  clr.w    $afe8.w
+loc_046F08:
+046F08 R  4  clr.b    $ab59.w
+046F0C R  4  move.w   $988c.w, d0
+046F10 R  2  beq.b    loc_046F1E
+046F12 S  4  move.w   d0, -$2(a6)
+046F16 S  4  clr.b    -$4(a6)
+046F1A S  4  bra.w    loc_04709E
+loc_046F1E:
+046F1E R  4  tst.b    $a996.w
+046F22 R  2  bne.b    loc_046F2A
+046F24 R  4  tst.b    $adb2.w
+046F28 R  2  bne.b    loc_046F3C
+loc_046F2A:
+046F2A R  8  move.w   $f116.l, -$2(a6)
+046F32 R  6  move.b   #$1, -$4(a6)
+046F38 R  4  bra.w    loc_04709E
+loc_046F3C:
+046F3C S  4  tst.b    $a99b.w
+046F40 S  2  beq.b    loc_046F5C
+046F42 S  4  move.w   $a30c.w, d0
+046F46 S  2  lsr.w    #$3, d0
+046F48 S  8  tblu.w   $01003A.l, d0
+046F50 S  4  move.w   d0, -$2(a6)
+046F54 S  4  move.b   d3, -$4(a6)
+046F58 S  4  bra.w    loc_04709E
+loc_046F5C:
+046F5C S  4  move.b   $ab56.w, d0
+046F60 S  2  beq.b    loc_046FAE
+046F62 S  4  andi.w   #$ff, d0
+046F66 S  8  movea.w  $1005a(d0.w * 2), a0
+046F6E S  4  move.w   $af0e.w, d0
+046F72 S  2  sub.w    a0, d0
+046F74 S  2  bcc.b    loc_046F78
+046F76 S  2  clr.w    d0
+loc_046F78:
+046F78 S  2  cmp.w    d0, d6
+046F7A S  2  bcs.b    loc_046F96
+046F7C S  2  move.l   d5, d0
+046F7E S  2  sub.w    a0, d0
+046F80 S  2  bcc.b    loc_046F84
+046F82 S  2  clr.w    d0
+loc_046F84:
+046F84 S  2  cmp.w    d0, d6
+046F86 S  2  bcs.b    loc_046F96
+046F88 S  4  move.w   d6, -$2(a6)
+046F8C S  6  move.b   #$4, -$4(a6)
+046F92 S  4  bra.w    loc_04709E
+loc_046F96:
+046F96 S  4  clr.b    $ab56.w
+046F9A S  6  move.b   #$1, $ab59.w
+046FA0 S  4  move.w   $af0e.w, d0
+046FA4 S  2  cmp.w    d5, d0
+046FA6 S  4  bhi.w    loc_047094
+046FAA S  4  bra.w    loc_047052
+loc_046FAE:
+046FAE S  4  tst.b    $aeb6.w
+046FB2 S  2  beq.b    loc_046FCC
+046FB4 S  4  cmp.w    $ae86.w, d5
+046FB8 S  4  bcc.w    loc_047052
+046FBC S  6  move.w   $aeb4.w, -$2(a6)
+046FC2 S  6  move.b   #$3, -$4(a6)
+046FC8 S  4  bra.w    loc_04709E
+loc_046FCC:
+046FCC S  6  btst.b   #$4, $aa88.w
+046FD2 S  2  bne.b    loc_046FDE
+046FD4 S  6  btst.b   #$3, $aa88.w
+046FDA S  4  beq.w    loc_04705E
+loc_046FDE:
+046FDE S  4  movea.w  $aeb4.w, a0
+046FE2 S  2  move.l   a0, d0
+046FE4 S  4  tst.b    $9bff.w
+046FE8 S  2  bne.b    loc_047022
+046FEA S  6  btst.b   #$4, $aa88.w
+046FF0 S  2  beq.b    loc_047016
+046FF2 S  4  move.w   $af0e.w, d1
+046FF6 S  6  add.w    $100ae.l, d0
+loc_046FFC:
+046FFC S  2  cmp.w    d1, d0
+046FFE S  2  ble.b    loc_04700E
+loc_047000:
+047000 S  4  move.w   a0, -$2(a6)
+047004 S  6  move.b   #$7, -$4(a6)
+04700A S  4  bra.w    loc_04709E
+loc_04700E:
+04700E S  4  move.w   d1, -$2(a6)
+047012 S  4  bra.w    loc_047098
+loc_047016:
+047016 S  4  move.w   $af0e.w, d1
+04701A S  6  add.w    $100b0.l, d0
+047020 S  2  bra.b    loc_046FFC
+loc_047022:
+047022 S  2  move.l   d0, d1
+047024 S  6  add.w    $100b2.l, d1
+04702A S  2  move.l   d5, d2
+04702C S  6  add.w    $100b4.l, d2
+047032 S  2  cmp.w    d2, d1
+047034 S  2  ble.b    loc_047042
+047036 S  6  add.w    $100b2.l, d0
+04703C S  4  cmp.w    $af0e.w, d0
+047040 S  2  bgt.b    loc_047000
+loc_047042:
+047042 S  4  move.w   $af0e.w, d0
+047046 S  2  move.l   d5, d1
+047048 S  6  add.w    $100b4.l, d1
+04704E S  2  cmp.w    d0, d1
+047050 S  2  ble.b    loc_047094
+loc_047052:
+047052 S  4  move.w   d5, -$2(a6)
+047056 S  6  move.b   #$6, -$4(a6)
+04705C S  2  bra.b    loc_04709E
+loc_04705E:
+04705E S  6  move.b   $10068.l, d1
+047064 S  6  or.b     $10069.l, d1
+04706A S  2  beq.b    loc_04708C
+04706C S  4  move.w   $afe8.w, d1
+047070 S  4  move.w   $af0e.w, d0
+047074 S  2  cmp.w    d1, d0
+047076 S  2  bls.b    loc_04707C
+047078 S  2  cmp.w    d5, d0
+04707A S  2  bhi.b    loc_047094
+loc_04707C:
+04707C S  2  cmp.w    d5, d1
+04707E S  2  bls.b    loc_047052
+047080 S  4  move.w   d1, -$2(a6)
+047084 S  6  move.b   #$8, -$4(a6)
+04708A S  2  bra.b    loc_04709E
+loc_04708C:
+04708C S  4  move.w   $af0e.w, d0
+047090 S  2  cmp.w    d0, d5
+047092 S  2  bhi.b    loc_047052
+loc_047094:
+047094 S  4  move.w   d0, -$2(a6)
+loc_047098:
+047098 S  6  move.b   #$5, -$4(a6)
+loc_04709E:
+04709E R  4  move.w   -$2(a6), d0
+0470A2 R  4  add.w    $988e.w, d0
+0470A6 R  4  cmpi.w   #$7fff, d0
+0470AA R  2  bhi.b    loc_0470B8
+0470AC R  4  cmpi.w   #$1800, d0
+0470B0 R  2  bls.b    loc_0470BA
+0470B2 S  4  move.w   #$1800, d0
+0470B6 S  2  bra.b    loc_0470BA
+loc_0470B8:
+0470B8 S  2  clr.w    d0
+loc_0470BA:
+0470BA R  4  move.w   d0, -$2(a6)
+0470BE R  4  tst.b    $a99a.w
+0470C2 R  2  beq.b    loc_0470E6
+0470C4 S  4  move.w   -$2(a6), d0
+0470C8 S  6  add.w    $10038.l, d0
+0470CE S  4  cmpi.w   #$7fff, d0
+0470D2 S  2  bhi.b    loc_0470E0
+0470D4 S  4  cmpi.w   #$1800, d0
+0470D8 S  2  bls.b    loc_0470E2
+0470DA S  4  move.w   #$1800, d0
+0470DE S  2  bra.b    loc_0470E2
+loc_0470E0:
+0470E0 S  2  clr.w    d0
+loc_0470E2:
+0470E2 S  4  move.w   d0, -$2(a6)
+loc_0470E6:
+0470E6 R  6  move.w   $f116.l, d0
+0470EC R  4  cmp.w    -$2(a6), d0
+0470F0 R  2  bcc.b    loc_0470F6
+0470F2 S  4  move.w   d0, -$2(a6)
+loc_0470F6:
+0470F6 R  6  move.w   -$2(a6), $afe0.w
+0470FC R  6  move.b   -$4(a6), $afe2.w
+047102 R  4  movem.l  (a7)+, d0-d2/d5-d6/a0
+047106 R  2  unlk     a6
+047108 R  2  rts
+
+; $04710A through $047895 omitted
+
+sub_047896:
+047896 R  4  movem.l  d0-d2/d5-d6/a0, -(a7)
+04789A R  4  move.w   $9b66.w, d2
+04789E R  4  move.b   $9c9c.w, d0
+0478A2 R  6  cmp.b    $89b1.l, d0
+0478A8 R  2  bcs.b    loc_0478AE
+0478AA S  4  clr.b    $ac8e.w
+loc_0478AE:
+0478AE R  4  move.b   $ac8e.w, d1
+0478B2 R  2  bls.b    loc_0478BC
+0478B4 S  2  subq.b   #$1, d1
+0478B6 S  4  move.b   d1, $ac8e.w
+0478BA S  2  bra.b    loc_0478F0
+loc_0478BC:
+0478BC R  6  cmp.b    $89b0.l, d0
+0478C2 R  2  bhi.b    loc_0478F0
+0478C4 R  2  clr.l    d0
+0478C6 R  2  move.w   d2, d0
+0478C8 R  2  clr.l    d1
+0478CA R  4  move.w   $ac90.w, d1
+0478CE R  2  sub.l    d1, d0
+0478D0 R  2  tst.l    d0
+0478D2 R  2  bge.b    loc_0478D6
+0478D4 S  2  neg.l    d0
+loc_0478D6:
+0478D6 R  6  andi.l   #$ffff, d0
+0478DC R  2  clr.l    d1
+0478DE R  6  move.w   $89b6.l, d1
+0478E4 R  2  cmp.l    d1, d0
+0478E6 R  2  ble.b    loc_0478F0
+0478E8 S  8  move.b   $89af.l, $ac8e.w
+loc_0478F0:
+0478F0 R  4  move.w   d2, $ac90.w
+0478F4 R  4  tst.b    $ac8e.w
+0478F8 R  4  bne.w    loc_047B00
+0478FC R  2  move.l   d2, d1
+0478FE R  4  move.w   $9a94.w, d0
+047902 R  4  cmpi.w   #$666c, d1
+047906 R  2  bls.b    loc_04790C
+047908 S  4  move.w   #$666c, d1
+loc_04790C:
+04790C R  4  move.w   #$7000, d5
+047910 R  2  cmp.w    d0, d5
+047912 R  2  bcc.b    loc_047916
+047914 S  2  move.l   d5, d0
+loc_047916:
+047916 R  6  lea.l    $87da.l, a0
+04791C R  2  lsr.w    #$4, d0
+04791E R  6  andi.l   #$ffff, d1
+047924 R  2  asl.l    #$8, d1
+047926 R  4  move.w   #$51f, d6
+04792A R  2  divu.w   d6, d1
+04792C R  2  moveq    #$10, d2
+04792E R  6  jsr      sub_065300
+047934 R  2  move.w   d0, d1
+047936 R  4  tst.b    $9d49.w
+04793A R  2  beq.b    loc_047954
+04793C S  4  move.w   $9a94.w, d2
+047940 S  2  cmp.w    d2, d5
+047942 S  2  bcc.b    loc_047946
+047944 S  2  move.l   d5, d2
+loc_047946:
+047946 S  2  lsr.w    #$4, d2
+047948 S  8  tbls.w   $00892A.l, d2
+047950 S  4  bra.w    loc_047A36
+loc_047954:
+047954 R  4  move.w   $9b8e.w, d0
+047958 R  4  move.w   #$ccd, d3
+04795C R  2  cmp.w    d0, d3
+04795E R  2  bls.b    loc_047964
+047960 S  2  move.l   d3, d0
+047962 S  2  bra.b    loc_04796E
+loc_047964:
+047964 R  4  move.w   #$18d0, d4
+047968 R  2  cmp.w    d0, d4
+04796A R  2  bcc.b    loc_04796E
+04796C S  2  move.l   d4, d0
+loc_04796E:
+04796E R  2  sub.w    d3, d0
+047970 R  6  andi.l   #$ffff, d0
+047976 R  2  asl.l    #$8, d0
+047978 R  4  move.w   #$cd, d4
+04797C R  2  divu.w   d4, d0
+04797E R  8  tbls.w   $00893A.l, d0
+047986 R  2  move.w   d0, d2
+047988 R  4  move.w   $9a0a.w, d0
+04798C R  4  add.w    $9a14.w, d0
+047990 R  4  cmpi.w   #$59f, d0
+047994 R  2  bgt.b    loc_04799E
+047996 R  4  cmpi.w   #$fa60, d0
+04799A R  2  blt.b    loc_0479A4
+04799C R  2  bra.b    loc_0479A8
+loc_04799E:
+04799E S  4  move.w   #$59f, d0
+0479A2 S  2  bra.b    loc_0479A8
+loc_0479A4:
+0479A4 S  4  move.w   #$fa60, d0
+loc_0479A8:
+0479A8 R  2  move.l   d0, d5
+0479AA R  4  sub.w    $9a10.w, d5
+0479AE R  4  cmpi.w   #$59f, d5
+0479B2 R  2  bgt.b    loc_0479BC
+0479B4 R  4  cmpi.w   #$fa60, d5
+0479B8 R  2  blt.b    loc_0479C2
+0479BA R  2  bra.b    loc_0479C6
+loc_0479BC:
+0479BC S  4  move.w   #$59f, d5
+0479C0 S  2  bra.b    loc_0479C6
+loc_0479C2:
+0479C2 S  4  move.w   #$fa60, d5
+loc_0479C6:
+0479C6 R  4  move.w   d5, $ac98.w
+0479CA R  2  tst.w    d0
+0479CC R  2  beq.b    loc_0479F4
+0479CE R  2  move.l   d0, d5
+0479D0 R  4  move.w   $ac98.w, d0
+0479D4 R  2  ext.l    d0
+0479D6 R  2  asl.l    #$8, d0
+0479D8 R  2  divs.w   d5, d0
+0479DA R  2  bvc.b    loc_0479E4
+0479DC S  2  swap     d0
+0479DE S  2  eor.w    d5, d0
+0479E0 S  2  bmi.b    loc_0479F0
+0479E2 S  2  bra.b    loc_0479F4
+loc_0479E4:
+0479E4 R  2  tst.w    d0
+0479E6 R  2  blt.b    loc_0479F0
+0479E8 R  4  cmpi.w   #$ff, d0
+0479EC R  2  bls.b    loc_0479F8
+0479EE R  2  bra.b    loc_0479F4
+loc_0479F0:
+0479F0 S  2  clr.b    d0
+0479F2 S  2  bra.b    loc_0479F8
+loc_0479F4:
+0479F4 R  4  move.b   #$ff, d0
+loc_0479F8:
+0479F8 R  4  move.b   d0, $ac96.w
+0479FC R  2  clr.w    d0
+0479FE R  4  move.b   $ac96.w, d0
+047A02 R  2  asl.w    #$7, d0
+047A04 R  6  andi.l   #$ffff, d0
+047A0A R  4  divu.w   #$d, d0
+047A0E R  8  tbls.w   $0089B8.l, d0
+047A16 R  4  move.w   d0, $ac94.w
+047A1A R  4  add.w    $ac94.w, d2
+047A1E R  4  cmpi.w   #$fa0, d2
+047A22 R  2  bgt.b    loc_047A2C
+047A24 R  4  cmpi.w   #$f060, d2
+047A28 R  2  blt.b    loc_047A32
+047A2A R  2  bra.b    loc_047A36
+loc_047A2C:
+047A2C S  4  move.w   #$fa0, d2
+047A30 S  2  bra.b    loc_047A36
+loc_047A32:
+047A32 S  4  move.w   #$f060, d2
+loc_047A36:
+047A36 R  4  move.b   $a14c.w, d0
+047A3A R  4  or.b     $a14d.w, d0
+047A3E R  2  beq.b    loc_047A74
+047A40 S  4  move.w   $9b8e.w, d0
+047A44 S  4  move.w   #$ccd, d3
+047A48 S  2  cmp.w    d0, d3
+047A4A S  2  bls.b    loc_047A50
+047A4C S  2  move.l   d3, d0
+047A4E S  2  bra.b    loc_047A5A
+loc_047A50:
+047A50 S  4  cmpi.w   #$18d0, d0
+047A54 S  2  bls.b    loc_047A5A
+047A56 S  4  move.w   #$18d0, d0
+loc_047A5A:
+047A5A S  2  sub.w    d3, d0
+047A5C S  6  andi.l   #$ffff, d0
+047A62 S  2  asl.l    #$8, d0
+047A64 S  4  divu.w   #$cd, d0
+047A68 S  8  tbls.w   $00895A.l, d0
+047A70 S  2  add.w    d2, d0
+047A72 S  2  move.w   d0, d2
+loc_047A74:
+047A74 R  2  add.w    d2, d1
+047A76 R  4  cmpi.w   #$fa0, d1
+047A7A R  2  bgt.b    loc_047A84
+047A7C R  4  cmpi.w   #$f060, d1
+047A80 R  2  blt.b    loc_047A8A
+047A82 R  2  bra.b    loc_047A8E
+loc_047A84:
+047A84 S  4  move.w   #$fa0, d1
+047A88 S  2  bra.b    loc_047A8E
+loc_047A8A:
+047A8A S  4  move.w   #$f060, d1
+loc_047A8E:
+047A8E R  4  move.w   d1, $9d72.w
+047A92 R  4  move.l   $ac80.w, d2
+047A96 R  2  ext.l    d1
+047A98 R  2  asl.l    #$8, d1
+047A9A R  2  asl.l    #$8, d1
+047A9C R  2  sub.l    d2, d1
+047A9E R  4  move.l   d1, $ac84.w
+047AA2 R  2  clr.l    d0
+047AA4 R  4  move.w   $9b66.w, d0
+047AA8 R  2  asl.l    #$8, d0
+047AAA R  2  divu.w   d6, d0
+047AAC R  4  cmpi.w   #$1400, d0
+047AB0 R  2  bls.b    loc_047AB6
+047AB2 S  4  move.w   #$1400, d0
+loc_047AB6:
+047AB6 R  2  tst.l    d1
+047AB8 R  2  ble.b    loc_047AC4
+047ABA R  8  tblu.b   $008984.l, d0
+047AC2 R  2  bra.b    loc_047ACC
+loc_047AC4:
+047AC4 S  8  tblu.b   $00899A.l, d0
+loc_047ACC:
+047ACC R  6  andi.l   #$ff, d0
+047AD2 R  4  muls.l   d1, d3:d0
+047AD6 R  8  divs.l   #$400, d3:d0
+047ADE R  2  add.l    d0, d2
+047AE0 R  2  move.l   d2, d0
+047AE2 R  4  move.l   d0, $ac80.w
+047AE6 R  2  tst.l    d0
+047AE8 R  2  bpl.b    loc_047AF0
+047AEA S  6  addi.l   #$ffff, d0
+loc_047AF0:
+047AF0 R  2  asr.l    #$8, d0
+047AF2 R  2  asr.l    #$8, d0
+047AF4 R  4  move.w   d0, $9d74.w
+047AF8 R  6  move.b   #$1, $ac92.w
+047AFE R  2  bra.b    loc_047B04
+loc_047B00:
+047B00 S  4  clr.b    $ac92.w
+loc_047B04:
+047B04 R  4  movem.l  (a7)+, d0-d2/d5-d6/a0
+047B08 R  2  rts
+
+; $047B0A through $047D7D omitted
+
+sub_047D7E:
+047D7E R  4  link.w   a6, #$fffe
+047D82 R  4  movem.l  d0-d2/a0-a1/a4, -(a7)
+047D86 R  6  bclr.b   #$7, $fc1a.w  ; SPCR1
+047D8C R  6  ori.b    #$80, $9d61.w
+047D92 R  6  move.b   $9d61.w, $fa19.w
+047D98 R  8  move.w   $223fa.l, $fc18.w  ; SPCR0
+047DA0 R  8  move.w   $223fc.l, $fc1a.w  ; SPCR1
+047DA8 R  8  move.w   $23ba8.l, -$2(a6)
+047DB0 R  6  andi.b   #$f0, -$2(a6)
+047DB6 R  6  ori.b    #$8, -$2(a6)
+047DBC R  6  move.w   -$2(a6), $fc1c.w  ; SPCR2
+047DC2 R  8  move.b   $23baa.l, $fc1e.w  ; SPCR3
+047DCA R  6  bclr.b   #$7, $fc1f.w  ; SPSR
+047DD0 R  6  lea.l    $22256.l, a1
+047DD6 R  4  lea.l    $fd40.w, a4
+047DDA R  2  moveq    #$7, d0
+loc_047DDC:
+047DDC R  2  move.w   (a1)+, (a4)+
+047DDE R  4  dbra     d0, loc_047DDC
+047DE2 R  6  lea.l    $222b6.l, a1
+047DE8 R  4  lea.l    $fd20.w, a4
+047DEC R  2  moveq    #$f, d0
+loc_047DEE:
+047DEE R  2  move.w   (a1)+, (a4)+
+047DF0 R  4  dbra     d0, loc_047DEE
+047DF4 R  6  bset.b   #$7, $fc1a.w  ; SPCR1
+047DFA R  6  btst.b   #$7, $fc1f.w  ; SPSR
+047E00 R  2  bne.b    loc_047E0A
+loc_047E02:
+047E02 S  6  btst.b   #$7, $fc1f.w  ; SPSR
+047E08 S  2  beq.b    loc_047E02
+loc_047E0A:
+047E0A R  2  moveq    #$8, d0
+047E0C R  6  movea.l  #$ff9804, a1
+047E12 R  6  movea.l  #$fffd02, a4
+047E18 R  2  movea.l  a4, a0
+047E1A R  6  jsr      copy_words  ; $0662B6
+047E20 R  6  bclr.b   #$7, $fc1a.w  ; SPCR1
+047E26 R  6  move.w   -$2(a6), $fc1c.w  ; SPCR2
+047E2C R  6  bclr.b   #$7, $fc1f.w  ; SPSR
+047E32 R  6  lea.l    $22256.l, a1
+047E38 R  4  lea.l    $fd40.w, a0
+047E3C R  2  moveq    #$7, d0
+loc_047E3E:
+047E3E R  2  move.w   (a1)+, (a0)+
+047E40 R  4  dbra     d0, loc_047E3E
+047E44 R  6  lea.l    $222d6.l, a1
+047E4A R  4  lea.l    $fd20.w, a0
+047E4E R  2  moveq    #$f, d0
+loc_047E50:
+047E50 R  2  move.w   (a1)+, (a0)+
+047E52 R  4  dbra     d0, loc_047E50
+047E56 R  6  bset.b   #$7, $fc1a.w  ; SPCR1
+047E5C R  6  btst.b   #$7, $fc1f.w  ; SPSR
+047E62 R  2  bne.b    loc_047E6C
+loc_047E64:
+047E64 S  6  btst.b   #$7, $fc1f.w  ; SPSR
+047E6A S  2  beq.b    loc_047E64
+loc_047E6C:
+047E6C R  2  moveq    #$8, d0
+047E6E R  6  movea.l  #$ff9814, a1
+047E74 R  2  movea.l  a4, a0
+047E76 R  6  jsr      copy_words  ; $0662B6
+047E7C R  6  bclr.b   #$7, $fc1a.w  ; SPCR1
+047E82 R  6  andi.b   #$f0, -$2(a6)
+047E88 R  6  ori.b    #$c, -$2(a6)
+047E8E R  6  move.w   -$2(a6), $fc1c.w  ; SPCR2
+047E94 R  6  bclr.b   #$7, $fc1f.w  ; SPSR
+047E9A R  6  lea.l    $22246.l, a1
+047EA0 R  4  lea.l    $fd40.w, a0
+047EA4 R  2  moveq    #$7, d0
+loc_047EA6:
+047EA6 R  2  move.w   (a1)+, (a0)+
+047EA8 R  4  dbra     d0, loc_047EA6
+047EAC R  6  lea.l    $222f6.l, a1
+047EB2 R  4  lea.l    $fd20.w, a0
+047EB6 R  2  moveq    #$f, d0
+loc_047EB8:
+047EB8 R  2  move.w   (a1)+, (a0)+
+047EBA R  4  dbra     d0, loc_047EB8
+047EBE R  6  bset.b   #$7, $fc1a.w  ; SPCR1
+047EC4 R  6  btst.b   #$7, $fc1f.w  ; SPSR
+047ECA R  2  bne.b    loc_047ED4
+loc_047ECC:
+047ECC S  6  btst.b   #$7, $fc1f.w  ; SPSR
+047ED2 S  2  beq.b    loc_047ECC
+loc_047ED4:
+047ED4 R  2  moveq    #$c, d0
+047ED6 R  6  movea.l  #$ffc030, a1
+047EDC R  2  movea.l  a4, a0
+047EDE R  6  jsr      copy_words  ; $0662B6
+047EE4 R  6  bclr.b   #$7, $fc1a.w  ; SPCR1
+047EEA R  4  move.b   $9815.w, d0
+047EEE R  2  bls.b    loc_047F6A
+047EF0 S  2  subq.b   #$1, d0
+047EF2 S  4  move.b   d0, $9815.w
+047EF6 S  2  moveq    #$2, d2
+047EF8 S  6  andi.b   #$f0, -$2(a6)
+047EFE S  4  or.b     d2, -$2(a6)
+047F02 S  6  move.w   -$2(a6), $fc1c.w  ; SPCR2
+047F08 S  6  bclr.b   #$7, $fc1f.w  ; SPSR
+047F0E S  6  lea.l    $22296.l, a2
+047F14 S  4  lea.l    $fd40.w, a3
+047F18 S  2  moveq    #$7, d1
+loc_047F1A:
+047F1A S  2  move.w   (a2)+, (a3)+
+047F1C S  4  dbra     d1, loc_047F1A
+047F20 S  6  lea.l    $223b6.l, a2
+047F26 S  4  lea.l    $c382.w, a3
+047F2A S  2  moveq    #$f, d1
+loc_047F2C:
+047F2C S  2  move.w   (a2)+, (a3)+
+047F2E S  4  dbra     d1, loc_047F2C
+047F32 S  6  move.b   #$dc, $c385.w
+047F38 S  6  move.w   $9814.w, $c386.w
+047F3E S  4  lea.l    $c382.w, a2
+047F42 S  4  lea.l    $fd20.w, a3
+047F46 S  2  moveq    #$f, d1
+loc_047F48:
+047F48 S  2  move.w   (a2)+, (a3)+
+047F4A S  4  dbra     d1, loc_047F48
+047F4E S  6  bset.b   #$7, $fc1a.w  ; SPCR1
+047F54 S  6  btst.b   #$7, $fc1f.w  ; SPSR
+047F5A S  2  bne.b    loc_047F64
+loc_047F5C:
+047F5C S  6  btst.b   #$7, $fc1f.w  ; SPSR
+047F62 S  2  beq.b    loc_047F5C
+loc_047F64:
+047F64 S  6  bclr.b   #$7, $fc1a.w  ; SPCR1
+loc_047F6A:
+047F6A R  6  bclr.b   #$7, $fc1f.w  ; SPSR
+047F70 R  6  move.w   #$ffff, $9800.w
+047F76 R  4  move.w   $c030.w, d1
+047F7A R  4  add.w    $c032.w, d1
+047F7E R  4  add.w    $c034.w, d1
+047F82 R  2  clr.w    d0
+047F84 R  2  sub.w    d1, d0
+047F86 R  4  cmp.w    $c036.w, d0
+047F8A R  2  beq.b    loc_047FDA
+047F8C S  6  tst.b    $a8fe.l
+047F92 S  2  beq.b    loc_047FDA
+047F94 S  4  move.w   $c038.w, d1
+047F98 S  4  add.w    $c03a.w, d1
+047F9C S  4  add.w    $c03c.w, d1
+047FA0 S  2  clr.w    d0
+047FA2 S  2  sub.w    d1, d0
+047FA4 S  4  cmp.w    $c03e.w, d0
+047FA8 S  2  beq.b    loc_047FD2
+047FAA S  6  move.b   #$3, $c011.w
+047FB0 S  4  move.w   $c040.w, d1
+047FB4 S  4  add.w    $c042.w, d1
+047FB8 S  4  add.w    $c044.w, d1
+047FBC S  2  clr.w    d0
+047FBE S  2  sub.w    d1, d0
+047FC0 S  4  cmp.w    $c046.w, d0
+047FC4 S  2  beq.b    loc_047FE0
+047FC6 S  4  move.b   #$84, d0
+047FCA S  6  jsr      sub_053B4C
+047FD0 S  2  bra.b    loc_047FE0
+loc_047FD2:
+047FD2 S  6  move.b   #$2, $c011.w
+047FD8 S  2  bra.b    loc_047FE0
+loc_047FDA:
+047FDA R  6  move.b   #$1, $c011.w
+loc_047FE0:
+047FE0 R  8  move.w   $2243c.l, $c4c2.w
+047FE8 R  4  movem.l  (a7)+, d0-d2/a0-a1/a4
+047FEC R  2  unlk     a6
+047FEE R  2  rts

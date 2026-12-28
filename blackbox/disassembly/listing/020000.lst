@@ -1,0 +1,36 @@
+; GM OS 16263425   |   CPU32   |   file PCs   |   big endian
+; R = quiet replay   S = static only   N = instruction length in bytes
+; Only instruction starts in this 16 KiB window are listed.
+; PC   M  N  Instruction
+
+; Single RTS immediately before application entry
+return_stub:
+0207FE R  2  rts
+
+; Reload A7 and install the application vector base
+application_start:
+020800 R  2  suba.l   a6, a6
+020802 R  6  movea.l  $40000.l, a7  ; A7 gets the longword stored at the table base
+020808 R  8  move.w   $23292.l, $fb00.w
+020810 R  8  move.w   $23298.l, $fb04.w
+020818 R  8  move.w   $23294.l, $fb40.w
+020820 R  8  move.l   $2329a.l, $fb44.w
+020828 R  8  move.w   $23296.l, $fb40.w
+020830 R  8  move.w   $23294.l, $fb80.w
+020838 R  8  move.l   $2329e.l, $fb84.w
+020840 R  8  move.w   $23296.l, $fb80.w
+020848 R  6  movea.l  #$40000, a0  ; A0 gets the address of the vector table
+
+; Use the address of the second vector table
+install_app_vbr:
+02084E R  4  movec    a0, vbr
+020852 R  6  jsr      init_application  ; $042542
+020858 R  6  tst.w    $23bbe.l
+02085E R  2  beq.b    loc_020866
+020860 R  6  jsr      startup_optional_call  ; $066344
+loc_020866:
+020866 R  6  movea.l  $23bba.l, a2  ; Load the startup pointer from the ROM constant
+02086C R  2  jsr      (a2)  ; seen -> start_scheduler
+02086E S  4  ori.w    #$700, sr
+loc_020872:
+020872 S  2  bra.b    loc_020872
