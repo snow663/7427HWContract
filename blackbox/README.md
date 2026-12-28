@@ -40,12 +40,15 @@ Use `--emit` with a different new folder for each verifier to write separate rep
 
 ### Optional offline serial replay
 
-The static tests above require only the standard library. The replay additionally requires Unicorn 2.1.4 and the same private donor. Run it in a disposable Python environment.
+The static tests above require only the standard library. The two replays additionally require Unicorn 2.1.4 and the same private donor. Run them in a disposable Python environment.
 
 ```sh
 python3 -m pip install unicorn==2.1.4
 python3 blackbox/replay_serial.py "$BLACKBOX_BIN"
+python3 blackbox/replay_reset.py "$BLACKBOX_BIN"
 ```
+
+The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
 
 ## Next comparison
 

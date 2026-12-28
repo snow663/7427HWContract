@@ -2,6 +2,8 @@
 
 All PCs and source offsets below use a zero-based, big-endian view of the [identified image](reference.json). The 68k/CPU32 instruction interpretation is supported by matching reset vectors, indexed data, branch destinations and the VBR load. These are static observations. Actual interrupt sources and pins require board evidence.
 
+The [cold-boot replay](reset.md) follows these entries through the first scheduler idle, then supplies modeled interrupts and checks the resulting port traffic.
+
 ## Two entries, two stack values
 
 | File PC or slot | Evidence | Interpretation |

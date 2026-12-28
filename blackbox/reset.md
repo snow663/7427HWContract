@@ -23,6 +23,32 @@ The delayed boots already emitted `A8 53 10 04` at round 7. The comparison keeps
 3. Application vector 25 entered `$056BA2` and called `$049BC0`. The firmware wrote the length-prefixed record at `$FFB318`. After the interrupt returned, the scheduler resumed the worker at its wait, and `$0399D2` dispatched the record. The ten-byte case reached `$0241CE`. All three queue pointers advanced from `$FFB318` to `$FFB323` and the worker waited again.
 4. An early request already reached its handler before the first timer round. The first visit to the transmit scheduler at `$058114` in round 3 produced no frame. The second visit in round 7 led to `$05E078`, eleven calls to `$061510` and a finish at `$064D92`. The CPU wrote word `$146C` to `$9000`, nine bytes to `$9001` and word `$0C33` to `$9000`. The final low byte is the observed status. No block data stream started.
 
+## Hardware model
+
+[replay_reset.py](replay_reset.py) uses the read-only ROM mapping and shared address aliases from [replay_serial.py](replay_serial.py). The new harness starts with zeroed memory and supervisor SR `$2700`. It uses the initial stack and PC from image offsets 0 and 4. Each interrupt saves the actual idle SR, PC and vector offset in a four-word frame. The destination comes from the application vector table. The host checks that the same frame returns intact, then executes the interrupted instruction and lets the scheduler run to its next idle.
+
+| Boundary | Model used |
+|---|---|
+| Extra board addresses | Zero-initialized data pages at `$094000`, `$0C8000` and `$0CC000` retain CPU writes. The first read at `$050094` sees no expansion signature. Device identities remain open. |
+| TPU host requests | Reading the host request fields at `$FFFE18–1B` reports completion. Plain RAM left the CPU polling at `$04E77C`. No TPU microcode or crank input is simulated. |
+| QSPI | Five polled transfers finish on status reads. Without completion the first loop waits at `$047E02`. In interrupt mode each outstanding queue finishes at an idle boundary. The model sets SPIF and the final entry number and clears SPE. Receive RAM has no external sensor input. |
+| Missing CPU32 operations | The M68020 backend first reports a line F exception at `$038EDA`. The harness implements the encountered CPU32 table lookup and interpolation forms, including register pairs, signed operands and rounding. It uses the observed A0 at `MOVEC A0,VBR` as a shadow vector base. Unicorn reports RTE to the host, which restores the stacked state. Unexpected exceptions and unsupported forms stop the run. |
+| Interrupt timing | QSPI vector 65, periodic vector 66 and TPU channel 7 vector 87 are derived from registers the application wrote. The receive event uses level 1 autovector 25. The host serializes events at idle. A fixed 1:1 timer ratio is a reproducibility choice. The experiment does not measure hardware rates or reproduce interrupt contention. |
+| Message port | Fixed status and data reads implement the two ordinary [queue comparisons](readback.md#three-fixed-comparisons). The CPU handles the record, the wait object and all outgoing bytes. Background traffic receives no separately scripted transmit-complete event. |
+
+The [MC68332 user manual](https://www.nxp.com/docs/en/user-guide/MC68332UM.pdf) describes the comparison peripherals in the SIM, QSM and TPU chapters. The [M68000 family programmer's reference](https://www.nxp.com/docs/en/reference-manual/M68000PRM.pdf) covers CPU32 table interpolation and format 0 frames. These are modeling references. The precise derivative on the photographed board remains open.
+
+## Reproduction
+
+With the [private donor and Unicorn 2.1.4](README.md#optional-offline-serial-replay) available, run from the repository root.
+
+```sh
+python3 blackbox/replay_reset.py "$BLACKBOX_BIN"
+python3 -m unittest discover -s blackbox -v
+```
+
+[reset.csv](reset.csv) records one row per new CPU. The two initial `$1802` control writes are checked separately and excluded from frame data. The interrupt counts cover the whole run. Their sum must equal the return count (`rte`). The `tbl` column counts emulated table instructions. The replay compares every row with the saved snapshot and verifies the mapped ROM still matches the input.
+
 ## Scope
 
 The emulator services peripheral events at defined CPU boundaries. It executes the donor boot and application instructions, including the worker, scheduler and interrupt returns. The host supplies no diagnostic session, direct handler calls, RAM readiness flags or ROM edits. It observes CPU-side port writes before any physical framing or CRC. The comparison is specific to OS 16263425. The contents of the physical 16250279 are still unverified.
