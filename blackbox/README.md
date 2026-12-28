@@ -8,6 +8,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 
 ## What is already mapped
 
+- [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
 - [Reset and interrupts](startup.md) follows the boot entry at `0x000800`, the application entry at `0x020800`, and the relocation of the vector base to `0x040000`. The reference contains executable startup and application code along with the calibration data. This establishes that the image is more than a calibration dump. It leaves the boot source and any additional internal code on the physical processor unverified.
 - [Segment directory](segments.csv) lists seven pairs of inclusive bounds at `0x02000C + 8 × (segment − 1)`. Each pair is two big-endian 32-bit offsets. A 16-bit segment number at start + 2 matches the slot in all seven cases. The sum of all big-endian 16-bit words in each span, including the first word, is zero modulo 65,536. This is an integrity observation for this donor only.
 - [Two vector tables](vectors.csv) compares 256 longwords per table. Add the relative offset to the appropriate table base. Slot 0 is a stack value. Slot 1 is the reset PC, even in the second table. The application enters at a different address.
@@ -28,10 +29,11 @@ For full verification, keep the private donor locally in the ignored `blackbox/p
 ```sh
 export BLACKBOX_BIN=blackbox/private/BlackBox_512KiB_16263425.bin
 python3 blackbox/reference.py "$BLACKBOX_BIN"
+python3 blackbox/serial_trace.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -v
 ```
 
-Use `--emit blackbox/private/new-reports` to write a separate set of reports into a new folder. Without that option the verifier compares all four checked-in reports. The optional fifth test also changes a word in each span in memory to check that the sum test detects each change.
+Use `--emit blackbox/private/new-reports` to write a separate set of reports into a new folder. Without that option each verifier compares its checked-in reports. The optional reference-image test also changes a word in each span in memory to check that the sum test detects each change.
 
 ## Next comparison
 
