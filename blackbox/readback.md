@@ -36,6 +36,8 @@ The array read is an ordinary CPU memory access. The Intel flash does not parse 
 
 ## What PCM Hammer supplies
 
+The separate [flash-control comparison](flash_access.md) traces the factory chip-select and Port F configuration against a pinned newer PCM Hammer Black Box kernel. It distinguishes CPU write-cycle access from the voltage and command sequence used for nonvolatile programming.
+
 The following source references are pinned to PCM Hammer 2.0.0. They describe the tool, independently of the stock application trace.
 
 - [Black Box definition](https://github.com/PcmHammer/PcmHammer/blob/2.0.0/Apps/PcmLibrary/ECU/Controllers/BlackBox.cs#L10-L31) selects `Kernel-BlackBox.bin`, a 512 KiB address space, a 4096-byte kernel limit and no separate loader file.
