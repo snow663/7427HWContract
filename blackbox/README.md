@@ -8,6 +8,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 
 ## What is already mapped
 
+- [Diagnostic comparison from reset](reset.md) follows five independent boots through the factory scheduler. The fixed `$35` comparison still ends in `$33`, early and after 32 modeled timer rounds. The `$3C` control returns OS 16263425.
 - [Flash reads and OS identification](readback.md) separates the stock identifier query, conditional block service and PCM Hammer RAM kernel. The [offline replay](replay_serial.py) checks three fixed messages against the donor, including one successful OS ID reply and one denied block read.
 - [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
 - [J1850 message path](vpw.md) follows vector 25 through the receive queue, worker, dispatch and transmit routines. [Port accesses](vpw_accesses.csv) and [serial call sites](serial_calls.csv) give the individual PCs. An [offline replay](replay_serial.py) checks the selected paths with synthetic events.
