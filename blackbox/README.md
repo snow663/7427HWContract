@@ -8,6 +8,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 
 ## What is already mapped
 
+- [Flash reads and OS identification](readback.md) separates the stock identifier query, conditional block service and PCM Hammer RAM kernel. The [offline replay](replay_serial.py) checks three fixed messages against the donor, including one successful OS ID reply and one denied block read.
 - [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
 - [J1850 message path](vpw.md) follows vector 25 through the receive queue, worker, dispatch and transmit routines. [Port accesses](vpw_accesses.csv) and [serial call sites](serial_calls.csv) give the individual PCs. An [offline replay](replay_serial.py) checks the selected paths with synthetic events.
 - [Reset and interrupts](startup.md) follows the boot entry at `0x000800`, the application entry at `0x020800`, and the relocation of the vector base to `0x040000`. The reference contains executable startup and application code along with the calibration data. This establishes that the image is more than a calibration dump. It leaves the boot source and any additional internal code on the physical processor unverified.
@@ -34,7 +35,7 @@ python3 blackbox/serial_trace.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -v
 ```
 
-Use `--emit blackbox/private/new-reports` to write a separate set of reports into a new folder. Without that option each verifier compares its checked-in reports. The optional reference-image test also changes a word in each span in memory to check that the sum test detects each change.
+Use `--emit` with a different new folder for each verifier to write separate reports. Without that option each verifier compares its checked-in reports. The optional reference-image test also changes a word in each span in memory to check that the sum test detects each change.
 
 ### Optional offline serial replay
 

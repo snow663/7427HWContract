@@ -60,6 +60,12 @@ class SerialTrace(unittest.TestCase):
         for r in calls:
             self.assertEqual(st.ROUTINES[int(r["target"], 16)], r["role"])
 
+    def test_literal_store_screen(self):
+        # Both ends of the An register range, plus an unrelated immediate and data.
+        fixture = bytes.fromhex("30bc 2020 3ebc 4040 303c 2020 0000 4040")
+        self.assertEqual(list(st.direct_flash_candidates(fixture)), [0, 4])
+        self.assertEqual(list(st.direct_flash_candidates(b"\x00" + fixture)), [])
+
     def test_admission_and_alignment(self):
         self.assertEqual(list(st.hits(bytes.fromhex("00fc0e00fc0e"), 0xFC0E)), [4])
         with self.assertRaisesRegex(ValueError, "different image"):
@@ -84,6 +90,12 @@ class SerialTrace(unittest.TestCase):
             st.check_message_path(broken)
         with self.assertRaisesRegex(ValueError, "instruction mismatch"):
             st.port_accesses(broken)
+        for offset in (0x2148E, 0x214AA, 0x2129E, 0x24CD2, 0x5202C, 0x5E00A):
+            with self.subTest(pc=hex(offset)):
+                broken = bytearray(data)
+                broken[offset] ^= 1
+                with self.assertRaises(ValueError):
+                    st.check_flash_read(broken)
 
 
 if __name__ == "__main__":

@@ -238,12 +238,67 @@ def direct_calls(data):
     return rows
 
 
+
+def direct_flash_candidates(data):
+    """Screen for PCM Hammer-style literal MOVE.W #command,(An) writes.
+
+    This very narrow pattern cannot exclude a different factory implementation.
+    """
+    for value in (0x2020, 0x4040):
+        for p in hits(data, value):
+            if p >= 2 and (word(data, p-2) & 0xF1FF) == 0x30BC:
+                yield p-2
+
+
+def check_flash_read(data):
+    """Separate the stock ID/report path from the conditional block-read path."""
+    # MOVEA.L (base,D0.W*4),A0 / JMP (A0). Resolve only the two read services.
+    expect(data, 0x23C04, "2070 05b0 000213ba 4ed0")
+    dispatch = longword(data, 0x23C08)
+    ref.require(longword(data, dispatch + 4*0x3C) == 0x24B5E, "identifier dispatcher")
+    ref.require(longword(data, dispatch + 4*0x35) == 0x241CE, "block dispatcher")
+    expect(data, 0x24B7C, "1028 0005 11c0 a25e 0c10 0005")
+    expect(data, 0x24BC4, "2470 05b0 00021276 4ed2")
+    ids = longword(data, 0x24BC8)
+    ref.require(longword(data, ids + 4*10) == 0x24CD0, "OS ID selector")
+    expect(data, 0x24CD0, "2d79 00020004 ffc2 6030")
+    expect(data, 0x24D0A, "11ee ffc2 a247 11ee ffc3 a248 11ee ffc4 a249 11ee ffc5 a24a")
+    expect(data, 0x24D3C, "7004 6000 0722")
+    expect(data, 0x25462, "11c0 a246 4a02 6700 f6e2 703b 6000 e806")
+    expect(data, 0x23C76, "4eb9 00061bde")
+    expect(data, 0x21D46 + 10*0x3B, "7c00 0000 91ec 017c 0000")
+    ref.require(longword(data, 0x20406 + 4*0x7C) == 0x3B1A8, "report formatter")
+    expect(data, 0x3B1A8, "1038 a25e 4eb9 00061510 7201 1438 a246")
+    expect(data, 0x3B1C2, "1030 51a0 a246 4eb9 00061510")
+
+    # On the stock parser path, offset zero is an internal length prefix.
+    expect(data, 0x241EC, "0c10 000a 6600 fb02")
+    expect(data, 0x24216, "1028 0005 11c0 a1f8")
+    expect(data, 0x24234, "2078 a1e8 4243 1628 0007 4240 1028 0006 e140 d043 31c0 a23a")
+    expect(data, 0x2425E, "4283 1628 0009 e143 0283 0000 ffff 4281 1228 0008 "
+                          "e181 e181 d283 4283 1628 000a d283 21c1 a23c")
+    expect(data, 0x24284, "5340 0280 0000 ffff d081 0c80 0007 ffff")
+    expect(data, 0x242B6, "7038 6000 f9bc")
+    expect(data, 0x21D46 + 10*0x38, "00ff a1f8 a0ec 0175 0000")
+    ref.require(callers(data, 0x5BA90) == [0x5202C], "block reply call")
+    expect(data, 0x5202C, "4eb9 0005ba90")
+    expect(data, 0x5BAA6, "706d 4eb9 00061510 103c 00f0 4eb9 00061510 "
+                          "7010 4eb9 00061510 7036 4eb9 00061510 7001 4eb9 00061510")
+    expect(data, 0x5BB10, "21c1 a27a 31c2 a278")
+    expect(data, 0x5BB3A, "31c3 a240 5442 31c2 a23a 4eb9 0005dfe4")
+    expect(data, 0x5E006, "2078 a27a 1010 4285 1a00 db78 a240 4eb9 00061510 5288 21c8 a27a")
+    expect(data, 0x5E026, "3038 a240 e048 4eb9 00061510 6028 3038 a240 4eb9 00061510")
+    expect(data, 0x5E04A, "4eb9 00064d92")
+
+
 def extract(data):
     ref.extract(data)  # Enforce size, identity, startup and dispatcher invariants first.
     rows = qsm_init(data)
     check_sci(data)
     check_qspi(data)
     check_message_path(data)
+    check_flash_read(data)
+    ref.require(not list(direct_flash_candidates(data)), "review direct flash candidates")
     return {"qsm_init.csv": ref.table(rows),
             "vpw_accesses.csv": ref.table(port_accesses(data)),
             "serial_calls.csv": ref.table(direct_calls(data))}

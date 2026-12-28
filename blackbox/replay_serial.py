@@ -88,6 +88,56 @@ def qspi_case(data, offset, byte_copy, count):
     ref.require(actual == expected.ljust(8, b"\xff"), "QSPI copy extent")
 
 
+
+def report_cases(data):
+    """Fixed offline comparisons. No access state is established or altered."""
+    from unicorn import UC_HOOK_CODE
+
+    for name, packet, answer in (
+        ("OS ID", "6C 10 F0 3C 0A", "6C F0 10 7C 0A 00 F8 29 01"),
+        ("Stock block request", "6C 10 F0 35 01 00 04 02 00 04",
+         "6C F0 10 7F 35 01 00 04 02 00 33"),
+        ("Block header on ordinary queue", "6D 10 F0 35 01 00 04 02 00 04", ""),
+    ):
+        f = Fixture(data)
+        visited = set()
+        f.cpu.hook_add(UC_HOOK_CODE, lambda cpu, pc, size, ctx: visited.add(pc))
+        f.call(0x5CFAC, end=0x5CFCE)
+        request = bytes.fromhex(packet)
+        f.script.extend([(1, 0x40)]*2)
+        for b in request:
+            f.script.extend([(1, 0x40), (2, 0x4000 | b)])
+        f.script.extend([(1, 0xA0), (2, 0xA000), (1, 0), (1, 0)])
+        f.call(0x49BC0)
+        ref.require(not f.script and not f.writes, name + " RX events")
+        stored = bytes(f.cpu.mem_read(0xFFB318, len(request)+1))
+        ref.require(stored == bytes([len(request)]) + request, name + " length prefix")
+        if name == "OS ID":
+            # Metadata helper $0637A0 waits on a peripheral-ready signal.
+            f.put(0xC4C3, 0x10)
+        f.call(0x65EBC, end=0x65ED0)  # One worker iteration.
+        f.call(0x58114)               # One scheduler pass.
+        expected = bytes.fromhex(answer)
+        if expected:
+            ref.require(len(f.writes) == len(expected), name + " TX size")
+            ref.require(f.writes[0] == (0x9000, 2, 0x1400 | expected[0]), name + " first")
+            ref.require(f.writes[-1] == (0x9000, 2, 0x0C00 | expected[-1]), name + " last")
+            ref.require(all(a == 0x9001 and n == 1 for a, n, _ in f.writes[1:-1]),
+                        name + " continuation lane")
+        payload = bytes(x & 255 for _, _, x in f.writes)
+        ref.require(payload == expected, name + " reply")
+        ref.require(0x5BA90 not in visited and 0x5DFE4 not in visited, name + " no stream")
+        if name == "OS ID":
+            ref.require({0x23BE8, 0x24B5E, 0x24CD0, 0x3B1A8, 0x64D92} <= visited,
+                        "ID path")
+            ref.require(payload[5:] == data[0x20004:0x20008], "ID vs image")
+        elif request[0] == 0x6C:
+            ref.require(0x241CE in visited and 0x64D92 in visited, "stock negative response")
+        else:
+            ref.require(0x241CE not in visited, "unexpected block dispatch")
+        print(name, "->", payload.hex(" ").upper() or "no port reply on this path")
+
+
 def run(data):
     serial_trace.extract(data)
     f = Fixture(data)
@@ -126,6 +176,7 @@ def run(data):
     for case in ("ordinary", "wrap", "discard", "full", "bit3", "idle"):
         rx_case(data, case)
     print("Application RX verified normal delivery, wrap, discard, full, bit 3 and idle")
+    report_cases(data)
 
 
 def rx_case(data, case):
