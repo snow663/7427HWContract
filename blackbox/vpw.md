@@ -16,6 +16,127 @@ The [reference image](reference.json) and the physical 16250279 remain separate.
 
 [vpw_accesses.csv](vpw_accesses.csv) lists 60 direct instructions from 78 aligned occurrences of the low words. The exclusions are six data-region `9000` hits, one immediate divisor at `$063FBC` and eleven `9001` arithmetic opcode hits. The table distinguishes 34 boot sites from 26 application sites. A matched instruction may be conditional or dormant. This is not a census of computed addresses. [serial_calls.csv](serial_calls.csv) indexes 246 absolute-long JSR sites for selected helpers, including 135 calls to the byte stager. A vector callback or indirect jump will not appear as a JSR to its final destination.
 
+## CPU-side interface: parallel DLC, not UART or SPI
+
+The application SIM initialization independently explains the port at
+`0xFF9000–0xFF9001`. Starting with the [identified donor](reference.json),
+the call chain `020852 → 042542 → 04FF5C` reaches these word writes:
+
+| Instruction PC | ROM word source | CPU bus destination | Value |
+|---|---|---|---|
+| `04FFEC` | `0232B6` | `FFFA46` (CSPAR1) | `00EE` |
+| `05004C` | `0232D6` | `FFFA64` (CSBAR6) | `FF90` |
+| `050054` | `0232D8` | `FFFA66` (CSOR6) | `F820` |
+| `0500A8` | `0232B4` | `FFFA46` (CSPAR1), fallback | `00A2` |
+
+The reset instruction at `000806` also initializes CSPAR1 to `00A2`.
+The fallback at `0500A8` is reached when the signature comparison at
+`050094` fails; see [flash access](flash_access.md). It leaves CS6's base
+and option registers unchanged.
+
+Under the [MC68332 SIM comparison model](https://www.nxp.com/docs/en/user-guide/MC68332UM.pdf)
+(§§4.6, 4.8 and Appendix D), these values mean:
+
+- CSPAR1 bits 1:0 = binary 10 in **both** branches: CS6 selects an
+  8-bit external port. The CPU's 8-bit port uses DATA[15:8].
+- CSBAR6 = FF90: block-size code 0 gives a 2 KiB selection window,
+  `FF9000–FF97FF`. The two directly observed registers lie at its start;
+  this does not prove every address in the window is separately decoded.
+- CSOR6 = F820: MODE=1 (chip select synchronized to the M6800-type ECLK),
+  BYTE=3, R/W=3 (read and write), SPACE=2 (supervisor space).
+  This is a synchronous **parallel** peripheral access, not a synchronous
+  serial link. An architectural word operation can require two byte bus
+  cycles at an 8-bit port; do not assume an atomic physical 16-bit transfer.
+
+Expected CPU-facing signals are CS6, the upper eight data lines, a low
+address bit for register selection, R/W and ECLK, plus a receive interrupt
+path. These are comparison-model signals, not a verified board netlist.
+The vector-25 level-1 receive trace below supports the interrupt assignment
+but does not identify the physical interrupt wiring.
+
+The likely device family is the Delco J1850 data link controller (DLC).
+[SAE's vehicle multiplex communication reference, Fig. 14.7](https://www.normsplash.com/Samples/SAE/187397787/R-340-en-2.pdf)
+identifies the DLCP/MC68HC56 (parallel), DLCS/MC68HC57 (serial), and
+DLC08A/MC68HC58 (selectable parallel or serial). The parallel interface
+offers D[7:0], E, A0, R/W, CS and INT. This is a strong architectural
+match, **not an identification of the installed IC**. The transceiver
+and DLC logic may be integrated. Confirm the actual package marking,
+continuity and voltage levels on the physical 16250279 before connecting
+an external device; the donor OS is associated with other service numbers.
+
+### PCM Hammer's independent CPU-side protocol
+
+The [Black Box definitions](https://github.com/PcmHammer/PcmHammer/blob/b5adf9e243e32f3ab9c433c88c4204cbc23e0e70/Kernels/68k-VPW-Asm/Common-Assembly.h#L45-L53)
+at develop commit `b5adf9e243e32f3ab9c433c88c4204cbc23e0e70`
+give these byte aliases:
+
+| Address | Read | Write |
+|---|---|---|
+| `FF9000` | J1850_Status | J1850_Command / J1850_Config |
+| `FF9001` | J1850_RX_FIFO | J1850_TX_FIFO |
+
+[VPWReceive](https://github.com/PcmHammer/PcmHammer/blob/b5adf9e243e32f3ab9c433c88c4204cbc23e0e70/Kernels/68k-VPW-Asm/Kernel.S#L1275-L1316)
+polls the status byte (mask E0), reads FIFO bytes into MessageBuffer,
+handles its completion path, and checks priority 6C/6D and destination
+10 or FE. [MainLoop](https://github.com/PcmHammer/PcmHammer/blob/b5adf9e243e32f3ab9c433c88c4204cbc23e0e70/Kernels/68k-VPW-Asm/Kernel.S#L187-L223)
+then dispatches by message byte +3 and, where applicable, submode +4.
+[VPWSend](https://github.com/PcmHammer/PcmHammer/blob/b5adf9e243e32f3ab9c433c88c4204cbc23e0e70/Kernels/68k-VPW-Asm/Kernel.S#L1242-L1271)
+writes 14 to the command port before the first TX FIFO byte, streams
+intermediate bytes to the FIFO, writes 0C before the last byte, and
+uses 03/00 followed by status polling and an RX completion-code read
+for its flush. These are hardware-facing control values, not extra
+bytes in the diagnostic payload.
+
+Signal/data flow:
+
+```text
+PC / PCM Hammer → vehicle adapter → J1850 VPW bus
+    → DLC transceiver / protocol logic → receive FIFO
+    → CS6-selected 8-bit parallel bus → CPU32
+    → stock interrupt/queue/dispatcher OR uploaded RAM kernel
+    → flash read / program routines (separate hardware controls)
+```
+
+The DLC supplies framed byte and status information; the CPU interprets
+the diagnostic command. The PC-to-adapter interface is a different
+link. The RAM kernel polls the controller directly rather than relying
+on the stock receive queue or scheduler. See [SCI and QSPI](sci.md)
+for the distinct on-chip serial peripherals and [flash access](flash_access.md)
+for the separate chip-select and programming-voltage controls.
+
+### Preferred alternative access method: CPU32 BDM
+
+For bench reverse engineering, direct processor access and recovery
+research, investigate native **Background Debugging Mode (BDM)** first,
+after obtaining a read-only baseline through PCM Hammer if supported.
+BDM is a dedicated synchronous debug interface, not the SCI UART, QSPI
+or J1850. The MC68332 manual §5 describes entering debug mode and
+[Motorola AN1230](https://www.nxp.jp/docs/en/application-note/AN1230.pdf)
+provides CPU32 memory/register access and debug-interface driver examples.
+
+| Method | Role in this project | Constraint / status |
+|---|---|---|
+| PCM Hammer / existing DLC | First stock backup and ordinary programming | Uses the existing diagnostic and RAM-kernel path; physical target support and successful read still need confirmation |
+| Native CPU32 BDM | Preferred independent investigation/debug interface | Exact GM-marked MCU, exposed pins, reset/enable state and target voltage are unverified |
+| SCI + custom RAM kernel | Preferred simple serial transport if BDM unavailable or a running CPU transport is desired | SCI is disabled in both stock setups; pin routing and a way to start the new kernel must be verified |
+| DLC replacement/emulation | Protocol/hardware research when an alternate route is not suitable | Requires a bidirectional parallel interface, timing, interrupt behavior and avoiding contention with the installed controller |
+| QSPI | Not a first-choice alternative | Already used by factory software; other attached devices and their ownership remain unresolved |
+
+Bench sequence: (1) read the physical target twice using the supported
+PCM Hammer path, compare hashes and keep an untouched backup; (2) identify
+the MCU and trace candidate BDM/debug signals (BKPT/DSCLK, DSI, DSO,
+FREEZE, RESET, reference/ground) with power removed, then verify logic
+levels before attaching any adapter; (3) with actuator outputs disconnected,
+try only debug entry and read-only CPU register/known flash reads at
+`0x000000` and `0x020004`, comparing to the physical backup, not assuming
+this donor matches; (4) if independently verified, extend to RAM and
+peripheral observation, avoiding reads of destructive FIFO registers
+until their side effects are understood. BDM halts normal program
+execution and watchdog/reset behavior must be checked on this hardware.
+No debug connection, flash write, or erase is validated by this document.
+If BDM is unavailable, retain the known VPW transport and investigate
+a RAM-resident SCI echo/read-only kernel separately.
+
 ## The two level 1 handlers
 
 | Decision | Boot vector 25, `$001396` | Application vector 25, `$056BA2 → $056C00 → $049BC0` |
