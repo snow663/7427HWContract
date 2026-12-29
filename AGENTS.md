@@ -11,10 +11,36 @@ before deleting its ref. See the final policy in
 
 # Firmware scope
 
-Use stock 7427/BMHM firmware and target hardware evidence for the factory
-reconstruction and hardware contract. Keep 7060-derived `$D8` port work in
-[`d8-port/`](d8-port/README.md), with its own image identities, definitions and
-validation records. Use the 7060 repository for donor firmware evidence.
+This repository is the canonical workspace for the GM 16197427 (7427) and
+GM 16147060 (7060) investigations. Similar architecture is a reason to compare
+the controllers, not proof that their implementation is interchangeable.
+
+- **Native 7427:** retain the established root-level firmware, maps, contracts,
+  hardware evidence, tests, and working-state index. Use stock 7427/BMHM
+  firmware and target-specific hardware evidence for factory reconstruction.
+- **Native 7060:** use [`7060/`](7060/README.md) for its own firmware, ROM
+  identities, maps, hardware contract, calibration definitions, tests and
+  physical evidence. Its [KiCad master](7060/kicad/README.md) is specifically
+  for the 16147060 PCB. Previous donor artifacts in the separate 7060
+  repository remain historical source evidence until deliberately imported
+  with provenance; do not assume those files are already present here.
+- **7060-to-7427 port:** keep 7060-derived `$D8` adaptations in
+  [`d8-port/`](d8-port/README.md), with their own image identities, target
+  mappings, definitions and validation records.
+
+Keep register addresses, pin maps, ASIC behavior, clocks, interrupt bindings,
+ROM layouts, calibration formats, circuit nets and electrical validation
+scoped to the actual controller, board revision and firmware identity.
+Do not promote a finding from one controller to the other without independent
+target evidence. Cross-controller comparisons must identify both sources and
+distinguish corroborated behavior from a hypothesis. Generic analysis tools or
+algorithms may be shared only when they do not embed target-specific
+assumptions; retain target-specific adapters, tests and evidence.
+
+Do not reorganize the established 7427 tree or migrate the historical 7060
+repository wholesale without a deliberate, provenance-preserving migration.
+The address-register maintenance instructions below apply to 7427 workbooks,
+not native 7060 registers.
 
 For stock fuel equivalence, the CPU boundary is the command interface to the
 injector ASIC. Verify the computation and publication of the frequency and duty

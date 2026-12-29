@@ -1,11 +1,13 @@
 # `$D8` port to the 7427
 
 This directory tracks the 7060 BAMW-derived firmware running on the GM
-16197427. It is a workstream within 7427HWContract, whose primary scope is
-stock 7427 firmware reconstruction and the target hardware contract.
-Stock 7427/BMHM evidence remains the authority for factory behavior.
-The [7060 project](https://github.com/snow663/7060HWContract) owns the
-donor-side stock BAMW reconstruction.
+16197427. It is the distinct adapted-firmware workstream within the
+combined 7427/7060 research repository.
+Stock 7427/BMHM evidence remains the authority for 7427 factory behavior.
+Native 7060 work belongs in [../7060/](../7060/README.md); the
+[historical 7060 project](https://github.com/snow663/7060HWContract) retains
+original donor-side BAMW reconstruction evidence until it is deliberately
+imported with provenance.
 
 Keep port-specific adaptations, image identities, calibration and logging
 definitions, and test results here. Cite the shared 7427 hardware contract for

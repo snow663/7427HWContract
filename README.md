@@ -1,9 +1,14 @@
 # 7427HWContract
 
-GM16197427 / $31 PCM hardware contracts, stock BMHM reverse engineering,
-modular replacement-firmware source, ROM simulation and tuning references.
+Combined research workspace for GM 16197427 (7427) and GM 16147060
+(7060) PCM hardware contracts, native firmware reverse engineering, replacement
+firmware, ROM simulation and tuning references. Each target retains independent
+code, hardware evidence, ROM identities and validation.
 
-[Working state](docs/WORKING_STATE.md) is the single live project-state index.
+[7427 working state](docs/WORKING_STATE.md) is the live 7427 project-state index.
+[Native 7060 workstream](7060/README.md) is the separate 7060 entry point.
+The [7060-to-7427 port](d8-port/README.md) remains a distinct adapted-firmware
+workstream.
 Older investigations and prototype build records retain their original scope.
 Stock fuel equivalence ends at the CPU's frequency and duty command interface
 to the injector ASIC. ASIC pulse timing and physical injector response belong
@@ -20,7 +25,7 @@ to board validation. [Running-fuel command contract](docs/analysis/FACTORY_FUEL_
 | Factory behavior and hardware | [Ownership closure](docs/analysis/FACTORY_OWNERSHIP_CLOSURE.md) | ROM-backed access, arithmetic, state and interface contracts |
 | Timing and interrupts | [Timing closure](docs/analysis/FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md) | Conditional source/deadline/stack contracts; physical premises remain explicit |
 | Remaining information | [Equivalence ledger](docs/analysis/FACTORY_EQUIVALENCE_INFORMATION_GAPS.md) | Scoped specifications plus identified ROM/device/board/module work |
-| 7427 `$D8` port | [d8-port/](d8-port/README.md) | Separate port workstream; async-idle candidate byte-verified, target trial pending |
+| Native 7060 firmware and PCB | [7060/](7060/README.md) · [KiCad master](7060/kicad/README.md) | Harness connector baseline established; PCB traces and native firmware migration pending |\n| 7427 `$D8` port | [d8-port/](d8-port/README.md) | Separate port workstream; async-idle candidate byte-verified, target trial pending |
 | Truck tuning | [Runtime workflow](docs/TRUCK_FIRST_RUNTIME_DECODING.md) | Use the exact current tune and matching logs for calibration-specific conclusions |
 | ROM simulator | [hac31_romsim/](hac31_romsim/README.md) | Existing clickable GUI and instruction/peripheral fixtures |
 | Developer-enabled Rev B firmware + Android ALDL console | [Dev-Enabled OS/](Dev-Enabled%20OS/README.md) | Separate workstream: firmware source/release tracking, binary protocol and Android app; design/prebuild stage |
