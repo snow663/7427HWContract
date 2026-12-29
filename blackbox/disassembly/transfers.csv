@@ -1,0 +1,79 @@
+site,origin,instruction,name,status,basis,encoded_base,first_slot,last_slot,slots,distinct_targets,domain,evidence
+0x000AAC,original,JMP (A2),select_000AAC,closed,guards,0x0020E6,3,161,159,13,3-161,Unsigned CMPI.W at $000A94 and $000A9C. BCS and BHI both reject to $000ECE. Read longwords starting at $0020F2.
+0x002016,original,JSR (A0),ram_callback_002016,dynamic,ram,,,,0,0,,A0 comes from bus $FF9836 via $002012. $001D4A copies a runtime longword to this cell. No fixed code address is established.
+0x023C0C,additional,JMP (A0),select_023C0C,closed,guards,0x0213BA,18,174,157,24,18-174,Unsigned CMPI.W at $023BF4 and $023BFC. BCS and BHI both reject to $0256C4. Read longwords starting at $021402.
+0x02434C,additional,JMP (A2),select_02434C,closed,guards,0x0210C2,65,109,45,27,65-109,Unsigned CMPI.W at $024334 and $02433C. BCS and BHI both reject to $024B38. Read longwords starting at $0211C6.
+0x024BCC,additional,JMP (A2),select_024BCC,closed,guards,0x021276,1,20,20,15,1-20,Unsigned CMPI.W at $024BB4 and $024BBC. BCS and BHI both reject to $02545E. Read longwords starting at $02127A.
+0x024D6A,additional,JMP (A2),select_024D6A,closed,guards,0x0211C6,65,109,45,29,65-109,Unsigned CMPI.W at $024D52 and $024D5A. BCS and BHI both reject to $02545E. Read longwords starting at $0212CA.
+0x02530A,additional,JMP (A2),select_02530A,closed,guards,0x02117E,128,160,33,12,128-160,Unsigned CMPI.W at $0252F2 and $0252FA. BCS and BHI both reject to $02545E. Read longwords starting at $02137E.
+0x026F2E,original,JMP (A2),select_026F2E,closed,search,0x02198A,26,222,197,197,26-222,The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634F2 takes 26..222. First pointer at $0219F2.
+0x029676,original,JMP (A2),select_a4f7_case,conditional,state,0x02371E,1,7,7,5,1-7,RAM $A4F7.W. BCS at $02966A rejects zero. $029306 carries the previous state or a value 1..7. $057E5E clears it and $037D24/$04BC58 set 7.
+0x02B3A0,original,JMP (A1),dispatch_descriptor,conditional,queue,0x023346,0,20,21,21,1-7 9-20,A4+4 from queue $FFC0C6. $0622AE stores the ID. 25 direct callers of $062286 pass 1..7 or 9..20. Other queue writes or owners are unproved.
+0x02E340,original,JMP (A2),dispatch_98e0,conditional,state,0x023ABC,0,4,5,5,0-4,RAM $98E0.W. $02E32A supplies 4. $02E36E/$02E378/$02E3A2/$02E428 store 1/3/2/4. $02E4A4 clears it.
+0x030A2E,original,JMP (A2),select_030A2E,closed,search,0x0231C4,0,25,26,26,0-25,The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634E8 takes 0..25.
+0x031B4A,original,JMP (A2),dispatch_bea7,conditional,state,0x0234E6,0,15,16,12,0-15,RAM $BEA7.W. $031B9C merges ten branches and a fall-through before $031B7A. The immediate D4 sources and the direct D7/D0/D2 stores lie in 0..15.
+0x0331C6,original,JMP (A2),dispatch_a408_first,conditional,state,0x0236CE,0,6,7,7,0-6,RAM $A408.W. First read at $0331BA. Six nonzero assignments at $0331D0..$033242. Clears at $033256/$033502/$033542.
+0x03327C,original,JMP (A2),dispatch_a408_second,conditional,state,0x0236EA,0,6,7,7,0-6,RAM $A408.W. Reload at $03326C after the first dispatch. Use the new state independently. Six nonzero assignments at $0331D0..$033242 and three clears.
+0x034A7C,original,JMP (A2),dispatch_ae2a_result,conditional,state,0x022FC0,0,17,18,5,0-17,RAM $AE2A.W. The guard at $034520 belongs to the earlier dispatch. $034524 can bypass it into this reload. $0346C2 and $034928 can set 17.
+0x037826,original,JSR $000C36F0.L,ext_call_037826,external,absolute,,,,0,1,,$037820 tests $AFC1.W. Target $0C36F0 lies outside the donor. Possible resume $03782C.
+0x0378B8,original,JSR $000C380E.L,ext_call_0378B8,external,absolute,,,,0,1,,$0378B2 tests $AFC1.W. Target $0C380E lies outside the donor. Possible resume $0378BE.
+0x037E44,additional,JMP (A2),select_037E44,closed,guard,0x0237DA,0,11,12,12,0-11,D4 cleared at $037E30 and loaded from D1.B. $037E34 compares with 11. BHI rejects to $0383C8.
+0x0394A2,original,JMP (A2),dispatch_a4fd,conditional,state,0x023B34,0,4,5,5,0-4,RAM $A4FD.W. $057EB8 clears it. $03947E/$039482 copy the old value. The merge at $0394E2 preserves it or stores 1..4.
+0x039B3C,original,JMP (A1),select_039B3C,closed,guards,0x0232DE,3,12,10,10,3-4 6 8-10,Unsigned CMPI.W at $039B24 and $039B2C. BCS and BHI both reject to $039C00. Read longwords starting at $0232EA.
+0x039C48,original,JMP (A0),select_039C48,closed,records,0x02330E,1,13,13,13,1-4 6 8-10,"The local at A6-10 receives 0, 1, 2 or byte +3 of 29 records at $022B7C. $039AFA stops at 29. $039C38 excludes zero. Slots 11..13 are layout only."
+0x03ADC0,additional,JMP (A2),select_03ADC0,closed,guards,0x020406,82,238,157,11,82-238,Unsigned CMPI.W at $03ADA8 and $03ADB0. BCS and BHI both reject to $03B22C. Read longwords starting at $02054E.
+0x03CBD4,original,JMP (A2),select_03CBD4,closed,mask,0x02339A,0,7,8,8,0-1 4,"MOVEQ #7 at $03CBC4, AND.B and zero extension limit D0.W to 0..7."
+0x03CCA8,original,JMP (A2),select_03CCA8,closed,records,0x0233BA,0,12,13,13,0-1 9-12,Bit 7 clear at $03CBAC. $05815E selects row 1. $059DB0 and $058174 bound the other rows to 1..63. $0581FE selects $021D46 + 10*row. Low nibbles of field +4 fit 0..12. Slot 10 was observed.
+0x03D06E,original,JMP (A0),select_03D06E,closed,constant,0x023AD0,0,4,5,5,3,ROM byte at $008E2E is 3. $03D05E clears D2.W before the read. Slot 3 selects $03D0A4.
+0x0431C6,additional,JMP (A2),select_0431C6,closed,guards,0x0237FE,65,72,8,8,65-72,Unsigned CMPI.W at $0431AE and $0431B6. BCS and BHI both reject to $0434A6. Read longwords starting at $023902.
+0x0472A4,original,JMP (A2),select_0472A4,closed,guards,0x023AA0,1,6,6,6,1-6,Unsigned CMPI.W at $04728C and $047294. BCS and BHI both reject to $0471B4. Read longwords starting at $023AA4.
+0x048746,original,JMP (A2),select_aa58_case,closed,callers,0x023982,0,7,8,6,0-3 7,"Direct calls to $048732 at $037C24, $037C68, $066CA2. Include the branches at $037AD0 and $037C1A into $037C68."
+0x0497D8,original,JMP (A2),select_test_a_first,closed,rom-loop,0x023008,0,4,5,5,0-1 3-4,"Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+0x04980E,original,JMP (A2),select_test_b_first,closed,rom-loop,0x02301C,0,4,5,5,0-1 3-4,"Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+0x049844,original,JMP (A2),select_test_c_first,closed,rom-loop,0x023030,0,4,5,5,0-1 3-4,"Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+0x0498C4,original,JMP (A2),select_result_d_first,closed,rom-loop,0x023044,0,4,5,5,0-1 3-4,"Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+0x0498F8,original,JMP (A2),select_result_d_alt,closed,rom-loop,0x023058,0,4,5,5,0-1 3-4,"Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+0x049930,original,JMP (A2),select_result_d_again,closed,rom-loop,0x02306C,0,4,5,5,0-1 3-4,"Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+0x049E14,additional,JMP (A0),select_049E14,closed,records,0x02380A,0,11,12,8,0,"D0.B saved at A6-5 by $049DF6. Among the $039C48 cases supported by the descriptor records, only type 4 feeds $039D20. Its eight rows at $022C5A have low nibble zero at +4. $049E04 alone would allow 15."
+0x04C4DA,original,JMP (A2),select_10_at_4c4da,closed,rom-loop,0x023566,0,4,5,5,0-1 3-4,"Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+0x04C502,original,JMP (A2),select_10_at_4c502,closed,rom-loop,0x02357A,0,4,5,5,0-1 3-4,"Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+0x04C556,original,JMP (A2),select_10_at_4c556,closed,rom-loop,0x02358E,0,4,5,5,0-1 3-4,"Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+0x04CAD4,original,JMP (A2),select_11_at_4cad4,closed,rom-loop,0x02361A,0,4,5,5,0-1 3-4,"Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+0x04CAFC,original,JMP (A2),select_11_at_4cafc,closed,rom-loop,0x02362E,0,4,5,5,0-1 3-4,"Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+0x04CB50,original,JMP (A2),select_11_at_4cb50,closed,rom-loop,0x023642,0,4,5,5,0-1 3-4,"Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+0x04CDE8,additional,JMP (A2),select_04CDE8,closed,guards,0x0235D6,2,16,15,7,2-16,Unsigned CMPI.W at $04CDD0 and $04CDD8. BCS and BHI both reject to $04CF96. Read longwords starting at $0235DE.
+0x04D5BA,original,JMP (A0),select_14_at_4d5ba,closed,rom-loop,0x023496,0,4,5,5,0-1 3-4,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x04D65C,original,JMP (A2),select_13_at_4d65c,closed,rom-loop,0x0234AA,0,4,5,5,0-1 3-4,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x04D682,original,JMP (A2),select_13_at_4d682,closed,rom-loop,0x0234BE,0,4,5,5,0-1 3-4,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x04D6D6,original,JMP (A2),select_13_at_4d6d6,closed,rom-loop,0x0234D2,0,4,5,5,0-1 3-4,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x04DB30,original,JMP (A2),select_test_a_second,closed,rom-loop,0x023692,0,4,5,5,0-1 3-4,"Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+0x04DB5E,original,JMP (A2),select_test_b_second,closed,rom-loop,0x0236A6,0,4,5,5,0-1 3-4,"Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+0x04DB8C,original,JMP (A2),select_test_c_second,closed,rom-loop,0x0236BA,0,4,5,5,0-1 3-4,"Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+0x04E0E4,original,JMP (A0),select_10_at_4e0e4,closed,rom-loop,0x0235A2,0,4,5,5,0-1 3-4,"Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x04E1B0,original,JMP (A2),select_10_at_4e1b0,closed,rom-loop,0x0235B6,0,4,5,5,0-1 3-4,"Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x04E1D6,original,JMP (A2),select_10_at_4e1d6,closed,rom-loop,0x0235CA,0,4,5,5,0-1 3-4,"Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x04E2B6,original,JMP (A0),select_11_at_4e2b6,closed,rom-loop,0x0207C2,0,4,5,5,0-1 3-4,"Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x04E382,original,JMP (A2),select_11_at_4e382,closed,rom-loop,0x0207D6,0,4,5,5,0-1 3-4,"Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x04E3A8,original,JMP (A2),select_11_at_4e3a8,closed,rom-loop,0x0207EA,0,4,5,5,0-1 3-4,"Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x04E44E,original,JMP (A2),dispatch_9d55,conditional,state,0x0239A2,0,7,8,4,0-7,RAM $9D55.W. $042576/$0426CE clear it. $04E432 supplies 2 via D6. Immediate stores at $04E456..$04E4B8 cover 1 and 3..7.
+0x04EAC2,original,JMP (A2),translate_input_report,conditional,state,0x023922,0,7,8,8,0-7,RAM $ADC6.W. $05C45E..$05C496 produce 0..7. $04EAAA reloads a shared byte in a different job. The change test does not clamp it.
+0x04F3F8,additional,JMP (A2),select_04F3F8,closed,guards,0x0239DE,1,8,8,8,1-8,Unsigned CMPI.W at $04F3E0 and $04F3E8. BCS and BHI both reject to $04F57C. Read longwords starting at $0239E2.
+0x054D10,original,JMP (A2),select_054D10,closed,callers,0x02388A,0,9,10,10,3 5-6,"Direct calls to $054CFC at $036BE4, $036C0E, $036D86, $04B178, $04B23E, $057736, $0577A4. Each loads D0.B immediately before the call."
+0x055218,original,JMP (A2),select_055218,closed,counter,0x023A8C,0,5,6,6,0-5,D2.B starts at 0 at $0551FC. $055310 increments it. BLS at $055316 repeats for 0..5. $05520C clears D7 before copying the byte.
+0x056C00,original,JSR (A0),irq_callbacks_056C00,closed,vectors,,,,4,4,25 65 87 90,Four stubs in reference.json set A0. $056BC6 has only these four inputs and no A0 overwrite on any path to the JSR. Slots are relocated vector numbers.
+0x058CF6,original,JMP (A2),dispatch_9f93,conditional,state,0x023A3E,0,6,7,7,0-6,RAM $9F93.W. $02E716 writes 1. $058D10..$058D96 write 2..6. No direct byte clear was found. Verify initialization or bulk clear.
+0x05C45C,original,JMP (A2),decode_input_pattern,closed,mask,0x023768,3,15,13,8,3-15,ANDI.B #15 at $05C3F2 clears the high nibble. Bit operations touch only bits 0..3. $05C44E/$05C452 reject 0..2.
+0x05C60A,original,JMP (A2),dispatch_d0_5c60a,closed,callers,0x023962,0,7,8,4,0-3 6,"Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05FC64 copies D1 into D0."
+0x05ECA2,original,JMP (A2),select_05ECA2,closed,callers,0x0238B2,0,9,10,10,3-6,"Direct calls to $05EC96 at $036C1A, $059F1C, $05E052, $062062. Each loads D0.B immediately before the call."
+0x05F18C,original,JMP (A2),dispatch_a359,conditional,state,0x023A22,0,6,7,6,0-6,RAM $A359.W. $062D96 selects a row. $059744 produces column 0..9 in $AA7C. $062DB0 loads the word at $022CF2 + 4*(10*row+column). $062DCC copies its low byte to the next row.
+0x05F1E4,original,JMP (A2),dispatch_d0_5f1e4,closed,callers,0x023A02,0,7,8,5,0-3 6,"Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05C5FE preserves D1, including its call to $06632A. $05FC6C copies it into D0."
+0x060186,original,JMP (A2),select_060186,closed,rom-loop,0x023AE4,0,4,5,5,0-1 3-4,Eight callers of $06016E use four-iteration loops. $060172 loads from ROM[$00A380+D3.W]. Additional loop tests at $0492BC/$051984/$057BFA.
+0x062EB6,original,JMP (A2),select_062EB6,closed,callers,0x023862,0,9,10,8,3,Direct calls to $062EA6 at $059F10. Each loads D0.B immediately before the call.
+0x063BF2,original,JMP (A2),select_063BF2,closed,callers,0x02383A,0,9,10,8,3,"Direct calls to $063BE6 at $059F3A, $060762. Each loads D0.B immediately before the call."
+0x0641EA,original,JMP (A2),select_0641EA,closed,callers,0x0239C2,0,7,8,3,0 2-3,"Direct calls to $0641DE at $0379DC, $037B36, $04276E, $04BC0A. Each loads D0.B immediately before the call."
+0x0643F8,original,JSR $000C34E6.L,ext_call_0643F8,external,absolute,,,,0,1,,All three incoming calls to $0643DC test $AFC1.W. Target $0C34E6 lies outside the donor. Possible resume $0643FE.
+0x065CAA,original,JSR $000C3066.L,ext_call_065CAA,external,absolute,,,,0,1,,$065C9C calls $065B22 and publishes D0.B. Target $0C3066 lies outside the donor. Possible resume $065CB0.
+0x065DDA,original,JMP (A2),boot_jump_065DDA,closed,pointer,,0,0,1,1,,$065DD2 loads the address of a ROM cell. $065DD8 dereferences it into A2. Jump to $0009FA without a return frame.
+0x065F5E,original,JSR $00094004.L,ext_call_065F5E,external,absolute,,,,0,1,,$065F52 checks the signature at $094000. Target $094004 lies outside the donor. Possible resume $065F64.
+0x0662A2,additional,JMP (A2),boot_jump_0662A2,closed,pointer,,0,0,1,1,,$06629A loads the address of a ROM cell. $0662A0 dereferences it into A2. Jump to $001A88 without a return frame.
+0x066AA8,original,JSR $000C311C.L,ext_call_066AA8,external,absolute,,,,0,1,,$066A9E calls $065B22 and tests D0.B. Target $0C311C lies outside the donor. Possible resume $066AAE.

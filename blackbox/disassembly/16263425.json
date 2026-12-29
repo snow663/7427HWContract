@@ -1,0 +1,4188 @@
+{
+  "schema": "romtree/1",
+  "title": "OS 16263425 · CPU32 transfer review",
+  "sha256": "96944509df1f725a2b70af8ab8af9947c7fd7469efe9d9306679ac85ffd129cc",
+  "cpu": "mc68332",
+  "endian": "big",
+  "segments": [
+    {
+      "start": "$0000",
+      "offset": 0,
+      "size": 524288
+    }
+  ],
+  "vectors": [
+    {
+      "at": "$000004",
+      "width": 4,
+      "name": "RESET",
+      "number": 1,
+      "vbr": 0
+    },
+    {
+      "at": "$000008",
+      "width": 4,
+      "name": "BUS_ERROR",
+      "number": 2,
+      "vbr": 0
+    },
+    {
+      "at": "$00000C",
+      "width": 4,
+      "name": "ADDRESS_ERROR",
+      "number": 3,
+      "vbr": 0
+    },
+    {
+      "at": "$000010",
+      "width": 4,
+      "name": "ILLEGAL",
+      "number": 4,
+      "vbr": 0
+    },
+    {
+      "at": "$000014",
+      "width": 4,
+      "name": "DIVIDE_ZERO",
+      "number": 5,
+      "vbr": 0
+    },
+    {
+      "at": "$000020",
+      "width": 4,
+      "name": "PRIVILEGE",
+      "number": 8,
+      "vbr": 0
+    },
+    {
+      "at": "$000024",
+      "width": 4,
+      "name": "TRACE",
+      "number": 9,
+      "vbr": 0
+    },
+    {
+      "at": "$000028",
+      "width": 4,
+      "name": "LINE_A",
+      "number": 10,
+      "vbr": 0
+    },
+    {
+      "at": "$00002C",
+      "width": 4,
+      "name": "LINE_F",
+      "number": 11,
+      "vbr": 0
+    },
+    {
+      "at": "$000030",
+      "width": 4,
+      "name": "BREAKPOINT",
+      "number": 12,
+      "vbr": 0
+    },
+    {
+      "at": "$000038",
+      "width": 4,
+      "name": "FORMAT_ERROR",
+      "number": 14,
+      "vbr": 0
+    },
+    {
+      "at": "$00003C",
+      "width": 4,
+      "name": "UNINITIALIZED",
+      "number": 15,
+      "vbr": 0
+    },
+    {
+      "at": "$000060",
+      "width": 4,
+      "name": "SPURIOUS",
+      "number": 24,
+      "vbr": 0
+    },
+    {
+      "at": "$000064",
+      "width": 4,
+      "name": "AUTOVECTOR_1",
+      "number": 25,
+      "vbr": 0
+    },
+    {
+      "at": "$000068",
+      "width": 4,
+      "name": "AUTOVECTOR_2",
+      "number": 26,
+      "vbr": 0
+    },
+    {
+      "at": "$00006C",
+      "width": 4,
+      "name": "AUTOVECTOR_3",
+      "number": 27,
+      "vbr": 0
+    },
+    {
+      "at": "$000070",
+      "width": 4,
+      "name": "AUTOVECTOR_4",
+      "number": 28,
+      "vbr": 0
+    },
+    {
+      "at": "$000074",
+      "width": 4,
+      "name": "AUTOVECTOR_5",
+      "number": 29,
+      "vbr": 0
+    },
+    {
+      "at": "$000078",
+      "width": 4,
+      "name": "AUTOVECTOR_6",
+      "number": 30,
+      "vbr": 0
+    },
+    {
+      "at": "$00007C",
+      "width": 4,
+      "name": "AUTOVECTOR_7",
+      "number": 31,
+      "vbr": 0
+    },
+    {
+      "at": "$000080",
+      "width": 4,
+      "name": "TRAP_0",
+      "number": 32,
+      "vbr": 0
+    },
+    {
+      "at": "$000084",
+      "width": 4,
+      "name": "TRAP_1",
+      "number": 33,
+      "vbr": 0
+    },
+    {
+      "at": "$000088",
+      "width": 4,
+      "name": "TRAP_2",
+      "number": 34,
+      "vbr": 0
+    },
+    {
+      "at": "$00008C",
+      "width": 4,
+      "name": "TRAP_3",
+      "number": 35,
+      "vbr": 0
+    },
+    {
+      "at": "$000090",
+      "width": 4,
+      "name": "TRAP_4",
+      "number": 36,
+      "vbr": 0
+    },
+    {
+      "at": "$000094",
+      "width": 4,
+      "name": "TRAP_5",
+      "number": 37,
+      "vbr": 0
+    },
+    {
+      "at": "$000098",
+      "width": 4,
+      "name": "TRAP_6",
+      "number": 38,
+      "vbr": 0
+    },
+    {
+      "at": "$00009C",
+      "width": 4,
+      "name": "TRAP_7",
+      "number": 39,
+      "vbr": 0
+    },
+    {
+      "at": "$0000A0",
+      "width": 4,
+      "name": "TRAP_8",
+      "number": 40,
+      "vbr": 0
+    },
+    {
+      "at": "$0000A4",
+      "width": 4,
+      "name": "TRAP_9",
+      "number": 41,
+      "vbr": 0
+    },
+    {
+      "at": "$0000A8",
+      "width": 4,
+      "name": "TRAP_10",
+      "number": 42,
+      "vbr": 0
+    },
+    {
+      "at": "$0000AC",
+      "width": 4,
+      "name": "TRAP_11",
+      "number": 43,
+      "vbr": 0
+    },
+    {
+      "at": "$0000B0",
+      "width": 4,
+      "name": "TRAP_12",
+      "number": 44,
+      "vbr": 0
+    },
+    {
+      "at": "$0000B4",
+      "width": 4,
+      "name": "TRAP_13",
+      "number": 45,
+      "vbr": 0
+    },
+    {
+      "at": "$0000B8",
+      "width": 4,
+      "name": "TRAP_14",
+      "number": 46,
+      "vbr": 0
+    },
+    {
+      "at": "$0000BC",
+      "width": 4,
+      "name": "TRAP_15",
+      "number": 47,
+      "vbr": 0
+    },
+    {
+      "at": "$040008",
+      "width": 4,
+      "name": "VBR_040000_BUS_ERROR",
+      "number": 2,
+      "vbr": 262144
+    },
+    {
+      "at": "$04000C",
+      "width": 4,
+      "name": "VBR_040000_ADDRESS_ERROR",
+      "number": 3,
+      "vbr": 262144
+    },
+    {
+      "at": "$040010",
+      "width": 4,
+      "name": "VBR_040000_ILLEGAL",
+      "number": 4,
+      "vbr": 262144
+    },
+    {
+      "at": "$040014",
+      "width": 4,
+      "name": "VBR_040000_DIVIDE_ZERO",
+      "number": 5,
+      "vbr": 262144
+    },
+    {
+      "at": "$040020",
+      "width": 4,
+      "name": "VBR_040000_PRIVILEGE",
+      "number": 8,
+      "vbr": 262144
+    },
+    {
+      "at": "$040024",
+      "width": 4,
+      "name": "VBR_040000_TRACE",
+      "number": 9,
+      "vbr": 262144
+    },
+    {
+      "at": "$040028",
+      "width": 4,
+      "name": "VBR_040000_LINE_A",
+      "number": 10,
+      "vbr": 262144
+    },
+    {
+      "at": "$04002C",
+      "width": 4,
+      "name": "VBR_040000_LINE_F",
+      "number": 11,
+      "vbr": 262144
+    },
+    {
+      "at": "$040030",
+      "width": 4,
+      "name": "VBR_040000_BREAKPOINT",
+      "number": 12,
+      "vbr": 262144
+    },
+    {
+      "at": "$040038",
+      "width": 4,
+      "name": "VBR_040000_FORMAT_ERROR",
+      "number": 14,
+      "vbr": 262144
+    },
+    {
+      "at": "$04003C",
+      "width": 4,
+      "name": "VBR_040000_UNINITIALIZED",
+      "number": 15,
+      "vbr": 262144
+    },
+    {
+      "at": "$040060",
+      "width": 4,
+      "name": "VBR_040000_SPURIOUS",
+      "number": 24,
+      "vbr": 262144
+    },
+    {
+      "at": "$040064",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_1",
+      "number": 25,
+      "vbr": 262144
+    },
+    {
+      "at": "$040068",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_2",
+      "number": 26,
+      "vbr": 262144
+    },
+    {
+      "at": "$04006C",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_3",
+      "number": 27,
+      "vbr": 262144
+    },
+    {
+      "at": "$040070",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_4",
+      "number": 28,
+      "vbr": 262144
+    },
+    {
+      "at": "$040074",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_5",
+      "number": 29,
+      "vbr": 262144
+    },
+    {
+      "at": "$040078",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_6",
+      "number": 30,
+      "vbr": 262144
+    },
+    {
+      "at": "$04007C",
+      "width": 4,
+      "name": "VBR_040000_AUTOVECTOR_7",
+      "number": 31,
+      "vbr": 262144
+    },
+    {
+      "at": "$040080",
+      "width": 4,
+      "name": "VBR_040000_TRAP_0",
+      "number": 32,
+      "vbr": 262144
+    },
+    {
+      "at": "$040084",
+      "width": 4,
+      "name": "VBR_040000_TRAP_1",
+      "number": 33,
+      "vbr": 262144
+    },
+    {
+      "at": "$040088",
+      "width": 4,
+      "name": "VBR_040000_TRAP_2",
+      "number": 34,
+      "vbr": 262144
+    },
+    {
+      "at": "$04008C",
+      "width": 4,
+      "name": "VBR_040000_TRAP_3",
+      "number": 35,
+      "vbr": 262144
+    },
+    {
+      "at": "$040090",
+      "width": 4,
+      "name": "VBR_040000_TRAP_4",
+      "number": 36,
+      "vbr": 262144
+    },
+    {
+      "at": "$040094",
+      "width": 4,
+      "name": "VBR_040000_TRAP_5",
+      "number": 37,
+      "vbr": 262144
+    },
+    {
+      "at": "$040098",
+      "width": 4,
+      "name": "VBR_040000_TRAP_6",
+      "number": 38,
+      "vbr": 262144
+    },
+    {
+      "at": "$04009C",
+      "width": 4,
+      "name": "VBR_040000_TRAP_7",
+      "number": 39,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400A0",
+      "width": 4,
+      "name": "VBR_040000_TRAP_8",
+      "number": 40,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400A4",
+      "width": 4,
+      "name": "VBR_040000_TRAP_9",
+      "number": 41,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400A8",
+      "width": 4,
+      "name": "VBR_040000_TRAP_10",
+      "number": 42,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400AC",
+      "width": 4,
+      "name": "VBR_040000_TRAP_11",
+      "number": 43,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400B0",
+      "width": 4,
+      "name": "VBR_040000_TRAP_12",
+      "number": 44,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400B4",
+      "width": 4,
+      "name": "VBR_040000_TRAP_13",
+      "number": 45,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400B8",
+      "width": 4,
+      "name": "VBR_040000_TRAP_14",
+      "number": 46,
+      "vbr": 262144
+    },
+    {
+      "at": "$0400BC",
+      "width": 4,
+      "name": "VBR_040000_TRAP_15",
+      "number": 47,
+      "vbr": 262144
+    },
+    {
+      "at": "$040104",
+      "width": 4,
+      "name": "VBR_040000_USER_65",
+      "number": 65,
+      "vbr": 262144
+    },
+    {
+      "at": "$040108",
+      "width": 4,
+      "name": "VBR_040000_USER_66",
+      "number": 66,
+      "vbr": 262144
+    },
+    {
+      "at": "$04015C",
+      "width": 4,
+      "name": "VBR_040000_USER_87",
+      "number": 87,
+      "vbr": 262144
+    },
+    {
+      "at": "$040160",
+      "width": 4,
+      "name": "VBR_040000_USER_88",
+      "number": 88,
+      "vbr": 262144
+    },
+    {
+      "at": "$040168",
+      "width": 4,
+      "name": "VBR_040000_USER_90",
+      "number": 90,
+      "vbr": 262144
+    }
+  ],
+  "entries": [
+    {
+      "at": "$662CC",
+      "name": "task_160_ticks"
+    },
+    {
+      "at": "$662FC",
+      "name": "task_80_ticks"
+    },
+    {
+      "at": "$662A4",
+      "name": "task_16_ticks"
+    },
+    {
+      "at": "$66314",
+      "name": "task_8_ticks"
+    },
+    {
+      "at": "$662C4",
+      "name": "task_4_ticks"
+    },
+    {
+      "at": "$662BC",
+      "name": "task_2_ticks"
+    },
+    {
+      "at": "$6602E",
+      "name": "task_1_tick"
+    },
+    {
+      "at": "$66202",
+      "name": "task_event_99b4"
+    },
+    {
+      "at": "$65EBC",
+      "name": "rx_worker"
+    },
+    {
+      "at": "$2B372",
+      "name": "descriptor_worker"
+    },
+    {
+      "name": "Static · copy_metadata",
+      "at": "$0637A0"
+    },
+    {
+      "name": "Static · port_control_1803",
+      "at": "$0639AA"
+    }
+  ],
+  "data": [
+    {
+      "start": "$000000",
+      "size": 4,
+      "name": "INITIAL_SSP"
+    },
+    {
+      "start": "$000018",
+      "size": 4,
+      "name": "CHK_UNPOPULATED"
+    },
+    {
+      "start": "$00001C",
+      "size": 4,
+      "name": "TRAPV_UNPOPULATED"
+    },
+    {
+      "start": "$000034",
+      "size": 4,
+      "name": "RESERVED_13"
+    },
+    {
+      "start": "$000040",
+      "size": 4,
+      "name": "RESERVED_16"
+    },
+    {
+      "start": "$000044",
+      "size": 4,
+      "name": "RESERVED_17"
+    },
+    {
+      "start": "$000048",
+      "size": 4,
+      "name": "RESERVED_18"
+    },
+    {
+      "start": "$00004C",
+      "size": 4,
+      "name": "RESERVED_19"
+    },
+    {
+      "start": "$000050",
+      "size": 4,
+      "name": "RESERVED_20"
+    },
+    {
+      "start": "$000054",
+      "size": 4,
+      "name": "RESERVED_21"
+    },
+    {
+      "start": "$000058",
+      "size": 4,
+      "name": "RESERVED_22"
+    },
+    {
+      "start": "$00005C",
+      "size": 4,
+      "name": "RESERVED_23"
+    },
+    {
+      "start": "$040000",
+      "size": 4,
+      "name": "VBR_040000_HEADER_0"
+    },
+    {
+      "start": "$040004",
+      "size": 4,
+      "name": "VBR_040000_HEADER_1"
+    },
+    {
+      "start": "$040018",
+      "size": 4,
+      "name": "VBR_040000_CHK_UNPOPULATED"
+    },
+    {
+      "start": "$04001C",
+      "size": 4,
+      "name": "VBR_040000_TRAPV_UNPOPULATED"
+    },
+    {
+      "start": "$040034",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_13"
+    },
+    {
+      "start": "$040040",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_16"
+    },
+    {
+      "start": "$040044",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_17"
+    },
+    {
+      "start": "$040048",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_18"
+    },
+    {
+      "start": "$04004C",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_19"
+    },
+    {
+      "start": "$040050",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_20"
+    },
+    {
+      "start": "$040054",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_21"
+    },
+    {
+      "start": "$040058",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_22"
+    },
+    {
+      "start": "$04005C",
+      "size": 4,
+      "name": "VBR_040000_RESERVED_23"
+    },
+    {
+      "start": "$00A380",
+      "size": 4,
+      "name": "Four ROM selectors"
+    },
+    {
+      "start": "$008E2E",
+      "size": 1,
+      "name": "Constant choice"
+    },
+    {
+      "start": "$022B7C",
+      "size": 174,
+      "name": "29 six-byte records"
+    },
+    {
+      "start": "$021D50",
+      "size": 630,
+      "name": "Rows 1 through 63"
+    },
+    {
+      "start": "$022CF2",
+      "size": 280,
+      "name": "Seven by ten state matrix"
+    },
+    {
+      "start": "$021676",
+      "size": 892,
+      "name": "223 sorted keys and metadata"
+    }
+  ],
+  "labels": [
+    {
+      "at": "$0800",
+      "name": "Boot entry",
+      "comment": "Initial PC from $000004. Writes word constants to short absolute addresses beginning at $FA44.W.",
+      "source": "ROM",
+      "confidence": "verified"
+    },
+    {
+      "at": "$0830",
+      "name": "Reload boot stack",
+      "comment": "Reloads A7 from the initial stack pointer longword at address zero.",
+      "source": "ROM",
+      "confidence": "verified"
+    },
+    {
+      "at": "$08B0",
+      "name": "Transfer to application",
+      "comment": "Jumps directly to $020800.",
+      "source": "ROM",
+      "confidence": "verified"
+    },
+    {
+      "at": "$000A36",
+      "name": "boot_divide_zero",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set bit 1 of the saved SR before returning",
+      "tags": [
+        "Boot",
+        "vector"
+      ]
+    },
+    {
+      "at": "$000A50",
+      "name": "boot_default_exception",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Reset instruction then jump back to reset entry",
+      "tags": [
+        "Boot",
+        "vector"
+      ]
+    },
+    {
+      "at": "$000AAC",
+      "name": "select_000AAC",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $000A94 and $000A9C. BCS and BHI both reject to $000ECE. Read longwords starting at $0020F2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "guards"
+      ]
+    },
+    {
+      "at": "$001396",
+      "name": "boot_irq_vpw",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Boot level 1 autovector",
+      "tags": [
+        "VPW",
+        "vector"
+      ]
+    },
+    {
+      "at": "$00147C",
+      "name": "boot_receive",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Consume status and data into a boot receive record",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0016DC",
+      "name": "boot_io_init",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Copy hardware initialization tables",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0016F6",
+      "name": "boot_qsm_copy",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Copy sixteen QSM words by postincrement",
+      "tags": [
+        "QSPI",
+        "block"
+      ]
+    },
+    {
+      "at": "$001AF0",
+      "name": "boot_check_segments",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Check seven segment numbers and 16 bit sums",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$001B06",
+      "name": "boot_sum_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Service watchdog periodically while summing words",
+      "tags": [
+        "Boot",
+        "block"
+      ]
+    },
+    {
+      "at": "$001B2C",
+      "name": "boot_get_bounds",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Read the start and inclusive end of a directory entry",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$002016",
+      "name": "ram_callback_002016",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "A0 comes from bus $FF9836 via $002012. $001D4A copies a runtime longword to this cell. No fixed code address is established.",
+      "tags": [
+        "transfer",
+        "dynamic",
+        "original",
+        "ram"
+      ]
+    },
+    {
+      "at": "$00208E",
+      "name": "boot_status",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Read a status byte with the interrupt mask raised",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0207FE",
+      "name": "return_stub",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Single RTS immediately before application entry",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$20800",
+      "name": "Application entry",
+      "comment": "Clears A6, loads A7 from $040000 and initializes memory control registers.",
+      "source": "ROM",
+      "confidence": "verified"
+    },
+    {
+      "at": "$2084E",
+      "name": "Select application vectors",
+      "comment": "MOVEC A0,VBR selects the vector table at $040000 after MOVEA.L at $020848.",
+      "source": "ROM",
+      "confidence": "verified"
+    },
+    {
+      "at": "$2086C",
+      "name": "Call through startup pointer",
+      "comment": "JSR (A2) follows MOVEA.L from the pointer stored at $023BBA.",
+      "source": "ROM",
+      "confidence": "verified"
+    },
+    {
+      "at": "$023C0C",
+      "name": "select_023C0C",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $023BF4 and $023BFC. BCS and BHI both reject to $0256C4. Read longwords starting at $021402.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$02434C",
+      "name": "select_02434C",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $024334 and $02433C. BCS and BHI both reject to $024B38. Read longwords starting at $0211C6.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$024BCC",
+      "name": "select_024BCC",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $024BB4 and $024BBC. BCS and BHI both reject to $02545E. Read longwords starting at $02127A.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$024D6A",
+      "name": "select_024D6A",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $024D52 and $024D5A. BCS and BHI both reject to $02545E. Read longwords starting at $0212CA.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$02530A",
+      "name": "select_02530A",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $0252F2 and $0252FA. BCS and BHI both reject to $02545E. Read longwords starting at $02137E.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$025A66",
+      "name": "blend_selected_byte_grid",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Select CB5A or CA1A on different branches with a 20 byte stride",
+      "tags": [
+        "Interpolation",
+        "block"
+      ]
+    },
+    {
+      "at": "$026F2E",
+      "name": "select_026F2E",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634F2 takes 26..222. First pointer at $0219F2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "search"
+      ]
+    },
+    {
+      "at": "$029192",
+      "name": "select_d2_case",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "D2.B selects a local case via D2.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$029676",
+      "name": "select_a4f7_case",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $A4F7.W. BCS at $02966A rejects zero. $029306 carries the previous state or a value 1..7. $057E5E clears it and $037D24/$04BC58 set 7.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$2B372",
+      "name": "descriptor worker",
+      "comment": "A1 carries this entry before the registration call at $60202.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$02B3A0",
+      "name": "dispatch_descriptor",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "A4+4 from queue $FFC0C6. $0622AE stores the ID. 25 direct callers of $062286 pass 1..7 or 9..20. Other queue writes or owners are unproved.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "queue"
+      ]
+    },
+    {
+      "at": "$02C4CA",
+      "name": "blend_to_ab5e",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Interpolate a word grid at stride 30 and store the result at AB5E",
+      "tags": [
+        "Interpolation",
+        "block"
+      ]
+    },
+    {
+      "at": "$02E340",
+      "name": "dispatch_98e0",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $98E0.W. $02E32A supplies 4. $02E36E/$02E378/$02E3A2/$02E428 store 1/3/2/4. $02E4A4 clears it.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$030A2E",
+      "name": "select_030A2E",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634E8 takes 0..25.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "search"
+      ]
+    },
+    {
+      "at": "$031B4A",
+      "name": "dispatch_bea7",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $BEA7.W. $031B9C merges ten branches and a fall-through before $031B7A. The immediate D4 sources and the direct D7/D0/D2 stores lie in 0..15.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$0331C6",
+      "name": "dispatch_a408_first",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $A408.W. First read at $0331BA. Six nonzero assignments at $0331D0..$033242. Clears at $033256/$033502/$033542.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$03327C",
+      "name": "dispatch_a408_second",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $A408.W. Reload at $03326C after the first dispatch. Use the new state independently. Six nonzero assignments at $0331D0..$033242 and three clears.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$0344C2",
+      "name": "step_ae2a",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Update AE2A then select a second path using the reloaded byte",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$034530",
+      "name": "dispatch_ae2a_update",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "$AE2A before update selects a local case via D0.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$034A7C",
+      "name": "dispatch_ae2a_result",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $AE2A.W. The guard at $034520 belongs to the earlier dispatch. $034524 can bypass it into this reload. $0346C2 and $034928 can set 17.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$037800",
+      "name": "work_16_ticks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "First job after the 16 tick wait",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$037826",
+      "name": "ext_call_037826",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$037820 tests $AFC1.W. Target $0C36F0 lies outside the donor. Possible resume $03782C.",
+      "tags": [
+        "transfer",
+        "external",
+        "original",
+        "absolute"
+      ]
+    },
+    {
+      "at": "$0378B8",
+      "name": "ext_call_0378B8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$0378B2 tests $AFC1.W. Target $0C380E lies outside the donor. Possible resume $0378BE.",
+      "tags": [
+        "transfer",
+        "external",
+        "original",
+        "absolute"
+      ]
+    },
+    {
+      "at": "$037E44",
+      "name": "select_037E44",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "D4 cleared at $037E30 and loaded from D1.B. $037E34 compares with 11. BHI rejects to $0383C8.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guard"
+      ]
+    },
+    {
+      "at": "$0394A2",
+      "name": "dispatch_a4fd",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $A4FD.W. $057EB8 clears it. $03947E/$039482 copy the old value. The merge at $0394E2 preserves it or stores 1..4.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$0399D2",
+      "name": "consume_records",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Process length prefixed messages on the application queue",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$039B3C",
+      "name": "select_039B3C",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $039B24 and $039B2C. BCS and BHI both reject to $039C00. Read longwords starting at $0232EA.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "guards"
+      ]
+    },
+    {
+      "at": "$039C48",
+      "name": "select_039C48",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "The local at A6-10 receives 0, 1, 2 or byte +3 of 29 records at $022B7C. $039AFA stops at 29. $039C38 excludes zero. Slots 11..13 are layout only.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "records"
+      ]
+    },
+    {
+      "at": "$039ED0",
+      "name": "rx_advance",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Advance reader by length plus one and test for wrap",
+      "tags": [
+        "VPW",
+        "block"
+      ]
+    },
+    {
+      "at": "$03ADC0",
+      "name": "select_03ADC0",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $03ADA8 and $03ADB0. BCS and BHI both reject to $03B22C. Read longwords starting at $02054E.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$03CBD4",
+      "name": "select_03CBD4",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "MOVEQ #7 at $03CBC4, AND.B and zero extension limit D0.W to 0..7.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "mask"
+      ]
+    },
+    {
+      "at": "$03CCA8",
+      "name": "select_03CCA8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Bit 7 clear at $03CBAC. $05815E selects row 1. $059DB0 and $058174 bound the other rows to 1..63. $0581FE selects $021D46 + 10*row. Low nibbles of field +4 fit 0..12. Slot 10 was observed.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "records"
+      ]
+    },
+    {
+      "at": "$03D06E",
+      "name": "select_03D06E",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "ROM byte at $008E2E is 3. $03D05E clears D2.W before the read. Slot 3 selects $03D0A4.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "constant"
+      ]
+    },
+    {
+      "at": "$042020",
+      "name": "dispatch_aeb0",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "$AEB0 selects a local case via D5.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$042542",
+      "name": "init_application",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Initialize the application hardware and task state",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0431C6",
+      "name": "select_0431C6",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $0431AE and $0431B6. BCS and BHI both reject to $0434A6. Read longwords starting at $023902.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$0472A4",
+      "name": "select_0472A4",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $04728C and $047294. BCS and BHI both reject to $0471B4. Read longwords starting at $023AA4.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "guards"
+      ]
+    },
+    {
+      "at": "$04825E",
+      "name": "work_2_ticks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "First job after the 2 tick wait",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$048746",
+      "name": "select_aa58_case",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Direct calls to $048732 at $037C24, $037C68, $066CA2. Include the branches at $037AD0 and $037C1A into $037C68.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$0490F6",
+      "name": "dispatch_local_490f6",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Local byte at A6-2 selects a local case via D3.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$049752",
+      "name": "check_a380_group_one",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "First group of five-way selections from A380 indexed by D1",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0497D8",
+      "name": "select_test_a_first",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04980E",
+      "name": "select_test_b_first",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$049844",
+      "name": "select_test_c_first",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$0498C4",
+      "name": "select_result_d_first",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$0498F8",
+      "name": "select_result_d_alt",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$049930",
+      "name": "select_result_d_again",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$049BC0",
+      "name": "vpw_irq_callback",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Port callback reached through application slot 25",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$049E14",
+      "name": "select_049E14",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "D0.B saved at A6-5 by $049DF6. Among the $039C48 cases supported by the descriptor records, only type 4 feeds $039D20. Its eight rows at $022C5A have low nibble zero at +4. $049E04 alone would allow 15.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "records"
+      ]
+    },
+    {
+      "at": "$04C3B2",
+      "name": "check_9dca_group",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Compare the 9DCA counters against A426 limits and select group $10",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04C4DA",
+      "name": "select_10_at_4c4da",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04C502",
+      "name": "select_10_at_4c502",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04C556",
+      "name": "select_10_at_4c556",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04C9B2",
+      "name": "check_9dda_group",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Compare the 9DDA counters against A440 limits and select group $11",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04CAD4",
+      "name": "select_11_at_4cad4",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04CAFC",
+      "name": "select_11_at_4cafc",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04CB50",
+      "name": "select_11_at_4cb50",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04CBAE",
+      "name": "scan_b785_b786",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Scan eight bits spanning B785 and B786 using two matching jump tables",
+      "tags": [
+        "Inputs",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04CC0A",
+      "name": "scan_bit_case",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "D4 bit scan selects a local case via D4.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$04CC84",
+      "name": "copy_bit_case",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "D4 bit copy selects a local case via D4.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$04CDE8",
+      "name": "select_04CDE8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $04CDD0 and $04CDD8. BCS and BHI both reject to $04CF96. Read longwords starting at $0235DE.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$04D554",
+      "name": "check_9db2_group",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Test A380 entries and compare 9DB2 counters against A410 limits",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04D5BA",
+      "name": "select_14_at_4d5ba",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04D65C",
+      "name": "select_13_at_4d65c",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04D682",
+      "name": "select_13_at_4d682",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04D6D6",
+      "name": "select_13_at_4d6d6",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04DAEC",
+      "name": "check_a380_group_two",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Repeat three five-way tests using the A380 selector",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04DB30",
+      "name": "select_test_a_second",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04DB5E",
+      "name": "select_test_b_second",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04DB8C",
+      "name": "select_test_c_second",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E072",
+      "name": "check_9f5c_group",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Compare the 9F5C counters against A458 limits and select group $10",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04E0E4",
+      "name": "select_10_at_4e0e4",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E1B0",
+      "name": "select_10_at_4e1b0",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E1D6",
+      "name": "select_10_at_4e1d6",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E246",
+      "name": "check_a3b1_group",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Check the A3B1 entries at stride eight and select group $11",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04E2B6",
+      "name": "select_11_at_4e2b6",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E382",
+      "name": "select_11_at_4e382",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E3A8",
+      "name": "select_11_at_4e3a8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$04E44E",
+      "name": "dispatch_9d55",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $9D55.W. $042576/$0426CE clear it. $04E432 supplies 2 via D6. Immediate stores at $04E456..$04E4B8 cover 1 and 3..7.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$04E5DE",
+      "name": "init_tpu",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Initialize TPU parameters and submit host requests",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04E77C",
+      "name": "wait_tpu",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Poll the paired TPU host request registers",
+      "tags": [
+        "Boot",
+        "block"
+      ]
+    },
+    {
+      "at": "$04E968",
+      "name": "update_change_reports",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Check several report fields against previous values and elapsed ticks",
+      "tags": [
+        "Inputs",
+        "routine"
+      ]
+    },
+    {
+      "at": "$04EA94",
+      "name": "check_input_report_time",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Compare elapsed ticks since A4BE against the word at 00EFE8",
+      "tags": [
+        "Inputs",
+        "block"
+      ]
+    },
+    {
+      "at": "$04EAAA",
+      "name": "check_input_change",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Compare the decoded code with A4C0",
+      "tags": [
+        "Inputs",
+        "block"
+      ]
+    },
+    {
+      "at": "$04EAC2",
+      "name": "translate_input_report",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $ADC6.W. $05C45E..$05C496 produce 0..7. $04EAAA reloads a shared byte in a different job. The change test does not clamp it.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$04EAE2",
+      "name": "store_input_report",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Store a translated byte and mark pending item 4",
+      "tags": [
+        "Inputs",
+        "block"
+      ]
+    },
+    {
+      "at": "$04F3F8",
+      "name": "select_04F3F8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Unsigned CMPI.W at $04F3E0 and $04F3E8. BCS and BHI both reject to $04F57C. Read longwords starting at $0239E2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "guards"
+      ]
+    },
+    {
+      "at": "$04FF5C",
+      "name": "init_chip_selects",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set up application bus and memory registers",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0500F2",
+      "name": "periodic_interrupt_body",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Body called by the periodic interrupt stub",
+      "tags": [
+        "IRQ",
+        "routine"
+      ]
+    },
+    {
+      "at": "$051F84",
+      "name": "drain_events",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Read port events and publish complete receive records",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0539FA",
+      "name": "work_1_tick",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "First job after the 1 tick wait",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$054D10",
+      "name": "select_054D10",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Direct calls to $054CFC at $036BE4, $036C0E, $036D86, $04B178, $04B23E, $057736, $0577A4. Each loads D0.B immediately before the call.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$055218",
+      "name": "select_055218",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "D2.B starts at 0 at $0551FC. $055310 increments it. BLS at $055316 repeats for 0..5. $05520C clears D7 before copying the byte.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "counter"
+      ]
+    },
+    {
+      "at": "$055420",
+      "name": "grid_fba0_to_a6c6",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Use the shared 17 word stride and copy the result through D1 to A6C6",
+      "tags": [
+        "Interpolation",
+        "block"
+      ]
+    },
+    {
+      "at": "$056B1E",
+      "name": "swap_context",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Save the current stack and resume the selected context",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$056B36",
+      "name": "trap7_swap",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Trap 7 stack exchange returning through RTE",
+      "tags": [
+        "Tasks",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056B4E",
+      "name": "irq_periodic",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Application slot 66 periodic interrupt",
+      "tags": [
+        "IRQ",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056B7E",
+      "name": "irq_tpu7",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Slot 87 loads the channel 7 callback",
+      "tags": [
+        "IRQ",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056B90",
+      "name": "irq_tpu10",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Slot 90 loads the channel 10 callback",
+      "tags": [
+        "IRQ",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056BA2",
+      "name": "irq_vpw",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Slot 25 loads the VPW callback",
+      "tags": [
+        "VPW",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056BB4",
+      "name": "irq_return_only",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Slot 88 goes straight to RTE",
+      "tags": [
+        "IRQ",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056BB6",
+      "name": "irq_qspi",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Slot 65 loads the QSPI callback",
+      "tags": [
+        "QSPI",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056BC6",
+      "name": "dispatch_irq",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Shared context handling and indirect call through A0",
+      "tags": [
+        "IRQ",
+        "block"
+      ]
+    },
+    {
+      "at": "$56C00",
+      "name": "Interrupt callback",
+      "comment": "Four stubs in reference.json set A0. $056BC6 has only these four inputs and no A0 overwrite on any path to the JSR. Slots are relocated vector numbers.",
+      "source": "ROM",
+      "confidence": "inferred",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "vectors"
+      ]
+    },
+    {
+      "at": "$056C20",
+      "name": "app_divide_zero",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set bit 1 in the stacked SR and return",
+      "tags": [
+        "IRQ",
+        "vector"
+      ]
+    },
+    {
+      "at": "$056C2E",
+      "name": "app_default_exception",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Reset instruction then jump to application startup",
+      "tags": [
+        "IRQ",
+        "vector"
+      ]
+    },
+    {
+      "at": "$058114",
+      "name": "schedule_tx",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Choose pending message output",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$058BEE",
+      "name": "read_event",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Convert port status and word into an event",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$058CF6",
+      "name": "dispatch_9f93",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $9F93.W. $02E716 writes 1. $058D10..$058D96 write 2..6. No direct byte clear was found. Verify initialization or bulk clear.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$058ECC",
+      "name": "work_4_ticks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Four tick job containing the transmit service call",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$058F50",
+      "name": "call_message_service",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Periodic call into the three part message service",
+      "tags": [
+        "VPW",
+        "block"
+      ]
+    },
+    {
+      "at": "$05A52A",
+      "name": "dispatch_d1_5a52a",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "D1.B selects a local case via D1.W and A2",
+      "tags": [
+        "Indexed jumps",
+        "block"
+      ]
+    },
+    {
+      "at": "$05C3EE",
+      "name": "pack_input_code",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Pack four accepted inputs and write the decoded code at ADC6",
+      "tags": [
+        "Inputs",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05C45C",
+      "name": "decode_input_pattern",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "ANDI.B #15 at $05C3F2 clears the high nibble. Bit operations touch only bits 0..3. $05C44E/$05C452 reject 0..2.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "mask"
+      ]
+    },
+    {
+      "at": "$05C496",
+      "name": "clear_input_code",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Use zero for all nine unassigned patterns",
+      "tags": [
+        "Inputs",
+        "block"
+      ]
+    },
+    {
+      "at": "$05C60A",
+      "name": "dispatch_d0_5c60a",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05FC64 copies D1 into D0.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$05C962",
+      "name": "work_160_ticks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "First job after the 160 tick wait",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05CF5C",
+      "name": "message_init",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set up the application port and receive queue",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05CFAC",
+      "name": "rx_ring_init",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Clear thirty words and initialize the three cursors",
+      "tags": [
+        "VPW",
+        "block"
+      ]
+    },
+    {
+      "at": "$05E078",
+      "name": "build_message",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Stage a header and call the payload formatter",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05E470",
+      "name": "work_8_ticks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "First job after the 8 tick wait",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05E500",
+      "name": "check_app_segments",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Loop over the application start and length pairs",
+      "tags": [
+        "Checks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05E528",
+      "name": "call_segment_sum",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "A0 carries the start and D0 the byte length",
+      "tags": [
+        "Checks",
+        "block"
+      ]
+    },
+    {
+      "at": "$05EA1C",
+      "name": "grid_fba0_to_a6c0",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Use the shared 17 word stride and store the result at A6C0",
+      "tags": [
+        "Interpolation",
+        "block"
+      ]
+    },
+    {
+      "at": "$05EB86",
+      "name": "qspi_irq_callback",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Finish a descriptor and service another if queued",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05EC0E",
+      "name": "qspi_start",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Load queue RAM and configuration then set SPE",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05ECA2",
+      "name": "select_05ECA2",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Direct calls to $05EC96 at $036C1A, $059F1C, $05E052, $062062. Each loads D0.B immediately before the call.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$05F0CE",
+      "name": "work_80_ticks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Periodic job containing the segment check",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05F18C",
+      "name": "dispatch_a359",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "RAM $A359.W. $062D96 selects a row. $059744 produces column 0..9 in $AA7C. $062DB0 loads the word at $022CF2 + 4*(10*row+column). $062DCC copies its low byte to the next row.",
+      "tags": [
+        "transfer",
+        "conditional",
+        "original",
+        "state"
+      ]
+    },
+    {
+      "at": "$05F1E4",
+      "name": "dispatch_d0_5f1e4",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05C5FE preserves D1, including its call to $06632A. $05FC6C copies it into D0.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$05F654",
+      "name": "status_flags",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Map port status into software flags",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05F842",
+      "name": "sample_c000_inputs",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Invert four input levels and accept consecutive equal samples per bit",
+      "tags": [
+        "Inputs",
+        "routine"
+      ]
+    },
+    {
+      "at": "$05F876",
+      "name": "filter_c000_inputs",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Compare channels against ADCC through ADCF and update four accepted bytes",
+      "tags": [
+        "Inputs",
+        "block"
+      ]
+    },
+    {
+      "at": "$060186",
+      "name": "select_060186",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Eight callers of $06016E use four-iteration loops. $060172 loads from ROM[$00A380+D3.W]. Additional loop tests at $0492BC/$051984/$057BFA.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "rom-loop"
+      ]
+    },
+    {
+      "at": "$0601E0",
+      "name": "start_descriptor_worker",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Create and queue the descriptor worker",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0614B0",
+      "name": "tpu10_callback",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Handle channel 10 and clear the corresponding flag",
+      "tags": [
+        "IRQ",
+        "routine"
+      ]
+    },
+    {
+      "at": "$061510",
+      "name": "stage_byte",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Transmit the preceding byte and hold D0.B",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$061630",
+      "name": "arm_periodic_task",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Associate a wait object and interval with a task",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$06185C",
+      "name": "signal_and_schedule",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Post an event and consider a task switch",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0618E6",
+      "name": "grid_fba0_to_a6c4",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Use the shared 17 word stride and store the result at A6C4",
+      "tags": [
+        "Interpolation",
+        "block"
+      ]
+    },
+    {
+      "at": "$061BDE",
+      "name": "mark_item_pending",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set an indexed pending bit and increment a saturating count only on first set",
+      "tags": [
+        "Events",
+        "routine"
+      ]
+    },
+    {
+      "at": "$061C1C",
+      "name": "set_new_pending_bit",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set a bit within the eight-byte map starting at B3A6",
+      "tags": [
+        "Events",
+        "block"
+      ]
+    },
+    {
+      "at": "$062538",
+      "name": "blend_incoming_grid",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Use A0 from the caller and a 34 byte stride for a signed grid",
+      "tags": [
+        "Interpolation",
+        "block"
+      ]
+    },
+    {
+      "at": "$0627F0",
+      "name": "wait_event",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Decrement the count and block when it goes negative",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$062916",
+      "name": "make_ready",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Set state 2 and insert into the ready list",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$062C2E",
+      "name": "arm_timer",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Put delay and optional repeat interval in a timer node",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$062CBC",
+      "name": "wait_periodic",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait used in each of the seven periodic worker loops",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$062EB6",
+      "name": "select_062EB6",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Direct calls to $062EA6 at $059F10. Each loads D0.B immediately before the call.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$063080",
+      "name": "scheduler_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Select the ready task or enter idle",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063104",
+      "name": "qsm_init",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Initialize QSM and leave both SCI directions disabled",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$06320C",
+      "name": "start_rx_worker",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Create the RX worker and publish its task object",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$6340A",
+      "name": "Scheduler startup",
+      "comment": "The longword at $023BBA leads here. The first two calls go to $06320C and $0601E0.",
+      "source": "ROM + tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$0637A0",
+      "name": "copy_metadata",
+      "comment": "Independent static entry in the donor listing. No caller assumed.",
+      "confidence": "inferred",
+      "source": "static"
+    },
+    {
+      "at": "$0639AA",
+      "name": "port_control_1803",
+      "comment": "Independent static entry in the donor listing. No caller assumed.",
+      "confidence": "inferred",
+      "source": "static"
+    },
+    {
+      "at": "$063B3E",
+      "name": "qspi_submit_a",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Start immediately or append at the tail",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063B76",
+      "name": "qspi_submit_b",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Start immediately or insert at the head",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063BF2",
+      "name": "select_063BF2",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Direct calls to $063BE6 at $059F3A, $060762. Each loads D0.B immediately before the call.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$063C1E",
+      "name": "port_control_0300",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Issue the 0300 control word",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063CC6",
+      "name": "signal_event",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Increment the event count and release a waiter",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063CFE",
+      "name": "queue_pop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Take the head descriptor and repair an empty tail",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063D36",
+      "name": "wait_delay",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Arm a one shot timer and wait on its event",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063E14",
+      "name": "queue_append",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Link the descriptor at the queue tail",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$063FC4",
+      "name": "queue_prepend",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Link the descriptor at the queue head",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0641EA",
+      "name": "select_0641EA",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "Direct calls to $0641DE at $0379DC, $037B36, $04276E, $04BC0A. Each loads D0.B immediately before the call.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "callers"
+      ]
+    },
+    {
+      "at": "$0643F8",
+      "name": "ext_call_0643F8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "All three incoming calls to $0643DC test $AFC1.W. Target $0C34E6 lies outside the donor. Possible resume $0643FE.",
+      "tags": [
+        "transfer",
+        "external",
+        "original",
+        "absolute"
+      ]
+    },
+    {
+      "at": "$064600",
+      "name": "sum_words_unrolled",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Sum groups of eight words then handle the remainder",
+      "tags": [
+        "Checks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$06491A",
+      "name": "event_99b4_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on the event at FF99B4 then call the job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0649D2",
+      "name": "port_init",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Clear transmit state and issue the 1802 control word",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$064ADC",
+      "name": "worker_16_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0C8 before the first job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$064D92",
+      "name": "finish_tx",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Send the held final byte with control 0C and clear phase",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$64E64",
+      "name": "Task registration",
+      "comment": "Startup code passes the worker address in A1. See the separate worker roots.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$064E8E",
+      "name": "port_control_2000",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Issue the 2000 control word",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065110",
+      "name": "clear_tx",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Clear the transmit phase and issue the E000 control word",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0651D2",
+      "name": "run_five_checks",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Call five related checks when 9E00 is clear",
+      "tags": [
+        "State",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0651F8",
+      "name": "service_watchdogs",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Write watchdog sequence and toggle board outputs",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065300",
+      "name": "interpolate_s16_grid",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Blend two rows of signed words using D0 and D1 as coordinates",
+      "tags": [
+        "Interpolation",
+        "routine"
+      ]
+    },
+    {
+      "at": "$06536C",
+      "name": "interpolate_u16_grid",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Blend two rows of unsigned words with a byte stride in D2",
+      "tags": [
+        "Interpolation",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0653B4",
+      "name": "scheduler_idle",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Record idle state and unmask interrupts",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0654F8",
+      "name": "port_control_4000",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Issue the 4000 control word",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065588",
+      "name": "interpolate_u8_grid",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Blend two rows of unsigned bytes with a byte stride in D2",
+      "tags": [
+        "Interpolation",
+        "routine"
+      ]
+    },
+    {
+      "at": "$06598A",
+      "name": "insert_ordered",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Insert a node in descending order of byte 9",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065AB2",
+      "name": "worker_160_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0D4 then run the 160 tick job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065ACE",
+      "name": "worker_2_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0B6 then run the 2 tick job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065B06",
+      "name": "worker_4_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0BC then run the 4 tick job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065B5A",
+      "name": "worker_8_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0C2 then run the 8 tick job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065B76",
+      "name": "worker_1_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0B0 then run the 1 tick job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065B92",
+      "name": "worker_80_loop",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Wait on FFA0CE then run the 80 tick job",
+      "tags": [
+        "Tasks",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065CAA",
+      "name": "ext_call_065CAA",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$065C9C calls $065B22 and publishes D0.B. Target $0C3066 lies outside the donor. Possible resume $065CB0.",
+      "tags": [
+        "transfer",
+        "external",
+        "original",
+        "absolute"
+      ]
+    },
+    {
+      "at": "$065CB4",
+      "name": "tpu7_callback",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Notify scheduler and acknowledge channel 7",
+      "tags": [
+        "IRQ",
+        "routine"
+      ]
+    },
+    {
+      "at": "$065DDA",
+      "name": "boot_jump_065DDA",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$065DD2 loads the address of a ROM cell. $065DD8 dereferences it into A2. Jump to $0009FA without a return frame.",
+      "tags": [
+        "transfer",
+        "closed",
+        "original",
+        "pointer"
+      ]
+    },
+    {
+      "at": "$65EBC",
+      "name": "rx worker",
+      "comment": "A1 carries this entry before the registration call at $63238.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$065F5E",
+      "name": "ext_call_065F5E",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$065F52 checks the signature at $094000. Target $094004 lies outside the donor. Possible resume $065F64.",
+      "tags": [
+        "transfer",
+        "external",
+        "original",
+        "absolute"
+      ]
+    },
+    {
+      "at": "$065FA2",
+      "name": "message_service",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Three calls with the transmit scheduler in the middle",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$6602E",
+      "name": "task 1 tick",
+      "comment": "A1 carries this entry before the registration call at $66EBA.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$0660A0",
+      "name": "post_rx",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Post a receive notification to the waiting worker",
+      "tags": [
+        "VPW",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0661E6",
+      "name": "run_change_reports",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Call 051690 and the change-report routine from the two-tick job",
+      "tags": [
+        "Inputs",
+        "routine"
+      ]
+    },
+    {
+      "at": "$66202",
+      "name": "task event 99b4",
+      "comment": "A1 carries this entry before the registration call at $66EFA.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$066294",
+      "name": "copy_word_low_bytes",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "DBRA entry to copy only the low byte of each word",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$0662A2",
+      "name": "boot_jump_0662A2",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$06629A loads the address of a ROM cell. $0662A0 dereferences it into A2. Jump to $001A88 without a return frame.",
+      "tags": [
+        "transfer",
+        "closed",
+        "additional",
+        "pointer"
+      ]
+    },
+    {
+      "at": "$662A4",
+      "name": "task 16 ticks",
+      "comment": "A1 carries this entry before the registration call at $66DEA.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$0662B6",
+      "name": "copy_words",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "DBRA entry to copy full words",
+      "tags": [
+        "QSPI",
+        "routine"
+      ]
+    },
+    {
+      "at": "$662BC",
+      "name": "task 2 ticks",
+      "comment": "A1 carries this entry before the registration call at $66E86.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$662C4",
+      "name": "task 4 ticks",
+      "comment": "A1 carries this entry before the registration call at $66E52.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$662CC",
+      "name": "task 160 ticks",
+      "comment": "A1 carries this entry before the registration call at $66D80.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$662FC",
+      "name": "task 80 ticks",
+      "comment": "A1 carries this entry before the registration call at $66DB6.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$66314",
+      "name": "task 8 ticks",
+      "comment": "A1 carries this entry before the registration call at $66E1E.",
+      "source": "tasks",
+      "confidence": "inferred"
+    },
+    {
+      "at": "$066344",
+      "name": "startup_optional_call",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Startup call selected by the nonzero word at 023BBE",
+      "tags": [
+        "Boot",
+        "routine"
+      ]
+    },
+    {
+      "at": "$066AA8",
+      "name": "ext_call_066AA8",
+      "confidence": "verified",
+      "source": "CPU32 donor. See blackbox/disassembly/transfers.csv.",
+      "comment": "$066A9E calls $065B22 and tests D0.B. Target $0C311C lies outside the donor. Possible resume $066AAE.",
+      "tags": [
+        "transfer",
+        "external",
+        "original",
+        "absolute"
+      ]
+    },
+    {
+      "at": "$066D58",
+      "name": "periodic_task_setup",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Install seven periodic task frames and timer events",
+      "tags": [
+        "Tasks",
+        "block"
+      ]
+    },
+    {
+      "at": "$066ED8",
+      "name": "event_task_setup",
+      "confidence": "inferred",
+      "source": "blackbox/disassembly/symbols.csv",
+      "comment": "Install the event task before returning from initialization",
+      "tags": [
+        "Tasks",
+        "block"
+      ]
+    }
+  ],
+  "dispatch": [
+    {
+      "site": "$000A2E",
+      "name": "Boot helper pointer",
+      "table": "$0024D8",
+      "width": 4,
+      "count": 1,
+      "complete": true,
+      "source": "MOVEA.L $0024D8.L,A2 at $000A28 immediately precedes JSR (A2)."
+    },
+    {
+      "site": "$000AAC",
+      "name": "select_000AAC",
+      "source": "Unsigned CMPI.W at $000A94 and $000A9C. BCS and BHI both reject to $000ECE. Read longwords starting at $0020F2.",
+      "table": "$0020F2",
+      "first_slot": 3,
+      "count": 159,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$02086C",
+      "name": "Startup pointer",
+      "table": "$023BBA",
+      "width": 4,
+      "count": 1,
+      "complete": true,
+      "source": "MOVEA.L $023BBA.L,A2 immediately precedes JSR (A2). The stored value is $0006340A."
+    },
+    {
+      "site": "$023C0C",
+      "name": "select_023C0C",
+      "source": "Unsigned CMPI.W at $023BF4 and $023BFC. BCS and BHI both reject to $0256C4. Read longwords starting at $021402.",
+      "table": "$021402",
+      "first_slot": 18,
+      "count": 157,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$02434C",
+      "name": "select_02434C",
+      "source": "Unsigned CMPI.W at $024334 and $02433C. BCS and BHI both reject to $024B38. Read longwords starting at $0211C6.",
+      "table": "$0211C6",
+      "first_slot": 65,
+      "count": 45,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$024BCC",
+      "name": "select_024BCC",
+      "source": "Unsigned CMPI.W at $024BB4 and $024BBC. BCS and BHI both reject to $02545E. Read longwords starting at $02127A.",
+      "table": "$02127A",
+      "first_slot": 1,
+      "count": 20,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$024D6A",
+      "name": "select_024D6A",
+      "source": "Unsigned CMPI.W at $024D52 and $024D5A. BCS and BHI both reject to $02545E. Read longwords starting at $0212CA.",
+      "table": "$0212CA",
+      "first_slot": 65,
+      "count": 45,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$02530A",
+      "name": "select_02530A",
+      "source": "Unsigned CMPI.W at $0252F2 and $0252FA. BCS and BHI both reject to $02545E. Read longwords starting at $02137E.",
+      "table": "$02137E",
+      "first_slot": 128,
+      "count": 33,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$026F2E",
+      "name": "select_026F2E",
+      "source": "The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634F2 takes 26..222. First pointer at $0219F2.",
+      "table": "$0219F2",
+      "first_slot": 26,
+      "count": 197,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$29192",
+      "name": "Case $29192",
+      "table": "$23706",
+      "first_slot": 0,
+      "width": 4,
+      "count": 7,
+      "complete": true,
+      "source": "selectors · d2.w scaled by four · upper guard"
+    },
+    {
+      "site": "$29676",
+      "name": "select_a4f7_case",
+      "table": "$23722",
+      "first_slot": 1,
+      "width": 4,
+      "count": 7,
+      "complete": false,
+      "source": "RAM $A4F7.W. BCS at $02966A rejects zero. $029306 carries the previous state or a value 1..7. $057E5E clears it and $037D24/$04BC58 set 7."
+    },
+    {
+      "site": "$2B3A0",
+      "name": "dispatch_descriptor",
+      "table": "$23346",
+      "first_slot": 0,
+      "width": 4,
+      "count": 21,
+      "complete": false,
+      "source": "A4+4 from queue $FFC0C6. $0622AE stores the ID. 25 direct callers of $062286 pass 1..7 or 9..20. Other queue writes or owners are unproved."
+    },
+    {
+      "site": "$2E340",
+      "name": "dispatch_98e0",
+      "table": "$23ABC",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": false,
+      "source": "RAM $98E0.W. $02E32A supplies 4. $02E36E/$02E378/$02E3A2/$02E428 store 1/3/2/4. $02E4A4 clears it."
+    },
+    {
+      "site": "$030A2E",
+      "name": "select_030A2E",
+      "source": "The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634E8 takes 0..25.",
+      "table": "$0231C4",
+      "first_slot": 0,
+      "count": 26,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$31B4A",
+      "name": "dispatch_bea7",
+      "table": "$234E6",
+      "first_slot": 0,
+      "width": 4,
+      "count": 16,
+      "complete": false,
+      "source": "RAM $BEA7.W. $031B9C merges ten branches and a fall-through before $031B7A. The immediate D4 sources and the direct D7/D0/D2 stores lie in 0..15."
+    },
+    {
+      "site": "$331C6",
+      "name": "dispatch_a408_first",
+      "table": "$236CE",
+      "first_slot": 0,
+      "width": 4,
+      "count": 7,
+      "complete": false,
+      "source": "RAM $A408.W. First read at $0331BA. Six nonzero assignments at $0331D0..$033242. Clears at $033256/$033502/$033542."
+    },
+    {
+      "site": "$3327C",
+      "name": "dispatch_a408_second",
+      "table": "$236EA",
+      "first_slot": 0,
+      "width": 4,
+      "count": 7,
+      "complete": false,
+      "source": "RAM $A408.W. Reload at $03326C after the first dispatch. Use the new state independently. Six nonzero assignments at $0331D0..$033242 and three clears."
+    },
+    {
+      "site": "$34530",
+      "name": "Case $34530",
+      "table": "$22F80",
+      "first_slot": 0,
+      "width": 4,
+      "count": 16,
+      "complete": true,
+      "source": "selectors · d0.w scaled by four · upper guard"
+    },
+    {
+      "site": "$34A7C",
+      "name": "dispatch_ae2a_result",
+      "table": "$22FC0",
+      "first_slot": 0,
+      "width": 4,
+      "count": 18,
+      "complete": false,
+      "source": "RAM $AE2A.W. The guard at $034520 belongs to the earlier dispatch. $034524 can bypass it into this reload. $0346C2 and $034928 can set 17."
+    },
+    {
+      "site": "$037E44",
+      "name": "select_037E44",
+      "source": "D4 cleared at $037E30 and loaded from D1.B. $037E34 compares with 11. BHI rejects to $0383C8.",
+      "table": "$0237DA",
+      "first_slot": 0,
+      "count": 12,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$394A2",
+      "name": "dispatch_a4fd",
+      "table": "$23B34",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": false,
+      "source": "RAM $A4FD.W. $057EB8 clears it. $03947E/$039482 copy the old value. The merge at $0394E2 preserves it or stores 1..4."
+    },
+    {
+      "site": "$039B3C",
+      "name": "select_039B3C",
+      "source": "Unsigned CMPI.W at $039B24 and $039B2C. BCS and BHI both reject to $039C00. Read longwords starting at $0232EA.",
+      "table": "$0232EA",
+      "first_slot": 3,
+      "count": 10,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$039C48",
+      "name": "select_039C48",
+      "source": "The local at A6-10 receives 0, 1, 2 or byte +3 of 29 records at $022B7C. $039AFA stops at 29. $039C38 excludes zero. Slots 11..13 are layout only.",
+      "table": "$023312",
+      "first_slot": 1,
+      "count": 13,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$03ADC0",
+      "name": "select_03ADC0",
+      "source": "Unsigned CMPI.W at $03ADA8 and $03ADB0. BCS and BHI both reject to $03B22C. Read longwords starting at $02054E.",
+      "table": "$02054E",
+      "first_slot": 82,
+      "count": 157,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$03CBD4",
+      "name": "select_03CBD4",
+      "source": "MOVEQ #7 at $03CBC4, AND.B and zero extension limit D0.W to 0..7.",
+      "table": "$02339A",
+      "first_slot": 0,
+      "count": 8,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$03CCA8",
+      "name": "select_03CCA8",
+      "source": "Bit 7 clear at $03CBAC. $05815E selects row 1. $059DB0 and $058174 bound the other rows to 1..63. $0581FE selects $021D46 + 10*row. Low nibbles of field +4 fit 0..12. Slot 10 was observed.",
+      "table": "$0233BA",
+      "first_slot": 0,
+      "count": 13,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$03D06E",
+      "name": "select_03D06E",
+      "source": "ROM byte at $008E2E is 3. $03D05E clears D2.W before the read. Slot 3 selects $03D0A4.",
+      "table": "$023AD0",
+      "first_slot": 0,
+      "count": 5,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$42020",
+      "name": "Case $42020",
+      "table": "$23B20",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "selectors · d5.w scaled by four · upper guard"
+    },
+    {
+      "site": "$0431C6",
+      "name": "select_0431C6",
+      "source": "Unsigned CMPI.W at $0431AE and $0431B6. BCS and BHI both reject to $0434A6. Read longwords starting at $023902.",
+      "table": "$023902",
+      "first_slot": 65,
+      "count": 8,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$0472A4",
+      "name": "select_0472A4",
+      "source": "Unsigned CMPI.W at $04728C and $047294. BCS and BHI both reject to $0471B4. Read longwords starting at $023AA4.",
+      "table": "$023AA4",
+      "first_slot": 1,
+      "count": 6,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$48746",
+      "name": "select_aa58_case",
+      "table": "$23982",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": true,
+      "source": "Direct calls to $048732 at $037C24, $037C68, $066CA2. Include the branches at $037AD0 and $037C1A into $037C68."
+    },
+    {
+      "site": "$490F6",
+      "name": "Case $490F6",
+      "table": "$23B0C",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "selectors · d3.w scaled by four · upper guard"
+    },
+    {
+      "site": "$497D8",
+      "name": "select_test_a_first",
+      "table": "$23008",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4980E",
+      "name": "select_test_b_first",
+      "table": "$2301C",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$49844",
+      "name": "select_test_c_first",
+      "table": "$23030",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$498C4",
+      "name": "select_result_d_first",
+      "table": "$23044",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+    },
+    {
+      "site": "$498F8",
+      "name": "select_result_d_alt",
+      "table": "$23058",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+    },
+    {
+      "site": "$49930",
+      "name": "select_result_d_again",
+      "table": "$2306C",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+    },
+    {
+      "site": "$049E14",
+      "name": "select_049E14",
+      "source": "D0.B saved at A6-5 by $049DF6. Among the $039C48 cases supported by the descriptor records, only type 4 feeds $039D20. Its eight rows at $022C5A have low nibble zero at +4. $049E04 alone would allow 15.",
+      "table": "$02380A",
+      "first_slot": 0,
+      "count": 12,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$4C4DA",
+      "name": "select_10_at_4c4da",
+      "table": "$23566",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4C502",
+      "name": "select_10_at_4c502",
+      "table": "$2357A",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4C556",
+      "name": "select_10_at_4c556",
+      "table": "$2358E",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4CAD4",
+      "name": "select_11_at_4cad4",
+      "table": "$2361A",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4CAFC",
+      "name": "select_11_at_4cafc",
+      "table": "$2362E",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4CB50",
+      "name": "select_11_at_4cb50",
+      "table": "$23642",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4CC0A",
+      "name": "Case $4CC0A",
+      "table": "$23526",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": true,
+      "source": "selectors · d4.w scaled by four · upper guard"
+    },
+    {
+      "site": "$4CC84",
+      "name": "Case $4CC84",
+      "table": "$23546",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": true,
+      "source": "selectors · d4.w scaled by four · upper guard"
+    },
+    {
+      "site": "$04CDE8",
+      "name": "select_04CDE8",
+      "source": "Unsigned CMPI.W at $04CDD0 and $04CDD8. BCS and BHI both reject to $04CF96. Read longwords starting at $0235DE.",
+      "table": "$0235DE",
+      "first_slot": 2,
+      "count": 15,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$4D5BA",
+      "name": "select_14_at_4d5ba",
+      "table": "$23496",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4D65C",
+      "name": "select_13_at_4d65c",
+      "table": "$234AA",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4D682",
+      "name": "select_13_at_4d682",
+      "table": "$234BE",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4D6D6",
+      "name": "select_13_at_4d6d6",
+      "table": "$234D2",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4DB30",
+      "name": "select_test_a_second",
+      "table": "$23692",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4DB5E",
+      "name": "select_test_b_second",
+      "table": "$236A6",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4DB8C",
+      "name": "select_test_c_second",
+      "table": "$236BA",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+    },
+    {
+      "site": "$4E0E4",
+      "name": "select_10_at_4e0e4",
+      "table": "$235A2",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+    },
+    {
+      "site": "$4E1B0",
+      "name": "select_10_at_4e1b0",
+      "table": "$235B6",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+    },
+    {
+      "site": "$4E1D6",
+      "name": "select_10_at_4e1d6",
+      "table": "$235CA",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+    },
+    {
+      "site": "$4E2B6",
+      "name": "select_11_at_4e2b6",
+      "table": "$207C2",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+    },
+    {
+      "site": "$4E382",
+      "name": "select_11_at_4e382",
+      "table": "$207D6",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+    },
+    {
+      "site": "$4E3A8",
+      "name": "select_11_at_4e3a8",
+      "table": "$207EA",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+    },
+    {
+      "site": "$4E44E",
+      "name": "dispatch_9d55",
+      "table": "$239A2",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": false,
+      "source": "RAM $9D55.W. $042576/$0426CE clear it. $04E432 supplies 2 via D6. Immediate stores at $04E456..$04E4B8 cover 1 and 3..7."
+    },
+    {
+      "site": "$4EAC2",
+      "name": "translate_input_report",
+      "table": "$23922",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": false,
+      "source": "RAM $ADC6.W. $05C45E..$05C496 produce 0..7. $04EAAA reloads a shared byte in a different job. The change test does not clamp it."
+    },
+    {
+      "site": "$04F3F8",
+      "name": "select_04F3F8",
+      "source": "Unsigned CMPI.W at $04F3E0 and $04F3E8. BCS and BHI both reject to $04F57C. Read longwords starting at $0239E2.",
+      "table": "$0239E2",
+      "first_slot": 1,
+      "count": 8,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$054D10",
+      "name": "select_054D10",
+      "source": "Direct calls to $054CFC at $036BE4, $036C0E, $036D86, $04B178, $04B23E, $057736, $0577A4. Each loads D0.B immediately before the call.",
+      "table": "$02388A",
+      "first_slot": 0,
+      "count": 10,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$055218",
+      "name": "select_055218",
+      "source": "D2.B starts at 0 at $0551FC. $055310 increments it. BLS at $055316 repeats for 0..5. $05520C clears D7 before copying the byte.",
+      "table": "$023A8C",
+      "first_slot": 0,
+      "count": 6,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$056C00",
+      "name": "irq_callbacks_056C00",
+      "slots": [
+        25,
+        65,
+        87,
+        90
+      ],
+      "targets": [
+        "$049BC0",
+        "$05EB86",
+        "$065CB4",
+        "$0614B0"
+      ],
+      "complete": true,
+      "source": "Four stubs in reference.json set A0. $056BC6 has only these four inputs and no A0 overwrite on any path to the JSR. Slots are relocated vector numbers."
+    },
+    {
+      "site": "$58CF6",
+      "name": "dispatch_9f93",
+      "table": "$23A3E",
+      "first_slot": 0,
+      "width": 4,
+      "count": 7,
+      "complete": false,
+      "source": "RAM $9F93.W. $02E716 writes 1. $058D10..$058D96 write 2..6. No direct byte clear was found. Verify initialization or bulk clear."
+    },
+    {
+      "site": "$5A52A",
+      "name": "Case $5A52A",
+      "table": "$23AF8",
+      "first_slot": 0,
+      "width": 4,
+      "count": 5,
+      "complete": true,
+      "source": "selectors · d1.w scaled by four · upper guard"
+    },
+    {
+      "site": "$5C45C",
+      "name": "decode_input_pattern",
+      "table": "$23774",
+      "first_slot": 3,
+      "width": 4,
+      "count": 13,
+      "complete": true,
+      "source": "ANDI.B #15 at $05C3F2 clears the high nibble. Bit operations touch only bits 0..3. $05C44E/$05C452 reject 0..2."
+    },
+    {
+      "site": "$5C60A",
+      "name": "dispatch_d0_5c60a",
+      "table": "$23962",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": true,
+      "source": "Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05FC64 copies D1 into D0."
+    },
+    {
+      "site": "$05ECA2",
+      "name": "select_05ECA2",
+      "source": "Direct calls to $05EC96 at $036C1A, $059F1C, $05E052, $062062. Each loads D0.B immediately before the call.",
+      "table": "$0238B2",
+      "first_slot": 0,
+      "count": 10,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$5F18C",
+      "name": "dispatch_a359",
+      "table": "$23A22",
+      "first_slot": 0,
+      "width": 4,
+      "count": 7,
+      "complete": false,
+      "source": "RAM $A359.W. $062D96 selects a row. $059744 produces column 0..9 in $AA7C. $062DB0 loads the word at $022CF2 + 4*(10*row+column). $062DCC copies its low byte to the next row."
+    },
+    {
+      "site": "$5F1E4",
+      "name": "dispatch_d0_5f1e4",
+      "table": "$23A02",
+      "first_slot": 0,
+      "width": 4,
+      "count": 8,
+      "complete": true,
+      "source": "Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05C5FE preserves D1, including its call to $06632A. $05FC6C copies it into D0."
+    },
+    {
+      "site": "$060186",
+      "name": "select_060186",
+      "source": "Eight callers of $06016E use four-iteration loops. $060172 loads from ROM[$00A380+D3.W]. Additional loop tests at $0492BC/$051984/$057BFA.",
+      "table": "$023AE4",
+      "first_slot": 0,
+      "count": 5,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$062EB6",
+      "name": "select_062EB6",
+      "source": "Direct calls to $062EA6 at $059F10. Each loads D0.B immediately before the call.",
+      "table": "$023862",
+      "first_slot": 0,
+      "count": 10,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$063BF2",
+      "name": "select_063BF2",
+      "source": "Direct calls to $063BE6 at $059F3A, $060762. Each loads D0.B immediately before the call.",
+      "table": "$02383A",
+      "first_slot": 0,
+      "count": 10,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$0641EA",
+      "name": "select_0641EA",
+      "source": "Direct calls to $0641DE at $0379DC, $037B36, $04276E, $04BC0A. Each loads D0.B immediately before the call.",
+      "table": "$0239C2",
+      "first_slot": 0,
+      "count": 8,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$065DDA",
+      "name": "boot_jump_065DDA",
+      "source": "$065DD2 loads the address of a ROM cell. $065DD8 dereferences it into A2. Jump to $0009FA without a return frame.",
+      "table": "$000430",
+      "first_slot": 0,
+      "count": 1,
+      "width": 4,
+      "complete": true
+    },
+    {
+      "site": "$0662A2",
+      "name": "boot_jump_0662A2",
+      "source": "$06629A loads the address of a ROM cell. $0662A0 dereferences it into A2. Jump to $001A88 without a return frame.",
+      "table": "$000438",
+      "first_slot": 0,
+      "count": 1,
+      "width": 4,
+      "complete": true
+    }
+  ],
+  "cuts": [
+    "$020800"
+  ],
+  "no_resume": [],
+  "vector_tables": [
+    {
+      "base": 0,
+      "phase": "reset",
+      "initial_ssp": 16752640,
+      "reset_pc": 2048
+    },
+    {
+      "base": 262144,
+      "phase": "relocated"
+    }
+  ],
+  "evidence": {
+    "ROM": "512 KiB donor, SHA-256 matched to blackbox/reference.json. CPU32 analysis using MC68332 bus conventions. The physical controller derivative remains unverified.",
+    "tasks": "snow663/7427HWContract blackbox/disassembly/tasks.csv blob 7bdec9c9c0117b55c98249900a53492b4a42a523. Each entry address is loaded into A1 before the indicated registration call. These are independent task roots. Timing names refer to the project replay.",
+    "selectors": "snow663/7427HWContract blackbox/disassembly/cases.csv blob 825b15646cf1de114a11e6e7ee26592744fa68a9. Verify the preceding MOVEA.L, selector scale, actual slot address and target. Partial ranges retain an open edge.",
+    "vbr": "Reset uses the table at zero. The code at $020848 loads $040000 into A0 and writes it to VBR at $02084E. Two separate sets of exception roots are shown. No dynamic interrupt order is implied.",
+    "callbacks": "IRQ paths in blackbox/reference.json blob b3b547d313ffcdf5e96d69b0b235511a48719509. Slots here identify the four source vectors. Each stub loads its A0 constant before reaching the shared path.",
+    "observed": "The replay at $03CCA8 reached $03CEEC via selector 10. See transfers.csv for the descriptor proof.",
+    "static": "Additional independently listed entry points in blackbox/disassembly/listing/060000.lst blob 326dfee9e7751559fa91700417a312d6f92c8122. Separate static roots, no runtime reachability assumed.",
+    "scope": "Static overapproximation on this donor with the listed roots and returning calls. Full physical spans include unselected slots. See transfers.csv for producer domains. Shared RAM and the queue retain unknown edges. No new replay coverage.",
+    "baseline": "ROM Process Tree, 67567 instruction starts, 66 issue sites, SHA-256 in reference.json. Supplement to the original 50709-instruction listings.",
+    "loops": "D1.W or D3.W indexes the four bytes 3, 0, 4, 1 at ROM $00A380. The absolute short RAM alias is a separate location."
+  }
+}
