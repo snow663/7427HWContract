@@ -2,32 +2,36 @@ name: Disassembly source fidelity ledger
 on:
   pull_request:
     paths:
-      - 'tools/source_fidelity/**'
-      - 'docs/audit/source_fidelity_reviews.json'
-      - 'docs/audit/significant_findings.txt'
-      - 'Significant Findings.pdf'
-      - 'docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
-      - 'maps/structure/**'
-      - 'maps/audit/**'
-      - 'maps/source_fidelity/**'
-      - 'pseudo-source/**'
-      - 'Semantically structured pseudo-source/**'
+      - '7427/tools/source_fidelity/**'
+      - '7427/docs/audit/source_fidelity_reviews.json'
+      - '7427/docs/audit/significant_findings.txt'
+      - '7427/Significant Findings.pdf'
+      - '7427/docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
+      - '7427/maps/structure/**'
+      - '7427/maps/audit/**'
+      - '7427/maps/source_fidelity/**'
+      - '7427/pseudo-source/**'
+      - '7427/Semantically structured pseudo-source/**'
   push:
     branches: [main]
     paths:
-      - 'tools/source_fidelity/**'
-      - 'docs/audit/source_fidelity_reviews.json'
-      - 'docs/audit/significant_findings.txt'
-      - 'Significant Findings.pdf'
-      - 'docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
-      - 'maps/structure/**'
-      - 'maps/audit/**'
-      - 'maps/source_fidelity/**'
-      - 'pseudo-source/**'
-      - 'Semantically structured pseudo-source/**'
+      - '7427/tools/source_fidelity/**'
+      - '7427/docs/audit/source_fidelity_reviews.json'
+      - '7427/docs/audit/significant_findings.txt'
+      - '7427/Significant Findings.pdf'
+      - '7427/docs/analysis/PSEUDO_SOURCE_FIDELITY.md'
+      - '7427/maps/structure/**'
+      - '7427/maps/audit/**'
+      - '7427/maps/source_fidelity/**'
+      - '7427/pseudo-source/**'
+      - '7427/Semantically structured pseudo-source/**'
       - '.github/workflows/source-fidelity.yml'
 permissions:
   contents: read
+defaults:
+  run:
+    working-directory: "7427"
+
 jobs:
   ledger:
     runs-on: ubuntu-latest
@@ -155,7 +159,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: source-fidelity-baseline
-          path: build/source-fidelity-baseline/
+          path: 7427/build/source-fidelity-baseline/
       - name: Check explicit completion verdict
         run: |
           set +e

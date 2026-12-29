@@ -4,29 +4,33 @@ on:
   push:
     branches: [main, "work/pseudo-source-development"]
     paths:
-      - "hac31_romsim/**"
-      - "7427_simulator/**"
-      - "pseudo-source/**"
-      - "tests/audit/**"
-      - "tools/audit/**"
-      - "tools/factory_*"
-      - "docs/audit/hc11_validation_results.json"
+      - "7427/hac31_romsim/**"
+      - "7427/7427_simulator/**"
+      - "7427/pseudo-source/**"
+      - "7427/tests/audit/**"
+      - "7427/tools/audit/**"
+      - "7427/tools/factory_*"
+      - "7427/docs/audit/hc11_validation_results.json"
       - ".github/workflows/cpu-arithmetic-regressions.yml"
   pull_request:
     paths:
-      - "hac31_romsim/**"
-      - "7427_simulator/**"
-      - "pseudo-source/**"
-      - "tests/audit/**"
-      - "tools/audit/**"
-      - "tools/factory_*"
-      - "docs/audit/hc11_validation_results.json"
+      - "7427/hac31_romsim/**"
+      - "7427/7427_simulator/**"
+      - "7427/pseudo-source/**"
+      - "7427/tests/audit/**"
+      - "7427/tools/audit/**"
+      - "7427/tools/factory_*"
+      - "7427/docs/audit/hc11_validation_results.json"
       - ".github/workflows/cpu-arithmetic-regressions.yml"
 permissions:
   contents: read
 concurrency:
   group: cpu-arithmetic-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    working-directory: "7427"
+
 jobs:
   focused-regressions:
     runs-on: ubuntu-latest
@@ -52,7 +56,7 @@ jobs:
       - name: Check output-timer saturation with 16-bit int semantics
         run: python -m unittest discover -s tests/audit -p test_output_timer_arithmetic.py -v
       - name: Run existing newer CPU wrapper tests
-        working-directory: 7427_simulator
+        working-directory: 7427/7427_simulator
         run: python -m unittest discover -s tests -v
       - name: Validate production C and affected host contracts
         run: python tools/audit/verify_target_arithmetic_host.py --jobs 2

@@ -15,7 +15,7 @@ def rows(path):
 
 def main():
     baseline = json.loads((HERE / "audit/baseline.json").read_text())
-    tree = subprocess.check_output(["git", "rev-parse", "HEAD:pseudo-source"],
+    tree = subprocess.check_output(["git", "rev-parse", "HEAD:./pseudo-source"],
                                    cwd=ROOT, text=True).strip()
     assert tree == baseline["legacy_pseudo_source_tree"], "legacy tree changed"
     routines = rows(HERE / "audit/legacy_routine_migration.csv")

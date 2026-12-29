@@ -10,8 +10,8 @@ without independent verification.
 | Area | Location | Scope |
 |---|---|---|
 | Native 7060 | `7060/` | GM 16147060 stock firmware and board hardware |
-| Native 7427 | Existing repository-root workstreams | GM 16197427, stock BMHM / $31, target hardware |
-| 7060-to-7427 port | [`d8-port/`](../d8-port/README.md) | Adapted $D8 firmware on 7427 hardware |
+| Native 7427 | [`7427/`](../7427/README.md) | GM 16197427, stock BMHM / $31, target hardware |
+| 7060-to-7427 port | [`7060-7427-hybrid/`](../7060-7427-hybrid/README.md) | Adapted $D8 firmware on 7427 hardware |
 
 ## 7060 layout
 

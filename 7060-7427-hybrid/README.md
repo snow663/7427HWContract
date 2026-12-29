@@ -1,4 +1,4 @@
-# `$D8` port to the 7427
+# 7060–7427 hybrid — `$D8` port and cross-controller research
 
 This directory tracks the 7060 BAMW-derived firmware running on the GM
 16197427. It is the distinct adapted-firmware workstream within the
@@ -9,11 +9,15 @@ Native 7060 work belongs in [../7060/](../7060/README.md); the
 original donor-side BAMW reconstruction evidence until it is deliberately
 imported with provenance.
 
+This folder also houses cross-controller comparison evidence and the
+[ROMFlow Studio](ROMFlow_Studio/README.md) analysis workbench. ROMFlow keeps
+its PCM/mask-specific profiles separate; it is not itself hybrid firmware.
+
 Keep port-specific adaptations, image identities, calibration and logging
 definitions, and test results here. Cite the shared 7427 hardware contract for
 established behavior. Record port-specific assumptions and pending checks with
 the image they apply to. For address and RAM comparisons between the two stock
-programs, see [BAMW and BMHM bus selections](../docs/investigations/BAMW_BMHM_SELECT_AND_RAM.md).
+programs, see [BAMW and BMHM bus selections](docs/investigations/BAMW_BMHM_SELECT_AND_RAM.md).
 
 ## Code history
 

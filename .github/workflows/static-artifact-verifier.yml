@@ -4,20 +4,24 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
-      - "tools/build_*.py"
-      - "tools/verify_static_artifact_builders.py"
-      - "docs/**"
-      - "maps/**"
+      - "7427/tools/build_*.py"
+      - "7427/tools/verify_static_artifact_builders.py"
+      - "7427/docs/**"
+      - "7427/maps/**"
       - ".github/workflows/static-artifact-verifier.yml"
   push:
     branches:
       - main
     paths:
-      - "tools/build_*.py"
-      - "tools/verify_static_artifact_builders.py"
-      - "docs/**"
-      - "maps/**"
+      - "7427/tools/build_*.py"
+      - "7427/tools/verify_static_artifact_builders.py"
+      - "7427/docs/**"
+      - "7427/maps/**"
       - ".github/workflows/static-artifact-verifier.yml"
+
+defaults:
+  run:
+    working-directory: "7427"
 
 jobs:
   verify-static-artifacts:
@@ -53,5 +57,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: static-artifact-builder-verification-report
-          path: maps/tests/static_artifact_builder_verification.csv
+          path: 7427/maps/tests/static_artifact_builder_verification.csv
           if-no-files-found: error

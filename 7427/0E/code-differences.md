@@ -46,7 +46,7 @@ Both reset paths set bit 7 at `$0000`, jump to the main entry, set SP to `$03FF`
 | Injector command stores | `$8526 / $8612 / $8671` | `$8426 / $8512 / $8571` | First two store D to `$3FCE`, third to `$3FF2`. |
 | Board read and update | `$F481 / $F48F` | `$F3EF / $F3FD` | Reads and writes `$3FFC`. The next section reads `$3060` at `$F492 / $F400`. |
 
-The [hardware report](hardware-sites.csv) starts from the BMHM entries in the [select-access map](../maps/structure/7060_7427_select_accesses.csv). Its 289 rows cover one reset access, 171 CPU page accesses, 40 CSIO1 and 77 CSIO2 accesses. **271** have matching mnemonics and numeric operands. **16** differ only in the translated branch target. The remaining **two** are the read and write below. Indexed effective addresses and resource names come from BMHM. The comparison checks the BJKZ instruction text, without independently proving every caller's X/Y value or a physical connector pin.
+The [hardware report](hardware-sites.csv) starts from the BMHM entries in the [select-access map](../../7060-7427-hybrid/maps/structure/7060_7427_select_accesses.csv). Its 289 rows cover one reset access, 171 CPU page accesses, 40 CSIO1 and 77 CSIO2 accesses. **271** have matching mnemonics and numeric operands. **16** differ only in the translated branch target. The remaining **two** are the read and write below. Indexed effective addresses and resource names come from BMHM. The comparison checks the BJKZ instruction text, without independently proving every caller's X/Y value or a physical connector pin.
 
 ### Why the two `$3066` sites look missing
 

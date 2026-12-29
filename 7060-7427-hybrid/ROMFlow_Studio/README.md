@@ -43,7 +43,7 @@ Decoded control flow, data/code separation and interpreter claims are labeled ac
 
 `python -m unittest discover -s tests -v`
 
-Two deliberately synthetic ROMs are provided for development/portability tests; they do not prove equivalence to factory $31 or a different real PCM. The existing `tools/factory_rom_decode.py` in the parent repo remains a separate factory-specific tool; this `studio` package is self-contained.
+Two deliberately synthetic ROMs are provided for development/portability tests; they do not prove equivalence to factory $31 or a different real PCM. The existing `7427/tools/factory_rom_decode.py` in the parent repo remains a separate factory-specific tool; this `studio` package is self-contained.
 
 ## Directory
 

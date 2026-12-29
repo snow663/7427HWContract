@@ -6,6 +6,10 @@ on:
 permissions:
   contents: write
 
+defaults:
+  run:
+    working-directory: "7427"
+
 jobs:
   regenerate-hardware-map:
     name: Regenerate hardware map outputs
@@ -79,5 +83,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: static-artifact-builder-verification-report
-          path: maps/tests/static_artifact_builder_verification.csv
+          path: 7427/maps/tests/static_artifact_builder_verification.csv
           if-no-files-found: error

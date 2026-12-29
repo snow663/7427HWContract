@@ -156,7 +156,7 @@ Custom-ROM TS00 truck validation remains active; this merge changes no BIN.
 
 ## 7427 `$D8` port
 
-[The `$D8` port workstream](../d8-port/README.md) tracks the BAMW-derived
+[The `$D8` port workstream](../../7060-7427-hybrid/README.md) tracks the BAMW-derived
 image on the 7427 and its own target validation. The async-idle candidate has
 a verified byte diff and checksum. A matching warm-idle and tip-in log is pending.
 

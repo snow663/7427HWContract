@@ -22,7 +22,7 @@ XDF = HERE / "definitions" / "0E_TPV5_v250.xdf"
 ADX = HERE / "definitions" / "A219 $0E TP5 v250.adx"
 XDF31 = HERE.parent / "definitions" / "source" / "Advanced_31_TP5_v251.xdf.gz"
 GLOBAL = MAPS / "factory_global_instructions.csv"
-ACCESSES = MAPS / "7060_7427_select_accesses.csv"
+ACCESSES = HERE.parent.parent / "7060-7427-hybrid" / "maps" / "structure" / "7060_7427_select_accesses.csv"
 ROM = MAPS / "bmhm_ownership_rom_evidence.json"
 PINS = {
     BJKZ: "0c249b2771eaab978d92fb11d168b10c9a85f2a974e2fb2940a070c55fe29476",

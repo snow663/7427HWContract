@@ -17,7 +17,7 @@ This comparison uses the supplied BJKZ `$0E` disassembly and the repository's fa
 | [Moved references](moved-references.csv) | Observed RAM and calibration operand pairs and all their paired instruction PCs. |
 | [Hardware sites](hardware-sites.csv) · [Code coverage](code-coverage.csv) · [Exceptions](code-exceptions.csv) | Site-by-site I/O comparison, counts by BMHM function group and every instruction outside the ordinary matches. |
 
-Both supplied definitions explicitly list **16197427** among the supported PCMs. The 16196395 in the listing describes the source application. This folder preserves the three supplied files byte for byte and keeps the native comparison separate from the [7060 D8 port](../d8-port/README.md). No code, calibration, scanner definition or firmware image has been patched.
+Both supplied definitions explicitly list **16197427** among the supported PCMs. The 16196395 in the listing describes the source application. This folder preserves the three supplied files byte for byte and keeps the native comparison separate from the [7060 D8 port](../../7060-7427-hybrid/README.md). No code, calibration, scanner definition or firmware image has been patched.
 
 ## What changes on the engine side
 

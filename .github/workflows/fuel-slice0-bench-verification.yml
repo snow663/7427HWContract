@@ -6,13 +6,13 @@ on:
     branches:
       - main
     paths:
-      - "tools/verify_fuel_slice0_bench_harness.py"
-      - "tools/verify_fuel_slice0_bench_results.py"
-      - "source/minimal_os/fuel/**"
-      - "tests/static/fuel_slice0_bench_vectors.csv"
-      - "maps/bench/fuel_slice0_bench_results.csv"
-      - "docs/bench/FUEL_SLICE0_BENCH_RESULTS.md"
-      - "docs/bench/FUEL_SLICE0_BENCH_EXECUTION_CHECKLIST.md"
+      - "7427/tools/verify_fuel_slice0_bench_harness.py"
+      - "7427/tools/verify_fuel_slice0_bench_results.py"
+      - "7427/source/minimal_os/fuel/**"
+      - "7427/tests/static/fuel_slice0_bench_vectors.csv"
+      - "7427/maps/bench/fuel_slice0_bench_results.csv"
+      - "7427/docs/bench/FUEL_SLICE0_BENCH_RESULTS.md"
+      - "7427/docs/bench/FUEL_SLICE0_BENCH_EXECUTION_CHECKLIST.md"
       - ".github/workflows/fuel-slice0-bench-verification.yml"
 
 permissions:
@@ -20,6 +20,7 @@ permissions:
 
 defaults:
   run:
+    working-directory: "7427"
     shell: bash
 
 jobs:
@@ -61,7 +62,7 @@ jobs:
           name: fuel-slice0-bench-verification-artifacts
           if-no-files-found: ignore
           path: |
-            maps/bench/fuel_slice0_bench_results.csv
-            docs/bench/FUEL_SLICE0_BENCH_RESULTS.md
-            docs/bench/FUEL_SLICE0_BENCH_EXECUTION_CHECKLIST.md
-            maps/bench/fuel_slice0_bench_execution_checklist.csv
+            7427/maps/bench/fuel_slice0_bench_results.csv
+            7427/docs/bench/FUEL_SLICE0_BENCH_RESULTS.md
+            7427/docs/bench/FUEL_SLICE0_BENCH_EXECUTION_CHECKLIST.md
+            7427/maps/bench/fuel_slice0_bench_execution_checklist.csv

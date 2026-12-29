@@ -5,7 +5,7 @@ on:
     branches:
       - "work/pseudo-source-development"
     paths:
-      - "tools/consolidate_branch_refs.py"
+      - "7427/tools/consolidate_branch_refs.py"
       - ".github/workflows/branch-consolidation.yml"
   workflow_dispatch:
 permissions:
@@ -14,6 +14,10 @@ permissions:
 concurrency:
   group: branch-consolidation-${{ github.repository }}
   cancel-in-progress: false
+defaults:
+  run:
+    working-directory: "7427"
+
 jobs:
   archive-and-prune:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[prune-stale-branches]')
@@ -37,5 +41,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: branch-consolidation-report
-          path: branch-consolidation-report.json
+          path: 7427/branch-consolidation-report.json
           if-no-files-found: warn

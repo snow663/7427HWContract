@@ -4,8 +4,8 @@ on:
     branches:
       - main
     paths:
-      - "pseudo-source/**"
-      - "docs/WORKING_STATE.md"
+      - "7427/pseudo-source/**"
+      - "7427/docs/WORKING_STATE.md"
       - ".github/workflows/pseudo-source-fast-validation.yml"
   workflow_dispatch:
 permissions:
@@ -13,6 +13,10 @@ permissions:
 concurrency:
   group: pseudo-source-fast-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    working-directory: "7427"
+
 jobs:
   quick-contracts:
     runs-on: ubuntu-latest
