@@ -11,6 +11,19 @@ they do not establish pin, register, firmware or electrical equivalence.
 | 7060–7427 hybrid | [7060-7427-hybrid/](7060-7427-hybrid/README.md) | $D8 port to 7427, comparative evidence, and cross-target analysis tools |
 | Black Box | [blackbox/](blackbox/README.md) | Black Box controller firmware/disassembly and PCB evidence |
 
+## Engineering objective
+
+Use the hash-identified factory ROM as the minimum reference for every
+algorithmic change (not calibration-only parameter changes). Preserve the
+factory-faithful baseline while independently evaluating alternatives against
+factory execution, intended mathematics, ideal physical predictions and
+measured real-world responses. Accept improvements only with defined accuracy,
+behavioral and deadline criteria, no unexplained regression, and the same or
+lower CPU workload on the target hardware. The
+[governing engineering policy](AGENTS.md#factory-baseline-and-engineering-improvement-policy)
+defines the comparison and evidence requirements; each controller retains its
+own baseline and hardware contract.
+
 ## Start here
 
 - [Native 7427 working state](7427/docs/WORKING_STATE.md)

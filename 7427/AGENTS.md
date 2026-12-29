@@ -60,6 +60,19 @@ factory admission, call and return addresses in the ROM audit as evidence
 for extension compatibility. Supplied extension bodies are outside stock
 reconstruction scope.
 
+# Factory baseline and algorithm changes
+
+Apply the repository-wide [factory baseline and engineering improvement policy](../AGENTS.md#factory-baseline-and-engineering-improvement-policy).
+Stock hash-identified BMHM is the native 7427 algorithmic and timing reference;
+calibration values are separately controlled inputs, not a substitute for
+algorithm verification. Preserve the independent factory-faithful Phase 1
+representation and all source/admission gates. Evaluate deliberate replacement
+algorithms in a separate derivative against stock behavior, the intended
+mathematics, ideal physical predictions and measured results. Require
+operation-specific accuracy evidence, deadline compliance and same-or-lower CPU
+workload before declaring an improvement. The existing injector-ASIC command
+boundary and physical qualification limits remain in force.
+
 # Address-register maintenance
 
 Use the four 7427-local workbooks as address/role references alongside the ROM-backed
