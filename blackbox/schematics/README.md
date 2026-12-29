@@ -127,3 +127,7 @@ standard libraries installed. The PDF was inspected after rendering.
 These checks establish connectivity, not analog performance or SAE compliance.
 No SPICE simulation, hardware measurements, PCB layout, or PCM flash trial
 has been performed.
+
+## CPU reference package pinouts
+
+The owner reported a centered pin-1 index. Two opposite lead rows of the subsequent board photograph were independently counted at 33 leads each, consistent with the 132-pin QFP package. Use the [132-pin reference diagram](MC68332_QFP132_pinout.svg) and [pin table](MC68332_QFP132_pins.csv) for the next continuity checks. The drawing is oriented with the pin-1 index at bottom center as in the photograph. In the standard MC68332, QSPI pins are 43–49; start with 43–46. The [144-pin drawing](MC68332_QFP144_pinout.svg) is retained only as a generic comparison, not the physical target. The exact GM CPU pin functions and select wiring still require continuity and passive measurements. Source: [Motorola MC68332 User's Manual, Figure 3-2](https://www.nxp.com/docs/en/user-guide/MC68332UM.pdf#page=28).
