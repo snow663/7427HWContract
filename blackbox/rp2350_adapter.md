@@ -2,6 +2,8 @@
 
 Owner inventory and constraints: RP2350 board and LM317 regulators on hand. The dedicated adapter is **bench-only**; the GT60 remains available for vehicle diagnostics. Start with wired USB and the existing PCM bench supply. The physical PCM, board pinout, components and new adapter have not been tested. The circuits below are candidate designs, not a qualified schematic.
 
+**Schematic revision 0.1:** [printable circuit, KiCad source, BOM and verification](schematics/README.md). The schematic is the build candidate for the preferred LM317 option: it adds a discrete Q3/R3 current limiter, uses R1 = 118 Ω and R2 = 620 Ω, 22 Ω output resistance, and powers the LM393 from the fused bench rail. The alternatives and previously proposed values below remain as design history; follow the revision-specific schematic and bring-up tests for construction.
+
 ## Architecture and software references
 
 ```text
