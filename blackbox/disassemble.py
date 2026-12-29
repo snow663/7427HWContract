@@ -15,6 +15,10 @@ import struct
 import reference as ref
 import replay_reset as boot
 import serial_trace as serial
+import frames
+import grids
+import input_path
+import switches
 
 ROOT = ref.ROOT / "disassembly"
 ROUNDS = 512
@@ -37,9 +41,9 @@ STRUCTURES = (
     (0x23B82, 0x23B88, "app_tag"),
     (0x40000, 0x40400, "app_vectors"),
     (0x56C10, 0x56C20, "irq_callback_list"),
-)
-# Non-executed seeds are limited to the reviewed reset, scheduler and I/O
-# functions. Other named interfaces remain in the index without a body.
+) + switches.regions()
+# Named interfaces stay in the index without a body. Direct-call frames
+# require a reachable witness in the static walk, even if already named.
 WINDOWS = ((0x800, 0x8B6), (0xA36, 0xA40), (0xA50, 0xA56),
            (0x1396, 0x1556), (0x16DC, 0x1796), (0x1AF0, 0x1B4A),
            (0x208E, 0x209C), (0x207FE, 0x20874), (0x256D4, 0x66F14))
@@ -54,7 +58,13 @@ REGS = {0x9000: "VPW status / data / control", 0x9001: "VPW data lane",
         0xB35E: "RX boundary", 0xB362: "RX cursor", 0xB366: "RX full",
         0xACE0: "active QSPI descriptor", 0xACD8: "QSPI queue count",
         0xCE86: "scheduled task", 0xCE8A: "scheduler work flag",
-        0xCE8C: "ready list head", 0xCE90: "scheduler SP", 0x9D6E: "software tick"}
+        0xCE8C: "ready list head", 0xCE90: "scheduler SP", 0x9D6E: "software tick",
+        0xA4BE: "last four-input report tick", 0xA4C0: "last reported input code",
+        0xADC6: "decoded input code", 0xAE2A: "two-stage state byte",
+        0xB37E: "four-input report byte", 0xB3B0: "pending count"}
+for channel, bit in enumerate(input_path.BITS):
+    REGS[0xADC8 + channel] = f"accepted C000 bit {bit} active low"
+    REGS[0xADCC + channel] = f"previous C000 bit {bit} active low"
 
 
 def hx(n):
@@ -72,6 +82,15 @@ class QuietBoot(boot.ColdBoot):
         self.runs = defaultdict(list)
         self.sums = []
         self.first = {}
+        self.selectors = Counter()
+        self.selector_first = {}
+        self.ae2a_states = []
+        self.expected_jump = None
+        self.grid_reads = defaultdict(list)
+        self.grid_pending = None
+        self.stage_count = Counter()
+        self.stage_log = []
+        self.last_stage = {}
         super().__init__(data)
 
     def until_idle(self, entry, limit):
@@ -80,6 +99,24 @@ class QuietBoot(boot.ColdBoot):
         super().until_idle(entry, max(limit, 750000))
 
     def instruction(self, cpu, pc, size, context):
+        if self.expected_jump is not None:
+            ref.require(pc == self.expected_jump, "unexpected jump destination " + hx(pc))
+            self.expected_jump = None
+        if pc in switches.SITES:
+            s = switches.SITES[pc]
+            i = cpu.reg_read(self.reg.UC_M68K_REG_D0 + s.dn) & 65535
+            self.expected_jump = s.dest(self.data, i)
+            ref.require(self.last == pc - 8 and
+                        cpu.reg_read(self.reg.UC_M68K_REG_A0 + s.an) == self.expected_jump,
+                        "switch load at " + hx(pc))
+            self.selectors[pc, i] += 1
+            self.selector_first.setdefault((pc, i), self.round)
+            if pc in (0x34530, 0x34A7C):
+                self.ae2a_states.append((self.round, pc, i))
+        if pc in grids.HELPERS or pc in grids.RETURNS:
+            grids.track(self, cpu, pc)
+        if pc in input_path.STAGES:
+            input_path.observe_point(self, pc)
         if self.last is not None:
             self.next_pc[self.last].add(pc)
         self.first.setdefault(pc, self.round)
@@ -120,6 +157,7 @@ def observe(data):
     ref.require(f.sent == [(7, bytes.fromhex("A8 53 10 04"))], "quiet output")
     ref.require(len(f.tasks) == 10 and len({task[1] for task in f.tasks}) == 10, "tasks")
     ref.require(f.cpu.mem_read(0, ref.SIZE) == data, "image changed")
+    ref.require(f.expected_jump is None, "interrupted switch")
     return f
 
 
@@ -246,6 +284,10 @@ def walk(data, trace, seeds):
         occupied[pc:end] = bytes([1]) * op.size
         code[pc] = op
         queue.extend(successors(pc, op))
+        if pc in switches.SITES:
+            queue.extend(switches.targets(data, pc))
+        if op.flow == "call" and op.target in frames.REVIEWED and pc == frames.REVIEWED[op.target][0]:
+            queue.append(op.target)
     return dict(sorted(code.items())), gaps
 
 
@@ -341,11 +383,11 @@ def relation(pc, trace, code):
     return "observed" if pc in trace.first else "static" if pc in code else "outside"
 
 
-def refs(trace, code, syms):
+def refs(data, trace, code, syms):
     names = {pc: r["label"] for pc, r in syms.items()}
     calls, jumps = [], []
     routine = {pc for pc in syms if syms[pc]["kind"] != "block"}
-    # Recorded indirect edges are only those seen in the quiet run.
+    # Record separate evidence for the instruction, the edge and the body.
     for pc, op in code.items():
         if op.flow in ("branch", "jump") and op.target is not None:
             if op.target in code:
@@ -353,6 +395,8 @@ def refs(trace, code, syms):
         if op.flow == "call" or (op.flow == "jump" and op.target is None):
             targets = ([op.target] if op.target is not None
                        else sorted(trace.next_pc.get(pc, ())) or [None])
+            if pc in switches.SITES:
+                targets = sorted(set(switches.targets(data, pc)))
             for dest in targets:
                 if dest is not None:
                     if op.flow == "call":
@@ -362,6 +406,9 @@ def refs(trace, code, syms):
                 row = dict(pc=ref.addr(pc), op=op.name, via=op.args or "absolute",
                            target=ref.addr(dest) if dest is not None else "",
                            evidence=relation(pc, trace, code))
+                if op.flow == "jump":
+                    row["edge"] = ("observed" if dest in trace.next_pc.get(pc, ()) else
+                                   "table" if dest is not None else "unresolved")
                 (calls if op.flow == "call" else jumps).append(row)
     for pc in routine - syms.keys():
         names[pc] = ("sub_" if pc in code else "ext_") + f"{pc:06X}"
@@ -427,17 +474,29 @@ NOTES = {
     0x20802: "A7 gets the longword stored at the table base",
     0x20848: "A0 gets the address of the vector table",
     0x20866: "Load the startup pointer from the ROM constant",
+    0x34524: "Unsigned indices above 15 skip the first dispatch",
+    0x346C2: "State 17 is a valid index for the second dispatch",
+    0x34A00: "State 16 selects the second table only",
+    0x34A70: "Reload the state after processing the first case",
     0x426EA: "First port initialization word",
+    0x482EC: "Report previous values before this round's decode",
+    0x48492: "Run the decoder when the byte at 0148ED is zero",
+    0x4EAA2: "This donor uses a minimum interval of 16 software ticks",
+    0x4EAEA: "Item 4 sets bit 4 at B3AD",
     0x56B24: "Publish the outgoing stack",
     0x56B26: "Adopt the incoming stack",
     0x56C00: "Callbacks depend on which stub ran",
     0x5CFB2: "Clear 30 words in the RX record area",
+    0x5C44E: "Patterns 0 through 2 go directly to code zero",
+    0x5C454: "The first valid longword is at 023774",
     0x5E518: "A0 gets the start from the second segment table",
     0x5E520: "D0 gets a byte count, unlike the inclusive end in the boot table",
     0x5EBE2: "Post the descriptor completion event",
     0x5EC88: "Set SPE to begin the transfer",
     0x61540: "First byte and control field",
     0x61560: "Send the previously held byte",
+    0x61BFE: "Already pending items leave the count unchanged",
+    0x61C28: "Clamp the byte count on overflow",
     0x627FA: "Negative count can put the current task to sleep",
     0x6313C: "Source word is zero, leaving TE and RE clear",
     0x6343A: "One direct call before the timer interrupts begin",
@@ -448,7 +507,14 @@ NOTES = {
     0x64E70: "Initial saved frame pointer",
     0x64E72: "Select the short context restore path",
     0x64E76: "Publish the saved stack at task object +4",
+    0x651D6: "The quiet run skips all five checks",
+    0x6530A: "First signed row with eight fractional bits retained",
+    0x65314: "Blend the two signed rows using the low byte of D1",
+    0x65376: "First unsigned word row with eight fractional bits retained",
+    0x65380: "Blend the two unsigned rows before rounding to a word",
     0x653D6: "Idle boundary used for the modeled interrupts",
+    0x65592: "First unsigned byte row with eight fractional bits retained",
+    0x6559C: "Blend the two unsigned rows before rounding to a byte",
 }
 
 
@@ -460,7 +526,14 @@ def comments(pc, op, names, trace):
         notes.append(hx(op.target))
     if op.flow in ("call", "jump") and op.target is None:
         dests = sorted(trace.next_pc.get(pc, ()))
-        notes.append("seen -> " + " / ".join(names[p] for p in dests) if dests else "indirect, open")
+        if pc in switches.SITES:
+            s = switches.SITES[pc]
+            seen = [str(i) for i in s.indices() if trace.selectors[pc, i]]
+            notes.append(f"cases {s.low}..{s.high} ({s.basis}) at {hx(s.slot(s.low))}")
+            if seen:
+                notes.append("seen indices " + ", ".join(seen))
+        else:
+            notes.append("seen -> " + " / ".join(names[p] for p in dests) if dests else "indirect, open")
     if op.name == "movea.l" and op.args.startswith("#$"):
         ptr = int(op.args.split(",")[0][2:], 16)
         if ptr in names:
@@ -520,7 +593,8 @@ def index(syms, pages, where, trace, code):
            "replay. **S** marks static decoding only. A named interface without a listing has "
            "an established role and no body in this pass.", "",
            "[Method and limits](README.md) · [All entry points](entries.csv) · [Calls](calls.csv) · "
-           "[Computed jumps](jumps.csv) · [Table instructions](tables.csv) · [Task frames](tasks.csv)", "",
+           "[Indexed jumps](switches.md) · [Input path](inputs.md) · "
+           "[Grids](grids.csv) · [Checked routines](frames.csv) · [Table instructions](tables.csv) · [Task frames](tasks.csv)", "",
            "## Listings", "", "| Window | First PC | Last PC | Instructions | Reached | Code bytes |",
            "|---|---|---|---:|---:|---:|"]
     for r in pages:
@@ -540,14 +614,20 @@ def index(syms, pages, where, trace, code):
 
 def build(data, trace):
     syms = symbols()
-    seeds = [p for p, r in syms.items() if r["kind"] in ("vector", "task", "routine")]
+    seeds = [p for p, r in syms.items() if r["kind"] in ("vector", "task", "routine")
+             and p not in frames.REVIEWED]
     code, gaps = walk(data, trace, seeds)
     check_flow(trace, code, gaps, syms)
+    switches.validate(data, code, trace)
     task_rows = analyze_tasks(data, trace, code, syms)
     segment_rows = segment_checks(data, trace)
     table_rows = table_sites(code, trace, segment_rows)
-    names, routines, calls, jumps = refs(trace, code, syms)
+    names, routines, calls, jumps = refs(data, trace, code, syms)
     outputs, where, pages = listings(code, trace, syms, names, routines)
+    frame_rows = frames.frame_rows(data, code, names, where, successors)
+    grid_rows = grids.grid_rows(code, trace, names, segment_rows, successors)
+    cases = switches.case_rows(data, trace, names, where)
+    outputs["switches.md"] = switches.report(data, trace, code, names, where)
     hits = Counter(int(c["target"], 16) for c in calls if c["target"])
     entries = []
     for p in sorted(routines):
@@ -556,6 +636,9 @@ def build(data, trace):
                             call_sites=hits[p], listing=where.get(p, "")))
     partition = spans(code, trace)
     for filename, rows in (("entries", entries), ("calls", calls), ("jumps", jumps),
+                           ("cases", cases), ("frames", frame_rows), ("grids", grid_rows),
+                           ("input_cases", input_path.exercise(data)),
+                           ("input_trace", input_path.quiet_rows(trace)),
                            ("tasks", task_rows), ("segment_checks", segment_rows),
                            ("tables", table_rows), ("spans", partition)):
         outputs[filename + ".csv"] = ref.table(rows)
@@ -573,6 +656,12 @@ def build(data, trace):
                    call_instructions=sum(op.flow == "call" for op in code.values()),
                    call_edges=len(calls), indirect_jump_sites=len({j["pc"] for j in jumps}),
                    unresolved_indirect_jumps=sum(not j["target"] for j in jumps),
+                   grid_sites=len({r["caller"] for r in grid_rows}),
+                   grid_executions=sum(r["visits"] for r in grid_rows),
+                   checked_frames=len(frame_rows), frame_starts=sum(r["instructions"] for r in frame_rows),
+                   switches=len(switches.SITES), switch_slots=len(cases),
+                   observed_slots=len(trace.selectors), switch_executions=sum(trace.selectors.values()),
+                   switch_edges=sum(int(j["pc"], 16) in switches.SITES for j in jumps),
                    table_sites=len(table_rows), table_executions=trace.tables,
                    tasks=len(task_rows), branches_outside_pass=[ref.addr(p) for p in sorted(gaps)])
     outputs["coverage.json"] = json.dumps(summary, indent=2) + "\n"

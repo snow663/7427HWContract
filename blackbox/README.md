@@ -8,7 +8,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 
 ## What is already mapped
 
-- [OS 16263425 disassembly](disassembly/README.md) covers 43,299 instructions in the first pass. The [symbol index](disassembly/index.md) links to the labeled listings. The [task map](disassembly/tasks.csv) includes all ten startup frames and seven measured repeat intervals.
+- [OS 16263425 disassembly](disassembly/README.md) covers 50,709 instructions in two passes. Follow the [four-input path](disassembly/inputs.md), [48 indexed jumps](disassembly/switches.md) or [grid lookups](disassembly/grids.csv). The [symbol index](disassembly/index.md) links to the labeled listings. The [task map](disassembly/tasks.csv) includes all ten startup frames and seven measured repeat intervals.
 - [Diagnostic comparison from reset](reset.md) follows five independent boots through the factory scheduler. The fixed `$35` comparison still ends in `$33`, early and after 32 modeled timer rounds. The `$3C` control returns OS 16263425.
 - [Flash bus access and programming voltage](flash_access.md) traces the factory SIM chip-select and Port F writes, compares the separate PCM Hammer Black Box kernel, and preserves the literal address evidence in [flash_accesses.csv](flash_accesses.csv).
 - [Flash reads and OS identification](readback.md) separates the stock identifier query, conditional block service and PCM Hammer RAM kernel. The [offline replay](replay_serial.py) checks three fixed messages against the donor, including one successful OS ID reply and one denied block read.

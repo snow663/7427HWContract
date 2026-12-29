@@ -154,7 +154,7 @@ loc_02587A:
 025880 R  4  move.w   -$4(a6), d0
 025884 R  4  move.w   $a1cc.w, d1
 025888 R  2  moveq    #$e, d2
-02588A R  6  jsr      sub_06536C
+02588A R  6  jsr      interpolate_u16_grid  ; $06536C
 025890 R  2  mulu.w   d0, d6
 025892 R  4  move.w   #$800, d2
 025896 R  2  divu.w   d2, d6
@@ -324,7 +324,10 @@ loc_025A5A:
 025A60 S  4  move.w   $a1b2.w, d0
 loc_025A64:
 025A64 R  2  moveq    #$14, d2
-025A66 R  6  jsr      sub_065588
+
+; Select CB5A or CA1A on different branches with a 20 byte stride
+blend_selected_byte_grid:
+025A66 R  6  jsr      interpolate_u8_grid  ; $065588
 025A6C R  4  andi.w   #$ff, d0
 025A70 R  4  movea.w  #$78, a4
 025A74 R  2  sub.w    a4, d0
@@ -357,7 +360,7 @@ loc_025AC2:
 025AC2 R  4  move.w   -$4(a6), d0
 025AC6 R  4  move.w   $9a3c.w, d1
 025ACA R  2  moveq    #$16, d2
-025ACC R  6  jsr      sub_065588
+025ACC R  6  jsr      interpolate_u8_grid  ; $065588
 025AD2 R  4  andi.w   #$ff, d0
 025AD6 R  2  sub.w    a4, d0
 025AD8 R  2  asl.w    #$3, d0
@@ -385,7 +388,7 @@ loc_025B04:
 loc_025B1C:
 025B1C R  4  move.w   -$4(a6), d1
 025B20 R  2  moveq    #$e, d2
-025B22 R  6  jsr      sub_065588
+025B22 R  6  jsr      interpolate_u8_grid  ; $065588
 025B28 R  2  move.b   d0, d5
 loc_025B2A:
 025B2A R  6  lea.l    $d30e.l, a0
@@ -405,7 +408,7 @@ loc_025B46:
 loc_025B5A:
 025B5A R  4  move.w   -$4(a6), d1
 025B5E R  2  moveq    #$1c, d2
-025B60 R  6  jsr      sub_065300
+025B60 R  6  jsr      interpolate_s16_grid  ; $065300
 025B66 R  4  andi.w   #$ff, d5
 025B6A R  2  sub.w    a4, d5
 025B6C R  2  asl.w    #$3, d5
@@ -454,7 +457,7 @@ loc_025BCE:
 025BDA S  6  lea.l    $d01c.l, a0
 025BE0 S  4  move.w   $a1cc.w, d1
 025BE4 S  2  moveq    #$10, d2
-025BE6 S  6  jsr      sub_065588
+025BE6 S  6  jsr      interpolate_u8_grid  ; $065588
 025BEC S  4  andi.w   #$ff, d0
 025BF0 S  2  sub.w    a4, d0
 025BF2 S  2  muls.w   d5, d0
@@ -587,7 +590,7 @@ loc_025D2A:
 025D38 S  4  move.w   #$b00, d1
 loc_025D3C:
 025D3C S  2  moveq    #$c, d2
-025D3E S  6  jsr      sub_065588
+025D3E S  6  jsr      interpolate_u8_grid  ; $065588
 025D44 S  4  andi.w   #$ff, d0
 025D48 S  2  sub.w    a4, d0
 025D4A S  2  asl.w    #$3, d0
@@ -668,7 +671,7 @@ loc_025E14:
 025E1A R  4  move.w   -$4(a6), d0
 025E1E R  4  move.w   -$2(a6), d1
 025E22 R  2  moveq    #$4, d2
-025E24 R  6  jsr      sub_065588
+025E24 R  6  jsr      interpolate_u8_grid  ; $065588
 025E2A R  4  andi.w   #$ff, d0
 025E2E R  2  sub.w    a4, d0
 025E30 R  2  asl.w    #$3, d0
@@ -1375,7 +1378,7 @@ loc_026630:
 026636 S  4  move.w   -$4(a6), d0
 02663A S  4  move.w   $a1cc.w, d1
 02663E S  2  moveq    #$16, d2
-026640 S  6  jsr      sub_065588
+026640 S  6  jsr      interpolate_u8_grid  ; $065588
 026646 S  4  andi.w   #$ff, d0
 02664A S  2  sub.w    a4, d0
 02664C S  2  asl.w    #$3, d0
@@ -1496,7 +1499,7 @@ loc_02678E:
 026794 R  4  move.w   -$4(a6), d0
 026798 R  4  move.w   $a1cc.w, d1
 02679C R  2  moveq    #$8, d2
-02679E R  6  jsr      sub_065588
+02679E R  6  jsr      interpolate_u8_grid  ; $065588
 0267A4 R  4  andi.w   #$ff, d0
 0267A8 R  2  sub.w    a4, d0
 0267AA R  2  asl.w    #$3, d0

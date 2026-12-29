@@ -347,7 +347,29 @@ loc_064536:
 064536 R  2  unlk     a6
 064538 R  2  rts
 
-; $06453A through $06459D omitted
+sub_06453A:
+06453A S  4  link.w   a6, #$fffe
+06453E S  4  tst.l    $2(a0)
+064542 S  2  beq.b    loc_064562
+064544 S  6  move.b   #$1, -$2(a6)
+06454A S  2  tst.b    (a0)
+06454C S  2  beq.b    loc_06455A
+06454E S  4  movea.l  $2(a0), a0
+064552 S  2  lsr.w    #$3, d0
+064554 S  4  tbls.w   (a0), d0
+064558 S  2  bra.b    loc_064568
+loc_06455A:
+06455A S  4  movea.l  $2(a0), a0
+06455E S  2  move.w   (a0), d0
+064560 S  2  bra.b    loc_064568
+loc_064562:
+064562 S  4  clr.b    -$2(a6)
+064566 S  2  clr.w    d0
+loc_064568:
+064568 S  2  unlk     a6
+06456A S  2  rts
+
+; $06456C through $06459D omitted
 
 sub_06459E:
 06459E R  2  clr.b    d4
@@ -998,7 +1020,23 @@ loc_064F0C:
 064F2C R  2  move.l   (a7)+, d1
 064F2E R  2  rts
 
-; $064F30 through $064F7F omitted
+sub_064F30:
+064F30 S  4  link.w   a6, #$0
+064F34 S  2  move.l   a1, -(a7)
+064F36 S  4  movea.l  -$4(a6), a2
+064F3A S  4  move.w   $a(a2), d0
+064F3E S  4  move.w   #$3400, d3
+064F42 S  2  cmp.w    d0, d3
+064F44 S  2  bls.b    loc_064F48
+064F46 S  2  move.l   d3, d0
+loc_064F48:
+064F48 S  2  sub.w    d3, d0
+064F4A S  2  lsr.w    #$3, d0
+064F4C S  8  tblu.w   $00C52A.l, d0
+064F54 S  2  unlk     a6
+064F56 S  2  rts
+
+; $064F58 through $064F7F omitted
 
 sub_064F80:
 064F80 R  2  move.l   a0, -(a7)
@@ -1014,7 +1052,17 @@ loc_064FA4:
 064FA4 R  2  movea.l  (a7)+, a0
 064FA6 R  2  rts
 
-; $064FA8 through $064FCF omitted
+sub_064FA8:
+064FA8 S  4  link.w   a6, #$fffc
+064FAC S  2  move.w   sr, -(a7)
+064FAE S  4  ori.w    #$700, sr
+064FB2 S  6  move.l   $fe14.w, -$4(a6)
+064FB8 S  6  andi.b   #$3f, -$4(a6)
+064FBE S  6  ori.b    #$40, -$4(a6)
+064FC4 S  6  move.l   -$4(a6), $fe14.w
+064FCA S  2  move.w   (a7)+, sr
+064FCC S  2  unlk     a6
+064FCE S  2  rts
 
 sub_064FD0:
 064FD0 R  2  move.l   a0, -(a7)
@@ -1048,7 +1096,19 @@ loc_065018:
 loc_06501E:
 06501E R  2  rts
 
-; $065020 through $06506F omitted
+sub_065020:
+065020 S  4  link.w   a6, #$fffc
+065024 S  2  move.w   sr, -(a7)
+065026 S  4  ori.w    #$700, sr
+06502A S  6  move.l   $fe14.w, -$4(a6)
+065030 S  6  andi.b   #$fc, -$2(a6)
+065036 S  6  ori.b    #$1, -$2(a6)
+06503C S  6  move.l   -$4(a6), $fe14.w
+065042 S  2  move.w   (a7)+, sr
+065044 S  2  unlk     a6
+065046 S  2  rts
+
+; $065048 through $06506F omitted
 
 sub_065070:
 065070 R  6  tst.b    $148f7.l
@@ -1114,14 +1174,15 @@ clear_tx:
 
 ; $065138 through $0651D1 omitted
 
-sub_0651D2:
+; Call five related checks when 9E00 is clear
+run_five_checks:
 0651D2 R  4  tst.b    $9e00.w
-0651D6 R  2  bne.b    loc_0651F6
-0651D8 S  6  jsr      ext_04D554
-0651DE S  6  jsr      ext_04C3B2
-0651E4 S  6  jsr      ext_04C9B2
-0651EA S  6  jsr      ext_04E072
-0651F0 S  6  jsr      ext_04E246
+0651D6 R  2  bne.b    loc_0651F6  ; The quiet run skips all five checks
+0651D8 S  6  jsr      check_9db2_group  ; $04D554
+0651DE S  6  jsr      check_9dca_group  ; $04C3B2
+0651E4 S  6  jsr      check_9dda_group  ; $04C9B2
+0651EA S  6  jsr      check_9f5c_group  ; $04E072
+0651F0 S  6  jsr      check_a3b1_group  ; $04E246
 loc_0651F6:
 0651F6 R  2  rts
 
@@ -1165,15 +1226,16 @@ sub_065290:
 
 ; $0652B6 through $0652FF omitted
 
-sub_065300:
+; Blend two rows of signed words using D0 and D1 as coordinates
+interpolate_s16_grid:
 065300 R  2  move.w   d1, d3
 065302 R  2  lsr.w    #$8, d3
 065304 R  2  mulu.w   d2, d3
 065306 R  2  adda.l   d3, a0
 065308 R  2  move.w   d0, d3
-06530A R  4  tblsn.w  (a0), d0
+06530A R  4  tblsn.w  (a0), d0  ; First signed row with eight fractional bits retained
 06530E R  6  tblsn.w  (a0,d2.w), d3
-065314 R  4  tbls.l   d0:d3, d1
+065314 R  4  tbls.l   d0:d3, d1  ; Blend the two signed rows using the low byte of D1
 065318 R  6  addi.l   #$80, d1
 06531E R  2  asr.l    #$8, d1
 065320 R  2  move.l   d1, d0
@@ -1197,15 +1259,16 @@ loc_065350:
 loc_06536A:
 06536A R  2  rts
 
-sub_06536C:
+; Blend two rows of unsigned words with a byte stride in D2
+interpolate_u16_grid:
 06536C R  2  move.w   d1, d3
 06536E R  2  lsr.w    #$8, d3
 065370 R  2  mulu.w   d2, d3
 065372 R  2  adda.l   d3, a0
 065374 R  2  move.w   d0, d3
-065376 R  4  tblun.w  (a0), d0
+065376 R  4  tblun.w  (a0), d0  ; First unsigned word row with eight fractional bits retained
 06537A R  6  tblun.w  (a0,d2.w), d3
-065380 R  4  tblu.l   d0:d3, d1
+065380 R  4  tblu.l   d0:d3, d1  ; Blend the two unsigned rows before rounding to a word
 065384 R  6  addi.l   #$80, d1
 06538A R  2  lsr.l    #$8, d1
 06538C R  2  move.l   d1, d0
@@ -1361,15 +1424,16 @@ loc_065562:
 
 ; $065564 through $065587 omitted
 
-sub_065588:
+; Blend two rows of unsigned bytes with a byte stride in D2
+interpolate_u8_grid:
 065588 R  2  move.w   d1, d3
 06558A R  2  lsr.w    #$8, d3
 06558C R  2  mulu.w   d2, d3
 06558E R  2  adda.l   d3, a0
 065590 R  2  move.w   d0, d3
-065592 R  4  tblun.b  (a0), d0
+065592 R  4  tblun.b  (a0), d0  ; First unsigned byte row with eight fractional bits retained
 065596 R  6  tblun.b  (a0,d2.w), d3
-06559C R  4  tblu.w   d0:d3, d1
+06559C R  4  tblu.w   d0:d3, d1  ; Blend the two unsigned rows before rounding to a byte
 0655A0 R  4  addi.w   #$80, d1
 0655A4 R  2  lsr.w    #$8, d1
 0655A6 R  2  move.w   d1, d0
@@ -1392,7 +1456,18 @@ sub_0655EE:
 06560C R  2  or.b     d3, d0
 06560E R  2  rts
 
-; $065610 through $065697 omitted
+sub_065610:
+065610 S  4  link.w   a6, #$fffc
+065614 S  2  move.w   sr, -(a7)
+065616 S  4  ori.w    #$700, sr
+06561A S  6  move.l   $fe14.w, -$4(a6)
+065620 S  6  andi.b   #$3f, -$4(a6)
+065626 S  6  move.l   -$4(a6), $fe14.w
+06562C S  2  move.w   (a7)+, sr
+06562E S  2  unlk     a6
+065630 S  2  rts
+
+; $065632 through $065697 omitted
 
 sub_065698:
 065698 R  2  move.l   d0, -(a7)
@@ -1401,9 +1476,9 @@ sub_065698:
 0656A2 R  2  beq.b    loc_0656B6
 0656A4 S  4  tst.b    $be98.w
 0656A8 S  2  beq.b    loc_0656B0
-0656AA S  6  jsr      ext_05B468
+0656AA S  6  jsr      sub_05B468
 loc_0656B0:
-0656B0 S  6  jsr      ext_05D0A8
+0656B0 S  6  jsr      sub_05D0A8
 loc_0656B6:
 0656B6 R  2  move.l   (a7)+, d0
 0656B8 R  2  rts
@@ -1533,7 +1608,14 @@ sub_0658B0:
 0658C8 R  6  jsr      sub_05C33C
 0658CE R  2  rts
 
-; $0658D0 through $0658EF omitted
+sub_0658D0:
+0658D0 S  4  movem.l  d0/a0, -(a7)
+0658D4 S  6  move.l   $23084.l, d0
+0658DA S  6  movea.l  $23080.l, a0
+0658E0 S  6  jsr      sum_words_unrolled  ; $064600
+0658E6 S  4  sub.w    d0, $bea4.w
+0658EA S  4  movem.l  (a7)+, d0/a0
+0658EE S  2  rts
 
 sub_0658F0:
 0658F0 R  4  link.w   a6, #$fff8
@@ -1856,7 +1938,16 @@ sub_065E22:
 065E32 R  4  clr.b    $b47a.w
 065E36 R  2  rts
 
-; $065E38 through $065E63 omitted
+; $065E38 through $065E4D omitted
+
+sub_065E4E:
+065E4E S  4  link.w   a6, #$fffc
+065E52 S  6  move.l   $9d20.w, -$4(a6)
+065E58 S  4  tst.b    -$4(a6)
+065E5C S  2  sne.b    d0
+065E5E S  2  neg.b    d0
+065E60 S  2  unlk     a6
+065E62 S  2  rts
 
 sub_065E64:
 065E64 R  4  clr.l    $9d20.w
@@ -2113,9 +2204,10 @@ sub_0661CA:
 
 ; $0661D8 through $0661E5 omitted
 
-sub_0661E6:
+; Call 051690 and the change-report routine from the two-tick job
+run_change_reports:
 0661E6 R  6  jsr      sub_051690
-0661EC R  6  jsr      sub_04E968
+0661EC R  6  jsr      update_change_reports  ; $04E968
 0661F2 R  2  rts
 
 sub_0661F4:

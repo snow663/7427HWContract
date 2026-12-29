@@ -3,7 +3,8 @@
 ; Only instruction starts in this 16 KiB window are listed.
 ; PC   M  N  Instruction
 
-sub_0344C2:
+; Update AE2A then select a second path using the reloaded byte
+step_ae2a:
 0344C2 R  4  movem.l  d0-d2/d5, -(a7)
 0344C6 R  2  movea.l  a0, a3
 0344C8 R  6  btst.b   #$0, $a6b4.w
@@ -23,26 +24,29 @@ loc_0344E6:
 0344F6 R  6  btst.b   #$5, $baa2.w
 0344FC R  2  beq.b    loc_034506
 loc_0344FE:
-0344FE S  6  move.b   #$1, $ae2a.w
+0344FE S  6  move.b   #$1, $ae2a.w  ; two-stage state byte
 034504 S  2  bra.b    loc_03451A
 loc_034506:
 034506 R  6  btst.b   #$3, $aa88.w
 03450C R  2  bne.b    loc_03451A
 03450E R  6  btst.b   #$4, $aa88.w
 034514 R  2  bne.b    loc_03451A
-034516 R  4  clr.b    $ae2a.w
+034516 R  4  clr.b    $ae2a.w  ; two-stage state byte
 loc_03451A:
 03451A R  2  clr.w    d0
-03451C R  4  move.b   $ae2a.w, d0
+03451C R  4  move.b   $ae2a.w, d0  ; two-stage state byte
 034520 R  4  cmpi.w   #$f, d0
-034524 R  4  bhi.w    loc_034A6E
+034524 R  4  bhi.w    loc_034A6E  ; Unsigned indices above 15 skip the first dispatch
 034528 R  8  movea.l  $22f80(d0.w * 4), a2
-034530 R  2  jmp      (a2)  ; seen -> loc_034532 / loc_03457A / loc_0345FC
+
+; $AE2A before update selects a local case via D0.W and A2
+dispatch_ae2a_update:
+034530 R  2  jmp      (a2)  ; cases 0..15 (upper guard) at $022F80 / seen indices 0, 2, 3
 loc_034532:
 034532 R  6  btst.b   #$7, $aa88.w
 034538 R  2  beq.b    loc_03454E
 03453A R  2  moveq    #$2, d3
-03453C R  4  move.b   d3, $ae2a.w
+03453C R  4  move.b   d3, $ae2a.w  ; two-stage state byte
 034540 R  6  move.w   $aa96.w, $ae1c.w
 loc_034546:
 034546 R  4  clr.w    $ae1a.w
@@ -50,7 +54,7 @@ loc_034546:
 loc_03454E:
 03454E R  6  btst.b   #$6, $aa88.w
 034554 R  4  beq.w    loc_034A6E
-034558 S  6  move.b   #$a, $ae2a.w
+034558 S  6  move.b   #$a, $ae2a.w  ; two-stage state byte
 03455E S  2  clr.w    d0
 034560 S  4  move.b   $a358.w, d0
 034564 S 10  move.w   $f3aa(d0.w * 2), $ae22.w
@@ -60,18 +64,20 @@ loc_03457A:
 03457A R  6  btst.b   #$7, $aa88.w
 034580 R  2  beq.b    loc_03458C
 034582 S  2  moveq    #$4, d3
-034584 S  4  move.b   d3, $ae2a.w
+loc_034584:
+034584 S  4  move.b   d3, $ae2a.w  ; two-stage state byte
 034588 S  4  bra.w    loc_034A6E
 loc_03458C:
 03458C R  6  btst.b   #$6, $aa88.w
 034592 R  2  beq.b    loc_03459C
-034594 S  4  clr.b    $ae2a.w
+loc_034594:
+034594 S  4  clr.b    $ae2a.w  ; two-stage state byte
 034598 S  4  bra.w    loc_034A6E
 loc_03459C:
 03459C R  6  btst.b   #$7, $aa89.w
 0345A2 R  4  beq.w    loc_034A6E
 0345A6 R  2  moveq    #$3, d3
-0345A8 R  4  move.b   d3, $ae2a.w
+0345A8 R  4  move.b   d3, $ae2a.w  ; two-stage state byte
 0345AC R  2  moveq    #$4, d4
 0345AE R  4  cmp.b    $a362.w, d4
 0345B2 R  2  seq.b    d1
@@ -98,7 +104,7 @@ loc_0345C2:
 loc_0345FC:
 0345FC R  6  btst.b   #$7, $aa88.w
 034602 R  2  beq.b    loc_034668
-034604 S  6  move.b   #$5, $ae2a.w
+034604 S  6  move.b   #$5, $ae2a.w  ; two-stage state byte
 03460A S  6  move.w   $ae18.w, $ae26.w
 034610 S  2  moveq    #$4, d3
 034612 S  4  cmp.b    $a362.w, d3
@@ -126,6 +132,7 @@ loc_034652:
 loc_034654:
 034654 S  4  move.w   d0, $ae1e.w
 034658 S  4  add.w    $aa96.w, d0
+loc_03465C:
 03465C S  4  move.w   d0, $ae1c.w
 loc_034660:
 034660 S  4  clr.w    $ae20.w
@@ -133,10 +140,68 @@ loc_034660:
 loc_034668:
 034668 R  6  btst.b   #$6, $aa88.w
 03466E R  4  beq.w    loc_034A6E
-034672 S  6  move.b   #$7, $ae2a.w
+034672 S  6  move.b   #$7, $ae2a.w  ; two-stage state byte
 034678 S  4  bra.w    loc_034748
-
-; $03467C through $034747 omitted
+loc_03467C:
+03467C S  6  btst.b   #$7, $aa88.w
+034682 S  2  beq.b    loc_0346B8
+034684 S  6  move.b   #$9, $ae2a.w  ; two-stage state byte
+loc_03468A:
+03468A S  6  move.w   $ae18.w, $ae26.w
+034690 S  2  moveq    #$4, d3
+034692 S  4  cmp.b    $a362.w, d3
+034696 S  2  seq.b    d0
+034698 S  2  neg.b    d0
+03469A S  2  asl.b    #$2, d0
+03469C S  4  add.b    $a358.w, d0
+0346A0 S  4  andi.w   #$ff, d0
+0346A4 S  8  movea.l  $23942(d0.w * 4), a2
+0346AC S  4  move.w   (a2), $ae28.w
+0346B0 S  6  move.w   $aa96.w, $ae1c.w
+0346B6 S  2  bra.b    loc_034660
+loc_0346B8:
+0346B8 S  6  btst.b   #$6, $aa88.w
+0346BE S  4  beq.w    loc_034A6E
+0346C2 S  6  move.b   #$11, $ae2a.w  ; State 17 is a valid index for the second dispatch / two-stage state byte
+0346C8 S  4  bra.w    loc_034834
+loc_0346CC:
+0346CC S  6  btst.b   #$6, $aa88.w
+0346D2 S  2  beq.b    loc_0346DA
+0346D4 S  2  moveq    #$2, d3
+0346D6 S  4  bra.w    loc_034584
+loc_0346DA:
+0346DA S  6  btst.b   #$7, $aa89.w
+0346E0 S  4  beq.w    loc_034A6E
+0346E4 S  6  move.b   #$5, $ae2a.w  ; two-stage state byte
+0346EA S  2  moveq    #$4, d3
+0346EC S  4  cmp.b    $a362.w, d3
+0346F0 S  2  seq.b    d1
+0346F2 S  2  neg.b    d1
+0346F4 S  2  asl.b    #$2, d1
+0346F6 S  2  move.l   d1, d4
+0346F8 S  4  move.b   $a358.w, d0
+0346FC S  2  bls.b    loc_034700
+0346FE S  2  subq.b   #$1, d0
+loc_034700:
+034700 S  2  tst.b    d0
+034702 S  2  bls.b    loc_034706
+034704 S  2  subq.b   #$1, d0
+loc_034706:
+034706 S  2  add.b    d0, d4
+034708 S  4  andi.w   #$ff, d4
+03470C S  8  movea.l  $23942(d4.w * 4), a2
+034714 S  4  move.w   (a2), $ae26.w
+034718 S  4  add.b    $a358.w, d1
+03471C S  4  andi.w   #$ff, d1
+034720 S  8  movea.l  $23942(d1.w * 4), a2
+034728 S  4  move.w   (a2), $ae28.w
+03472C S  4  move.w   $ae1c.w, d0
+034730 S  4  add.w    $aa96.w, d0
+034734 S  4  bra.w    loc_03489A
+loc_034738:
+034738 S  6  btst.b   #$6, $aa88.w
+03473E S  4  beq.w    loc_034A6E
+034742 S  6  move.b   #$6, $ae2a.w  ; two-stage state byte
 loc_034748:
 034748 S  6  move.w   $ae18.w, $ae26.w
 03474E S  4  move.b   $a358.w, d0
@@ -152,13 +217,235 @@ loc_034748:
 034770 S  4  andi.w   #$ff, d0
 034774 S 10  move.w   $f3a4(d0.w * 2), $ae1c.w
 03477E S  4  bra.w    loc_034660
-
-; $034782 through $034A6D omitted
+loc_034782:
+034782 S  6  btst.b   #$6, $aa88.w
+034788 S  4  beq.w    loc_034A6E
+03478C S  6  move.b   #$8, $ae2a.w  ; two-stage state byte
+034792 S  4  bra.w    loc_034834
+loc_034796:
+034796 S  6  btst.b   #$6, $aa88.w
+03479C S  2  beq.b    loc_0347C2
+03479E S  6  move.b   #$c, $ae2a.w  ; two-stage state byte
+0347A4 S  2  clr.w    d0
+0347A6 S  4  move.b   $a358.w, d0
+0347AA S 10  move.w   $f3aa(d0.w * 2), $ae22.w
+0347B4 S 10  move.w   $f3a4(d0.w * 2), $ae24.w
+0347BE S  4  bra.w    loc_034546
+loc_0347C2:
+0347C2 S  6  btst.b   #$7, $aa88.w
+0347C8 S  4  bne.w    loc_034594
+0347CC S  4  move.w   $ae22.w, d2
+0347D0 S  4  cmp.w    $ae1a.w, d2
+0347D4 S  4  bhi.w    loc_034A6E
+0347D8 S  6  move.b   #$b, $ae2a.w  ; two-stage state byte
+0347DE S  2  moveq    #$4, d3
+0347E0 S  4  cmp.b    $a362.w, d3
+0347E4 S  2  seq.b    d1
+0347E6 S  2  neg.b    d1
+0347E8 S  2  asl.b    #$2, d1
+0347EA S  2  move.l   d1, d4
+0347EC S  4  move.b   $a358.w, d0
+0347F0 S  2  moveq    #$3, d5
+0347F2 S  2  cmp.b    d0, d5
+0347F4 S  2  bls.b    loc_0347F8
+0347F6 S  2  addq.b   #$1, d0
+loc_0347F8:
+0347F8 S  2  add.b    d0, d4
+0347FA S  4  andi.w   #$ff, d4
+0347FE S  8  movea.l  $23942(d4.w * 4), a2
+034806 S  4  move.w   (a2), $ae26.w
+03480A S  4  add.b    $a358.w, d1
+03480E S  4  andi.w   #$ff, d1
+034812 S  8  movea.l  $23942(d1.w * 4), a2
+03481A S  4  move.w   (a2), $ae28.w
+03481E S  4  move.w   d2, $ae20.w
+034822 S  4  bra.w    loc_034A6E
+loc_034826:
+034826 S  6  btst.b   #$6, $aa88.w
+03482C S  2  beq.b    loc_0348A6
+03482E S  6  move.b   #$d, $ae2a.w  ; two-stage state byte
+loc_034834:
+034834 S  6  move.w   $ae18.w, $ae26.w
+03483A S  4  move.b   $a358.w, d1
+03483E S  2  moveq    #$4, d3
+034840 S  4  cmp.b    $a362.w, d3
+034844 S  2  seq.b    d0
+034846 S  2  neg.b    d0
+034848 S  2  asl.b    #$2, d0
+03484A S  2  add.b    d1, d0
+03484C S  4  andi.w   #$ff, d0
+034850 S  8  movea.l  $23942(d0.w * 4), a2
+034858 S  4  move.w   (a2), $ae28.w
+03485C S  2  clr.l    d0
+03485E S  4  move.w   $ae20.w, d0
+034862 S  2  clr.l    d4
+034864 S  4  move.w   $ae1a.w, d4
+034868 S  2  sub.l    d0, d4
+03486A S  2  clr.l    d0
+03486C S  4  move.w   $ae1c.w, d0
+034870 S  2  sub.l    d4, d0
+034872 S  2  tst.l    d0
+034874 S  2  blt.b    loc_03487E
+034876 S  6  cmpi.l   #$ffff, d0
+03487C S  2  bls.b    loc_034880
+loc_03487E:
+03487E S  2  clr.w    d0
+loc_034880:
+034880 S  4  move.w   d0, $ae1e.w
+034884 S  4  andi.w   #$ff, d1
+034888 S 10  move.w   $f3a4(d1.w * 2), $ae24.w
+034892 S  4  move.w   $ae24.w, d0
+loc_034896:
+034896 S  4  add.w    $ae1e.w, d0
+loc_03489A:
+03489A S  4  bcc.w    loc_03465C
+03489E S  4  move.w   #$ffff, d0
+0348A2 S  4  bra.w    loc_03465C
+loc_0348A6:
+0348A6 S  6  btst.b   #$7, $aa88.w
+0348AC S  4  beq.w    loc_034A6E
+0348B0 S  6  move.b   #$f, $ae2a.w  ; two-stage state byte
+0348B6 S  4  bra.w    loc_03468A
+loc_0348BA:
+0348BA S  6  btst.b   #$7, $aa88.w
+0348C0 S  2  beq.b    loc_03491E
+0348C2 S  6  move.b   #$9, $ae2a.w  ; two-stage state byte
+0348C8 S  6  move.w   $ae18.w, $ae26.w
+0348CE S  2  moveq    #$4, d3
+0348D0 S  4  cmp.b    $a362.w, d3
+0348D4 S  2  seq.b    d0
+0348D6 S  2  neg.b    d0
+0348D8 S  2  asl.b    #$2, d0
+0348DA S  4  add.b    $a358.w, d0
+0348DE S  4  andi.w   #$ff, d0
+0348E2 S  8  movea.l  $23942(d0.w * 4), a2
+0348EA S  4  move.w   (a2), $ae28.w
+0348EE S  2  clr.l    d0
+0348F0 S  4  move.w   $ae20.w, d0
+0348F4 S  2  clr.l    d4
+0348F6 S  4  move.w   $ae1a.w, d4
+0348FA S  2  sub.l    d0, d4
+0348FC S  2  clr.l    d0
+0348FE S  4  move.w   $ae1c.w, d0
+034902 S  2  sub.l    d4, d0
+034904 S  2  tst.l    d0
+034906 S  2  blt.b    loc_034910
+034908 S  6  cmpi.l   #$ffff, d0
+03490E S  2  bls.b    loc_034912
+loc_034910:
+034910 S  2  clr.w    d0
+loc_034912:
+034912 S  4  move.w   d0, $ae1e.w
+034916 S  4  move.w   $aa96.w, d0
+03491A S  4  bra.w    loc_034896
+loc_03491E:
+03491E S  6  btst.b   #$6, $aa88.w
+034924 S  4  beq.w    loc_034A6E
+034928 S  6  move.b   #$11, $ae2a.w  ; two-stage state byte
+03492E S  6  move.w   $ae18.w, $ae26.w
+034934 S  4  move.b   $a358.w, d0
+034938 S  2  moveq    #$4, d3
+03493A S  4  cmp.b    $a362.w, d3
+03493E S  2  seq.b    d4
+034940 S  2  neg.b    d4
+034942 S  2  asl.b    #$2, d4
+034944 S  2  add.b    d0, d4
+034946 S  4  andi.w   #$ff, d4
+03494A S  8  movea.l  $23942(d4.w * 4), a0
+034952 S  4  move.w   (a0), $ae28.w
+034956 S  4  andi.w   #$ff, d0
+03495A S  8  movea.w  $f3a4(d0.w * 2), a0
+034962 S  4  move.w   a0, $ae24.w
+034966 S  4  move.w   a0, $ae1c.w
+03496A S  4  bra.w    loc_034660
+loc_03496E:
+03496E S  6  btst.b   #$7, $aa88.w
+034974 S  2  beq.b    loc_034980
+034976 S  6  move.b   #$a, $ae2a.w  ; two-stage state byte
+03497C S  4  bra.w    loc_034A6E
+loc_034980:
+034980 S  4  move.w   $ae1a.w, d1
+034984 S  4  cmp.w    $ae22.w, d1
+034988 S  4  bcs.w    loc_034A6E
+03498C S  6  move.b   #$d, $ae2a.w  ; two-stage state byte
+034992 S  2  moveq    #$4, d3
+034994 S  4  cmp.b    $a362.w, d3
+034998 S  2  seq.b    d1
+03499A S  2  neg.b    d1
+03499C S  2  asl.b    #$2, d1
+03499E S  2  move.l   d1, d4
+0349A0 S  4  move.b   $a358.w, d0
+0349A4 S  2  moveq    #$3, d2
+0349A6 S  2  cmp.b    d0, d2
+0349A8 S  2  bls.b    loc_0349AC
+0349AA S  2  addq.b   #$1, d0
+loc_0349AC:
+0349AC S  2  cmp.b    d0, d2
+0349AE S  2  bls.b    loc_0349B2
+0349B0 S  2  addq.b   #$1, d0
+loc_0349B2:
+0349B2 S  2  add.b    d0, d4
+0349B4 S  4  andi.w   #$ff, d4
+0349B8 S  8  movea.l  $23942(d4.w * 4), a2
+0349C0 S  4  move.w   (a2), $ae26.w
+0349C4 S  4  add.b    $a358.w, d1
+0349C8 S  4  andi.w   #$ff, d1
+0349CC S  8  movea.l  $23942(d1.w * 4), a2
+0349D4 S  4  move.w   (a2), $ae28.w
+0349D8 S  4  move.w   $ae1c.w, d0
+0349DC S  4  add.w    $ae24.w, d0
+0349E0 S  4  bra.w    loc_03489A
+loc_0349E4:
+0349E4 S  6  btst.b   #$7, $aa88.w
+0349EA S  4  beq.w    loc_034A6E
+0349EE S  6  move.b   #$e, $ae2a.w  ; two-stage state byte
+0349F4 S  4  bra.w    loc_03468A
+loc_0349F8:
+0349F8 S  6  btst.b   #$7, $aa88.w
+0349FE S  2  beq.b    loc_034A6E
+034A00 S  6  move.b   #$10, $ae2a.w  ; State 16 selects the second table only / two-stage state byte
+034A06 S  6  move.w   $ae18.w, $ae26.w
+034A0C S  2  moveq    #$4, d3
+034A0E S  4  cmp.b    $a362.w, d3
+034A12 S  2  seq.b    d0
+034A14 S  2  neg.b    d0
+034A16 S  2  asl.b    #$2, d0
+034A18 S  4  add.b    $a358.w, d0
+034A1C S  4  andi.w   #$ff, d0
+034A20 S  8  movea.l  $23942(d0.w * 4), a2
+034A28 S  4  move.w   (a2), $ae28.w
+034A2C S  2  clr.l    d0
+034A2E S  4  move.w   $ae20.w, d0
+034A32 S  2  clr.l    d4
+034A34 S  4  move.w   $ae1a.w, d4
+034A38 S  2  sub.l    d0, d4
+034A3A S  2  clr.l    d0
+034A3C S  4  move.w   $ae1c.w, d0
+034A40 S  2  sub.l    d4, d0
+034A42 S  2  tst.l    d0
+034A44 S  2  blt.b    loc_034A4E
+034A46 S  6  cmpi.l   #$ffff, d0
+034A4C S  2  bls.b    loc_034A50
+loc_034A4E:
+034A4E S  2  clr.w    d0
+loc_034A50:
+034A50 S  4  move.w   d0, $ae1e.w
+034A54 S  4  move.w   $aa96.w, d0
+034A58 S  4  add.w    $ae1e.w, d0
+034A5C S  2  bcc.b    loc_034A62
+034A5E S  4  move.w   #$ffff, d0
+loc_034A62:
+034A62 S  4  move.w   d0, $ae1c.w
+034A66 S  4  clr.w    $ae20.w
+034A6A S  4  clr.w    $ae1a.w
 loc_034A6E:
 034A6E R  2  clr.w    d0
-034A70 R  4  move.b   $ae2a.w, d0
+034A70 R  4  move.b   $ae2a.w, d0  ; Reload the state after processing the first case / two-stage state byte
 034A74 R  8  movea.l  $22fc0(d0.w * 4), a2
-034A7C R  2  jmp      (a2)  ; seen -> loc_034A7E / loc_034AB6 / loc_034B20
+
+; $AE2A after update selects a local case via D0.W and A2
+dispatch_ae2a_result:
+034A7C R  2  jmp      (a2)  ; cases 0..17 (layout) at $022FC0 / seen indices 0, 2, 3
 loc_034A7E:
 034A7E R  6  cmpi.b   #$4, $a362.w
 034A84 R  2  seq.b    d0
@@ -166,8 +453,12 @@ loc_034A7E:
 034A88 R  2  asl.b    #$2, d0
 034A8A R  4  add.b    $a358.w, d0
 034A8E R  2  bra.b    loc_034AA2
-
-; $034A90 through $034AA1 omitted
+loc_034A90:
+034A90 S  6  cmpi.b   #$4, $a362.w
+034A96 S  2  seq.b    d0
+034A98 S  2  neg.b    d0
+034A9A S  2  asl.b    #$2, d0
+034A9C S  6  add.b    $148f9.l, d0
 loc_034AA2:
 034AA2 R  4  andi.w   #$ff, d0
 034AA6 R  8  movea.l  $23942(d0.w * 4), a2
@@ -327,7 +618,7 @@ loc_034C3C:
 034C40 R  4  move.b   d0, $a48f.w
 034C44 R  6  move.b   d0, $ffb36b.l
 034C4A R  2  moveq    #$6, d0
-034C4C R  6  jsr      sub_061BDE
+034C4C R  6  jsr      mark_item_pending  ; $061BDE
 034C52 R  6  move.w   $9d6e.w, $a48c.w  ; software tick
 loc_034C58:
 034C58 R  6  move.w   $a490.w, -$2(a6)
@@ -350,7 +641,7 @@ loc_034C8E:
 034C94 S  4  bclr.b   #$1, (a0)
 loc_034C98:
 034C98 S  2  moveq    #$b, d0
-034C9A S  6  jsr      sub_061BDE
+034C9A S  6  jsr      mark_item_pending  ; $061BDE
 034CA0 S  6  move.w   $9d6e.w, $a490.w  ; software tick
 034CA6 S  4  move.b   d1, $a492.w
 loc_034CAA:
@@ -406,7 +697,7 @@ loc_034D2E:
 034D32 S  4  move.b   d0, $a496.w
 034D36 S  6  move.b   d0, $ffb36c.l
 034D3C S  2  moveq    #$c, d0
-034D3E S  6  jsr      sub_061BDE
+034D3E S  6  jsr      mark_item_pending  ; $061BDE
 034D44 S  6  move.w   $9d6e.w, $a494.w  ; software tick
 loc_034D4A:
 034D4A R  6  move.w   $a498.w, -$2(a6)
@@ -480,7 +771,7 @@ loc_034DF2:
 034DF6 R  4  move.b   d0, $a49a.w
 034DFA R  6  move.b   d0, $ffb36d.l
 034E00 R  2  moveq    #$d, d0
-034E02 R  6  jsr      sub_061BDE
+034E02 R  6  jsr      mark_item_pending  ; $061BDE
 034E08 R  6  move.w   $9d6e.w, $a498.w  ; software tick
 loc_034E0E:
 034E0E R  6  move.w   $a4a0.w, -$2(a6)
@@ -557,7 +848,7 @@ loc_034EC6:
 034ECA S  4  move.b   d0, $a4a2.w
 034ECE S  6  move.b   d0, $ffb376.l
 034ED4 S  2  moveq    #$10, d0
-034ED6 S  6  jsr      sub_061BDE
+034ED6 S  6  jsr      mark_item_pending  ; $061BDE
 034EDC S  6  move.w   $9d6e.w, $a4a0.w  ; software tick
 loc_034EE2:
 034EE2 R  6  move.w   $a4ac.w, -$2(a6)
@@ -609,7 +900,7 @@ loc_034F5E:
 034F62 S  4  move.b   d0, $a4ae.w
 034F66 S  6  move.b   d0, $ffb37a.l
 034F6C S  2  moveq    #$12, d0
-034F6E S  6  jsr      sub_061BDE
+034F6E S  6  jsr      mark_item_pending  ; $061BDE
 034F74 S  6  move.w   $9d6e.w, $a4ac.w  ; software tick
 loc_034F7A:
 034F7A R  6  move.w   $a4b0.w, -$2(a6)
@@ -671,7 +962,7 @@ loc_035016:
 035022 S  8  move.b   -$2(a6), $ffb37b.l
 03502A S  8  move.b   -$1(a6), $ffb37c.l
 035032 S  2  moveq    #$9, d0
-035034 S  6  jsr      sub_061BDE
+035034 S  6  jsr      mark_item_pending  ; $061BDE
 03503A S  6  move.w   $9d6e.w, $a4b0.w  ; software tick
 loc_035040:
 035040 R  6  move.w   $a4c6.w, -$2(a6)
@@ -693,7 +984,7 @@ loc_035070:
 loc_03507A:
 03507A S  6  clr.b    $ffb380.l
 035080 S  2  moveq    #$16, d0
-035082 S  6  jsr      sub_061BDE
+035082 S  6  jsr      mark_item_pending  ; $061BDE
 035088 S  6  move.w   $9d6e.w, $a4c6.w  ; software tick
 03508E S  4  move.b   d1, $a4c8.w
 loc_035092:
@@ -716,7 +1007,7 @@ loc_0350C2:
 loc_0350CC:
 0350CC S  6  clr.b    $ffb381.l
 0350D2 S  2  moveq    #$5, d0
-0350D4 S  6  jsr      sub_061BDE
+0350D4 S  6  jsr      mark_item_pending  ; $061BDE
 0350DA S  6  move.w   $9d6e.w, $a4ca.w  ; software tick
 0350E0 S  4  move.b   d1, $a4cc.w
 loc_0350E4:
@@ -745,7 +1036,7 @@ loc_03511E:
 loc_03512A:
 03512A S  6  clr.b    $ffb382.l
 035130 S  2  moveq    #$17, d0
-035132 S  6  jsr      sub_061BDE
+035132 S  6  jsr      mark_item_pending  ; $061BDE
 035138 S  6  move.w   $9d6e.w, $a4ce.w  ; software tick
 03513E S  4  move.b   d1, $a4d0.w
 loc_035142:
@@ -770,7 +1061,7 @@ loc_035174:
 loc_035180:
 035180 R  6  clr.b    $ffb383.l
 035186 R  2  moveq    #$18, d0
-035188 R  6  jsr      sub_061BDE
+035188 R  6  jsr      mark_item_pending  ; $061BDE
 03518E R  6  move.w   $9d6e.w, $a4d2.w  ; software tick
 035194 R  4  move.b   d1, $a4d4.w
 loc_035198:
@@ -797,7 +1088,7 @@ loc_0351D0:
 loc_0351DC:
 0351DC S  6  clr.b    $ffb384.l
 0351E2 S  2  moveq    #$19, d0
-0351E4 S  6  jsr      sub_061BDE
+0351E4 S  6  jsr      mark_item_pending  ; $061BDE
 0351EA S  6  move.w   $9d6e.w, $a4d6.w  ; software tick
 0351F0 S  4  move.b   d1, $a4d8.w
 loc_0351F4:
@@ -827,7 +1118,7 @@ loc_035236:
 loc_035242:
 035242 S  6  clr.b    $ffb385.l
 035248 S  2  moveq    #$1a, d0
-03524A S  6  jsr      sub_061BDE
+03524A S  6  jsr      mark_item_pending  ; $061BDE
 035250 S  6  move.w   $9d6e.w, $a4da.w  ; software tick
 035256 S  4  move.b   d1, $a4dc.w
 loc_03525A:
@@ -1026,13 +1317,13 @@ loc_035464:
 035470 S  2  move.l   d6, d0
 035472 S  2  move.l   d7, d1
 035474 S  2  moveq    #$c, d2
-035476 S  6  jsr      sub_065588
+035476 S  6  jsr      interpolate_u8_grid  ; $065588
 03547C S  2  move.b   d0, d5
 03547E S  6  lea.l    $9e06.l, a0
 035484 S  4  move.w   -$4(a6), d0
 035488 S  4  move.w   -$2(a6), d1
 03548C S  2  moveq    #$c, d2
-03548E S  6  jsr      sub_065588
+03548E S  6  jsr      interpolate_u8_grid  ; $065588
 035494 S  2  cmp.b    d5, d0
 035496 S  2  bls.b    loc_03549A
 035498 S  2  move.b   d0, d5
@@ -1067,13 +1358,13 @@ loc_0354E6:
 0354EE S  2  move.l   d6, d0
 0354F0 S  2  move.l   d7, d1
 0354F2 S  2  moveq    #$c, d2
-0354F4 S  6  jsr      sub_065588
+0354F4 S  6  jsr      interpolate_u8_grid  ; $065588
 0354FA S  2  move.b   d0, d5
 0354FC S  6  lea.l    $99ee.l, a0
 035502 S  4  move.w   -$4(a6), d0
 035506 S  4  move.w   -$2(a6), d1
 03550A S  2  moveq    #$c, d2
-03550C S  6  jsr      sub_065588
+03550C S  6  jsr      interpolate_u8_grid  ; $065588
 035512 S  2  cmp.b    d5, d0
 035514 S  2  bls.b    loc_035518
 035516 S  2  move.b   d0, d5
@@ -1197,13 +1488,13 @@ loc_035650:
 035658 S  2  move.l   d6, d0
 03565A S  2  move.l   d7, d1
 03565C S  2  moveq    #$c, d2
-03565E S  6  jsr      sub_065588
+03565E S  6  jsr      interpolate_u8_grid  ; $065588
 035664 S  2  move.b   d0, d5
 035666 S  6  lea.l    $9e66.l, a0
 03566C S  4  move.w   -$4(a6), d0
 035670 S  4  move.w   -$2(a6), d1
 035674 S  2  moveq    #$c, d2
-035676 S  6  jsr      sub_065588
+035676 S  6  jsr      interpolate_u8_grid  ; $065588
 03567C S  2  cmp.b    d5, d0
 03567E S  2  bls.b    loc_035682
 035680 S  2  move.b   d0, d5
@@ -1237,13 +1528,13 @@ loc_0356B6:
 0356D4 S  2  move.l   d6, d0
 0356D6 S  2  move.l   d7, d1
 0356D8 S  2  moveq    #$c, d2
-0356DA S  6  jsr      sub_065588
+0356DA S  6  jsr      interpolate_u8_grid  ; $065588
 0356E0 S  2  move.b   d0, d5
 0356E2 S  6  lea.l    $9ec6.l, a0
 0356E8 S  4  move.w   -$4(a6), d0
 0356EC S  4  move.w   -$2(a6), d1
 0356F0 S  2  moveq    #$c, d2
-0356F2 S  6  jsr      sub_065588
+0356F2 S  6  jsr      interpolate_u8_grid  ; $065588
 0356F8 S  2  cmp.b    d5, d0
 0356FA S  2  bls.b    loc_0356FE
 0356FC S  2  move.b   d0, d5
@@ -2638,7 +2929,7 @@ loc_03742E:
 03744A S  2  bra.b    loc_037454
 loc_03744C:
 03744C S  2  moveq    #$2, d0
-03744E S  6  jsr      ext_0605C2
+03744E S  6  jsr      sub_0605C2
 loc_037454:
 037454 R  6  tst.b    $95b0.l
 03745A R  2  beq.b    loc_0374BA
@@ -2948,7 +3239,7 @@ work_16_ticks:
 loc_03782E:
 03782E R 10  cmpi.l   #$4145442a, $94000.l
 037838 R  2  bne.b    loc_037842
-03783A S  6  jsr      ext_055A48
+03783A S  6  jsr      sub_055A48
 037840 S  2  bra.b    loc_037848
 loc_037842:
 037842 R  6  jsr      sub_065E64
@@ -2977,31 +3268,31 @@ loc_037848:
 loc_0378BE:
 0378BE R  4  tst.b    $9d51.w
 0378C2 R  4  beq.w    loc_037972
-0378C6 S  6  jsr      ext_054580
+0378C6 S  6  jsr      sub_054580
 0378CC S  4  tst.b    $b4b2.w
 0378D0 S  2  beq.b    loc_0378DC
 0378D2 S  6  tst.b    $14026.l
 0378D8 S  4  bne.w    loc_03795E
 loc_0378DC:
 0378DC S  6  jsr      sub_05B142
-0378E2 S  6  jsr      ext_052B0C
+0378E2 S  6  jsr      sub_052B0C
 0378E8 S  6  tst.b    $148f7.l
 0378EE S  2  beq.b    loc_0378F6
-0378F0 S  6  jsr      ext_045428
+0378F0 S  6  jsr      sub_045428
 loc_0378F6:
 0378F6 S  6  btst.b   #$0, $a35c.w
 0378FC S  2  beq.b    loc_037926
-0378FE S  6  jsr      ext_050BE6
-037904 S  6  jsr      ext_058412
+0378FE S  6  jsr      sub_050BE6
+037904 S  6  jsr      sub_058412
 03790A S  6  tst.b    $148ee.l
 037910 S  2  beq.b    loc_037918
 037912 S  6  jsr      ext_05B5F8
 loc_037918:
 037918 S  6  tst.b    $148f6.l
 03791E S  2  beq.b    loc_037926
-037920 S  6  jsr      ext_05947A
+037920 S  6  jsr      sub_05947A
 loc_037926:
-037926 S  6  jsr      ext_05E1A0
+037926 S  6  jsr      sub_05E1A0
 03792C S  6  jsr      ext_064212
 037932 S  6  jsr      ext_064E3A
 037938 S  6  jsr      ext_065D34
@@ -3012,12 +3303,12 @@ loc_037926:
 037956 S  2  beq.b    loc_03795E
 037958 S  6  jsr      ext_05AB98
 loc_03795E:
-03795E S  6  jsr      ext_0538A8
+03795E S  6  jsr      sub_0538A8
 037964 S  2  bra.b    loc_037972
 loc_037966:
 037966 S  4  tst.b    $b43c.w
 03796A S  2  beq.b    loc_037972
-03796C S  6  jsr      ext_041B9C
+03796C S  6  jsr      sub_041B9C
 loc_037972:
 037972 R  6  jsr      sub_05334E
 037978 R  4  move.b   $9a96.w, d2
@@ -3203,7 +3494,7 @@ loc_037C6E:
 037C76 R  6  jsr      sub_04BB96
 037C7C R  4  tst.b    $ac14.w
 037C80 R  2  beq.b    loc_037C8A
-037C82 S  6  jsr      ext_044C00
+037C82 S  6  jsr      sub_044C00
 037C88 S  2  bra.b    loc_037C9C
 loc_037C8A:
 037C8A R  4  tst.b    $ac2d.w
@@ -3230,7 +3521,7 @@ loc_037CC6:
 loc_037CD2:
 037CD2 R  4  tst.b    $ac17.w
 037CD6 R  2  beq.b    loc_037CDE
-037CD8 S  6  jsr      ext_04A6AA
+037CD8 S  6  jsr      sub_04A6AA
 loc_037CDE:
 037CDE R  4  tst.b    $ac27.w
 037CE2 R  2  beq.b    loc_037CEA
@@ -3279,7 +3570,7 @@ loc_037D66:
 loc_037D72:
 037D72 R  4  tst.b    $ac13.w
 037D76 R  2  beq.b    loc_037D7E
-037D78 R  6  jsr      sub_0651D2
+037D78 R  6  jsr      run_five_checks  ; $0651D2
 loc_037D7E:
 037D7E R  4  tst.b    $ac24.w
 037D82 R  2  beq.b    loc_037D8A
@@ -3291,7 +3582,7 @@ loc_037D8A:
 loc_037D96:
 037D96 R  4  tst.b    $ac2c.w
 037D9A R  2  beq.b    loc_037DA2
-037D9C S  6  jsr      ext_05E8DA
+037D9C S  6  jsr      sub_05E8DA
 loc_037DA2:
 037DA2 R  4  tst.b    $ac28.w
 037DA6 R  2  bne.b    loc_037DAE
@@ -3306,7 +3597,7 @@ loc_037DBA:
 037DBE S  2  beq.b    loc_037DC6
 037DC0 S  6  move.b   #$1, $a5af.w
 loc_037DC6:
-037DC6 S  6  jsr      ext_05DD8E
+037DC6 S  6  jsr      sub_05DD8E
 loc_037DCC:
 037DCC R  6  jsr      sub_0631CA
 037DD2 R  6  jsr      sub_065C9A

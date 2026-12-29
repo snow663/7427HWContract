@@ -189,7 +189,7 @@ loc_0385E0:
 loc_0385EC:
 0385EC S  6  lea.l    $a73a.l, a0
 0385F2 S  2  moveq    #$a, d2
-0385F4 S  6  jsr      sub_065588
+0385F4 S  6  jsr      interpolate_u8_grid  ; $065588
 0385FA S  2  clr.w    d1
 0385FC S  2  move.b   d0, d1
 0385FE S  2  asl.w    #$7, d1
@@ -772,7 +772,7 @@ loc_038C82:
 038C8A S  4  move.w   #$300, d1
 loc_038C8E:
 038C8E S  2  moveq    #$12, d2
-038C90 S  6  jsr      sub_06536C
+038C90 S  6  jsr      interpolate_u16_grid  ; $06536C
 038C96 S  4  move.w   d0, $a984.w
 038C9A S  2  bra.b    loc_038CA4
 loc_038C9C:
@@ -878,7 +878,7 @@ loc_038DC0:
 038DC8 S  4  move.w   #$b00, d1
 loc_038DCC:
 038DCC S  2  moveq    #$22, d2
-038DCE S  6  jsr      sub_06536C
+038DCE S  6  jsr      interpolate_u16_grid  ; $06536C
 038DD4 S  2  move.w   d0, d6
 038DD6 S  4  add.w    $9ca0.w, d0
 038DDA S  4  cmpi.w   #$5400, d0
@@ -1462,18 +1462,41 @@ sub_039474:
 03948C R  2  beq.b    loc_039496
 03948E R  2  tst.b    d1
 039490 R  2  beq.b    loc_039496
+loc_039492:
 039492 S  2  moveq    #$4, d0
 039494 S  2  bra.b    loc_0394E2
 loc_039496:
 039496 R  4  andi.w   #$ff, d1
 03949A R  8  movea.l  $23b34(d1.w * 4), a2
-0394A2 R  2  jmp      (a2)  ; seen -> loc_0394A4
+
+; $A4FD selects a local case via D1.W and A2
+dispatch_a4fd:
+0394A2 R  2  jmp      (a2)  ; cases 0..4 (layout) at $023B34 / seen indices 0
 loc_0394A4:
 0394A4 R  2  cmp.b    d2, d5
 0394A6 R  2  bne.b    loc_0394E2
 0394A8 S  2  bra.b    loc_0394E0
-
-; $0394AA through $0394DF omitted
+loc_0394AA:
+0394AA S  6  btst.b   #$3, $a4ee.w
+0394B0 S  2  beq.b    loc_0394E2
+0394B2 S  2  moveq    #$2, d0
+0394B4 S  2  bra.b    loc_0394E2
+loc_0394B6:
+0394B6 S  6  btst.b   #$2, $a4ee.w
+0394BC S  2  beq.b    loc_0394CA
+0394BE S  2  moveq    #$3, d0
+0394C0 S  2  bra.b    loc_0394E2
+loc_0394C2:
+0394C2 S  6  btst.b   #$4, $a4ef.w
+0394C8 S  2  bne.b    loc_039492
+loc_0394CA:
+0394CA S  4  move.w   $a8ac.w, d1
+0394CE S  6  cmp.w    $e6a6.l, d1
+0394D4 S  2  bge.b    loc_0394E2
+0394D6 S  2  bra.b    loc_039492
+loc_0394D8:
+0394D8 S  6  btst.b   #$6, $a4ef.w
+0394DE S  2  beq.b    loc_0394E2
 loc_0394E0:
 0394E0 S  2  move.l   d5, d0
 loc_0394E2:
@@ -2338,7 +2361,7 @@ loc_03A2A0:
 loc_03A2AE:
 03A2AE R  6  move.w   $9d6e.w, $a4b0.w  ; software tick
 03A2B4 R  6  move.b   $9824.w, $a4bc.w
-03A2BA R  6  move.w   $9d6e.w, $a4be.w  ; software tick
+03A2BA R  6  move.w   $9d6e.w, $a4be.w  ; software tick / last four-input report tick
 03A2C0 R  4  move.b   $aa39.w, d0
 03A2C4 R  4  move.b   d0, $a4c4.w
 03A2C8 R  2  tst.b    d0

@@ -1203,7 +1203,7 @@ loc_03E0C0:
 03E0CE S  2  divu.w   d5, d1
 03E0D0 S  6  lea.l    $f776.l, a0
 03E0D6 S  2  moveq    #$22, d2
-03E0D8 S  6  jsr      sub_06536C
+03E0D8 S  6  jsr      interpolate_u16_grid  ; $06536C
 03E0DE S  2  move.w   d0, d5
 03E0E0 S  4  move.w   $aa9c.w, d0
 03E0E4 S  4  move.w   $aa9e.w, d1
@@ -1236,7 +1236,7 @@ loc_03E11A:
 loc_03E11E:
 03E11E S  6  lea.l    $f9da.l, a0
 03E124 S  2  moveq    #$10, d2
-03E126 S  6  jsr      sub_065300
+03E126 S  6  jsr      interpolate_s16_grid  ; $065300
 03E12C S  2  move.w   d0, d1
 03E12E S  2  move.l   d5, d0
 03E130 S  2  add.w    d1, d0
@@ -1393,7 +1393,7 @@ loc_03E27E:
 03E28E S  2  divu.w   d2, d1
 03E290 S  6  lea.l    $f8a8.l, a0
 03E296 S  2  moveq    #$22, d2
-03E298 S  6  jsr      sub_06536C
+03E298 S  6  jsr      interpolate_u16_grid  ; $06536C
 03E29E S  2  move.w   d0, d5
 03E2A0 S  4  move.w   $aa9c.w, d0
 03E2A4 S  4  move.w   $aa9e.w, d1
@@ -1426,7 +1426,7 @@ loc_03E2DC:
 loc_03E2E0:
 03E2E0 S  6  lea.l    $fa4a.l, a0
 03E2E6 S  2  moveq    #$10, d2
-03E2E8 S  6  jsr      sub_065300
+03E2E8 S  6  jsr      interpolate_s16_grid  ; $065300
 03E2EE S  2  move.w   d0, d1
 03E2F0 S  2  move.l   d5, d0
 03E2F2 S  2  add.w    d1, d0

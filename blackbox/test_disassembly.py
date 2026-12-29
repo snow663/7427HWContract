@@ -93,6 +93,10 @@ class AtlasTests(unittest.TestCase):
                 self.assertEqual(self.labels[target["label"]], int(target["pc"], 16))
         for label, name, line in re.findall(r"\[([\w_]+)\]\((listing/\w+\.lst)#L(\d+)\)", index):
             self.assertEqual(self.sources[name][int(line)-1], label + ":")
+        for doc in atlas.ROOT.glob("*.md"):
+            text = doc.read_text(encoding="utf-8")
+            for page, line in re.findall(r"\]\((listing/\w+\.lst)#L(\d+)\)", text):
+                self.assertTrue(self.sources[page][int(line)-1].endswith(":"), (doc, page, line))
         for _, _, asm in self.code.values():
             for label in re.findall(r"\b(?:loc|sub)_[0-9A-F]{6}\b", asm):
                 self.assertIn(label, self.labels)
@@ -154,6 +158,140 @@ class AtlasTests(unittest.TestCase):
         for row in items:
             instruction = self.code[int(row["pc"], 16)][2]
             self.assertEqual(instruction.split()[0], row["op"])
+
+    def test_switches_and_aliases(self):
+        import switches
+        cases = rows("cases.csv")
+        jumps = rows("jumps.csv")
+        slots = {}
+        edges = Counter()
+        for row in cases:
+            pc, i = int(row["pc"], 16), int(row["selector"])
+            spec = switches.SITES[pc]
+            self.assertEqual(row["register"], f"d{spec.dn}.w")
+            self.assertEqual(int(row["base"], 16), spec.base)
+            slot = int(row["slot"], 16)
+            self.assertEqual(slot, spec.slot(i))
+            self.assertNotIn(slot, slots)
+            slots[slot] = pc
+            self.assertEqual(self.code[pc][2].split(), ["jmp", f"(a{spec.an})"])
+            self.assertEqual(self.code[pc-8][1], 8)
+            self.assertEqual(self.labels[row["label"]], int(row["target"], 16))
+            page, line = row["listing"].split("#L")
+            self.assertEqual(self.sources[page][int(line)-1], row["label"] + ":")
+            visits = int(row["visits"])
+            self.assertEqual(bool(visits), bool(row["first_round"]))
+            if visits:
+                self.assertEqual(self.code[pc][0], "R")
+                self.assertLessEqual(int(row["first_round"]), atlas.ROUNDS)
+            edges[row["pc"], row["target"]] += visits
+        self.assertEqual(len(cases), self.summary["switch_slots"])
+        self.assertEqual(len(edges), self.summary["switch_edges"])
+        self.assertEqual(sum(edges.values()), self.summary["switch_executions"])
+        self.assertEqual(sum(bool(r["first_round"]) for r in cases), self.summary["observed_slots"])
+        self.assertEqual(set(slots.values()), set(switches.SITES))
+        spans = [r for r in rows("spans.csv") if r["kind"].startswith("switch_")]
+        self.assertEqual(len(spans), self.summary["switches"])
+        self.assertEqual(slots, {slot: int(r["kind"][7:], 16) for r in spans
+                                 for slot in range(int(r["start"], 16), int(r["end_inclusive"], 16)+1, 4)})
+        self.assertEqual(slots[0x2371E], 0x29192)
+        self.assertEqual(slots[0x23722], 0x29676)
+        self.assertNotIn(0x23770, slots)
+        self.assertEqual(slots[0x23774], 0x5C45C)
+        actual = {(r["pc"], r["target"]): r["edge"] for r in jumps
+                  if int(r["pc"], 16) in switches.SITES}
+        self.assertEqual(actual, {pair: "observed" if n else "table" for pair, n in edges.items()})
+        self.assertEqual(sum(j["edge"] == "unresolved" for j in jumps),
+                         self.summary["unresolved_indirect_jumps"])
+        # Four slots share this target. Only one index actually ran.
+        shared = [r for r in cases if r["pc"] == "0x05C60A" and r["target"] == "0x05C6AA"]
+        self.assertEqual([int(r["visits"]) for r in shared], [1, 0, 0, 0])
+
+    def test_reject_bad_dispatch_evidence(self):
+        import struct
+        import switches
+        pc = 0x5C45C
+        data = bytearray(pc+2)
+        struct.pack_into(">HHIH", data, pc-8, 0x2470, 0x35B0, 0x23768, 0x4ED2)
+        struct.pack_into(">13I", data, 0x23774, *([pc+2] * 13))
+        self.assertEqual(list(switches.targets(data, pc)), [pc+2]*13)
+        with self.assertRaisesRegex(ValueError, "outside reviewed"):
+            switches.SITES[pc].slot(2)
+        data[pc-6] ^= 0x02
+        with self.assertRaisesRegex(ValueError, "unexpected indexed jump"):
+            list(switches.targets(data, pc))
+        data[pc-6] ^= 0x02
+        data[0x23777] |= 1
+        with self.assertRaisesRegex(ValueError, "odd target"):
+            list(switches.targets(data, pc))
+
+    def test_direct_call_frames(self):
+        import frames
+        records = rows("frames.csv")
+        self.assertEqual(len(records), len(frames.REVIEWED))
+        self.assertEqual(len(records), self.summary["checked_frames"])
+        self.assertEqual(sum(int(r["instructions"]) for r in records), self.summary["frame_starts"])
+        sites = {r["pc"]: r["target"] for r in rows("calls.csv") if r["via"] == "absolute"}
+        for r in records:
+            pc = int(r["entry"], 16)
+            caller, stop = frames.REVIEWED[pc]
+            self.assertEqual((int(r["caller"], 16), int(r["rts"], 16)), (caller, stop))
+            self.assertEqual(sites[r["caller"]], r["entry"])
+            self.assertEqual(self.labels[r["label"]], pc)
+            self.assertEqual(int(r["bytes"]), stop+2-pc)
+            self.assertEqual(self.code[stop][2], "rts")
+            for i in range(int(r["instructions"])):
+                mark, width, op = self.code[pc]
+                self.assertEqual(mark, "S")
+                if i == 0:
+                    self.assertEqual(op.split(".")[0], r["frame"].lower())
+                self.assertEqual(op == "rts", pc == stop)
+                pc += width
+            self.assertEqual(pc, stop+2)
+
+    def test_input_model_and_quiet_order(self):
+        import input_path as channel
+        records = rows("input_cases.csv")
+        self.assertEqual(len(records), 16)
+        self.assertEqual({int(r["selector"]) for r in records}, set(range(16)))
+        self.assertEqual(sum(int(r["prior_patterns"]) for r in records), 256)
+        for raw in range(256):
+            r = records[(raw & 0x1E) >> 1]
+            self.assertEqual(raw & 0x1E, int(r["c000_masked"], 16))
+            self.assertEqual(channel.packed(raw), int(r["selector"]))
+            code = channel.CODES[channel.packed(raw)]
+            self.assertEqual(int(r["code"]), code)
+            self.assertEqual(int(r["report_byte"]), channel.REPORT[code])
+        first = rows("input_trace.csv")
+        self.assertEqual([(r["round"], r["stage"]) for r in first],
+                         [("0", "sample"), ("1", "report"), ("1", "decode"), ("1", "sample"),
+                          ("3", "decode"), ("15", "report")])
+        self.assertEqual((first[-2]["code"], first[-1]["report_byte"], first[-1]["tick"]),
+                         ("5", "8", "16"))
+
+    def test_grid_callers_and_arithmetic(self):
+        import grids
+        import struct
+        records = rows("grids.csv")
+        self.assertEqual(len({r["caller"] for r in records}), self.summary["grid_sites"])
+        self.assertEqual(sum(int(r["visits"]) for r in records), self.summary["grid_executions"])
+        for r in records:
+            self.assertEqual(self.code[int(r["caller"], 16)][2].split(), ["jsr", r["helper"]])
+            _, width, _ = grids.HELPERS[self.labels[r["helper"]]]
+            self.assertEqual(int(r["stride_bytes"]), int(r["elements_per_stride"]) * width)
+            if int(r["visits"]):
+                self.assertTrue(r["base"] and r["base_segment"])
+                self.assertLessEqual(int(r["x_min"]), int(r["x_max"]))
+                self.assertLessEqual(int(r["y_min"]), int(r["y_max"]))
+        self.assertEqual({r["base"]: r["visits"] for r in records if r["caller"] == "0x025A66"},
+                         {"0x00CB5A": "256", "0x00CA1A": "0"})
+        shared = [r for r in records if r["base"] == "0x00FBA0"]
+        self.assertEqual([int(r["visits"]) for r in shared], [64, 64, 64])
+        self.assertEqual(grids.predict(bytes([0, 20, 40, 60]), 0, 2, 128, 128, 1, False), 30)
+        signed = struct.pack(">hhhh", -200, -100, 0, 100)
+        self.assertEqual(grids.predict(signed, 0, 4, 128, 128, 2, True), (-50) & 65535)
+        with self.assertRaisesRegex(ValueError, "outside ROM"):
+            grids.predict(signed, 0, 4, 256, 0, 2, True)
 
     def test_reject_wrong_image_before_emulation(self):
         with self.assertRaisesRegex(ValueError, "different image"):

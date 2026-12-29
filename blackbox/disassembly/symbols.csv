@@ -20,20 +20,78 @@ pc,label,kind,area,meaning
 023BE8,dispatch_service,interface,Messages,Service dispatcher referenced in readback.md
 024B5E,report_identifier,interface,Messages,Identifier service entry
 024CD0,select_os_id,interface,Messages,OS identifier selector
+025A66,blend_selected_byte_grid,block,Interpolation,Select CB5A or CA1A on different branches with a 20 byte stride
+029192,select_d2_case,block,Indexed jumps,D2.B selects a local case via D2.W and A2
+029676,select_a4f7_case,block,Indexed jumps,$A4F7 selects a local case via D0.W and A2
 02B372,descriptor_worker,task,Tasks,Dequeue a descriptor and dispatch by its selector
+02B3A0,dispatch_descriptor,block,Indexed jumps,Descriptor byte +4 selects a local case via D3.W and A1
+02C4CA,blend_to_ab5e,block,Interpolation,Interpolate a word grid at stride 30 and store the result at AB5E
+02E340,dispatch_98e0,block,Indexed jumps,$98E0 selects a local case via D1.W and A2
+031B4A,dispatch_bea7,block,Indexed jumps,$BEA7 selects a local case via D3.W and A2
+0331C6,dispatch_a408_first,block,Indexed jumps,$A408 selects a local case via D2.W and A2
+03327C,dispatch_a408_second,block,Indexed jumps,$A408 reloaded selects a local case via D3.W and A2
+0344C2,step_ae2a,routine,State,Update AE2A then select a second path using the reloaded byte
+034530,dispatch_ae2a_update,block,Indexed jumps,$AE2A before update selects a local case via D0.W and A2
+034A7C,dispatch_ae2a_result,block,Indexed jumps,$AE2A after update selects a local case via D0.W and A2
 037800,work_16_ticks,routine,Tasks,First job after the 16 tick wait
+0394A2,dispatch_a4fd,block,Indexed jumps,$A4FD selects a local case via D1.W and A2
 0399D2,consume_records,routine,VPW,Process length prefixed messages on the application queue
 039ED0,rx_advance,block,VPW,Advance reader by length plus one and test for wrap
 03B1A8,format_identifier,interface,Messages,Stage the identifier report
+042020,dispatch_aeb0,block,Indexed jumps,$AEB0 selects a local case via D5.W and A2
 042542,init_application,routine,Boot,Initialize the application hardware and task state
 04825E,work_2_ticks,routine,Tasks,First job after the 2 tick wait
+048746,select_aa58_case,block,Indexed jumps,D0.B argument selects a local case via D0.W and A2
+0490F6,dispatch_local_490f6,block,Indexed jumps,Local byte at A6-2 selects a local case via D3.W and A2
+049752,check_a380_group_one,routine,State,First group of five-way selections from A380 indexed by D1
+0497D8,select_test_a_first,block,Indexed jumps,$A380[D1] first test selects a local case via D3.W and A2
+04980E,select_test_b_first,block,Indexed jumps,D0.B second test selects a local case via D3.W and A2
+049844,select_test_c_first,block,Indexed jumps,D0.B third test selects a local case via D0.W and A2
+0498C4,select_result_d_first,block,Indexed jumps,D2.B first result selects a local case via D2.W and A2
+0498F8,select_result_d_alt,block,Indexed jumps,D2.B alternate result selects a local case via D3.W and A2
+049930,select_result_d_again,block,Indexed jumps,D2.B final result selects a local case via D2.W and A2
 049BC0,vpw_irq_callback,routine,VPW,Port callback reached through application slot 25
+04C3B2,check_9dca_group,routine,State,Compare the 9DCA counters against A426 limits and select group $10
+04C4DA,select_10_at_4c4da,block,Indexed jumps,Five-way selection starting with $10 via D5.W and A2
+04C502,select_10_at_4c502,block,Indexed jumps,Five-way selection starting with $10 via D2.W and A2
+04C556,select_10_at_4c556,block,Indexed jumps,Five-way selection starting with $10 via D2.W and A2
+04C9B2,check_9dda_group,routine,State,Compare the 9DDA counters against A440 limits and select group $11
+04CAD4,select_11_at_4cad4,block,Indexed jumps,Five-way selection starting with $11 via D2.W and A2
+04CAFC,select_11_at_4cafc,block,Indexed jumps,Five-way selection starting with $11 via D0.W and A2
+04CB50,select_11_at_4cb50,block,Indexed jumps,Five-way selection starting with $11 via D0.W and A2
+04CBAE,scan_b785_b786,routine,Inputs,Scan eight bits spanning B785 and B786 using two matching jump tables
+04CC0A,scan_bit_case,block,Indexed jumps,D4 bit scan selects a local case via D4.W and A2
+04CC84,copy_bit_case,block,Indexed jumps,D4 bit copy selects a local case via D4.W and A2
+04D554,check_9db2_group,routine,State,Test A380 entries and compare 9DB2 counters against A410 limits
+04D5BA,select_14_at_4d5ba,block,Indexed jumps,Five-way selection starting with $14 via D3.W and A0
+04D65C,select_13_at_4d65c,block,Indexed jumps,Five-way selection starting with $13 via D3.W and A2
+04D682,select_13_at_4d682,block,Indexed jumps,Five-way selection starting with $13 via D2.W and A2
+04D6D6,select_13_at_4d6d6,block,Indexed jumps,Five-way selection starting with $13 via D2.W and A2
+04DAEC,check_a380_group_two,routine,State,Repeat three five-way tests using the A380 selector
+04DB30,select_test_a_second,block,Indexed jumps,$A380[D1] first test selects a local case via D4.W and A2
+04DB5E,select_test_b_second,block,Indexed jumps,D0.B second test selects a local case via D4.W and A2
+04DB8C,select_test_c_second,block,Indexed jumps,D0.B third test selects a local case via D0.W and A2
+04E072,check_9f5c_group,routine,State,Compare the 9F5C counters against A458 limits and select group $10
+04E0E4,select_10_at_4e0e4,block,Indexed jumps,Five-way selection starting with $10 via D4.W and A0
+04E1B0,select_10_at_4e1b0,block,Indexed jumps,Five-way selection starting with $10 via D2.W and A2
+04E1D6,select_10_at_4e1d6,block,Indexed jumps,Five-way selection starting with $10 via D2.W and A2
+04E246,check_a3b1_group,routine,State,Check the A3B1 entries at stride eight and select group $11
+04E2B6,select_11_at_4e2b6,block,Indexed jumps,Five-way selection starting with $11 via D4.W and A0
+04E382,select_11_at_4e382,block,Indexed jumps,Five-way selection starting with $11 via D2.W and A2
+04E3A8,select_11_at_4e3a8,block,Indexed jumps,Five-way selection starting with $11 via D2.W and A2
+04E44E,dispatch_9d55,block,Indexed jumps,$9D55 selects a local case via D1.W and A2
 04E5DE,init_tpu,routine,Boot,Initialize TPU parameters and submit host requests
 04E77C,wait_tpu,block,Boot,Poll the paired TPU host request registers
+04E968,update_change_reports,routine,Inputs,Check several report fields against previous values and elapsed ticks
+04EA94,check_input_report_time,block,Inputs,Compare elapsed ticks since A4BE against the word at 00EFE8
+04EAAA,check_input_change,block,Inputs,Compare the decoded code with A4C0
+04EAC2,translate_input_report,block,Indexed jumps,$ADC6 changed code selects a local case via D0.W and A2
+04EAE2,store_input_report,block,Inputs,Store a translated byte and mark pending item 4
 04FF5C,init_chip_selects,routine,Boot,Set up application bus and memory registers
 0500F2,periodic_interrupt_body,routine,IRQ,Body called by the periodic interrupt stub
 051F84,drain_events,routine,VPW,Read port events and publish complete receive records
 0539FA,work_1_tick,routine,Tasks,First job after the 1 tick wait
+055420,grid_fba0_to_a6c6,block,Interpolation,Use the shared 17 word stride and copy the result through D1 to A6C6
 056B1E,swap_context,routine,Tasks,Save the current stack and resume the selected context
 056B36,trap7_swap,vector,Tasks,Trap 7 stack exchange returning through RTE
 056B4E,irq_periodic,vector,IRQ,Application slot 66 periodic interrupt
@@ -47,8 +105,14 @@ pc,label,kind,area,meaning
 056C2E,app_default_exception,vector,IRQ,Reset instruction then jump to application startup
 058114,schedule_tx,routine,VPW,Choose pending message output
 058BEE,read_event,routine,VPW,Convert port status and word into an event
+058CF6,dispatch_9f93,block,Indexed jumps,$9F93 selects a local case via D3.W and A2
 058ECC,work_4_ticks,routine,Tasks,Four tick job containing the transmit service call
 058F50,call_message_service,block,VPW,Periodic call into the three part message service
+05A52A,dispatch_d1_5a52a,block,Indexed jumps,D1.B selects a local case via D1.W and A2
+05C3EE,pack_input_code,routine,Inputs,Pack four accepted inputs and write the decoded code at ADC6
+05C45C,decode_input_pattern,block,Indexed jumps,Packed $ADC8 through $ADCB selects a local case via D3.W and A2
+05C496,clear_input_code,block,Inputs,Use zero for all nine unassigned patterns
+05C60A,dispatch_d0_5c60a,block,Indexed jumps,D0.B argument selects a local case via D0.W and A2
 05C962,work_160_ticks,routine,Tasks,First job after the 160 tick wait
 05CF5C,message_init,routine,VPW,Set up the application port and receive queue
 05CFAC,rx_ring_init,block,VPW,Clear thirty words and initialize the three cursors
@@ -57,15 +121,24 @@ pc,label,kind,area,meaning
 05E470,work_8_ticks,routine,Tasks,First job after the 8 tick wait
 05E500,check_app_segments,routine,Checks,Loop over the application start and length pairs
 05E528,call_segment_sum,block,Checks,A0 carries the start and D0 the byte length
+05EA1C,grid_fba0_to_a6c0,block,Interpolation,Use the shared 17 word stride and store the result at A6C0
 05EB86,qspi_irq_callback,routine,QSPI,Finish a descriptor and service another if queued
 05EC0E,qspi_start,routine,QSPI,Load queue RAM and configuration then set SPE
 05F0CE,work_80_ticks,routine,Tasks,Periodic job containing the segment check
+05F18C,dispatch_a359,block,Indexed jumps,$A359 selects a local case via D3.W and A2
+05F1E4,dispatch_d0_5f1e4,block,Indexed jumps,D0.B argument selects a local case via D0.W and A2
 05F654,status_flags,routine,VPW,Map port status into software flags
+05F842,sample_c000_inputs,routine,Inputs,Invert four input levels and accept consecutive equal samples per bit
+05F876,filter_c000_inputs,block,Inputs,Compare channels against ADCC through ADCF and update four accepted bytes
 0601E0,start_descriptor_worker,routine,Tasks,Create and queue the descriptor worker
 0614B0,tpu10_callback,routine,IRQ,Handle channel 10 and clear the corresponding flag
 061510,stage_byte,routine,VPW,Transmit the preceding byte and hold D0.B
 061630,arm_periodic_task,routine,Tasks,Associate a wait object and interval with a task
 06185C,signal_and_schedule,routine,Tasks,Post an event and consider a task switch
+0618E6,grid_fba0_to_a6c4,block,Interpolation,Use the shared 17 word stride and store the result at A6C4
+061BDE,mark_item_pending,routine,Events,Set an indexed pending bit and increment a saturating count only on first set
+061C1C,set_new_pending_bit,block,Events,Set a bit within the eight-byte map starting at B3A6
+062538,blend_incoming_grid,block,Interpolation,Use A0 from the caller and a 34 byte stride for a signed grid
 0627F0,wait_event,routine,Tasks,Decrement the count and block when it goes negative
 062916,make_ready,routine,Tasks,Set state 2 and insert into the ready list
 062C2E,arm_timer,routine,Tasks,Put delay and optional repeat interval in a timer node
@@ -92,9 +165,13 @@ pc,label,kind,area,meaning
 064E64,init_task_frame,routine,Tasks,Build a ten byte initial frame and initialize its task object
 064E8E,port_control_2000,routine,VPW,Issue the 2000 control word
 065110,clear_tx,routine,VPW,Clear the transmit phase and issue the E000 control word
+0651D2,run_five_checks,routine,State,Call five related checks when 9E00 is clear
 0651F8,service_watchdogs,routine,Boot,Write watchdog sequence and toggle board outputs
+065300,interpolate_s16_grid,routine,Interpolation,Blend two rows of signed words using D0 and D1 as coordinates
+06536C,interpolate_u16_grid,routine,Interpolation,Blend two rows of unsigned words with a byte stride in D2
 0653B4,scheduler_idle,routine,Tasks,Record idle state and unmask interrupts
 0654F8,port_control_4000,routine,VPW,Issue the 4000 control word
+065588,interpolate_u8_grid,routine,Interpolation,Blend two rows of unsigned bytes with a byte stride in D2
 06598A,insert_ordered,routine,Tasks,Insert a node in descending order of byte 9
 065AB2,worker_160_loop,routine,Tasks,Wait on FFA0D4 then run the 160 tick job
 065ACE,worker_2_loop,routine,Tasks,Wait on FFA0B6 then run the 2 tick job
@@ -107,6 +184,7 @@ pc,label,kind,area,meaning
 065FA2,message_service,routine,VPW,Three calls with the transmit scheduler in the middle
 06602E,task_1_tick,task,Tasks,Clear channel 7 flag and enter the 1 tick loop
 0660A0,post_rx,routine,VPW,Post a receive notification to the waiting worker
+0661E6,run_change_reports,routine,Inputs,Call 051690 and the change-report routine from the two-tick job
 066202,task_event_99b4,task,Tasks,Clear channel 10 flag and enter the FF99B4 loop
 066294,copy_word_low_bytes,routine,QSPI,DBRA entry to copy only the low byte of each word
 0662A4,task_16_ticks,task,Tasks,Entry wrapper for the 16 tick worker
