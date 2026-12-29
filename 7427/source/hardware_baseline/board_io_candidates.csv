@@ -1,0 +1,18 @@
+address,width_bits,stock_observed_role,future_owner_candidate,stock_evidence,baseline_disposition
+3060,8,shared input and output with masked shadow,shared GPIO owner,F405 F407 F409 F40C F40D,no access
+3061,8,boot literal 90,board initialization CC7C contract,CCB3,no access; electrical enable not identified
+3062,8,IAC shared shadow publication,IAC output owner,F40F F411,no access
+3063,8,boot literal FF,board initialization CC7C contract,CCB8,no access; electrical enable not identified
+3064,8,input mirror,board input acquisition,F414 F417,no access
+3065,8,boot literal 00,board initialization CC7C contract,CCBD,no access; electrical enable not identified
+3067,8,shared output shadow,shared GPIO owner,F419 F41B,no access
+3068,16,current command word,current control owner,7BA3,no access
+306E,16,boot literal 7FFF,board initialization,7128,no access; electrical effect unqualified
+3FCA,16,period/event counter candidate,reference input acquisition,741F 8629 ABD3 E01E,no access; physical characterization required
+3FCE,16,synchronous fuel command,fuel output owner,8426 8512,no access
+3FDC,16,spark dwell work-period handoff,spark output owner,ABB0 ABC0,no access
+3FE6,16,ordered spark conversion word,spark output owner,ABBA,no access
+3FE8,16,ordered spark conversion word,spark output owner,ABAA,no access
+3FF2,16,asynchronous fuel packet,fuel output owner,FACTORY_FUEL_INTEGER_HANDOFF,no access
+3FF6,16,spark rolling state,spark output owner,AB97 ABA4 ABC8,no access
+3FFC,16,shared control read-modify-write,shared ASIC transaction owner,F3EF F3FD and fuel handoff,no access

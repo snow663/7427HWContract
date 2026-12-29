@@ -20,6 +20,7 @@ to board validation. [Running-fuel command contract](docs/analysis/FACTORY_FUEL_
 | Workstream | Start here | Status |
 |---|---|---|
 | Stock BMHM semantic modules | [Browse the node index](semantic-graph/INDEX.md) · [Trace dependencies](semantic-graph/README.md) | 388 module definitions across 15 subsystems. Check the effects of a proposed omission before changing assembly. |
+| New native 7427 hardware foundation | [Independent baseline BIN/HEX](source/hardware_baseline/README.md) | Simulation-only CPU reset, vector ownership, timebase and REF observation; board I/O qualification and new system specs pending |
 | Modular C replacement firmware | [pseudo-source/](pseudo-source/README.md) | 465 indexed legacy routines; 253 resident entries (242 implemented but insufficiently verified, 3 partial, 8 justified RTS replacements); 9 external frontiers. [Current inventory](docs/audit/CURRENT_FUNCTIONAL_COMPLETENESS.md) · [Historical handoff](pseudo-source/reference/home_stretch_readiness.md) |
 | Factory behavior and hardware | [Ownership closure](docs/analysis/FACTORY_OWNERSHIP_CLOSURE.md) | ROM-backed access, arithmetic, state and interface contracts |
 | Timing and interrupts | [Timing closure](docs/analysis/FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md) | Conditional source/deadline/stack contracts; physical premises remain explicit |
