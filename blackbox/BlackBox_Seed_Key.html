@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Black Box Seed / Key</title>
+<style>
+:root { color-scheme: dark; --bg:#111619; --panel:#1a2226; --line:#344146; --text:#f0f5f5; --muted:#a8b8bd; --key:#a5f2c1; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px system-ui,-apple-system,sans-serif; color:var(--text); background:var(--bg); min-height:100vh; display:grid; place-items:center; padding:24px; }
+main { width:min(100%,440px); }
+h1 { font-size:28px; font-weight:650; letter-spacing:-.8px; margin:0 0 6px; }
+p { color:var(--muted); margin:0 0 24px; font-size:14px; }
+.calculator { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:24px; box-shadow:0 18px 50px #0003; }
+label { display:block; font-size:14px; font-weight:600; margin:0 0 10px; }
+input { width:100%; min-height:60px; border:1px solid #526268; border-radius:8px; background:#111719; color:var(--text); font:600 26px ui-monospace,Consolas,monospace; letter-spacing:3px; padding:14px; outline:none; }
+input:focus { border-color:var(--key); box-shadow:0 0 0 3px #a5f2c126; }
+input[aria-invalid="true"] { border-color:#f2a4a4; }
+small { display:block; color:var(--muted); font-size:12px; min-height:18px; margin:7px 0 22px; }
+.result { border-top:1px solid var(--line); padding-top:22px; }
+output { display:block; color:var(--key); font:700 clamp(36px,10vw,50px) ui-monospace,Consolas,monospace; letter-spacing:1px; margin:12px 0 24px; overflow-wrap:anywhere; min-height:60px; }
+button { width:100%; min-height:46px; border:0; border-radius:8px; background:var(--key); font:600 15px system-ui,sans-serif; color:#10251a; cursor:pointer; }
+button:hover:not(:disabled) { background:#c2ffda; }
+button:focus-visible { outline:3px solid white; outline-offset:3px; }
+button:disabled { opacity:.45; cursor:default; }
+footer { color:var(--muted); text-align:center; margin:18px 0; font-size:12px; }
+a { color:inherit; }
+@media(max-width:380px){body{padding:16px}.calculator{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Black Box Seed / Key</h1>
+  <p>GM Vortec PCM · VPW algorithm 16</p>
+  <section class="calculator" aria-label="Seed key calculator">
+    <label for="seed">Seed (hexadecimal)</label>
+    <input id="seed" value="1234" placeholder="0000" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="hint" aria-invalid="false">
+    <small id="hint">1–4 hex digits; optional 0x prefix.</small>
+    <div class="result">
+      <label for="key">Calculated key (hexadecimal)</label>
+      <output id="key" for="seed" aria-live="polite">53F2</output>
+      <button id="copy" type="button">Copy key</button>
+    </div>
+  </section>
+  <footer><a href="https://github.com/PcmHammer/PcmHammer/blob/develop/Apps/PcmLibrary/Misc/KeyAlgorithm.cs">Algorithm source: PCM Hammer</a> · Offline calculator</footer>
+</main>
+<script>
+"use strict";
+function blackBoxKey(seed) {
+  if (seed === 0xFFFF) return 0xFFFF;
+  const swapped = ((seed >>> 8) | (seed << 8)) & 0xFFFF;
+  const x = (swapped + 0x0B13) & 0xFFFF;
+  return ((x >>> 4) | (x << 12)) & 0xFFFF;
+}
+const seed = document.getElementById("seed");
+const key = document.getElementById("key");
+const copy = document.getElementById("copy");
+const hint = document.getElementById("hint");
+function update() {
+  const value = seed.value.trim().replace(/^0x/i, "");
+  const valid = /^[0-9a-f]{1,4}$/i.test(value);
+  seed.setAttribute("aria-invalid", String(!valid && seed.value.trim() !== ""));
+  hint.textContent = valid || !seed.value.trim() ? "1–4 hex digits; optional 0x prefix." : "Enter a 16-bit hexadecimal value (0000–FFFF).";
+  key.value = valid ? blackBoxKey(parseInt(value,16)).toString(16).toUpperCase().padStart(4,"0") : "—";
+  copy.disabled = !valid;
+  copy.textContent = "Copy key";
+}
+seed.addEventListener("input", update);
+copy.addEventListener("click", async () => {
+  if (copy.disabled) return;
+  const value = key.value;
+  try {
+    if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(value);
+    if (key.value === value) copy.textContent = "Copied";
+  } catch {
+    const temp = document.createElement("textarea");
+    temp.value = value;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    temp.setSelectionRange(0, temp.value.length);
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch {}
+    temp.remove();
+    if (key.value === value) {
+      copy.textContent = copied ? "Copied" : "Select key to copy";
+      if (!copied) {
+        const range = document.createRange();
+        range.selectNodeContents(key);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    }
+  }
+});
+update();
+</script>
+</body>
+</html>
