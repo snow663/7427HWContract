@@ -2031,7 +2031,7 @@ loc_039B02:
 039B2C S  4  cmpi.w   #$c, d1
 039B30 S  4  bhi.w    loc_039C00
 039B34 S  8  movea.l  $232de(d1.w * 4), a1
-039B3C S  2  jmp      (a1)  ; indirect, open
+039B3C S  2  jmp      (a1)  ; static 3..12 at $0232EA (descriptor-paths.lst)
 
 ; $039B3E through $039BFB omitted
 loc_039BFC:
@@ -2058,7 +2058,7 @@ loc_039C00:
 039C38 S  4  cmpi.w   #$1, d1
 039C3C S  4  bcs.w    rx_advance  ; $039ED0
 039C40 S  8  movea.l  $2330e(d1.w * 4), a0
-039C48 S  2  jmp      (a0)  ; indirect, open
+039C48 S  2  jmp      (a0)  ; static 1..13 at $023312, descriptor subset 1..4,6,8..10 (descriptor-paths.lst)
 
 ; $039C4A through $039ECF omitted
 

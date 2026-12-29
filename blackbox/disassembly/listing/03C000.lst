@@ -337,7 +337,7 @@ sub_03CB9E:
 03CBC6 S  2  and.b    d2, d0
 03CBC8 S  4  andi.w   #$ff, d0
 03CBCC S  8  movea.l  $2339a(d0.w * 4), a2
-03CBD4 S  2  jmp      (a2)  ; indirect, open
+03CBD4 S  2  jmp      (a2)  ; static 0..7 at $02339A (descriptor-paths.lst)
 
 ; $03CBD6 through $03CC93 omitted
 loc_03CC94:
@@ -345,7 +345,7 @@ loc_03CC94:
 03CC98 R  4  andi.b   #$f, d0
 03CC9C R  4  andi.w   #$ff, d0
 03CCA0 R  8  movea.l  $233ba(d0.w * 4), a2
-03CCA8 R  2  jmp      (a2)  ; seen -> loc_03CEEC
+03CCA8 R  2  jmp      (a2)  ; static 0..12 at $0233BA, observed slot 10 in quiet replay (descriptor-paths.lst) / seen -> loc_03CEEC
 
 ; $03CCAA through $03CEEB omitted
 loc_03CEEC:

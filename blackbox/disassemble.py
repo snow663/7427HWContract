@@ -518,6 +518,16 @@ NOTES = {
 }
 
 
+# Supplement the fixed replay without promoting static transfers to replay edges.
+# See disassembly/transfers.csv for bounds and descriptor provenance.
+TRANSFER_NOTES = {
+    0x39B3C: "static 3..12 at $0232EA",
+    0x39C48: "static 1..13 at $023312, descriptor subset 1..4,6,8..10",
+    0x3CBD4: "static 0..7 at $02339A",
+    0x3CCA8: "static 0..12 at $0233BA, observed slot 10 in quiet replay",
+}
+
+
 def comments(pc, op, names, trace):
     notes = []
     if pc in NOTES:
@@ -533,7 +543,12 @@ def comments(pc, op, names, trace):
             if seen:
                 notes.append("seen indices " + ", ".join(seen))
         else:
-            notes.append("seen -> " + " / ".join(names[p] for p in dests) if dests else "indirect, open")
+            if pc in TRANSFER_NOTES:
+                notes.append(TRANSFER_NOTES[pc] + " (descriptor-paths.lst)")
+            if dests:
+                notes.append("seen -> " + " / ".join(names[p] for p in dests))
+            elif pc not in TRANSFER_NOTES:
+                notes.append("indirect, open")
     if op.name == "movea.l" and op.args.startswith("#$"):
         ptr = int(op.args.split(",")[0][2:], 16)
         if ptr in names:
