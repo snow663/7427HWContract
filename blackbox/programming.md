@@ -28,7 +28,7 @@ Messages below are hexadecimal bytes at PCM Hammer's software message boundary, 
 |---|---|---|
 | 1. Identify and preflight | Establish VPW 1x; query OS ID and validate image, size and integrity. Save a verified physical-target backup before any destructive trial. | Factory diagnostic dispatcher returns OS information. For the donor, request `6C 10 F0 3C 0A` produced `6C F0 10 7C 0A 00 F8 29 01` (16263425) in the offline replay. |
 | 2. Quiet and maintain session | Request suppression of normal traffic, service $28, and send tool-present notifications ($3F). | Factory firmware handles diagnostic session/traffic controls. |
-| 3. Authorize | Request security seed ($27 01); calculate the algorithm-16 key on the host; send key ($27 02). | Factory firmware evaluates the key and reports security status. Details of the donor-side calculation/storage remain unmapped (section 3). |
+| 3. Authorize | Request security seed ($27 01); calculate the algorithm-16 key on the host; send key ($27 02). | Factory firmware compares the received key to a separately cached QSPI word, then reports security status and sets session authorization. See [factory trace](security.md). |
 | 4. Optional speed switch | Request high-speed permission ($A0), then begin high speed ($A1) after agreement; change the adapter's VPW speed. | If supported and accepted, VPW changes from 10.4 to 41.6 kbps. The host can remain at 1x when the adapter lacks 4x support or 4x is disabled. An actual refusal may abort the switch. |
 | 5. Download and execute RAM kernel | Request $34 upload permission, transfer $36 blocks highest address first, and use execute flag $80 on the final lowest-address block. | Factory firmware admits RAM download and execution. Black Box kernel base is `FFC300`, with no separate loader. |
 | 6. Identify running kernel and flash | Query $3D 00 kernel version, $3D 01 flash ID, and $3D 03 OS ID as applicable; determine correct physical sector layout. | RAM kernel services the DLC directly at FF9000/FF9001 rather than using the factory scheduler. It identifies the flash and services the watchdog. |
@@ -172,7 +172,7 @@ PCM Hammer treats seed FFFF as a non-standard unprogrammed parameter-block case 
 
 Open [BlackBox_Seed_Key.html](BlackBox_Seed_Key.html) locally in a browser for the standalone offline calculator. It accepts hex digits (optionally prefixed with 0x), calculates immediately and has a copy button, with no network dependency or PCM connection. The exact HTML was checked against the original four operations for all 65,536 unsigned 16-bit seeds, including FFFF; zero mismatches. Worked example 1234 -> 53F2. No seed/key exchange has been attempted against the physical PCM.
 
-Unresolved factory-side work: locate the service $27 handler in the donor dispatch, confirm where seed is read/generated and how the expected key is calculated/stored, identify the security state flag and the services that test it, and determine timeout/reset/relock transitions. Do not infer that the PCM uses fresh random seeds on every request from the host algorithm alone.
+**Factory-side follow-up:** [security.md](security.md) maps the exact donor's request dispatcher, formatter, QSPI completion, pending/authorization state, wrong-key count and timeout paths. The PCM compares the submitted key against FF9800; the seed is cached separately at FF9802. Both arrive from a two-word QSPI transfer. The donor's already-authorized seed reply is 67 01 00 00, while its short 67 01 37 is a required-delay response. An offline replay verifies these behaviors with synthetic words; actual external device identity, provisioning, physical timer duration and the target PCM remain unverified.
 
 ## 4. GT60 VCM and open-source host experiment
 
@@ -187,5 +187,7 @@ For ordinary supported programming, favor the existing DLC and known PCM Hammer 
 5. With actuators disconnected, stable bench power and a confirmed recovery route, run PCM Hammer read-only/kernel read tests and compare two physical PCM dumps byte for byte. Validate file identity and keep untouched backups private.
 6. Exercise non-destructive test-write transfers with the verified kernel and adapter; verify block sums, maximum supported frame length, response latency/timeouts, keepalives and retry behavior. Probe optional 4x only after 1x is reliable.
 7. Only consider a real sector write after verifying chip ID, flash map, the original/modified image's sector comparison, the boot safety policy, authorization and physical recovery options. No calibration-only mode is implied by the current PCM Hammer profile.
+
+For a separate discrete VPW interface, see the [electrical and timing fact-check](vpw_transceiver.md).
 
 The VCM's role is message transport and timing; the host handles the seed/key calculation, kernel selection, sector comparison, write policy, payload construction and verification, and the PCM RAM kernel controls flash hardware. If the existing VCM can transport all required frames, no FPGA reprogramming is necessary. This is a design hypothesis to verify, not a result of a GT60 capture.

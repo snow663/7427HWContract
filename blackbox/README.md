@@ -11,6 +11,8 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 - [OS 16263425 disassembly](disassembly/README.md) covers 50,709 instructions in two passes. Follow the [four-input path](disassembly/inputs.md), [48 indexed jumps](disassembly/switches.md) or [grid lookups](disassembly/grids.csv). The [symbol index](disassembly/index.md) links to the labeled listings. The [task map](disassembly/tasks.csv) includes all ten startup frames and seven measured repeat intervals.
 - [Diagnostic comparison from reset](reset.md) follows five independent boots through the factory scheduler. The fixed `$35` comparison still ends in `$33`, early and after 32 modeled timer rounds. The `$3C` control returns OS 16263425.
 - [PCM Hammer programming sequence, seed/key security and GT60 host transport](programming.md) follows the full host/PCM/kernel exchange, records Black Box write-policy limits and separates source evidence from unverified physical behavior. The [offline seed/key calculator](BlackBox_Seed_Key.html) implements algorithm 16 and has been exhaustively checked against its four-operation definition.
+- [Factory service $27 and authorization trace](security.md) follows the separately cached seed and expected key through queued SPI, verifies security response/state paths with [offline replay](replay_security.py), and identifies stock programming gates.
+- [Discrete VPW transceiver review](vpw_transceiver.md) checks the circuit and both speed modes against reference data; bench design guidance, not a qualified circuit.
 - [Flash bus access and programming voltage](flash_access.md) traces the factory SIM chip-select and Port F writes, compares the separate PCM Hammer Black Box kernel, and preserves the literal address evidence in [flash_accesses.csv](flash_accesses.csv).
 - [Flash reads and OS identification](readback.md) separates the stock identifier query, conditional block service and PCM Hammer RAM kernel. The [offline replay](replay_serial.py) checks three fixed messages against the donor, including one successful OS ID reply and one denied block read.
 - [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
@@ -44,15 +46,16 @@ Use `--emit` with a different new folder for each verifier to write separate rep
 
 ### Optional offline serial replay
 
-The static tests above require only the standard library. The two replays additionally require Unicorn 2.1.4 and the same private donor. Run them in a disposable Python environment.
+The static tests above require only the standard library. The replays additionally require Unicorn 2.1.4 and the same private donor. Run them in a disposable Python environment.
 
 ```sh
 python3 -m pip install unicorn==2.1.4
 python3 blackbox/replay_serial.py "$BLACKBOX_BIN"
 python3 blackbox/replay_reset.py "$BLACKBOX_BIN"
+python3 blackbox/replay_security.py "$BLACKBOX_BIN"
 ```
 
-The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
+The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). The third checks the isolated security formatter and QSPI completion. See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
 
 ## Next comparison
 
