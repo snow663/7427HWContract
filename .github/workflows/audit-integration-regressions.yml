@@ -4,27 +4,31 @@ on:
   push:
     branches: [main, "work/pseudo-source-development"]
     paths:
-      - "pseudo-source/**"
-      - "hac31_romsim/**"
-      - "tests/audit/**"
-      - "tools/audit/**"
-      - "maps/audit/**"
-      - "maps/structure/**"
+      - "7427/pseudo-source/**"
+      - "7427/hac31_romsim/**"
+      - "7427/tests/audit/**"
+      - "7427/tools/audit/**"
+      - "7427/maps/audit/**"
+      - "7427/maps/structure/**"
       - ".github/workflows/audit-integration-regressions.yml"
   pull_request:
     paths:
-      - "pseudo-source/**"
-      - "hac31_romsim/**"
-      - "tests/audit/**"
-      - "tools/audit/**"
-      - "maps/audit/**"
-      - "maps/structure/**"
+      - "7427/pseudo-source/**"
+      - "7427/hac31_romsim/**"
+      - "7427/tests/audit/**"
+      - "7427/tools/audit/**"
+      - "7427/maps/audit/**"
+      - "7427/maps/structure/**"
       - ".github/workflows/audit-integration-regressions.yml"
 permissions:
   contents: read
 concurrency:
   group: audit-integration-${{ github.ref }}
   cancel-in-progress: true
+defaults:
+  run:
+    working-directory: "7427"
+
 jobs:
   regression-safeguards:
     runs-on: ubuntu-latest
