@@ -4,6 +4,10 @@
 
 This disassembly covers the normal boot, scheduled work and selected interrupt and I/O paths of the [512 KiB donor](../reference.json). The address column is a byte offset in the zero-based, big-endian file. The listings are annotated disassembly. They omit binary data and cannot be assembled into a replacement image. The physical 16250279 has yet to be matched to this OS.
 
+## Transfer review
+
+[Read the nine non-indexed transfers](boundaries.lst) flagged by the wider static walk. The jump at `$065DDA` re-enters `$0009FA`. Four vector stubs supply A0 at `$056C00`. The call at `$002016` depends on RAM. Six absolute calls leave the file, five under a shared presence test and one under a separate signature check. These excerpts supplement the two-pass replay listings. Their **R** and **S** markings and line numbers remain unchanged.
+
 ## Second pass
 
 **7,410 additional instructions** bring the listing to 50,709 instructions and 198 named symbols. All prior instruction addresses, widths and replay classifications are preserved. The new instructions come from static analysis. The emulator still starts at reset and runs 512 rounds with no tester input.

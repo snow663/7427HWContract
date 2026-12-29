@@ -1,0 +1,136 @@
+; OS 16263425 | CPU32 | nine transfers without indexed jump tables
+; Static excerpts at zero-based hex PCs. A gap separates nonconsecutive ranges.
+; The six fixed targets lie outside $000000..$07FFFF. Resume assumes RTS.
+; See ../reference.json for identity. No hardware mapping is inferred.
+;
+; Re-entry through a fixed ROM cell. Both paths converge before the load.
+065DC4 ORI.W #$0700,SR
+065DC8 TST.B D0
+065DCA BEQ.W $065DD2
+065DCE ADDI.W #$0050,D0
+065DD2 MOVEA.L #$00000430,A2
+065DD8 MOVEA.L (A2),A2    ; ROM[$000430] = $000009FA
+065DDA JMP (A2)    ; jump to $0009FA, no call frame
+
+0009FA MOVE.W #$2700,SR
+0009FE MOVEA.L $00000000.L,A7
+000A04 SUBA.L A6,A6
+000A06 MOVE.B D0,D2
+
+; Relocated vector stubs. Three branch to $056BC6 and one falls through.
+; The common path has no other incoming edges in the reviewed graph.
+; No instruction from $056BC6 through $056BFC changes A0, even on a
+; stack switch. Keep all four vector numbers independent of replay counts.
+056B7E ORI.W #$0700,SR
+056B82 MOVEM.L D0/D1/D2/D3/D4/D5/D6/D7/A0/A1/A2/A3/A4/A5/A6,-(A7)
+056B86 CLR.W -(A7)
+056B88 MOVEA.L #$00065CB4,A0    ; vector 87
+056B8E BRA.B $056BC6
+056B90 ORI.W #$0700,SR
+056B94 MOVEM.L D0/D1/D2/D3/D4/D5/D6/D7/A0/A1/A2/A3/A4/A5/A6,-(A7)
+056B98 CLR.W -(A7)
+056B9A MOVEA.L #$000614B0,A0    ; vector 90
+056BA0 BRA.B $056BC6
+056BA2 ORI.W #$0700,SR
+056BA6 MOVEM.L D0/D1/D2/D3/D4/D5/D6/D7/A0/A1/A2/A3/A4/A5/A6,-(A7)
+056BAA CLR.W -(A7)
+056BAC MOVEA.L #$00049BC0,A0    ; vector 25
+056BB2 BRA.B $056BC6
+
+056BB6 ORI.W #$0700,SR
+056BBA MOVEM.L D0/D1/D2/D3/D4/D5/D6/D7/A0/A1/A2/A3/A4/A5/A6,-(A7)
+056BBE CLR.W -(A7)
+056BC0 MOVEA.L #$0005EB86,A0    ; vector 65 falls through
+056BC6 TST.B $AD9A.W
+056BCA BEQ.B $056BE2
+056BCC MOVE.W $81E2.W,D3
+056BD0 CLR.B $AD9A.W
+056BD4 ADDQ.B #1,$AD9B.W
+056BD8 MOVE.W $AD9C.W,D4
+056BDC SUB.W D4,D3
+056BDE ADD.W D3,$AD9E.W
+056BE2 MOVEA.L $CE8C.W,A1
+056BE6 TST.L A1
+056BE8 BEQ.B $056C00
+056BEA CMPI.B #$03,$08(A1)
+056BF0 BNE.B $056C00
+056BF2 MOVE.B #$02,$08(A1)
+056BF8 MOVE.L A7,$04(A1)
+056BFC MOVEA.L $CE90.W,A7
+056C00 JSR (A0)    ; four static A0 values, possible return $056C02
+
+; A RAM-supplied call remains open. Absolute short $9836.W denotes
+; bus $FF9836. A stored address cannot be inferred from the ROM at $009836.
+001D4A MOVE.L $9820.W,$9836.W
+001D50 JSR $0000200E.L
+
+00200E MOVEM.L D0/D1/D2/D3/D4/D5/D6/D7/A0/A1/A2/A3/A4/A5/A6,-(A7)
+002012 MOVEA.L $9836.W,A0
+002016 JSR (A0)    ; dynamic, possible return $002018
+002018 MOVEM.L (A7)+,D0/D1/D2/D3/D4/D5/D6/D7/A0/A1/A2/A3/A4/A5/A6
+00201C RTS
+
+; Five calls into $0Cxxxx share one presence test. $065C9C stores its
+; result via $065CA2. $066A9E retests it directly. External state is unknown.
+065B22 JSR $00065EFE.L
+065B28 CMPI.W #$4663,$000C8100.L
+065B30 SEQ.B D0
+065B32 NEG.B D0    ; D0.B = 1 for equality, else 0
+065B34 MOVE.B #$01,$000CC000.L
+065B3C RTS
+
+065C9C JSR $00065B22.L
+065CA2 MOVE.B D0,$AFC1.W    ; publish test result
+065CA6 TST.B D0
+065CA8 BEQ.B $065CB0
+065CAA JSR $000C3066.L    ; resume $065CB0
+
+066A9E JSR $00065B22.L
+066AA4 TST.B D0
+066AA6 BEQ.B $066AAE
+066AA8 JSR $000C311C.L    ; resume $066AAE
+
+037820 TST.B $AFC1.W
+037824 BEQ.B $03782E
+037826 JSR $000C36F0.L    ; resume $03782C
+
+0378B2 TST.B $AFC1.W
+0378B6 BEQ.B $0378BE
+0378B8 JSR $000C380E.L    ; resume $0378BE
+
+; $0643DC has three mapped callers. Each checks the same flag before
+; entering this wrapper. No second check occurs inside the wrapper.
+04645A TST.B $AFC1.W
+04645E BEQ.B $046492
+046460 LEA.L -$0C(A6),A1
+046464 MOVEA.L #$000C8008,A0
+04646A JSR $000643DC.L
+
+0465BC TST.B $AFC1.W
+0465C0 BEQ.B $046600
+0465C2 LEA.L -$0C(A6),A1
+0465C6 MOVEA.L #$000C8020,A0
+0465CC JSR $000643DC.L
+
+046648 TST.B $AFC1.W
+04664C BEQ.B $04668C
+04664E LEA.L -$0C(A6),A1
+046652 MOVEA.L #$000C8020,A0
+046658 JSR $000643DC.L
+
+0643DC LINK.W A6,#-6
+0643E0 MOVE.L A0,-(A7)
+0643E2 MOVE.L A4,-(A7)
+0643E4 MOVEA.L A1,A4
+0643E6 MOVEA.L -$0A(A6),A1
+0643EA LEA.L $02(A1),A1
+0643EE MOVE.L A1,-(A7)
+0643F0 MOVEA.L -$0A(A6),A1
+0643F4 LEA.L -$06(A6),A0
+0643F8 JSR $000C34E6.L    ; resume $0643FE
+
+; The remaining fixed call uses its own signature check.
+065F52 CMPI.L #$4145442A,$00094000.L
+065F5C BNE.B $065F64
+065F5E JSR $00094004.L    ; resume $065F64
+065F64 RTS
