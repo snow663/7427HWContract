@@ -1,5 +1,7 @@
 # Resident pseudo-source information closure — 2026-11-28
 
+> **Historical snapshot (2026-11-28).** The 2026-12-29 [current inventory](CURRENT_FUNCTIONAL_COMPLETENESS.md) records 465 indexed routines, no entirely missing resident entries, three partial entries and nine external frontiers. The original candidate-batch and 28-unresolved counts below describe the earlier checkpoint, not active source obligations. The acceptance limits and provenance remain applicable.
+
 ## Completion domain
 
 The pseudo-source is a readable, host-executable specification of the original
@@ -40,7 +42,7 @@ Retain the resident manufacturing-test mode, serial/service operations and
 all emissions and transmission logic. Actual original supplied module bytes
 are required only for a claim covering that module's behavior.
 
-## Remaining resident source obligations
+## Resident source obligations at the historical checkpoint
 
 The 28 entries in the published inventory have ROM-derived descriptions;
 their translation and exact mappings are still outstanding. AE85 is a

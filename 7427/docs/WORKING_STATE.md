@@ -1,3 +1,62 @@
+# 7427 working state — 2026-12-29
+
+This checkpoint supersedes older status figures and branch names in the retained
+milestones below. The combined repository uses `main` as its canonical branch;
+the four-workstream layout is described in the repository index. Native 7060 and the
+7060-derived $D8 port on 7427 hardware are separate evidence domains.
+
+## Current factory reconstruction
+
+Phase 1 remains [disassembly-faithful source reconstruction](analysis/PSEUDO_SOURCE_FIDELITY.md). Native conversion and system equivalence are subsequent, independent phases.
+
+| Measure | Current inventory |
+|---|---:|
+| Legacy indexed routines | 465 |
+| Resident factory entries | 253 |
+| Implemented, insufficiently behaviorally verified | 242 |
+| Partial resident entries | 3 |
+| Justified RTS replacements | 8 |
+| Entirely missing resident entries | 0 |
+| External execution frontiers | 9 |
+| Independent whole-entry behavioral certificates | 0 |
+| Registered CTests / factory-ROM vs host-C suites | 130 / 60 |
+| Additional Python test modules | 72 |
+
+The [generated inventory](../maps/audit/equivalence_inventory_summary.json)
+and [current completeness audit](audit/CURRENT_FUNCTIONAL_COMPLETENESS.md)
+are the count authorities. The three partial entries are $7100 (joined
+reset/runtime), $AE85 (coherent provider and joined prefix/tail) and $F5DC
+(enabled external $180C execution and machine ABI). Eight fixed external
+hooks and the dynamic $038E callback are explicit frontiers, not missing
+resident bodies. Transmission remains in full factory-reconstruction scope.
+
+The semantic migration/admission report at this checkpoint distinguishes
+456/465 legacy routine migration, 253/253 resident-entry migration, and
+709/718 combined migration; 14,523 rooted and 44 alternate instruction
+starts are admitted (14,567 total). Formal source review is 5/32,906 units;
+388 scoped-verified modules are recorded. These are different denominators
+and none establishes whole-firmware equivalence. Recompute with
+`python "Semantically structured pseudo-source/tools/report_progress.py"`
+from the 7427 directory.
+
+Physical RAM/ASIC qualification, native linker/compiler ABI, target interrupt
+execution and bench validation remain separate gates. The frozen
+`pseudo-source/` tree and its historical readiness documents are preserved.
+The $D8 port's V6 R4 is the latest image in the archived comparison, but the
+installed tune remains unverified; its historical V3 trial is not the current
+native 7427 firmware. See [the hybrid history](../../7060-7427-hybrid/D8-Code-History.md).
+
+## Retained milestones and tuning trajectory
+
+The material below preserves earlier implementation and test milestones as
+historical snapshots. Present-tense statements and numerical counts in those
+sections describe their original checkpoint, not today's inventory. The
+[tuning-simplification trajectory](#tuning-simplification-trajectory) remains the
+separate native Rev B development record; it does not assert a newer flash or
+a current vehicle calibration.
+
+---
+
 ## Strict native image joiner — simulation-only output
 
 A new [native HC11 image composition gate](../pseudo-source/native/README.md)
@@ -60,10 +119,9 @@ EEPROM and peripheral addresses and preserves successful failure
 prefixes. This is host validation only: no native HC11 critical-section
 shim or physical board evidence is claimed.
 
-# Working state
+## Earlier working-state index
 
-This is the single live project-state index for 7427HWContract. Detailed
-contracts and historical proofs are linked rather than repeated here.
+Detailed contracts and historical proofs from the original checkpoint follow.
 
 The [2026-11-22 completeness audit](../pseudo-source/reference/completeness_audit_2026-11-22.md)
 records the source inventory, all declared and conditional dependencies,

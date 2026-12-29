@@ -2,14 +2,16 @@
 
 > **Scope revision, 2026-12-03:** The current Phase 1 objective is [disassembly-faithful pseudo-source](PSEUDO_SOURCE_FIDELITY.md), not native firmware or whole-system equivalence. The original plan below is retained as historical work and Phase 2/3 qualification guidance; its native requirements do not define Phase 1 completeness. The counts below are historical; use the generated JSON inventory for the current census.
 
-## Objective and source of truth
+> **2026-12-29 census refresh:** There are now 465 indexed legacy routines and 253 resident entries: 242 implemented but insufficiently verified, three partial, eight justified RTS replacements, and zero entirely missing resident entries. Nine external frontiers remain. No independent whole-entry behavioral certificates exist. Use the [current inventory](../audit/CURRENT_FUNCTIONAL_COMPLETENESS.md) and [working state](../WORKING_STATE.md), not the historical work-package counts below, to select remaining work. Phase 1 source fidelity remains the priority.
+
+## Historical objective and source of truth
 
 Reconstruct and demonstrate the functional behavior of the factory GM BMHM `$31`
 firmware, including transmission, before removing features. Different native
 instruction sequences, internal algorithms and RAM/ROM placement are acceptable
 when observable behavior and relevant retained state are equivalent.
 
-The maintained development branch is `work/pseudo-source-development`. The
+At the original November checkpoint the maintained development branch was `work/pseudo-source-development` (now retired; `main` is canonical). The
 independent audit remains preserved at
 [`8dce2cf`](https://github.com/snow663/7427HWContract/tree/8dce2cf9a492e0366213877491de7957953b361d).
 PRs [#50](https://github.com/snow663/7427HWContract/pull/50) and
@@ -20,14 +22,14 @@ and its generated CSVs govern the remaining worklist. The historical audit's
 54-unresolved count includes the two timer bodies and must not be presented as
 the current count.
 
-The reviewed universe has 253 known resident entry points. Current categories
-are 214 implemented but insufficiently verified, three partial, eight justified
+At the original checkpoint the reviewed universe had 253 known resident entry points. Historical categories
+were 214 implemented but insufficiently verified, three partial, eight justified
 RTS replacements and 28 unresolved entries. No independent whole-entry
 certificate is awarded. The 28 entries include nine explicit supplied-boundary
 roots and nineteen unresolved nested mappings. They are neither a count of new C
 files needed nor proof that every possible firmware entry has been discovered.
 
-## Ordered work packages and acceptance evidence
+## Historical ordered work packages and acceptance evidence
 
 The order below sets priorities. Native tooling, module-domain review and
 peripheral evidence can proceed alongside resident-source reconstruction when

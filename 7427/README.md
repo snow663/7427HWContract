@@ -20,12 +20,12 @@ to board validation. [Running-fuel command contract](docs/analysis/FACTORY_FUEL_
 | Workstream | Start here | Status |
 |---|---|---|
 | Stock BMHM semantic modules | [Browse the node index](semantic-graph/INDEX.md) · [Trace dependencies](semantic-graph/README.md) | 388 module definitions across 15 subsystems. Check the effects of a proposed omission before changing assembly. |
-| Modular C replacement firmware | [pseudo-source/](pseudo-source/README.md) | Development: 436 indexed routines, 6 explicit boundaries, all 16 slow slots resident. Two fast transmission groups remain. [Home-stretch handoff](pseudo-source/reference/home_stretch_readiness.md) |
+| Modular C replacement firmware | [pseudo-source/](pseudo-source/README.md) | 465 indexed legacy routines; 253 resident entries (242 implemented but insufficiently verified, 3 partial, 8 justified RTS replacements); 9 external frontiers. [Current inventory](docs/audit/CURRENT_FUNCTIONAL_COMPLETENESS.md) · [Historical handoff](pseudo-source/reference/home_stretch_readiness.md) |
 | Factory behavior and hardware | [Ownership closure](docs/analysis/FACTORY_OWNERSHIP_CLOSURE.md) | ROM-backed access, arithmetic, state and interface contracts |
 | Timing and interrupts | [Timing closure](docs/analysis/FACTORY_INTERRUPT_AND_TIMING_CLOSURE.md) | Conditional source/deadline/stack contracts; physical premises remain explicit |
 | Remaining information | [Equivalence ledger](docs/analysis/FACTORY_EQUIVALENCE_INFORMATION_GAPS.md) | Scoped specifications plus identified ROM/device/board/module work |
 | Native 7060 firmware and PCB | [7060/](../7060/README.md) · [KiCad master](../7060/kicad/README.md) | Harness connector baseline established; PCB traces and native firmware migration pending |
-| 7427 `$D8` port | [7060-7427-hybrid/](../7060-7427-hybrid/README.md) | Separate port workstream; async-idle candidate byte-verified, target trial pending |
+| 7427 `$D8` port | [7060-7427-hybrid/](../7060-7427-hybrid/README.md) | Separate port workstream; historical V3 async-idle trial byte-verified; V6 R4 is the latest image in the archived comparison, not proof of the installed tune |
 | Truck tuning | [Runtime workflow](docs/TRUCK_FIRST_RUNTIME_DECODING.md) | Use the exact current tune and matching logs for calibration-specific conclusions |
 | ROM simulator | [hac31_romsim/](hac31_romsim/README.md) | Existing clickable GUI and instruction/peripheral fixtures |
 | Developer-enabled Rev B firmware + Android ALDL console | [Dev-Enabled OS/](Dev-Enabled%20OS/README.md) | Separate workstream: firmware source/release tracking, binary protocol and Android app; design/prebuild stage |
@@ -49,7 +49,7 @@ preserves each OEM role and uses its third column for `omitted` or a new use;
 blank means the original role is retained. No byte values are stored in the
 sheets. [Maintenance instructions](AGENTS.md) apply to future tracing work.
 
-The matching write references also live in the root:
+The matching write references also live in the 7427 directory:
 
 - [OEM write register](7427_Write_Register_OEM_BMHM.xlsx).
 - [Non-OEM write register](7427_Write_Register_0.3.12.xlsx), maintained as writers
@@ -67,7 +67,8 @@ surviving startup use of the old Drive idle-speed curve in the baseline.
 The [Rev B release trace](docs/investigations/MANUAL_IDLE_REVB_RELEASE.md)
 records the replacement, cold-idle spark changes, software checks and rollback
 pair. [Matching definitions](definitions/README.md) are image specific. The
-last supplied running reference remains Rev A; no Rev B flash is asserted.
+last supplied native Rev A running reference is historical; no Rev B flash
+is asserted, and the actual installed hybrid tune must be identified separately.
 
 ## Evidence authority
 
@@ -99,8 +100,9 @@ python tools/verify_repository_hygiene.py
 
 From `hac31_romsim/`, run `python -m unittest discover -s tests -v`.
 
-The current C work is a host-compilable source outline, not a target image
-build. Its implemented kernel checks and 532 compiled-C base-fuel/ROM cases
+The current C work is a host-compilable reconstruction, not a validated native target image. The following fixture counts are historical scoped
+measurements, not a current test inventory. Earlier kernel checks and 532
+compiled-C base-fuel/ROM cases
 are joined by 128 startup and 4,112 REF transaction comparisons plus 64 injected
 I/O-failure positions. The full REF body adds 2,502 handler comparisons, 143 failure
 prefixes and 38 direct timer-entry cases. These remain separate from the 190
@@ -108,7 +110,8 @@ factory tests. OC1 adds 261,632 numeric comparisons, 16 I/O-failure cases and 1,
 REF/OC1 sequences. The target hardware backend,
 startup/vector assembly, final linker/calibration layout and HC11 cycle/stack
 checks remain next work. [CMake instructions](pseudo-source/README.md) are
-also available and checked in CI.
+also available and checked in CI. For the current registration census and
+explicit limits, use the [generated inventory](maps/audit/equivalence_inventory_summary.json).
 
 ## Historical and retained material
 

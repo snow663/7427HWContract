@@ -45,8 +45,12 @@ The V3 async-idle trial below uses separate images.
 
 ## Async-idle trial
 
-The current candidate changes the BPW thresholds so the port can select steady
-asynchronous fueling in the reported 1.0–1.4 ms warm-idle range. It uses the
+This is a historical V3 trial, separate from the later V6 R4 image. R4 is the
+latest image in the archived comparison; the installed image is not established
+by that archive.
+
+The historical V3 candidate changes the BPW thresholds so the port can select
+steady asynchronous fueling in the reported 1.0–1.4 ms warm-idle range. It uses the
 existing mode selector, which also runs outside idle when the engine is running.
 
 | CPU address | Role | Before | Candidate |
@@ -73,8 +77,9 @@ at `$8006`, `$8007`, `$82F4`, and `$82F6`.
 | `D8-v3-idle-feedback-wideband.bin` | `53afe392fcdc6097683d94f23d65d2e23e1a0c454ad17a92ddf9d33b5fe4a2b0` |
 | `D8-v3-idle-async.bin` | `8d5b57291f231bd2b145be61cbd4dacbbdb4748ad60f2558ef8ce28b0a0c8046` |
 
-Byte diff and checksum are verified. Target results are pending. For the first
-comparison, keep the baseline VE and fuel pressure. In the matching wideband
+Byte diff and checksum are verified. The original trial record does not contain
+target results. For a repeat of the original comparison on these exact images,
+keep the baseline VE and fuel pressure. In the matching wideband
 ADX, compare Calculated BPW before bias, Async fuel, Final sync command, Async
 dispatch request counter, and wideband response at the same warm-idle RPM and
 MAP. Check the return to sync on tip-in and note mode behavior on warm decel.

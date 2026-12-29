@@ -42,8 +42,9 @@ class StudioTests(unittest.TestCase):
         self.assertIn(0x9600,self.ws.an.routines)
         self.assertTrue(any(d['table']=='A300' for d in self.ws.an.dispatch))
         self.assertEqual(self.ws.domain(0x2E22),'external memory / IO (unknown)')
+        self.assertEqual(self.ws.domain(0x3FCC),'external memory / IO (unknown)')
         self.ws.setup({'profile':'gm_7427_31'})
-        self.assertEqual(self.ws.domain(0x3FCC),'GM external ASIC block (profile)')
+        self.assertEqual(self.ws.domain(0x3FCC),'External ASIC / handshake window')
         self.ws.meta['tables']=[]
         for t in json.loads((ROOT/'profiles'/'gm_7427_31.json').read_text())['table_hints']:self.ws.upsert_table(t)
         self.assertEqual(len(self.ws.meta['tables']),7)

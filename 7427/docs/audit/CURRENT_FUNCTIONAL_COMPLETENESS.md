@@ -1,6 +1,6 @@
-# Current factory implementation inventory — 2026-12-08
+# Current factory implementation inventory — 2026-12-29
 
-The canonical generated [summary](../../maps/audit/equivalence_inventory_summary.json) and [entry inventory](../../maps/audit/factory_function_inventory.csv) supersede the historical November figures below. At audited revision 658aaeab6bfc21d4b89f5be2da90d84887e2007f:
+The canonical generated [summary](../../maps/audit/equivalence_inventory_summary.json) and [entry inventory](../../maps/audit/factory_function_inventory.csv) supersede the historical November figures below. The 2026-12-08 census at revision 658aaeab6bfc21d4b89f5be2da90d84887e2007f has been refreshed from current inputs; its entry classifications are unchanged. The current generated input snapshot SHA-256 is `65ca8c30042e336ea92b3437173b4bf3a02b7ecbf5ab88c7652fe2653bd0e339`:
 
 | Classification | Count |
 |---|---:|
@@ -11,14 +11,19 @@ The canonical generated [summary](../../maps/audit/equivalence_inventory_summary
 | Independent whole-entry behavioral certificates | 0 |
 | Indexed legacy routines | 465 |
 | External execution frontiers | 9 |
+| Registered CTests | 130 |
+| Factory-ROM vs host-C suites | 60 |
+| Additional Python test modules | 72 |
 
 Partial entries: 7100 joined reset/runtime, AE85 coherent provider and joined prefix/tail, F5DC enabled external 180C and machine ABI. See [partial-entry inventory](../../maps/audit/missing_implementation_inventory.csv). Eight fixed external calls and the dynamic callback are not missing resident bodies.
+
+The refreshed test inventory records 32 additional Python test modules that were absent from the older registration census (72 rather than 40). Registration does not establish passing execution or behavioral equivalence.
 
 Live progress: `python "Semantically structured pseudo-source/tools/report_progress.py"`. Scoped, formal source review, resident implementation and behavioral equivalence are distinct. The following historical report is retained only as evidence; its 436-routine and 28-unresolved counts are superseded.
 
 ---
 
-# Current factory-equivalence worklist — 2026-11-25
+# Historical factory-equivalence worklist — 2026-11-25
 
 ## Current finding and scope
 

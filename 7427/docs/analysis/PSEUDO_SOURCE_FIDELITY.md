@@ -1,8 +1,10 @@
 # Factory disassembly fidelity — Phase 1 acceptance contract
 
 Approved direction, 2026-12-03. Applies to the BMHM $31 resident ROM on
-work/pseudo-source-development. Supersedes the earlier assumption that the
-pseudo-source is a replacement firmware deliverable.
+the canonical `main` branch (formerly `work/pseudo-source-development`). Supersedes the earlier assumption that the
+pseudo-source is a replacement firmware deliverable. Preserve the frozen legacy
+`pseudo-source/` tree; ongoing semantic admission belongs to the separately
+maintained semantic source and review records. See [current working state](../WORKING_STATE.md).
 
 ## Three independent phases
 
