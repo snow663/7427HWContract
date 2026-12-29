@@ -45,6 +45,10 @@ Use a protected comparator with an open-collector output pulled up to MCU logic.
 
 For ideal equal 10 kΩ input resistors, reference 1.95 V, positive feedback Rf and output voltage Vout, nodal analysis gives bus trip voltage = 2 × Vref + (10k/Rf) × (Vref − Vout). With a 0–3.3 V comparator output, 100 kΩ yields 4.095 V rising, 3.765 V falling; 220 kΩ yields 3.989 V rising, 3.839 V falling. Nominal bus hysteresis is respectively 0.330 and 0.150 V, not a fixed 0.200 V. Tolerances, output saturation and pull-up loading change these values. 4.7 kΩ is a reasonable starting pull-up, but validate propagation and pulse-width distortion (especially at 4x).
 
+## RP2350 bench implementation
+
+The owner has an RP2350 and LM317s. See [the bench adapter design plan](rp2350_adapter.md) for a USB-powered MCU, LM317 or Zener shunt initial supply, USB-only charge-pump alternative, proposed TX/RX component values, PIO/software references and validation steps. None of these adaptations has been bench-qualified. The GT60 remains the in-vehicle scan tool.
+
 ## Preferred starting point
 
 Use the OBD Solutions STN21xx reference circuit (figure 20) as an electrical starting point; it uses an adjustable rail, MOSFET level-shifted high-side output, blocking diode and comparator receiver. Adapt only after verifying the exact components, loads and requirements. The Macchina M2 and community J1850VPW circuits are useful cross-checks, not mandatory standard circuits or evidence of compliance. The NXP MC33390 is a discontinued dedicated alternative, and the legacy AU5780A datasheet describes 4x receive capability; do not assume every old transceiver supports 4x transmission.

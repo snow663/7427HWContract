@@ -188,6 +188,6 @@ For ordinary supported programming, favor the existing DLC and known PCM Hammer 
 6. Exercise non-destructive test-write transfers with the verified kernel and adapter; verify block sums, maximum supported frame length, response latency/timeouts, keepalives and retry behavior. Probe optional 4x only after 1x is reliable.
 7. Only consider a real sector write after verifying chip ID, flash map, the original/modified image's sector comparison, the boot safety policy, authorization and physical recovery options. No calibration-only mode is implied by the current PCM Hammer profile.
 
-For a separate discrete VPW interface, see the [electrical and timing fact-check](vpw_transceiver.md).
+For a separate discrete VPW interface, see the [electrical and timing fact-check](vpw_transceiver.md) and [RP2350 bench adapter plan](rp2350_adapter.md). The owner has RP2350 and LM317 hardware; this independent adapter is now the preferred bench development platform, with a USB-only charge-pump version planned as an alternative. GT60 reverse engineering is optional.
 
 The VCM's role is message transport and timing; the host handles the seed/key calculation, kernel selection, sector comparison, write policy, payload construction and verification, and the PCM RAM kernel controls flash hardware. If the existing VCM can transport all required frames, no FPGA reprogramming is necessary. This is a design hypothesis to verify, not a result of a GT60 capture.
