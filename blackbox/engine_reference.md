@@ -106,3 +106,5 @@ Trace the complete $9B54 air-charge producer, blend/fallback flags, $9B8C normal
 The [airflow follow-up](airflow.md) resolves both charge estimators, the hybrid predictor and adaptive correction, the barometric limit, the final divisor calculation and the $B4AE gate. It verifies the MAF PID with nonzero synthetic capture pairs and replays 54 complete reference events. Upstream mixture/enrichment and the $ACE5 state producer remain open.
 
 The [fuel-control follow-up](fuel_control.md) resolves the upstream normalized mixture and enrichment calculation, deceleration-request timers, and the stock theft-deterrent fuel-enable state producer observed during modeled boot.
+
+The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) resolves the upstream command and eight-channel film/demand-history recurrence, and maps the ordinary bank correction through PIDs $06–$09. Physical injector identification, timing and units remain open.

@@ -92,3 +92,5 @@ Other evidence: [PID dispatcher map](qspi_pid_dispatch.csv), [diagnostic numbers
 The [reference-event follow-up](engine_reference.md) also identifies a separate reference-triggered QSPI transaction supplying fast MAP/TPS at $99D7/$99D8 and checks the processing within three cold-boot runs.
 
 The [airflow follow-up](airflow.md) maps MAF separately: four captured CS4 words feed a frequency conversion, the ROM $C440 lookup and PID $10. This is not an additional QSPI sensor byte. It also ties IAT $A968 through $9C92 to the absolute-temperature divisor $9C94.
+
+The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) connects the front oxygen sensor streams to the ordinary two-bank feedback worker, verifies the integrated trim PID dispatch and rear-sensor filter/bias application with learning inactive. Physical sensor calibration and active rear learning remain open.
