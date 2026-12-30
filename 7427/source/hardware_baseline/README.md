@@ -110,6 +110,10 @@ default levels, firmware loader format and physical interrupts remain to
 be qualified. Undefined board-output electrical states must never be
 inferred inactive merely because software did not command them.
 
+## Future controller roadmap
+
+The [OEM system design proposal](design/OEM_SYSTEM_DESIGN_PROPOSAL.md) is the board-level roadmap: preliminary retain/redesign/option/omit/hold decisions, a gap register for brainstorming, and final architecture review gates. It precedes system implementation and must be reviewed before the new module specifications are finalized.
+
 ## New module specification — not constrained by the factory table layout
 
 Start each subsystem by defining the physical job, then derive the necessary
