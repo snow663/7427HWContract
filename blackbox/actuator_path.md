@@ -99,7 +99,7 @@ The two events call an additive bank update with this sequence:
 
 The eight addresses are $FF8020, $FF8022, $FF8024, $FF8026, $FF8028, $FF802A, $FF802C and $FF802E. These are **word additions modulo 65536**, not overwrites or eight independent calibrated event quantities. Saturation to $7FFF takes place in the callers, not in the bank helper; existing register values can wrap when added. The initial $8096 write always precedes the eight channel writes. Its bit-15 function is not known; do not label it injector enable/disable without hardware evidence.
 
-Related static evidence: $05F4F6–$05F502 clears an indexed $8020 word and the corresponding $8180 word, then writes $01A9 to $8020 on a separate conditional path. $04CD2A–$04CD36 and $05F546–$05F552 clear and set $8096 bit 15 respectively. These are promising targets for mapping individual channel handling. A separate consumer at $05FD18 multiplies the wraparound $A7B4-$A7BA counter delta by $A792, divides by $14C00 and accumulates $A7B0, then calculates $A794. This is consistent with consumption accounting but its counter producer and physical units remain unresolved.
+Related static evidence: $05F4F6–$05F502 clears an indexed $8020 word and the corresponding $8180 word, then writes $01A9 to $8020 on a separate conditional path. $04CD2A–$04CD36 and $05F546–$05F552 clear and set $8096 bit 15 respectively. These are promising targets for mapping individual channel handling. A separate consumer at $05FD18 multiplies the wraparound $A7B4-$A7BA counter delta by $A792, divides by $14C00 and accumulates $A7B0, then calculates $A794. This is consistent with consumption accounting and the [reference-event follow-up](engine_reference.md) now identifies the indexed writer at $0632F4 as its counter producer. Physical units remain unresolved.
 
 ## Evidence and reproduction
 
@@ -125,3 +125,5 @@ Without the donor/Unicorn, the standard-library tests verify the published CSV c
 ## Next investigation
 
 Follow producers of the gate state, the crank/reference timing, and the normal steady-state command path; inventory other CS4 register accesses and identify counters from readbacks and indexed pointers. Correlate $8020 and $80B6 with actual passive CS4 captures and physical output traces before assigning pulse-width units, cylinder order or ASIC identity. Separately, complete the unexplained QSPI-input consumers and closed-loop four-sample average.
+
+The [reference-event follow-up](engine_reference.md) completes the normal publication path and reproduces the running-state transition from reset; the upstream air-charge selection and physical output assignment remain open.
