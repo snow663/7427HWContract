@@ -1,0 +1,367 @@
+{
+  "schema": "7427-creative-review-v1",
+  "target": "GM 16197427 native 7427",
+  "exported_at": "2026-12-30T01:45:28.499Z",
+  "answers": [
+    {
+      "id": "A01",
+      "title": "First supported configuration",
+      "group": "Architecture and scope",
+      "refs": "H08, K09, T01–T12",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Your manual 454 TBI as the first profile, with a general configurable core",
+      "note": "I want the core to have more flexibility in configuration control "
+    },
+    {
+      "id": "A02",
+      "title": "Shared engine geometry",
+      "group": "Architecture and scope",
+      "refs": "F03, K09",
+      "status": "answered",
+      "choice": "other",
+      "choice_label": "Other / my own approach",
+      "note": "Each element should be entered via calibration data. Ie none of these should be hard coded directly in firmware. Also there should be an easy way to swap between calculation of bpc from ifr, fuel pressure and displacement characteristics and using bpc as a calibration parameter itself like the older systems did. Toggle between them with a config bit "
+    },
+    {
+      "id": "A03",
+      "title": "Calibration design philosophy",
+      "group": "Architecture and scope",
+      "refs": "H08, H09, C03",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Derive each from physical model and accuracy/error budget; allow nonuniform axes",
+      "note": "I'm not so sure about the tables each having their own derivative that could present a large CPU overhead and eat space in rom. I think non standard axes across various tables is fine and possibly even non linear axes if it's more accurate to the model it represents. We want accuracy and resolution here "
+    },
+    {
+      "id": "A04",
+      "title": "Acceptance rules",
+      "group": "Architecture and scope",
+      "refs": "H06; factory comparison policy",
+      "status": "answered",
+      "choice": "other",
+      "choice_label": "Other / my own approach",
+      "note": "Compare a range of inputs and see if the outputs differ as expected rather than how well they coincide "
+    },
+    {
+      "id": "H21",
+      "title": "Scheduling model",
+      "group": "Scheduler and operating system",
+      "refs": "H04, H05, H06, H07",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Hybrid: short hardware ISRs, event release and fixed periodic foreground tasks",
+      "note": ""
+    },
+    {
+      "id": "H22",
+      "title": "Timebase and task rates",
+      "group": "Scheduler and operating system",
+      "refs": "H04, H06",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Absolute timer deadlines; independent rate groups and engine-event releases",
+      "note": ""
+    },
+    {
+      "id": "H23",
+      "title": "Priority and contention",
+      "group": "Scheduler and operating system",
+      "refs": "H05, H06, F10, K08",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Hard deadlines ordered by measured hardware requirements; deterministic foreground priority",
+      "note": ""
+    },
+    {
+      "id": "H24",
+      "title": "Overrun behavior",
+      "group": "Scheduler and operating system",
+      "refs": "H06, H08, D04",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Account for every deadline miss; shed nonessential logging/service; defined protective response",
+      "note": ""
+    },
+    {
+      "id": "H25",
+      "title": "Shared state and publication",
+      "group": "Scheduler and operating system",
+      "refs": "H03, H08, C03",
+      "status": "answered",
+      "choice": "B",
+      "choice_label": "Minimal shared RAM with carefully documented access and atomic updates",
+      "note": ""
+    },
+    {
+      "id": "H26",
+      "title": "Implementation organization",
+      "group": "Scheduler and operating system",
+      "refs": "H08, H09, H10",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "HC11 assembly for measured hot paths, structured modules and executable reference models",
+      "note": "Could also attempt to write it directly in hex but that sounds like it'd be hard"
+    },
+    {
+      "id": "S21",
+      "title": "Signal representation",
+      "group": "Sensors and engine state",
+      "refs": "S02–S06, S10",
+      "status": "answered",
+      "choice": "C",
+      "choice_label": "Hybrid representation per signal, with physical units as the public interface",
+      "note": ""
+    },
+    {
+      "id": "S22",
+      "title": "Signal filtering",
+      "group": "Sensors and engine state",
+      "refs": "S02, S03, S04, S06",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Per-sensor low-cost filtering sized to noise and lag; separate fast estimates where justified",
+      "note": "Adaptive filtering may be a handy tool to keep in the belt "
+    },
+    {
+      "id": "S23",
+      "title": "RPM and engine events",
+      "group": "Sensors and engine state",
+      "refs": "H04, S06, F09, K09",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Timestamp valid reference events; separate instantaneous period and filtered RPM estimates",
+      "note": ""
+    },
+    {
+      "id": "S24",
+      "title": "VSS and manual gearing",
+      "group": "Sensors and engine state",
+      "refs": "S07, T01, T03",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Qualified VSS pulse/period estimator with glitch rejection and confidence; optional RPM/VSS gear inference",
+      "note": "Estimate road speed from rpm when throttle is open and map is above a threshold. Lag filter it "
+    },
+    {
+      "id": "S25",
+      "title": "Optional sensor support",
+      "group": "Sensors and engine state",
+      "refs": "S08, S11, F03, F11",
+      "status": "answered",
+      "choice": "C",
+      "choice_label": "Broad optional sensor matrix, including fuel pressure and other supporting measurements",
+      "note": "Each as an expansion option enabled by a config bit. And  each input tied to an unused suitable ECM input "
+    },
+    {
+      "id": "F21",
+      "title": "Primary air-charge model",
+      "group": "Fuel and airflow",
+      "refs": "F03",
+      "status": "answered",
+      "choice": "other",
+      "choice_label": "Other / my own approach",
+      "note": "Let's go with a speed density mass estimate with a configuration mode for using either  ve, map, and temp or a PW lookup table with temp and map/TP modifiers "
+    },
+    {
+      "id": "F22",
+      "title": "Injector characterization",
+      "group": "Fuel and airflow",
+      "refs": "F04, S05",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Flow at reference pressure, voltage-dependent offset, measured short-pulse behavior; optional pressure correction",
+      "note": ""
+    },
+    {
+      "id": "F23",
+      "title": "Mixture targets and operating modes",
+      "group": "Fuel and airflow",
+      "refs": "F05, F06, F08",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Lambda internally; fuel-specific stoichiometric AFR; explicit qualified target arbitration",
+      "note": ""
+    },
+    {
+      "id": "F24",
+      "title": "Transient fuel replacement",
+      "group": "Fuel and airflow",
+      "refs": "F07, S02, S03",
+      "status": "answered",
+      "choice": "C",
+      "choice_label": "Compare both using measured excursions; adopt the smaller model that passes",
+      "note": ""
+    },
+    {
+      "id": "F25",
+      "title": "Fuel delivery strategy",
+      "group": "Fuel and airflow",
+      "refs": "F09, F10",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Mass-per-event request independent of sync/async selection; qualified delivery policy and hysteresis",
+      "note": ""
+    },
+    {
+      "id": "F26",
+      "title": "Short-term feedback",
+      "group": "Fuel and airflow",
+      "refs": "F11, S08",
+      "status": "answered",
+      "choice": "C",
+      "choice_label": "Keep OEM NB method initially; add WB as another selectable mode",
+      "note": "Keep full OL and idle OL selectable "
+    },
+    {
+      "id": "F27",
+      "title": "Long-term learning",
+      "group": "Fuel and airflow",
+      "refs": "F12, F11, D10",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Bounded adaptive surface indexed by meaningful operating coordinates, with confidence and eligibility",
+      "note": ""
+    },
+    {
+      "id": "K21",
+      "title": "Base advance model",
+      "group": "Spark and ignition",
+      "refs": "K02, K03",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Calibratable load/RPM advance surface with separately justified environmental corrections",
+      "note": ""
+    },
+    {
+      "id": "K22",
+      "title": "Spark corrections and arbitration",
+      "group": "Spark and ignition",
+      "refs": "K04, K05, K07",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Separate base, idle/transient, knock and protective requests with explicit priority and bounds",
+      "note": ""
+    },
+    {
+      "id": "K23",
+      "title": "Ignition configuration",
+      "group": "Spark and ignition",
+      "refs": "K09, H04, K01",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Qualified existing HEI/EST reference and bypass method first; model other hardware separately",
+      "note": ""
+    },
+    {
+      "id": "I21",
+      "title": "R6 source identification",
+      "group": "Idle and torque",
+      "refs": "I03, I04, I05",
+      "status": "answered",
+      "choice": "B",
+      "choice_label": "Identify the current R6 donor from repository history and confirm with owner",
+      "note": ""
+    },
+    {
+      "id": "I22",
+      "title": "R6 integration boundary",
+      "group": "Idle and torque",
+      "refs": "I02, I03, I04, I05, I07",
+      "status": "answered",
+      "choice": "other",
+      "choice_label": "Other / my own approach",
+      "note": "Come back to this"
+    },
+    {
+      "id": "I23",
+      "title": "Accessory and takeoff load",
+      "group": "Idle and torque",
+      "refs": "I06, I04, K04",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Feed-forward qualified load estimates plus bounded feedback and spark coordination",
+      "note": ""
+    },
+    {
+      "id": "I24",
+      "title": "Idle adaptation and recovery",
+      "group": "Idle and torque",
+      "refs": "I02, I07, F09",
+      "status": "answered",
+      "choice": "C",
+      "choice_label": "Keep adaptation disabled for first bench model; characterize response before enabling learning",
+      "note": "Configure bit for this"
+    },
+    {
+      "id": "P21",
+      "title": "Transmission scope",
+      "group": "Configuration and omitted dependencies",
+      "refs": "T01–T12, D02, K06",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Manual/engine-only profile; keep qualified inactive driver interfaces and independent factory reference",
+      "note": ""
+    },
+    {
+      "id": "P22",
+      "title": "Equipment profiles",
+      "group": "Configuration and omitted dependencies",
+      "refs": "E01–E05, F13, D03",
+      "status": "answered",
+      "choice": "B",
+      "choice_label": "Distinct separately validated equipment-specific firmware builds",
+      "note": ""
+    },
+    {
+      "id": "P23",
+      "title": "Protective limits",
+      "group": "Configuration and omitted dependencies",
+      "refs": "F14, F01, K07, D04",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Independent safety/limit arbitration using qualified limits, inputs and output authority",
+      "note": ""
+    },
+    {
+      "id": "D21",
+      "title": "Fault and persistent-state architecture",
+      "group": "Diagnostics, telemetry and evidence",
+      "refs": "D04, D05, D06, D10",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Versioned records, validity and reset policy; explicit fault lifecycle and recovery",
+      "note": ""
+    },
+    {
+      "id": "D22",
+      "title": "Bench/service replacement",
+      "group": "Diagnostics, telemetry and evidence",
+      "refs": "D07, D08, C04",
+      "status": "answered",
+      "choice": "B",
+      "choice_label": "Separate purpose-built bench firmware; no runtime actuator tests in application",
+      "note": "Use a configure bit to enable and allow it to be requested on or off via aldl"
+    },
+    {
+      "id": "D23",
+      "title": "Telemetry and live calibration",
+      "group": "Diagnostics, telemetry and evidence",
+      "refs": "C01, C02, C03, C04",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Retain stock-compatible ALDL while adding versioned custom telemetry and generated definitions",
+      "note": ""
+    },
+    {
+      "id": "D24",
+      "title": "Development evidence",
+      "group": "Diagnostics, telemetry and evidence",
+      "refs": "A04; factory comparison policy",
+      "status": "answered",
+      "choice": "A",
+      "choice_label": "Bench timing and raw signal traces first; then engine model and instrumented response data",
+      "note": ""
+    }
+  ]
+}
