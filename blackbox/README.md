@@ -18,6 +18,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 - [Flash bus access and programming voltage](flash_access.md) traces the factory SIM chip-select and Port F writes, compares the separate PCM Hammer Black Box kernel, and preserves the literal address evidence in [flash_accesses.csv](flash_accesses.csv).
 - [Flash reads and OS identification](readback.md) separates the stock identifier query, conditional block service and PCM Hammer RAM kernel. The [offline replay](replay_serial.py) checks three fixed messages against the donor, including one successful OS ID reply and one denied block read.
 - [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
+- [QSPI transaction inventory](qspi_inventory.md) separates three observed logical select-pattern families, eight static read descriptors, 809 modeled launches and the periodic RX buffer consumers. [Offline verifier](qspi_inventory.py) checks the exact ROM, descriptor builders and quiet-boot replay.
 - [J1850 message path](vpw.md) follows vector 25 through the receive queue, worker, dispatch and transmit routines. [Port accesses](vpw_accesses.csv) and [serial call sites](serial_calls.csv) give the individual PCs. An [offline replay](replay_serial.py) checks the selected paths with synthetic events.
 - [Reset and interrupts](startup.md) follows the boot entry at `0x000800`, the application entry at `0x020800`, and the relocation of the vector base to `0x040000`. The reference contains executable startup and application code along with the calibration data. This establishes that the image is more than a calibration dump. It leaves the boot source and any additional internal code on the physical processor unverified.
 - [Segment directory](segments.csv) lists seven pairs of inclusive bounds at `0x02000C + 8 × (segment − 1)`. Each pair is two big-endian 32-bit offsets. A 16-bit segment number at start + 2 matches the slot in all seven cases. The sum of all big-endian 16-bit words in each span, including the first word, is zero modulo 65,536. This is an integrity observation for this donor only.
@@ -41,6 +42,7 @@ export BLACKBOX_BIN=blackbox/private/BlackBox_512KiB_16263425.bin
 python3 blackbox/reference.py "$BLACKBOX_BIN"
 python3 blackbox/serial_trace.py "$BLACKBOX_BIN"
 python3 blackbox/flash_access.py "$BLACKBOX_BIN"
+python3 blackbox/qspi_inventory.py "$BLACKBOX_BIN" --static-only
 python3 -m unittest discover -s blackbox -v
 ```
 
@@ -55,13 +57,14 @@ python3 -m pip install unicorn==2.1.4
 python3 blackbox/replay_serial.py "$BLACKBOX_BIN"
 python3 blackbox/replay_reset.py "$BLACKBOX_BIN"
 python3 blackbox/replay_security.py "$BLACKBOX_BIN"
+python3 blackbox/qspi_inventory.py "$BLACKBOX_BIN"
 ```
 
-The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). The third checks the isolated security formatter and QSPI completion. See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
+The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). The third checks the isolated security formatter and QSPI completion. The fourth exercises all eight static read builders and follows 809 modeled QSPI completions with live command and TX queue checks. See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
 
 ## Next comparison
 
-Compare the physical unit's read against the donor before transferring OS-specific addresses. The [PCM Hammer controller list](https://github.com/PcmHammer/PcmHammer/blob/2.0.0/Apps/PcmLibrary/ECU/Controllers/BlackBox.cs#L31) associates this OS with different service numbers. A passive capture can help check the inferred status classes and the link between CPU-side events and frames. Keep raw captures, scan logs and VINs private.
+Compare the physical unit's read against the donor before transferring OS-specific addresses. The [PCM Hammer controller list](https://github.com/PcmHammer/PcmHammer/blob/2.0.0/Apps/PcmLibrary/ECU/Controllers/BlackBox.cs#L31) associates this OS with different service numbers. A passive capture can help check the inferred status classes and the link between CPU-side events and frames. The [QSPI inventory](qspi_inventory.md#next-investigation) identifies literal bus signatures for the hardware comparison and RAM access targets for the next firmware trace. Keep raw captures, scan logs and VINs private.
 
 ### Architecture references
 

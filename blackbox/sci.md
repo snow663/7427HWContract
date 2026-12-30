@@ -4,6 +4,8 @@
 
 These are static traces. The register names follow the [MC68332 user manual](https://www.nxp.com/docs/en/user-guide/MC68332UM.pdf), §§6.2–6.4 and Appendix D.4, as a comparison model. They do not identify the exact silicon in service number 16250279. File PCs are hexadecimal. An absolute short operand such as `$FC08.W` sign-extends to `$FFFFFC08`. [qsm_init.csv](qsm_init.csv) shows the low 24 bits to compare with the boot pointer `$00FFFC00`. Equality of physical decoding is conditional on the hardware.
 
+The [QSPI transaction inventory](qspi_inventory.md) extends this static trace with the actual queue templates, 809 modeled transfer completions, and observed RAM consumers.
+
 ## Two ways to initialize the same register range
 
 | Operation | Boot routine | Application |
