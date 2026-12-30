@@ -19,6 +19,7 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 - [Flash reads and OS identification](readback.md) separates the stock identifier query, conditional block service and PCM Hammer RAM kernel. The [offline replay](replay_serial.py) checks three fixed messages against the donor, including one successful OS ID reply and one denied block read.
 - [SCI and queued SPI](sci.md) follows the boot table and application writes. Both leave SCI disabled. Vector 65 services queued SPI. [QSM writes](qsm_init.csv) preserves source offsets, widths and order.
 - [QSPI transaction inventory](qspi_inventory.md) separates three observed logical select-pattern families, eight static read descriptors, 809 modeled launches and the periodic RX buffer consumers. [Offline verifier](qspi_inventory.py) checks the exact ROM, descriptor builders and quiet-boot replay.
+- [QSPI sensor identification](qspi_sensors.md) ties eight received bytes to the factory Mode 01 PIDs, five more active roles and one alternate to the stock DTC paths, and verifies the periodic response effects with 38 offline trials. [Raw channel map](qspi_sensor_map.csv) covers all 27 bytes.
 - [J1850 message path](vpw.md) follows vector 25 through the receive queue, worker, dispatch and transmit routines. [Port accesses](vpw_accesses.csv) and [serial call sites](serial_calls.csv) give the individual PCs. An [offline replay](replay_serial.py) checks the selected paths with synthetic events.
 - [Reset and interrupts](startup.md) follows the boot entry at `0x000800`, the application entry at `0x020800`, and the relocation of the vector base to `0x040000`. The reference contains executable startup and application code along with the calibration data. This establishes that the image is more than a calibration dump. It leaves the boot source and any additional internal code on the physical processor unverified.
 - [Segment directory](segments.csv) lists seven pairs of inclusive bounds at `0x02000C + 8 × (segment − 1)`. Each pair is two big-endian 32-bit offsets. A 16-bit segment number at start + 2 matches the slot in all seven cases. The sum of all big-endian 16-bit words in each span, including the first word, is zero modulo 65,536. This is an integrity observation for this donor only.
@@ -43,6 +44,7 @@ python3 blackbox/reference.py "$BLACKBOX_BIN"
 python3 blackbox/serial_trace.py "$BLACKBOX_BIN"
 python3 blackbox/flash_access.py "$BLACKBOX_BIN"
 python3 blackbox/qspi_inventory.py "$BLACKBOX_BIN" --static-only
+python3 blackbox/qspi_sensors.py "$BLACKBOX_BIN" --static-only
 python3 -m unittest discover -s blackbox -v
 ```
 
@@ -58,9 +60,10 @@ python3 blackbox/replay_serial.py "$BLACKBOX_BIN"
 python3 blackbox/replay_reset.py "$BLACKBOX_BIN"
 python3 blackbox/replay_security.py "$BLACKBOX_BIN"
 python3 blackbox/qspi_inventory.py "$BLACKBOX_BIN"
+python3 blackbox/qspi_sensors.py "$BLACKBOX_BIN" --jobs 4
 ```
 
-The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). The third checks the isolated security formatter and QSPI completion. The fourth exercises all eight static read builders and follows 809 modeled QSPI completions with live command and TX queue checks. See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
+The first command after installation calls selected routines in isolation. The second starts five fresh CPUs at the reset vector and checks their output against [reset.csv](reset.csv). The third checks the isolated security formatter and QSPI completion. The fourth exercises all eight static read builders and follows 809 modeled QSPI completions with live command and TX queue checks. The fifth runs 38 separate cold boots, injecting response bytes in the QSPI model, and checks the factory PID responses plus selected persistent RAM. See the [hardware model and limitations](reset.md#hardware-model) for how those runs advance.
 
 ## Next comparison
 

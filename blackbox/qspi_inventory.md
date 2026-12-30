@@ -2,6 +2,8 @@
 
 **Result:** The quiet application uses at least three distinct logical chip-select patterns on the queued-SPI bus. The cached security words are exchanged on only one of these patterns. The repeatedly updated 27-byte buffer is a separate 8-bit exchange family. A third, six-byte paired exchange also runs. This is evidence of several peripheral functions, not proof of three discrete chips or of their part numbers.
 
+**Follow-up:** the [sensor identification](qspi_sensors.md) maps eight raw bytes through stock Mode 01 PIDs and five more active sensor roles through decoded DTC paths. The complete [channel map](qspi_sensor_map.csv) retains evidence classes for all 27 bytes.
+
 ## Scope and reproducibility
 
 The exact 524,288-byte donor is identified in [reference.json](reference.json). This is a read-only investigation; no firmware modifications or physical PCM transactions are made. Register interpretation uses the [MC68332 user manual](https://www.nxp.com/docs/en/user-guide/MC68332UM.pdf), §6.3 and Appendix D.4, as a comparison model rather than proof of the GM derivative. PCs are file offsets, addresses use the low 24 bits, and numbered rounds are software-model scheduler rounds, not milliseconds.
@@ -82,7 +84,7 @@ At round 15 the submission at $053392 installs descriptor $FFA3F0, configuration
 
 ## Next investigation
 
-Trace the periodic consumers into persistent RAM and calibration tables, then vary one synthetic input byte at a time and measure dependent state. Confirm what uses the paired buffer under nonquiet states. Resolve the remaining conditional polled and boot launch sites without assuming they execute during every reset.
+The initial periodic-consumer trace and one-byte perturbation sweep are now recorded in [qspi_sensors.md](qspi_sensors.md). Continue tracing the supply-voltage candidate and gated four-sample average into actuator command publication, and identify the remaining unresolved bytes. Confirm what uses the paired buffer under nonquiet states. Resolve the remaining conditional polled and boot launch sites without assuming they execute during every reset.
 
 For physical comparison, use the provisional [132-pin MC68332 package diagram](schematics/MC68332_QFP132_pinout.svg). Standard QFP132 MISO/MOSI/SCK are pins 43/44/45 and PCS0–3 are 46–49. Continuity and passive measurements on the actual board are needed before relying on these assignments. Logical PCS patterns can provide a recognizable signature in a passive capture. The photo and donor cannot establish the fitted peripheral identity or the actual PCM's software version.
 
