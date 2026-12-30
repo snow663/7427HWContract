@@ -1,0 +1,37 @@
+name: Native 7427 hardware baseline
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "7427/source/hardware_baseline/**"
+      - "7427/tools/manual_idle_asm.py"
+      - "7427/tools/factory_rom_decode.py"
+      - "7427/hac31_romsim/romsim/**"
+      - "7427/maps/structure/factory_global_vectors.csv"
+      - ".github/workflows/native-7427-hardware-baseline.yml"
+  push:
+    branches: [main]
+    paths:
+      - "7427/source/hardware_baseline/**"
+      - "7427/tools/manual_idle_asm.py"
+      - "7427/tools/factory_rom_decode.py"
+      - "7427/hac31_romsim/romsim/**"
+      - "7427/maps/structure/factory_global_vectors.csv"
+      - ".github/workflows/native-7427-hardware-baseline.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: "7427"
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Reproduce exact BIN, HEX and provenance manifest
+        run: python source/hardware_baseline/build_baseline.py --check
+      - name: Execute image against limited F1-shaped CPU and timing fixture
+        run: python source/hardware_baseline/verify_baseline.py

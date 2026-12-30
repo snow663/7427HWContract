@@ -1,0 +1,663 @@
+{
+  "schema": "7427-oem-decisions-v1",
+  "target": "GM 16197427 native 7427",
+  "exported_at": "2026-12-30T00:47:41.735Z",
+  "decisions": [
+    {
+      "id": "H01",
+      "title": "Processor initialization",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep",
+      "source": "Owner",
+      "note": "Owner explicitly chose Keep."
+    },
+    {
+      "id": "H02",
+      "title": "System fault protection",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Protective hardware behavior; delegated as obvious."
+    },
+    {
+      "id": "H03",
+      "title": "Board register management",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep hardware-required setup, refresh and publication; revisit ownership only."
+    },
+    {
+      "id": "H04",
+      "title": "Reference interrupt and timer",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep hardware reference and compare interface; S06 remains open for RPM/period method."
+    },
+    {
+      "id": "H05",
+      "title": "Timer and vector allocation",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep qualified vector/channel contracts; enable only admitted equipment."
+    },
+    {
+      "id": "H06",
+      "title": "Operating system scheduler",
+      "subsystem": "Hardware & operating system",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": "Owner explicitly chose Omit and replace; scheduler design to be reviewed later."
+    },
+    {
+      "id": "H07",
+      "title": "Legacy scheduler wrappers",
+      "subsystem": "Hardware & operating system",
+      "decision": "Omit",
+      "source": "Delegated",
+      "note": "Omit old wrappers and demonstrably redundant stubs only; required jobs and delays survive under H06."
+    },
+    {
+      "id": "H08",
+      "title": "Memory and startup state",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Initialization and owned state remain necessary; new layout and validation will be designed later."
+    },
+    {
+      "id": "H09",
+      "title": "Arithmetic and lookup primitives",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep proven efficient primitives where appropriate; each future model can choose representation."
+    },
+    {
+      "id": "H10",
+      "title": "Image integrity and storage",
+      "subsystem": "Hardware & operating system",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Preserve hardware-required validity/loader constraints; revise derivative format only after qualification."
+    },
+    {
+      "id": "S01",
+      "title": "ADC and port acquisition",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Preserve hardware acquisition transactions; signal processing decisions are separate."
+    },
+    {
+      "id": "S02",
+      "title": "Throttle position processing",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "S03",
+      "title": "MAP and barometric pressure",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "S04",
+      "title": "Temperature and charge estimation",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "S05",
+      "title": "Supply voltage",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep supply acquisition, compensation and protection; units/scaling to be specified."
+    },
+    {
+      "id": "S06",
+      "title": "Engine speed processing",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "S07",
+      "title": "Vehicle speed processing",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "S08",
+      "title": "Oxygen sensor processing",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "S09",
+      "title": "Knock sensing",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep physical sensing and qualified sample timing; K05 remains open for knock strategy."
+    },
+    {
+      "id": "S10",
+      "title": "Switch and accessory inputs",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep necessary switch inputs and validity; profile ownership to be specified."
+    },
+    {
+      "id": "S11",
+      "title": "Additional sensor capability",
+      "subsystem": "Sensors & signal processing",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F01",
+      "title": "Fuel authorization and engine state",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep operating-state qualification and protective fuel authorization; refine architecture later."
+    },
+    {
+      "id": "F02",
+      "title": "Fuel pump control",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep protective pump enable/shutdown and feedback; details later."
+    },
+    {
+      "id": "F03",
+      "title": "Air charge and base fuel model",
+      "subsystem": "Fuel delivery",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F04",
+      "title": "Injector characterization",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F05",
+      "title": "Mixture targets and enrichment",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F06",
+      "title": "Cranking and warm-up fueling",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F07",
+      "title": "Transient fueling",
+      "subsystem": "Fuel delivery",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F08",
+      "title": "Deceleration and fuel cut",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F09",
+      "title": "Sync/async delivery strategy",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F10",
+      "title": "Physical injector command interface",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep ASIC command protocol, independently of new fuel calculation."
+    },
+    {
+      "id": "F11",
+      "title": "Closed-loop fuel control",
+      "subsystem": "Fuel delivery",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F12",
+      "title": "Long-term fuel learning",
+      "subsystem": "Fuel delivery",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F13",
+      "title": "EGR and purge fuel compensation",
+      "subsystem": "Fuel delivery",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "F14",
+      "title": "Fuel and speed governor",
+      "subsystem": "Fuel delivery",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K01",
+      "title": "Initial ignition and EST qualification",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep proven startup/reference/EST protection."
+    },
+    {
+      "id": "K02",
+      "title": "Base spark advance model",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K03",
+      "title": "Environmental spark corrections",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K04",
+      "title": "Idle and transient spark",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K05",
+      "title": "Knock retard and adaptation",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K06",
+      "title": "Transmission spark requests",
+      "subsystem": "Ignition & knock",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K07",
+      "title": "Spark arbitration and limits",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "K08",
+      "title": "Physical spark command interface",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep physical spark command protocol independently of model design."
+    },
+    {
+      "id": "K09",
+      "title": "Ignition and cylinder configurations",
+      "subsystem": "Ignition & knock",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "I01",
+      "title": "IAC output driver",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep qualified IAC driver/step limits."
+    },
+    {
+      "id": "I02",
+      "title": "IAC position and initialization",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep position validity/homing/reset; revisit initialization representation, not physical assumptions."
+    },
+    {
+      "id": "I03",
+      "title": "Desired idle speed and airflow",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Swap from R6",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "I04",
+      "title": "Idle feedback controller",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Swap from R6",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "I05",
+      "title": "Throttle follower and return to idle",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Swap from R6",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "I06",
+      "title": "Accessory and gear load compensation",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Omit and replace",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "I07",
+      "title": "Idle adaptation and service",
+      "subsystem": "Idle & torque coordination",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T01",
+      "title": "Transmission inputs",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep input qualification for admitted transmission profiles; shared interface to be specified."
+    },
+    {
+      "id": "T02",
+      "title": "Gear and shift selection",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T03",
+      "title": "Shift observation",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep shift observation and feedback for admitted automatic profiles; redesign representation as needed."
+    },
+    {
+      "id": "T04",
+      "title": "Line pressure strategy",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T05",
+      "title": "Force-current feedback driver",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep current-driver/protection contract if electronic automatic control is admitted."
+    },
+    {
+      "id": "T06",
+      "title": "Transmission adaptive learning",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T07",
+      "title": "Electronic TCC control",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T08",
+      "title": "Nonelectronic TCC control",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T09",
+      "title": "Shift-solenoid driver",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep qualified driver/output contract if equipment is admitted."
+    },
+    {
+      "id": "T10",
+      "title": "Transmission torque coordination",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T11",
+      "title": "Gear indication and shift lamp",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "T12",
+      "title": "Transmission fault protection",
+      "subsystem": "Transmission & vehicle control",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep applicable transmission fault detection and response."
+    },
+    {
+      "id": "E01",
+      "title": "EGR control",
+      "subsystem": "Emissions & auxiliary",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "E02",
+      "title": "Canister purge",
+      "subsystem": "Emissions & auxiliary",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "E03",
+      "title": "AIR and catalyst-related functions",
+      "subsystem": "Emissions & auxiliary",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "E04",
+      "title": "Manifold tuning and accessories",
+      "subsystem": "Emissions & auxiliary",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "E05",
+      "title": "Equipment-specific monitoring",
+      "subsystem": "Emissions & auxiliary",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep applicable equipment monitoring and feedback dependencies."
+    },
+    {
+      "id": "D01",
+      "title": "Engine fault detection",
+      "subsystem": "Diagnostics & service",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep protective engine monitoring."
+    },
+    {
+      "id": "D02",
+      "title": "Transmission diagnostics",
+      "subsystem": "Diagnostics & service",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "D03",
+      "title": "Emissions diagnostics",
+      "subsystem": "Diagnostics & service",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "D04",
+      "title": "Fault reaction and degraded modes",
+      "subsystem": "Diagnostics & service",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Retain protective response and recovery; reorganize arbitration later."
+    },
+    {
+      "id": "D05",
+      "title": "Diagnostic reporting and history",
+      "subsystem": "Diagnostics & service",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep diagnostics and integrity; adapt representation and reporting later."
+    },
+    {
+      "id": "D06",
+      "title": "Service queries and overrides",
+      "subsystem": "Diagnostics & service",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep legitimate service and cleanup; redesign bounded authorization/ownership later."
+    },
+    {
+      "id": "D07",
+      "title": "Factory manufacturing tests",
+      "subsystem": "Diagnostics & service",
+      "decision": "Omit and replace",
+      "source": "Delegated",
+      "note": "Replace manufacturing-test mechanism with a separately qualified, bounded bench/service facility."
+    },
+    {
+      "id": "D08",
+      "title": "Unrestricted code upload",
+      "subsystem": "Diagnostics & service",
+      "decision": "Omit",
+      "source": "Delegated",
+      "note": "Omit unrestricted runtime RAM-code execution; legitimate update/calibration services are separate."
+    },
+    {
+      "id": "D09",
+      "title": "External extension hooks",
+      "subsystem": "Diagnostics & service",
+      "decision": "Omit",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "D10",
+      "title": "Persistent state and configuration",
+      "subsystem": "Diagnostics & service",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep persisted-state validation; new versioned representation to be specified."
+    },
+    {
+      "id": "C01",
+      "title": "SCI physical communication",
+      "subsystem": "Communication",
+      "decision": "Keep",
+      "source": "Delegated",
+      "note": "Keep qualified SCI transport; packet choices C02/C03 remain open."
+    },
+    {
+      "id": "C02",
+      "title": "Legacy ALDL compatibility",
+      "subsystem": "Communication",
+      "decision": "Keep",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "C03",
+      "title": "Telemetry and live tuning",
+      "subsystem": "Communication",
+      "decision": "Keep and modify",
+      "source": "Owner",
+      "note": ""
+    },
+    {
+      "id": "C04",
+      "title": "Firmware update and recovery",
+      "subsystem": "Communication",
+      "decision": "Keep and modify",
+      "source": "Delegated",
+      "note": "Keep image integrity and recovery requirements; programming/loader capability unqualified."
+    }
+  ]
+}

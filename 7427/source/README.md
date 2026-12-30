@@ -29,6 +29,10 @@ is asserted. The old `2.bin` snapshot and its hash are historical.
 Use [WORKING_STATE.md](../docs/WORKING_STATE.md) for the current image identities
 and paired definitions.
 
+## New hardware foundation
+
+The [native 7427 hardware baseline](hardware_baseline/README.md) is an independent, simulation-only BIN/HEX template for new subsystems and independently derived calibration/data formats. It preserves the factory reference and older prototypes. No actuator authority or engine-running image is claimed.
+
 ## Retained prototypes
 
 The [manual-only idle strategy](manual_idle/README.md) is a separate, executable

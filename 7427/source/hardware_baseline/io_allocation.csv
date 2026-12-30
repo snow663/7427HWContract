@@ -1,0 +1,29 @@
+range,role,baseline_owner,action,evidence_or_limit
+0000-0009,owned runtime state,hardware baseline,initialize signature tick/ref counters timestamp fault reset cause,new layout
+000A-03BF,internal RAM unallocated,future modules,no access,stock SP 03FF; allocation subject to stack proof
+03C0-03FF,initial stack budget,CPU,SP initialized to 03FF,64-byte provisional reservation; verify growth as modules added
+0400-0DFF,external general window,unallocated,no access,backing not identified
+0E00-0FFF,conditional EEPROM overlay,unallocated,no access,CONFIG-dependent; do not write
+1000-1FFF,external general window after INIT,unallocated,no access after INIT,103D is temporary reset-time register only
+2000-2FFF,program select candidate,unallocated,no access,physical backing unqualified
+3000-300B,CPU ports and parallel I/O,unallocated,no access,board directions and latch outputs not qualified
+300C-300D,OC1M OC1D,timer initialization,zero,disconnect compare pin actions; CPU register model
+300E-300F,TCNT,timebase and REF,read,free-running 16-bit count
+3010-3019,input capture and OC1 OC2,unallocated,no programming,stock timer allocation not equivalent to ownership
+301A-301B,TOC3,timebase,write compare,819 timer counts between rearm values
+301C-301F,OC4 OC5,unallocated,no programming,stock actuator timers not admitted
+3020-3021,TCTL1 TCTL2,timer initialization,zero,all output actions and input capture edges disabled
+3022-3025,TMSK1 TFLG1 TMSK2 TFLG2,timebase,20 / W1C 20 / 03 / untouched,only OC3 locally enabled; divide 16
+3026-3027,pulse accumulator and direction control,unallocated,no access,PACTL may affect pin direction
+3028-302A,SPI,SPI disabled,SPCR zero,no data writes
+302B-302F,SCI,SCI disabled,BAUD 04 SCCR1/2 zero,no data writes or serial output
+3030-3034,ADC,unallocated,no access,planned input module
+3035-303F,CPU system config,reset and watchdog,selective CPU setup,INIT OPTION OPT2 BPROT HPRIO COPRST; CONFIG untouched
+3040-305B,other CPU registers,unallocated,no access,derivative-specific physical behavior unqualified
+305C-305F,CPU chip selects,reset,stock 00 AC CB at 5F then 00 at 5E,source BMHM CC89 CCA7 CCAB CCAF; fixture does not model bus pins
+3060-37FF,external IO1,unallocated,no access,stock board writes deliberately deferred
+3800-3FFF,external IO2 and ASIC window,unallocated,no access,no injector spark IAC pump or other commands
+4000-70FF,program ROM future data,unallocated,FF fill,no tables or OEM calibration included
+7100-code end,baseline program,hardware baseline,executable code,build manifest gives exact boundary
+code end-FFBF,program ROM future modules,unallocated,FF fill,layout decided from new requirements
+FFC0-FFFF,32 vector words,hardware baseline,explicit assignments,vectors.csv
