@@ -2,7 +2,7 @@
 
 This register records the requested five designations against the IDs in the
 [preliminary OEM system design proposal](OEM_SYSTEM_DESIGN_PROPOSAL.md).
-It is a working planning record, separate from the original proposal.
+It is a working planning record, separate from the original proposal. The [HTML questionnaire](7427_decision_questionnaire.html) is the interactive review copy; export JSON to transfer completed decisions back into this register.
 No table sizes, algorithms, calibration details or code changes are authorized
 by a designation.
 
@@ -17,8 +17,8 @@ conditional on that supported feature being admitted in a configuration; it
 does not force the equipment to be installed, waive legal requirements, or
 authorize any live output. Electrical/loader qualification is unchanged.
 
-**Progress at first whittling:** 37 designated (1 owner, 36 delegated);
-45 pending. The owner's next review item is H06. Subsequent answers will be
+**Progress:** 38 designated (2 owner, 36 delegated);
+44 pending. The owner's next review item is S02. Subsequent answers will be
 recorded by ID; detailed design follows only after the full designation pass.
 
 | ID | Function | Designation | Chosen by | Boundary / note |
@@ -28,7 +28,7 @@ recorded by ID; detailed design follows only after the full designation pass.
 | H03 | Board register initialization, periodic register refresh, heartbeat, shared port/latch publication | **Keep and modify** | Delegated | Keep hardware-required setup, refresh and publication; revisit ownership only. |
 | H04 | REF interrupt, reference timer and compare arming, RPM/period producers | **Keep and modify** | Delegated | Keep hardware reference and compare interface; S06 remains open for RPM/period method. |
 | H05 | OC3 periodic service, OC1 knock observation, OC4/5 output timers, other captures/compare/overflow, XIRQ and fallback vectors | **Keep** | Delegated | Keep qualified vector/channel contracts; enable only admitted equipment. |
-| H06 | Fast service, sixteen-slot background scheduler, foreground wait, shared interrupt masking and state publication | **Pending** | Owner review | — |
+| H06 | Fast service, sixteen-slot background scheduler, foreground wait, shared interrupt masking and state publication | **Omit and replace** | Owner | Owner explicitly chose Omit and replace; scheduler design to be reviewed later. |
 | H07 | Old slot wrappers, redundant jump/return stubs, inert delay-return leaves | **Omit** | Delegated | Omit old wrappers and demonstrably redundant stubs only; required jobs and delays survive under H06. |
 | H08 | Working RAM initialization, controller seeds, boot acquisition and retained-state validation | **Keep and modify** | Delegated | Initialization and owned state remain necessary; new layout and validation will be designed later. |
 | H09 | Factory arithmetic, lag/filter, rounded/saturated multiply, gain, lookup and interpolation primitives | **Keep** | Delegated | Keep proven efficient primitives where appropriate; each future model can choose representation. |
