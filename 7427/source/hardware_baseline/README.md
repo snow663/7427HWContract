@@ -112,7 +112,7 @@ inferred inactive merely because software did not command them.
 
 ## Future controller roadmap
 
-The [OEM system design proposal](design/OEM_SYSTEM_DESIGN_PROPOSAL.md) is the board-level roadmap: preliminary retain/redesign/option/omit/hold decisions, a gap register for brainstorming, and final architecture review gates. It precedes system implementation and must be reviewed before the new module specifications are finalized.
+The [OEM system design proposal](design/OEM_SYSTEM_DESIGN_PROPOSAL.md) is the board-level roadmap: preliminary retain/redesign/option/omit/hold decisions, a gap register for brainstorming, and final architecture review gates. It precedes system implementation and must be reviewed before the new module specifications are finalized. The [owner decision register](design/OWNER_REVIEW_DECISIONS.md) records the individual designations separately from the proposal.
 
 ## New module specification — not constrained by the factory table layout
 
