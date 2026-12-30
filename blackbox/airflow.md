@@ -168,3 +168,5 @@ Use --emit with a fresh directory to generate new evidence. No ECU live writes, 
 ## Next investigation
 
 Follow $9B8E's commanded mixture and enrichment producers, $ACE5 admission through its state machine, $9D49/$9A1E decel gates, then $03FD1C/$05AC6C transient fuel terms and bank/individual trims. Continue to the spark path separately. The physical MAF input, CS4 chip and cylinder mapping require board-level evidence.
+
+The [fuel-control follow-up](fuel_control.md) verifies $9B8E's Q12 mixture, base table, enrichment ramps and deceleration request. It also records the stock fuel-enable state-machine write causing the earlier no-message cold-boot cutoff. The distinct $9A1E coordination latch remains partly static.
