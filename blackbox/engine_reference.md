@@ -102,3 +102,5 @@ Use --emit with a fresh directory to generate separate reports.
 ## Next investigation
 
 Trace the complete $9B54 air-charge producer, blend/fallback flags, $9B8C normalization and $B4AE scalar producers; verify them with measured input sweeps and normal scheduler replay. Then follow $03FD1C/$05AC6C transient terms, individual trim updates, spark command and timing-register paths. Keep physical pin assignment and unit conversion separate until passive capture identifies the actual CS4 device.
+
+The [airflow follow-up](airflow.md) resolves both charge estimators, the hybrid predictor and adaptive correction, the barometric limit, the final divisor calculation and the $B4AE gate. It verifies the MAF PID with nonzero synthetic capture pairs and replays 54 complete reference events. Upstream mixture/enrichment and the $ACE5 state producer remain open.
