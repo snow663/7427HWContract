@@ -227,3 +227,5 @@ python3 -m unittest discover -s blackbox -p test_transient_fuel.py -v
 ```
 
 Use --emit with a fresh output directory to regenerate reports. The exact image is read-only. The most important remaining fuel investigations are the idle-specific O2 control path, special trim selection, dynamic rear-sensor learning and spark/DFCO coordination. Continue next through the base spark table, advance modifiers and actual timing-register writer; distinguish crank-reference assignment from physical cylinder numbering.
+
+The [spark-control follow-up](spark_control.md) now resolves the ordinary advance tables, count-based retard and slow severity, DFCO spark recovery, and event-time timing register writes. Idle-specific oxygen and spark feedback remain open.

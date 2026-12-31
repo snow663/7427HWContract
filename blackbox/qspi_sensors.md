@@ -94,3 +94,5 @@ The [reference-event follow-up](engine_reference.md) also identifies a separate 
 The [airflow follow-up](airflow.md) maps MAF separately: four captured CS4 words feed a frequency conversion, the ROM $C440 lookup and PID $10. This is not an additional QSPI sensor byte. It also ties IAT $A968 through $9C92 to the absolute-temperature divisor $9C94.
 
 The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) connects the front oxygen sensor streams to the ordinary two-bank feedback worker, verifies the integrated trim PID dispatch and rear-sensor filter/bias application with learning inactive. Physical sensor calibration and active rear learning remain open.
+
+The [spark-control follow-up](spark_control.md#the-counter-driven-retard-path) independently traces the CS4 $8070 count-based retard and slow severity paths; keep this separate from the $99CA knock-monitor diagnostic byte until physical correlation is available.

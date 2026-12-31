@@ -210,3 +210,5 @@ python3 -m unittest discover -s blackbox -p test_fuel_control.py -v
 Generate fresh reports with --emit and a separate output directory. Next: transient fuel terms at $03FD1C/$05AC6C, oxygen-sensor correction and individual bank trims, the upstream mode-2 and $9D76 qualification, and control worker $026970's coordination with fuel scale. Physical hardware and per-cylinder timing remain separate investigation targets.
 
 The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) resolves the two transient workers, upstream mixture-to-command arithmetic, ordinary bank trim correction and the mode-2/$9D76 floor on applied learned correction. The idle-specific oxygen worker, active rear learning, spark timing and the full coordination worker remain open.
+
+The [spark-control follow-up](spark_control.md#final-spark-hierarchy-and-deceleration) resolves the $02693A dispatch of the DFCO request into spark state 2 and state 3 return/recovery. It verifies 11,520 sequential state-worker calls, retaining 3,096 snapshots; no physical timer cadence is assigned.

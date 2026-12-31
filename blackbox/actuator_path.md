@@ -127,3 +127,5 @@ Without the donor/Unicorn, the standard-library tests verify the published CSV c
 Follow producers of the gate state, the crank/reference timing, and the normal steady-state command path; inventory other CS4 register accesses and identify counters from readbacks and indexed pointers. Correlate $8020 and $80B6 with actual passive CS4 captures and physical output traces before assigning pulse-width units, cylinder order or ASIC identity. Separately, complete the unexplained QSPI-input consumers and closed-loop four-sample average.
 
 The [reference-event follow-up](engine_reference.md) completes the normal publication path and reproduces the running-state transition from reset; the upstream air-charge selection and physical output assignment remain open.
+
+The [spark-control follow-up](spark_control.md#cpu-side-hardware-command-map) verifies a second command sequence in the same CS4 aperture: angle-to-delay conversion, interval words and state-dependent timer/control writes. It also verifies the $8070 count-to-retard path. These are CPU offsets, not an external ASIC pin assignment.

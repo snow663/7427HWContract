@@ -108,3 +108,5 @@ The [airflow follow-up](airflow.md) resolves both charge estimators, the hybrid 
 The [fuel-control follow-up](fuel_control.md) resolves the upstream normalized mixture and enrichment calculation, deceleration-request timers, and the stock theft-deterrent fuel-enable state producer observed during modeled boot.
 
 The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) resolves the upstream command and eight-channel film/demand-history recurrence, and maps the ordinary bank correction through PIDs $06–$09. Physical injector identification, timing and units remain open.
+
+The [spark-control follow-up](spark_control.md) traces the event-time ignition worker at $0575F4 → $042B76, separate from the periodic spark calculation. It checks the reference-phase latch, ordered CS4 timing and interval writes, and Mode 01 timing PID during 54 modeled reference events. Physical distributor phase, dwell and electrical output remain to be measured.
