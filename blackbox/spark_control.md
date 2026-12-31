@@ -108,7 +108,7 @@ $02693A connects the prior documented DFCO request $9D49 directly to ignition. T
 | 2 | deceleration request, retain/accumulate $A194 retard (16 counts = 1° per qualifying step); donor floor −160, optional immediate zero target $C94E |
 | 3 | return/recovery when deceleration drops; begin from previous command and remove accumulated retard by donor steps 12 or 48 counts depending on $9A5C; rejoin regular target |
 
-$9A56/$A190 accumulate and compare a time/count quantity with $C950=0; greater-than versus greater-or-equal comparisons matter. A nonzero $9D46 clears the recovery. Exact-donor $C954=0 and $148ED=0 are enforced by the model. 72 sequences ×160 calls (11,520 total) compare all 11 state fields at each call; 3,096 retained snapshots show progressive retard, −10° latch where reached, the distinct immediate-zero branch, stepped advance recovery, and state 1 initialization. No elapsed milliseconds are assumed from this synthetic time variable.
+$9A56/$A190 accumulate and compare a time/count quantity with $C950=0; greater-than versus greater-or-equal comparisons matter. A nonzero $9D46 clears the recovery. Exact-donor $C954=0 and $148ED=0 are enforced by the model. 72 sequences ×160 calls (11,520 total) compare all 11 state fields at each call; 3,096 retained snapshots show progressive retard, −10° latch where reached, the distinct immediate-zero branch, stepped advance recovery, and state 1 initialization. No elapsed milliseconds are assumed from this synthetic time variable. The later [DFCO coordination investigation](idle_dfco.md) reproduces the handoff from $9D49 through spark-side $9A1E, the next fuel-scale update and subsequent signed air-state sequence in static two-tick job order.
 
 ## Phase capture and event-time publication
 

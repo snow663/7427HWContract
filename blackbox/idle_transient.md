@@ -119,4 +119,4 @@ python3 blackbox/idle_transient.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_transient.py -v
 ```
 
-Not yet complete: all upstream producers of $A2B0/$A2AE and the target-floor/vehicle-speed inhibit flags; separate signed five-state term $9932 at $02E31E; other small airflow terms and remaining incremental memory redistribution; integrated scheduler/engine-dynamics validation. No modified calibration, executable ROM, or physical-controller I/O test is included.
+The [coordinated DFCO follow-up](idle_dfco.md) verifies the separate signed five-state term $9932 at $02E31E, its barometric gain and the request/fuel-scale/spark/air handoff. Not yet complete: all upstream producers of $A2B0/$A2AE and the target-floor/vehicle-speed inhibit flags; other small airflow terms and remaining incremental memory redistribution; complete scheduler/engine-dynamics validation. No modified calibration, executable ROM, or physical-controller I/O test is included.

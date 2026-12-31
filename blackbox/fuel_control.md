@@ -165,7 +165,7 @@ $9D4E mirrors bit 0 or 2; $9D46 also asserts for RPM ≤ 4096 (about 800 RPM) or
 
 The full sequence starts open throttle, closes throttle, observes the entry request on invocation 241 (zero-based count), opens throttle at 245, then closes and observes re-entry on invocation 645. Both isolated sequence and threshold matrix execute the factory routine. Invocation counts are not assumed to be wall-clock milliseconds.
 
-$9D49 is a request, not by itself the final physical cut. $05CB66 consumes it, and the earlier [scale verification](airflow.md#4-base-fuel-normalization-and-command-gate) showed the separate $9A1E latch can take the scale to zero. The donor has $AF16 = 2048 and $AF1A = 0; at a normal scale of 2048, admission without the second latch leaves that scale unchanged. The additional control worker around $026970–$026CA2 follows $9D49 through state $9A2C, sets $9A1E at multiple signed-command thresholds and clears it in its recovery branches. Its signed-command producer and all end-to-end coordination timing require a future pass. No assertion of physical fuel cutoff from the isolated $9D49 tests is made.
+$9D49 is a request, not by itself the final physical cut. $05CB66 consumes it, and the earlier [scale verification](airflow.md#4-base-fuel-normalization-and-command-gate) showed the separate $9A1E latch can take the scale to zero. The donor has $AF16 = 2048 and $AF1A = 0; at a normal scale of 2048, admission without the second latch leaves that scale unchanged. The additional control worker around $026970–$026CA2 follows $9D49 through state $9A2C, sets $9A1E at multiple signed-command thresholds and clears it in its recovery branches. The [spark-control follow-up](spark_control.md#final-spark-hierarchy-and-deceleration) verifies the signed-command producer, and [coordinated DFCO](idle_dfco.md) now checks the request → fuel scale (previous spark latch) → spark → air state order in 36 sequences. This is a selected-worker replay, not a full scheduler or physical fuel cutoff test.
 
 ## 7. Stock cold-boot inhibition: a different cause
 
@@ -207,7 +207,7 @@ python3 blackbox/fuel_control.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_fuel_control.py -v
 ```
 
-Generate fresh reports with --emit and a separate output directory. Next: transient fuel terms at $03FD1C/$05AC6C, oxygen-sensor correction and individual bank trims, the upstream mode-2 and $9D76 qualification, and control worker $026970's coordination with fuel scale. Physical hardware and per-cylinder timing remain separate investigation targets.
+Generate fresh reports with --emit and a separate output directory. Next: transient fuel terms at $03FD1C/$05AC6C, oxygen-sensor correction and individual bank trims, the upstream mode-2 and $9D76 qualification, and control worker $026970's coordination with fuel scale (subsequently verified at selected worker boundaries in [idle_dfco.md](idle_dfco.md)). Physical hardware and per-cylinder timing remain separate investigation targets.
 
 The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) resolves the two transient workers, upstream mixture-to-command arithmetic, ordinary bank trim correction and the mode-2/$9D76 floor on applied learned correction. The idle-specific oxygen worker, active rear learning, spark timing and the full coordination worker remain open.
 

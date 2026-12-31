@@ -129,4 +129,4 @@ python3 blackbox/idle_memory.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_memory.py -v
 ```
 
-The subsequent [target and transients report](idle_transient.md) verifies the speed add/additive ramp, startup reserve, throttle follower and accessory pre-engage/release. Remaining: upstream target input producers, the separate $9932 state machine, incremental memory redistribution across $9922 and multipliers, retained-state flag producers and an engine-dynamics/scheduler integration scenario. No electrical or mechanical equivalence is claimed.
+The subsequent [target and transients report](idle_transient.md) verifies the speed add/additive ramp, startup reserve, throttle follower and accessory pre-engage/release. The later [DFCO investigation](idle_dfco.md) verifies the separate $9932 state machine and its barometric gain, linking request, spark latch and fuel scale. Remaining: upstream target input producers, incremental memory redistribution across $9922 and multipliers, retained-state flag producers and an engine-dynamics/scheduler integration scenario. No electrical or mechanical equivalence is claimed.
