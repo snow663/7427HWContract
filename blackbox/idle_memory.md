@@ -71,7 +71,7 @@ When no inhibit or homing is active, the IRQ consumes $9CF2, saturates tracked p
 
 ## Four operating-mode learned air memories
 
-The direct selector/helper **$04EB2C** runs before the incremental idle-air update and on the non-running branch. The two boolean selectors $98CC and $98C3 select one of four modes, $98D8 = $98CC + 2*$98C3. The names A/B below denote selector 1/0, not a confirmed Park/Drive signal or accessory identity. "Loaded" is a description of the additional learned/temperature-compensated branch selected by $98C3; its entire physical origin is not assigned.
+The direct selector/helper **$04EB2C** runs before the incremental idle-air update and on the non-running branch. The two boolean selectors $98CC and $98C3 select one of four modes, $98D8 = $98CC + 2*$98C3. The names A/B below denote selector 1/0, not a confirmed Park/Drive signal or accessory identity. "Loaded" is a description of the additional learned/temperature-compensated branch selected by $98C3; the later [accessory-load replay](idle_transient.md#4-accessory-engagerelease-compensation-and-four-mode-memory) establishes its software origin in the $9BC8/$9BCA/$9BCB request/output/release combination, not a physical connector identity.
 
 | $98D8 | $98CC | $98C3 | Selected learned $9918 | Minimum $9924 |
 |---:|---:|---:|---|---|
@@ -129,4 +129,4 @@ python3 blackbox/idle_memory.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_memory.py -v
 ```
 
-Remaining: the $A284/$A28A target producers, full transient airflow and dashpot decay, incremental memory redistribution across $9922 and multipliers, retained-state flag producers and an engine-dynamics/scheduler integration scenario. No electrical or mechanical equivalence is claimed.
+The subsequent [target and transients report](idle_transient.md) verifies the speed add/additive ramp, startup reserve, throttle follower and accessory pre-engage/release. Remaining: upstream target input producers, the separate $9932 state machine, incremental memory redistribution across $9922 and multipliers, retained-state flag producers and an engine-dynamics/scheduler integration scenario. No electrical or mechanical equivalence is claimed.

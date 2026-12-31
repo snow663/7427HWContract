@@ -64,7 +64,7 @@ A27E = target
 A286 = clamp(9A94 - target, -10240, +10240)
 ```
 
-Normal donor ceiling C2BA is 5376 (~1050 RPM); alternate ceiling EFA6 is 10240 (~2000 RPM). The target has no universal fixed idle speed, and base values are not complete desired RPM. A284 and A28A producers are statically located in $02AB44 onward and $02B178–$02B28C, but their complete state transitions were not modeled here.
+Normal donor ceiling C2BA is 5376 (~1050 RPM); alternate ceiling EFA6 is 10240 (~2000 RPM). The target has no universal fixed idle speed, and base values are not complete desired RPM. The follow-up [target and transient investigation](idle_transient.md#1-idle-target-elevation-and-its-separate-airflow-compensation) verifies the $A284 speed interpolation and the $A28A additive-demand ramp; the remaining upstream input producers are not exhaustively mapped.
 
 ## Idle-air feedback admission and proportional correction
 
@@ -130,7 +130,7 @@ $02E656–$02E6B2 converts the selected demand via unsigned ROM word curve **$BA
 
 Full sequence: 0, 31, 60, 90, 120, 142, 156, 168, 180, 194, 206, 217, 229, 242, 258, 279, 310. Fractional interpolation occurs between knots; maximum 32767 calculated air reaches essentially the last knot. An override $98F1 uses $9FA0 directly; alternate $AB12 selects $AB14/8 instead of the normal demand. Otherwise add $98F4 when $98F2 is set, cap at 400; subtract it with floor zero when clear. The resulting word is **$BE78**. The normal curve does not itself reach 400.
 
-The signed $98C0 transient term comes from $046Bxx–$046E76, including positive and negative tables C192/C172 and timed decay. Additional airflow terms and dashpot/load-state sources are statically located but remain unverified as complete temporal state machines. No physical flow unit has been assigned to the RAM words.
+The [transient investigation](idle_transient.md) verifies signed $98C0 pre-engage/release accessory compensation, $9952 startup reserve decay, $991E target-related air, $98DC auxiliary request and the separate $9954 throttle follower added after the subtotal gain. No physical flow unit has been assigned to the RAM words.
 
 ## Motor command and hardware boundary
 
@@ -180,7 +180,7 @@ The signed curve result is $A1A2. Select MAP gain C8B0 for nonnegative or C8D6 f
 | [Ordinary incremental air/limits](idle_integral.csv) | 576 |
 | **Total** | **10,752** |
 
-[Verifier](idle_control.py) checks independently calculated values against the exact original instructions; [snapshot and replay tests](test_idle_control.py) exercise boundaries including both signs, admission delays, timer wrap, speed thresholds, 0/400 positions and forced/inhibited modes. This is not a full-boot engine dynamics test: synthetic RAM states select workers and branch boundaries, and the stepper fixture only records CPU-side byte writes. The follow-up [parking and learned-air investigation](idle_memory.md) now verifies startup position initialization, key-off homing/parking, four-mode air selection and IAT compensation transfers. The [idle O2 investigation](idle_oxygen.md) verifies the stock calibrated branch. Full $A284/$A28A target contributors, transient airflow, remaining incremental memory redistribution and physical output verification remain open.
+[Verifier](idle_control.py) checks independently calculated values against the exact original instructions; [snapshot and replay tests](test_idle_control.py) exercise boundaries including both signs, admission delays, timer wrap, speed thresholds, 0/400 positions and forced/inhibited modes. This is not a full-boot engine dynamics test: synthetic RAM states select workers and branch boundaries, and the stepper fixture only records CPU-side byte writes. The follow-up [parking and learned-air investigation](idle_memory.md) now verifies startup position initialization, key-off homing/parking, four-mode air selection and IAT compensation transfers. The [idle O2 investigation](idle_oxygen.md) verifies the stock calibrated branch. The subsequent [transient worker replay](idle_transient.md) verifies six additional matrices; remaining upstream target contributors, $9932 five-state term, incremental memory redistribution and physical output verification remain open.
 
 ```sh
 export BLACKBOX_BIN=blackbox/private/BlackBox_512KiB_16263425.bin
@@ -189,4 +189,4 @@ python3 blackbox/idle_control.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_control.py -v
 ```
 
-Next: complete the idle-air target additions, dashpot/transient-air decay and remaining incremental memory transfer branches, and exercise a fresh scheduler boot through closed idle, accessory-load and recovery events with realistic captured inputs. Correlate the CS2 output sequence with passive scope capture before assigning pins; leave the 7427 and 7060 maps separate.
+Next: complete remaining upstream idle target contributors, the separate $9932 state machine, and incremental memory transfer branches, and exercise a fresh scheduler boot through closed idle, accessory-load and recovery events with realistic captured inputs. Correlate the CS2 output sequence with passive scope capture before assigning pins; leave the 7427 and 7060 maps separate.
