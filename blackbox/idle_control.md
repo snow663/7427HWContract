@@ -180,7 +180,7 @@ The signed curve result is $A1A2. Select MAP gain C8B0 for nonnegative or C8D6 f
 | [Ordinary incremental air/limits](idle_integral.csv) | 576 |
 | **Total** | **10,752** |
 
-[Verifier](idle_control.py) checks independently calculated values against the exact original instructions; [snapshot and replay tests](test_idle_control.py) exercise boundaries including both signs, admission delays, timer wrap, speed thresholds, 0/400 positions and forced/inhibited modes. This is not a full-boot engine dynamics test: synthetic RAM states select workers and branch boundaries, and the stepper fixture only records CPU-side byte writes. In particular, startup/homing, learning transfers, full $A284/$A28A target contributors, transient airflow, the idle-specific O2 adjustment and physical output verification remain open.
+[Verifier](idle_control.py) checks independently calculated values against the exact original instructions; [snapshot and replay tests](test_idle_control.py) exercise boundaries including both signs, admission delays, timer wrap, speed thresholds, 0/400 positions and forced/inhibited modes. This is not a full-boot engine dynamics test: synthetic RAM states select workers and branch boundaries, and the stepper fixture only records CPU-side byte writes. The follow-up [parking and learned-air investigation](idle_memory.md) now verifies startup position initialization, key-off homing/parking, four-mode air selection and IAT compensation transfers. The [idle O2 investigation](idle_oxygen.md) verifies the stock calibrated branch. Full $A284/$A28A target contributors, transient airflow, remaining incremental memory redistribution and physical output verification remain open.
 
 ```sh
 export BLACKBOX_BIN=blackbox/private/BlackBox_512KiB_16263425.bin
@@ -189,4 +189,4 @@ python3 blackbox/idle_control.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_control.py -v
 ```
 
-Next: complete the idle-air target additions and learned-air transition branches, trace idle-specific O2/fuel control from $02E80C, and exercise a fresh scheduler boot through closed idle, accessory-load and recovery events with realistic captured inputs. Correlate the CS2 output sequence with passive scope capture before assigning pins; leave the 7427 and 7060 maps separate.
+Next: complete the idle-air target additions, dashpot/transient-air decay and remaining incremental memory transfer branches, and exercise a fresh scheduler boot through closed idle, accessory-load and recovery events with realistic captured inputs. Correlate the CS2 output sequence with passive scope capture before assigning pins; leave the 7427 and 7060 maps separate.

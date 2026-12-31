@@ -189,4 +189,4 @@ python3 blackbox/spark_control.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_spark_control.py -v
 ```
 
-Use --emit with a new directory for fresh reports. The [idle follow-up](idle_control.md) now traces the target and two feedback paths through the IAC output. Next: idle-specific O2, remaining idle-air learning transitions, the unassigned $A414 producer, and actual cam/reference input correlation and hardware output mapping. The scope remains Black Box OS 16263425, separate from the 7427/7060 mappings.
+Use --emit with a new directory for fresh reports. The [idle follow-up](idle_control.md) now traces the target and two feedback paths through the IAC output. The [idle O2](idle_oxygen.md) follow-up now verifies the stock calibration's idle classification and [idle memory](idle_memory.md) traces parking and airflow-mode selection. Next: remaining idle-air learning redistribution, the unassigned $A414 producer, and actual cam/reference input correlation and hardware output mapping. The scope remains Black Box OS 16263425, separate from the 7427/7060 mappings.

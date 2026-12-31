@@ -133,7 +133,7 @@ The [rear tests](transient_rear.csv) execute 60 cases including temperature equa
 
 ## 4. Upstream short-term proportional and integrated feedback
 
-$02E80C runs from $061F78. The following describes the verified **non-idle** path with separate front channels, no special override and the active donor calibration. $9B2F identifies low pressure/low speed ($9CA0 < $AAB2 and $9A8E < $AAB4). The alternate idle-specific adjustment is not exercised in the complete-parent matrix.
+$02E80C runs from $061F78. The following describes the verified **non-idle** path with separate front channels, no special override and the active donor calibration. $9B2F identifies low pressure/low speed ($9CA0 < $AAB2 and $9A8E < $AAB4). The alternate idle-specific adjustment was not exercised in this complete-parent matrix. The [idle O2 follow-up](idle_oxygen.md) now independently verifies the low-pressure/low-speed branch, its RPM-error/change classification and 96 full-worker sequences.
 
 1. Form $9B30 from airflow: interp($AAC0,min($9B66,$6666)×32/41) / 8. Per-bank O2 targets come from $ABAA and $ABBC. The inputs are corrected bytes $ABD6/7 (a separate shared-sensor selection can substitute $99BD).
 2. Raw rich flag = (corrected byte × 256) > target. $9B28/$9B29 are raw flags; $9B26/$9B27 count transitions; $B458 bits 4/5 mirror the flags. Filter the signal toward corrected raw × 256 using the airflow-dependent coefficients $AC32/$AC44; store $9B42/$9B44. If previous bank feedback was disabled, start the filter at target. $9B4A/$9B4B store filtered richness, retaining state at exact equality. Error magnitudes are bounded to $6000 in $9B46/$9B48.
@@ -230,4 +230,4 @@ Use --emit with a fresh output directory to regenerate reports. The exact image 
 
 The [spark-control follow-up](spark_control.md) now resolves the ordinary advance tables, count-based retard and slow severity, DFCO spark recovery, and event-time timing register writes. Idle-specific oxygen and spark feedback remain open.
 
-The [idle-control follow-up](idle_control.md) traces the desired-speed, spark-feedback and IAC-air paths separately. The alternate idle-specific oxygen adjustment at $02E80C remains open; the normal airflow controller is not itself an O2-trim loop.
+The [idle-control follow-up](idle_control.md) traces the desired-speed, spark-feedback and IAC-air paths separately. The [idle-specific oxygen adjustment at $02E80C](idle_oxygen.md) is now resolved for the exact donor: low-pressure/low-speed forces feedback axis zero, while extra RPM-dependent P/I gains/delays have no additional effect because of stock calibration. The normal airflow controller is not itself an O2-trim loop.
