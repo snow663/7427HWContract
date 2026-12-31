@@ -96,3 +96,5 @@ The [airflow follow-up](airflow.md) maps MAF separately: four captured CS4 words
 The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) connects the front oxygen sensor streams to the ordinary two-bank feedback worker, verifies the integrated trim PID dispatch and rear-sensor filter/bias application with learning inactive. Physical sensor calibration and active rear learning remain open.
 
 The [spark-control follow-up](spark_control.md#the-counter-driven-retard-path) independently traces the CS4 $8070 count-based retard and slow severity paths; keep this separate from the $99CA knock-monitor diagnostic byte until physical correlation is available.
+
+The [adaptive idle follow-up](idle_adaptive.md) links the filtered TFT word $A31A to a minimum desired-RPM latch, and the raw $99C7 voltage code to a time-qualified target-speed increase. Physical sensor units are still subject to bench measurement.

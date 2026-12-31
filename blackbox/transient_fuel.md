@@ -231,3 +231,5 @@ Use --emit with a fresh output directory to regenerate reports. The exact image 
 The [spark-control follow-up](spark_control.md) now resolves the ordinary advance tables, count-based retard and slow severity, DFCO spark recovery, and event-time timing register writes. Idle-specific oxygen and spark feedback remain open.
 
 The [idle-control follow-up](idle_control.md) traces the desired-speed, spark-feedback and IAC-air paths separately. The [idle-specific oxygen adjustment at $02E80C](idle_oxygen.md) is now resolved for the exact donor: low-pressure/low-speed forces feedback axis zero, while extra RPM-dependent P/I gains/delays have no additional effect because of stock calibration. The normal airflow controller is not itself an O2-trim loop.
+
+The [adaptive idle follow-up](idle_adaptive.md#4-fuel-trim-triggered-idle-target) verifies a separate path from applied Bank 2 LTFT $9D06 to an idle RPM increase at $02B0EA. This is a target-speed contributor, not an additional direct fuel correction.
