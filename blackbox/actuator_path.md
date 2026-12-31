@@ -129,3 +129,5 @@ Follow producers of the gate state, the crank/reference timing, and the normal s
 The [reference-event follow-up](engine_reference.md) completes the normal publication path and reproduces the running-state transition from reset; the upstream air-charge selection and physical output assignment remain open.
 
 The [spark-control follow-up](spark_control.md#cpu-side-hardware-command-map) verifies a second command sequence in the same CS4 aperture: angle-to-delay conversion, interval words and state-dependent timer/control writes. It also verifies the $8070 count-to-retard path. These are CPU offsets, not an external ASIC pin assignment.
+
+The [idle position-output follow-up](idle_control.md#motor-command-and-hardware-boundary) establishes a separate CS2 output at $FFC002 (bits 3:2) driven by the periodic interrupt, rather than the CS4 injector bank. The GPIO/winding mapping is not established.

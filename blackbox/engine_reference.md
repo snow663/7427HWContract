@@ -110,3 +110,5 @@ The [fuel-control follow-up](fuel_control.md) resolves the upstream normalized m
 The [transient-fuel and oxygen-feedback follow-up](transient_fuel.md) resolves the upstream command and eight-channel film/demand-history recurrence, and maps the ordinary bank correction through PIDs $06–$09. Physical injector identification, timing and units remain open.
 
 The [spark-control follow-up](spark_control.md) traces the event-time ignition worker at $0575F4 → $042B76, separate from the periodic spark calculation. It checks the reference-phase latch, ordered CS4 timing and interval writes, and Mode 01 timing PID during 54 modeled reference events. Physical distributor phase, dwell and electrical output remain to be measured.
+
+The [idle-controller investigation](idle_control.md) uses the verified internal RPM scale to identify $A27E as target speed and $A286 as signed actual-minus-target error, then verifies the separate idle-air and spark-correction paths.

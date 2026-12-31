@@ -59,7 +59,7 @@ $0366D4–$036758 prepares an initial ECT index $A18C=$9C97×16, linear live ECT
 
 $025EC8 starts the addition with the base, temperature and IAT terms. $025FDE–$025FFC completes the signed-word sum including $9A3E, $9A18, $9A14, $A1C0, $A1C2, $9A2A and $A1A0. The resulting **unclamped subtotal is $9A66**. The 800 paired cases run the stock parent from $0256D4 to $026000, checking the table terms and sum with optional corrections disabled and a seeded positive adaptive term. Their inputs exercise both main maps, all ordinary correction gates, fractional indices, bound cases and signed additions. They do not equate the seeded adaptive term to a learned value in normal engine operation.
 
-The later part of the parent adds the $9A1A correction (conditional feedback based around $A286), producing $9A44. Optional $04EEB0 is disabled by donor byte $148ED=0. $0263B0–$0263D4 limits the result to $9A72, or $C96E if $9D4C is set, producing $9A46. These intermediate optional and idle-specific feedback stages are statically traced, not covered by the full isolated additive reference.
+The later part of the parent adds the $9A1A correction (conditional feedback based around $A286), producing $9A44. Optional $04EEB0 is disabled by donor byte $148ED=0. $0263B0–$0263D4 limits the result to $9A72, or $C96E if $9D4C is set, producing $9A46. These intermediate optional and idle-specific feedback stages were not covered by this full isolated additive reference. The [idle follow-up](idle_control.md#parallel-idle-spark-feedback) now independently verifies $9A6D admission and the signed $9A1A correction over 2,952 retained cases.
 
 ## The counter-driven retard path
 
@@ -189,4 +189,4 @@ python3 blackbox/spark_control.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_spark_control.py -v
 ```
 
-Use --emit with a new directory for fresh reports. Next: idle-specific O2 and idle spark feedback ($A286, $9A1A), the unassigned $A414 producer, actual cam/reference input correlation and hardware output mapping; then IAC position control and idle airflow. The scope remains Black Box OS 16263425, separate from the 7427/7060 mappings.
+Use --emit with a new directory for fresh reports. The [idle follow-up](idle_control.md) now traces the target and two feedback paths through the IAC output. Next: idle-specific O2, remaining idle-air learning transitions, the unassigned $A414 producer, and actual cam/reference input correlation and hardware output mapping. The scope remains Black Box OS 16263425, separate from the 7427/7060 mappings.
