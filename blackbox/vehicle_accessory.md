@@ -112,4 +112,4 @@ python3 blackbox/vehicle_accessory.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_vehicle_accessory.py -v
 ```
 
-Follow-up: [speed output, P0500 and cooling control](speed_fan.md) verifies the TPU output helpers, item $45, and primary/secondary cooling-output path. Next: accessory feedback/reengagement diagnostics and physical bench continuity and clock-frequency evidence. No changes to the 7427 or 7060.
+Follow-up: [speed output, P0500 and cooling control](speed_fan.md) verifies the TPU output helpers, item $45, and primary/secondary cooling-output path. The [accessory feedback and reengagement study](accessory_feedback.md) verifies the disabled P1543/P1544 monitors, feedback release, RPM cooldown, startup pulse and automatic reengagement. Physical bench continuity and clock-frequency evidence remain open. No changes to the 7427 or 7060.
