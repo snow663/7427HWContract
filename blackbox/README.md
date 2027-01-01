@@ -51,6 +51,8 @@ The initial two append-only batches import the existing atlas and selected
 subsystem contracts; the third traces a new [demand-change latch lifecycle](delta_latch_lifecycle.md).
 The fourth records [scheduler-driven shutdown, checksum retention and restart](shutdown_retention.md),
 including independent single-low and corrupt-retention controls.
+Batches five through seven [catch up the full existing evidence corpus and worker contracts](semantic_trace_catchup.md),
+with a [verified portable ledger archive](checkpoints/blackbox_romtrace_ledger_9b4ca30a.zip).
 Each event has a predecessor hash. The raw BIN stays outside the tracked tree.
 The imported evidence is historical/reported unless a new original-byte or
 replay check explicitly establishes the observation; do not interpret imported
