@@ -4,7 +4,7 @@ Exact donor: GM OS 16263425, 512 KiB, SHA-256 as in [reference.json](reference.j
 
 ## 1. Capture hardware and schedule
 
-The **one-tick task** at $0539FA calls $040AF6 at $053A16. The latter waits for the TPU host-request longword $FFFE18 to clear, writes the ROM longword at $238EA (= $00000004), waits again, then reads:
+The **one-tick task** at $0539FA calls $040AF6 at $053A16. The latter waits for the TPU host-request longword $FFFE18 to clear, writes the ROM longword at $238EA (= $00010000), waits again, then reads:
  
 | CPU access | Role established by downstream use |
 | --- | --- |
@@ -46,7 +46,7 @@ The original Mode 01 PID $0D case at $030FB6 (key index 12 in the $21676 table, 
 | 1 | speed <=128 | 129..384 | >384 |
 | 2 | speed <=128 | 129..383 | >=384 |
 
-Class 0 clears $9D5E.5 and writes $C002; classes 1/2 select separate helpers at $065610/$064FA8 and may reconfigure a TPU request, $FF04, and the same output bit at $040E4C. This is another distinction between speed measurement and hardware-side speed-dependent output. The arithmetic and class transitions are verified; physical output purpose and the internal diagnostic counter branches $040CD4–$040DA4 remain follow-up work. That diagnostic path has separate $9AA4/$9AA6 saturating counters and invokes item $45; this report does not assign a DTC translation without verifying it.
+Class 0 clears $9D5E.5 and writes $C002; classes 1/2 select separate helpers at $065610/$064FA8 and may reconfigure a TPU request, $FF04, and the same output bit at $040E4C. This is another distinction between speed measurement and hardware-side speed-dependent output. The arithmetic and class transitions are verified here; the [speed-output follow-up](speed_fan.md) now verifies the actual TPU writes, both diagnostic counters, and the ROM item $45 mapping to P0500. Physical output purpose remains unverified.
 
 ## 3. Accessory request, feedback, and clock
 
@@ -112,4 +112,4 @@ python3 blackbox/vehicle_accessory.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_vehicle_accessory.py -v
 ```
 
-Next: characterize the speed-dependent output helpers, diagnostic item $45 and accessory feedback/reengagement diagnostics; follow the separate auxiliary load/fan outputs to their input producers and latch writes, and obtain physical bench continuity and clock-frequency evidence. No changes to the 7427 or 7060.
+Follow-up: [speed output, P0500 and cooling control](speed_fan.md) verifies the TPU output helpers, item $45, and primary/secondary cooling-output path. Next: accessory feedback/reengagement diagnostics and physical bench continuity and clock-frequency evidence. No changes to the 7427 or 7060.
