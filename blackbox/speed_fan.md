@@ -138,4 +138,4 @@ python3 blackbox/speed_fan.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_speed_fan.py -v
 ```
 
-Follow-up: [accessory feedback and reengagement](accessory_feedback.md) verifies the disabled ROM items $82/$83 (P1543/P1544), the operational release/reengagement clocks, startup one-shot and post-output hold admission. Next: shared diagnostic reporting and remaining auxiliary-output producers. Physical fan and speed-output identities are still conditional pending continuity/oscilloscope work. The donor and native 7427/7060 firmware are untouched.
+Follow-up: [accessory feedback and reengagement](accessory_feedback.md) verifies the disabled ROM items $82/$83 (P1543/P1544), the operational release/reengagement clocks, startup one-shot and post-output hold admission. The [shared diagnostic manager study](diagnostic_manager.md) now verifies all items, maturation, reporting and readiness. Next: remaining auxiliary-output producers. Physical fan and speed-output identities are still conditional pending continuity/oscilloscope work. The donor and native 7427/7060 firmware are untouched.
