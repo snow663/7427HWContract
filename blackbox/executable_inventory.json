@@ -1,0 +1,83 @@
+{
+  "os_id": 16263425,
+  "rom_sha256": "96944509df1f725a2b70af8ab8af9947c7fd7469efe9d9306679ac85ffd129cc",
+  "rom_bytes": 524288,
+  "decoded_instructions": 77321,
+  "decoded_code_bytes": 281236,
+  "annotated_atlas_instructions": 50709,
+  "annotated_atlas_bytes": 184732,
+  "quiet_observed_instructions": 18290,
+  "quiet_observed_bytes": 67386,
+  "not_observed_in_quiet_run_instructions": 59031,
+  "not_observed_in_quiet_run_bytes": 213850,
+  "partition": {
+    "unclassified": 9208,
+    "decoded_code": 281236,
+    "known_structure": 9578,
+    "fill_pattern": 172782,
+    "low_directory_segment": 51484
+  },
+  "provisional_code_denominator": 290444,
+  "unresolved_ranges": 37,
+  "prior_outside_entries": 138,
+  "prior_outside_entries_now_decoded": 133,
+  "prior_outside_entries_external": 5,
+  "outside_fixed_targets": [
+    {
+      "site": "0x037826",
+      "target": "0x0C36F0"
+    },
+    {
+      "site": "0x0378B8",
+      "target": "0x0C380E"
+    },
+    {
+      "site": "0x0643F8",
+      "target": "0x0C34E6"
+    },
+    {
+      "site": "0x065CAA",
+      "target": "0x0C3066"
+    },
+    {
+      "site": "0x065F5E",
+      "target": "0x094004"
+    },
+    {
+      "site": "0x066AA8",
+      "target": "0x0C311C"
+    }
+  ],
+  "regions": [
+    {
+      "start": "0x000000",
+      "end_exclusive": "0x004000",
+      "label": "boot",
+      "instructions": 1905,
+      "code_bytes": 6966
+    },
+    {
+      "start": "0x020000",
+      "end_exclusive": "0x023BE8",
+      "label": "application entry and metadata",
+      "instructions": 21,
+      "code_bytes": 118
+    },
+    {
+      "start": "0x023BE8",
+      "end_exclusive": "0x040000",
+      "label": "application lower code arena",
+      "instructions": 31957,
+      "code_bytes": 115736
+    },
+    {
+      "start": "0x040000",
+      "end_exclusive": "0x066F14",
+      "label": "application upper code arena",
+      "instructions": 43438,
+      "code_bytes": 158416
+    }
+  ],
+  "decoder_conflicts": 0,
+  "scope": "Static rooted coverage; conditional low-directory exclusion, not semantic completeness or all dynamic paths."
+}

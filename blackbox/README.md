@@ -55,6 +55,9 @@ Batches five through seven [catch up the full existing evidence corpus and worke
 with a [verified portable ledger archive](checkpoints/blackbox_romtrace_ledger_9b4ca30a.zip).
 Batch eight resolves [active-run restart, retention admission and pending report item 3](alternate_reset.md),
 with a [new verified portable ledger archive](checkpoints/blackbox_romtrace_ledger_25bf6221.zip).
+Batch nine reproduces the [wider executable inventory](executable_inventory.md): 77,321 rooted instructions,
+281,236 decoded bytes and 9,208 unclassified bytes after explicit exclusions.
+[Portable nine-batch ledger](checkpoints/blackbox_romtrace_ledger_90281840.zip).
 Each event has a predecessor hash. The raw BIN stays outside the tracked tree.
 The imported evidence is historical/reported unless a new original-byte or
 replay check explicitly establishes the observation; do not interpret imported
