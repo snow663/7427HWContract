@@ -320,6 +320,7 @@ def transfer(s,o,data,cond):
 class Scan:
     def __init__(self,data):
         self.data=data
+        self.call_summaries={}
         self.code={}
         eng=atlas.decoder()
         for r in csv.DictReader(gzip.open(ROOT/'execution_pc_map.csv.gz','rt')):
@@ -354,9 +355,9 @@ class Scan:
             for x in sorted(self.pred[p]):
                 if x not in region and len(region)<limit:
                     region.add(x)
-                    if self.code[x].flow!='call':q.append((x,n+1))
+                    if self.code[x].flow!='call' or self.code[x].target in self.call_summaries:q.append((x,n+1))
         states={};visits=Counter();work=deque()
-        roots={p for p in region if p in self.roots or not self.pred[p] or self.pred[p]-region or (p!=target and self.code[p].flow=='call')}
+        roots={p for p in region if p in self.roots or not self.pred[p] or self.pred[p]-region or (p!=target and self.code[p].flow=='call' and self.code[p].target not in self.call_summaries)}
         if not roots:roots={target} # closed SCC without external entry: fail closed
         for p in sorted(roots):states[p]=State({});work.append(p)
         steps=0
@@ -369,6 +370,8 @@ class Scan:
                 if o.flow=='branch' and o.name.split('.')[0].startswith('b'):
                     new=(s.copy() if o.target==p+o.size else compare_branch(s,o.name.split('.')[0],dest==o.target,self.data,cond))
                 elif o.flow=='branch':new=State({}) # DBcc conservatively havoc
+                elif o.flow=='call' and o.target in self.call_summaries:
+                    new=self.call_summaries[o.target].apply(s,self.data,cond)
                 else:new=transfer(s,o,self.data,cond)
                 if new is None:continue
                 if dest in states:
@@ -413,9 +416,10 @@ def direct_writer_contracts(scan,candidates):
               scope='Conditional on listed direct word stores, no alias/interrupt/initialization proof'))
     return result
 
-def report(data):
+def report(data,scan=None):
     AUTO_SHARED.clear()
-    scan=Scan(data)
+    scan=scan if scan is not None else Scan(data)
+    assert scan.data == data
     targets=[]
     for r in rows(ROOT/'table_instruction_sites.csv'):
         if r['kind'] in ('rom_curve','rom_indexed_curve'):

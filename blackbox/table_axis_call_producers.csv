@@ -1,0 +1,15 @@
+ram,writer_pc,reviewed_max,local_interval_min,local_interval_max,local_bound_consistent,role,source,scope
+0xFFA1CA,0x025708,3840,0,3840,1,"RPM min(3840,RPM_word/8)",spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFFA1CE,0x02571C,3328,0,3328,1,"RPM min(3328,A1CA)",spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFFA1CC,0x025758,3584,0,3584,1,"RPM clamp(A1CA-256,0,3584)",spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFFA1B2,0x02578C,4608,0,4608,1,"MAP clamp(MAP_word/4-768,0,4608)",spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFFA18C,0x0366E6,4080,0,4080,1,Starting ECT byte times 16,spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF9A3A,0x036706,4080,0,4080,1,Operational ECT byte times 16,spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF9A3C,0x036758,4096,0,4096,1,Nonlinear operational ECT index,spark_control.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF993A,0x02DED0,4096,0,4096,1,"RPM min(4096,RPM_word/8)",idle_transient.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF995A,0x05DCAC,2816,0,2816,1,Piecewise vehicle-speed index,idle_transient.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF992A,0x05DF78,4608,0,4608,1,"ECT: x*16 up to 176, otherwise min(4608,x*32-2816)",idle_state.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF9956,0x05DF90,4080,0,4080,1,Filtered TFT byte times 16,idle_state.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF9940,0x05DFC2,3072,0,3072,1,"IAT min(3072,IAT_byte*16)",idle_state.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF9C84,0x03FD52,2048,0,2048,1,"MAP (clamp(MAP_word,4096,20480)-4096)/8",transient_fuel.md,Conditional after reviewed producer; no alias or scheduling completeness claim
+0xFF9C68,0x064F02,4096,0,4096,1,"ECT byte times 16, 255 maps to 4096",transient_fuel.md,Conditional after reviewed producer; no alias or scheduling completeness claim

@@ -12,8 +12,8 @@ def knot(n):return (n+255)//256+1
 def pack(rs,out):
     w=csv.DictWriter(out,fieldnames=list(rs[0]),lineterminator='\n');w.writeheader();w.writerows(rs)
 
-def collect():
-    axis=rows(ROOT/'table_axis_bounds.csv')
+def collect(axis=None):
+    axis=rows(ROOT/'table_axis_bounds.csv') if axis is None else axis
     inst={r['pc']:r for r in rows(ROOT/'table_instruction_sites.csv')}
     orig=defaultdict(set)
     for r in rows(ROOT/'table_pointer_families.csv'):orig[r['grid_call']].add(r['base'])
