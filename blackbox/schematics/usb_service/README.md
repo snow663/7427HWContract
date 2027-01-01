@@ -115,6 +115,8 @@ All seven matches are owner-reported continuity beeps, not resistance measuremen
 | 79 | R/W | A09 | continuity beep |
 | 77 | PF1/IRQ1# | apparent two-resistor series route to CPU 78 (PF0/MODCLK); midpoint branches to an unpopulated component/jumper whose other end appears ground | visual/partial; no header pad or resistance yet |
 
+The owner additionally reports that the CPU R/W (79) route passes through or reaches the suspected J1850 IC. Its marking, terminal number, connectivity and function are not yet established. A parallel R/W connection would be consistent with a CPU-facing DLC controller or integrated ASIC rather than solely a VPW analog transceiver. Candidate CS6 and upper-byte bus connections to that same IC remain to be checked; do not assume the IC's identity from route proximity.
+
 The ECLK mapping is a route hypothesis until the two terminals of the vacant footprint and the CPU/header endpoints are checked independently. Do not bridge it. The IRQ network is not a verified interrupt source or direct net; **do not short or drive the optional midpoint ground path**. The MC68332 model samples MODCLK during reset for clock-source selection (User's Manual §4.6.3.2); the Delco variant and actual resistor purposes remain unverified. Determine both resistor values and endpoint connections, then scope candidate IRQ1 in normal operation. Capture remains possible with independent control inputs only after actual timing and signal identities have been proven.
 
 ## Next action: remaining DLC targets
