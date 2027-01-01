@@ -6,8 +6,8 @@
 
 - Main reviewed at `427eacdfbb77110babe55357b2e1cdfaaaa49e0d`; ROM-trace ledger batch 13, head `00bc43b7baa51768e50cd2210a3f3279337bb1e061d71aa4d8b066d61f057abe`. The latest tracked analysis covers 55 normal-return helper contracts, 620 sampled replay cases, and 443/479 bounded table-coordinate cases. The physical 16250279 has not been matched to the donor OS 16263425. Donor SHA-256 `96944509df1f725a2b70af8ab8af9947c7fd7469efe9d9306679ac85ffd129cc`. This is a review of the tracked analysis, not a new raw ROM or ledger replay.
 - The [J1850 analysis](../../vpw.md) establishes a separate memory-mapped controller, status/control at FF9000 and data at FF9001. The donor uses CSBAR6=FF90, CSOR6=F820, CSPAR1=00EE or 00A2. CSBAR6 defines the FF9000–FF97FF selection; this is not proof that all addresses are decoded uniquely by the external IC. CSPAR1[1:0]=10 selects an 8-bit port on DATA15:8 under the MC68332 model. CSOR6 uses synchronous ECLK cycles, not a UART/SPI or conventional software-initiated DSACK cycle. Word instructions can therefore cause two byte cycles.
-- A new trace target follows from CSPAR1[9:8]=00: CS10/ADDR23 is reassigned to the discrete ECLK output (candidate CPU signal; package pin unknown). Do not substitute CLKOUT. IRQ1 is a hypothesis based on vector 25, not a confirmed wire or electrical behavior. The 90-pad header and DLC IC pinout are unknown. The [flash analysis](../../flash_access.md) remains independent.
-- **Package correction (2027-01-01): the owner confirms the physical CPU is not a 144-pin package. All previously proposed numeric CPU pin assignments are withdrawn, including 54/55/56/58/68 for BDM and 121/125 for CS6/ECLK. Do not probe or wire by those numbers.** The MC68332 SIM register model is a logical comparison, not a package identification. Identify actual markings, lead count on all sides, pin-1 orientation, and a verified matching pinout; otherwise use independent physical continuity and waveform evidence. The adapter patch pin assignments and logical signal targets are unchanged.
+- A new trace target follows from CSPAR1[9:8]=00: CS10/ADDR23 is reassigned to the discrete ECLK output (MC68332 132-pin reference 125; physical route unverified). Do not substitute CLKOUT. IRQ1 is a hypothesis based on vector 25, not a confirmed wire or electrical behavior. The 90-pad header and DLC IC pinout are unknown. The [flash analysis](../../flash_access.md) remains independent.
+- **132-pin candidate package (owner reports 33 leads per side and pin 1 at top center, not yet confirmed).** The numbers formerly mislabeled as 144-pin actually match Motorola MC68332TS/D Figure 2 (132-pin QFP). Verified against the figure drawing, they are restored in a separate reference column only. The Delco-marked CPU variant, orientation and pin functions remain physically unverified; the actual CPU pin and board-header fields remain unknown. Do not wire or drive a numbered lead until its identity is independently proven. See the [132-pin reference map](mc68332_132_reference.csv), which is not a measured PCM netlist.
 
 ## Files
 
@@ -30,17 +30,17 @@ One RP2350 can reserve GP2/GP3 for existing VPW, GP4–9 and GP28 for BDM, GP10�
 
 J2 is an AN1230-style 10-pin patch, not a claim that PCM already has a standard 10-pin socket.
 
-| J2 | Target | Actual CPU package pin | Direction at BDM |
+| J2 | Target | 132-pin MC68332 reference | Direction at BDM |
 |---:|---|---:|---|
 | 1 | DS# | — | NC (not used) |
 | 2 | BERR# | — | NC (not used) |
 | 3,5 | VSS | verify reference VSS and board ground | ground |
-| 4 | BKPT#/DSCLK | Unknown | host sink |
-| 6 | FREEZE | Unknown | target → host |
-| 7 | RESET# | Unknown | bidirectional, host sink and monitor |
-| 8 | IFETCH/DSI | Unknown | host sink only after FREEZE |
+| 4 | BKPT#/DSCLK | 56 | host sink |
+| 6 | FREEZE | 58 | target → host |
+| 7 | RESET# | 68 | bidirectional, host sink and monitor |
+| 8 | IFETCH/DSI | 55 | host sink only after FREEZE |
 | 9 | regulated VIO | verify actual supply | target → translator |
-| 10 | IPIPE/DSO | Unknown | target → host |
+| 10 | IPIPE/DSO | 54 | target → host |
 
 U1 is wired B→A only; GP28 detects translated target VIO presence (not a calibrated voltage reading). U2 sinks BKPT/DSCLK and RESET; U3 sinks DSI only when the translated FREEZE signal is high and GP5 requests low. Shunts JP1–3 independently isolate drive paths; keep all open at first. The 10k host-side pulls default sink requests low. Existing PCM RESET pull-up must be located and verified. R11/R12 optional 2.2k target-side pullups are DNP until verified; install only with compatible VIO, existing bias and allowable load on normal IFETCH output. For illustration, 2.2k and 100 pF reach 70% in ~0.265 us, with max static current 2.5 mA at 5.5 V; actual waveform is the criterion. 47 ohm series damping does not replace current limiting.
 
@@ -87,6 +87,8 @@ IRQ_SINK  = ARM AND IRQ_LO             (open drain)
 - TI: [SN74LVC8T245](https://www.ti.com/lit/ds/symlink/sn74lvc8t245.pdf), [SN74LVC2G06](https://www.ti.com/lit/ds/symlink/sn74lvc2g06.pdf), [SN74LVC1G38](https://www.ti.com/lit/ds/symlink/sn74lvc1g38.pdf), [SN74LVC08A](https://www.ti.com/lit/ds/symlink/sn74lvc08a.pdf), [SN74LVC00A](https://www.ti.com/lit/ds/symlink/sn74lvc00a.pdf).
 - [Existing hardware trace work PR #73](https://github.com/snow663/7427HWContract/pull/73): preliminary 90-pad/connector indexing, not a measured netlist.
 
+- [Motorola MC68332 Technical Summary, p. 7, Figure 2](https://www.farnell.com/datasheets/2293642.pdf#page=7): verified 132-pin top-view drawing. CSV side position counts top/bottom left-to-right and left/right top-to-bottom. ECLK is a configurable CS10 alternative inferred from the SIM register model, not printed as ECLK in the package figure.
+
 ## Next action: one probe at a time
 
-First establish the actual CPU package/marking and lead count, with an oriented close-up photograph. Do not probe any numbered CPU lead based on the withdrawn map. Once the pin identity has been verified, start with BKPT#/DSCLK and find the corresponding 90-pad header location. Record row/column in the table with a fixed photo orientation, measured resistance, then repeat for IPIPE/DSO, IFETCH/DSI, FREEZE, RESET#, ground and VIO. After the BDM group, trace CS6 toward the candidate DLC device and header; then ECLK and the upper byte data group. Check continuity unpowered, and scope only after identifying the grounds and rails. Do not use the proposed interconnects as a substitute for the physical net map.
+First count 33 leads per side and locate the center pin-1 mark in an oriented top-view photograph. Reference orientation: top left-to-right 17..1, 132..117; left top-to-bottom 18..50; bottom left-to-right 51..83; right top-to-bottom 116..84. With power off, independently check the predicted ground pattern (e.g. 2, 17, 51, 59 and 67) against actual signal ground and identify pin 1 as a candidate VDD via continuity to the CPU supply network; do not assume matching rails alone prove the entire pinout. Once the pin identity has been verified, start with BKPT#/DSCLK and find the corresponding 90-pad header location. Record row/column in the table with a fixed photo orientation, measured resistance, then repeat for IPIPE/DSO, IFETCH/DSI, FREEZE, RESET#, ground and VIO. After the BDM group, trace CS6 toward the candidate DLC device and header; then ECLK and the upper byte data group. Check continuity unpowered, and scope only after identifying the grounds and rails. Do not use the proposed interconnects as a substitute for the physical net map.
