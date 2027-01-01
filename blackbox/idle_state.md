@@ -142,4 +142,4 @@ python3 blackbox/idle_state.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_state.py -v
 ```
 
-Remaining: link the accessory-request input producer and actual VSS capture to full scheduler scenarios; characterize real ECU pin-level stimuli, timing and bus output with a bench setup rather than forced internal flags. This is a Black Box donor-specific study. The 7427 and 7060 firmware/definitions are untouched.
+Follow-up: [vehicle speed capture and accessory-load request](vehicle_accessory.md) links both input producers to full scheduler scenarios, including anticipatory air and actual output engagement/release. Remaining: characterize real ECU pin-level stimuli, timing and bus output with a bench setup rather than forced internal flags. This is a Black Box donor-specific study. The 7427 and 7060 firmware/definitions are untouched.

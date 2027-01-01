@@ -120,3 +120,5 @@ python3 -m unittest discover -s blackbox -p test_idle_transient.py -v
 ```
 
 The [coordinated DFCO follow-up](idle_dfco.md) verifies the separate signed five-state term $9932 at $02E31E, its barometric gain and the request/fuel-scale/spark/air handoff. The [adaptive idle follow-up](idle_adaptive.md) verifies the upstream producers of $A2B0/$A2AE, TFT target floor, caller VSS inhibit and remaining learned-air reserve paths. The [range and scheduler follow-up](idle_state.md) verifies the separate shift-associated $9958 term, delayed selector and the MAP reserve-diversion flag, plus real scheduled target, air and motor execution. Full physical accessory/VSS capture and engine dynamics remain open. No modified calibration, executable ROM, or physical-controller I/O test is included.
+
+The [vehicle-speed and accessory producer follow-up](vehicle_accessory.md) traces the actual TPU capture and request/feedback input, with the real scheduled 24-clock pre-engagement and 28-clock release delay. It verifies the airflow handoff without forcing the accessory flag in application RAM.
