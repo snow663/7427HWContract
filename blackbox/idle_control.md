@@ -64,7 +64,7 @@ A27E = target
 A286 = clamp(9A94 - target, -10240, +10240)
 ```
 
-Normal donor ceiling C2BA is 5376 (~1050 RPM); alternate ceiling EFA6 is 10240 (~2000 RPM). The target has no universal fixed idle speed, and base values are not complete desired RPM. The follow-up [target and transient investigation](idle_transient.md#1-idle-target-elevation-and-its-separate-airflow-compensation) verifies the $A284 speed interpolation and the $A28A additive-demand ramp; the remaining upstream input producers are not exhaustively mapped.
+Normal donor ceiling C2BA is 5376 (~1050 RPM); alternate ceiling EFA6 is 10240 (~2000 RPM). The target has no universal fixed idle speed, and base values are not complete desired RPM. The follow-up [target and transient investigation](idle_transient.md#1-idle-target-elevation-and-its-separate-airflow-compensation) verifies the $A284 speed interpolation and the $A28A additive-demand ramp; the [adaptive contributors](idle_adaptive.md) and [range and scheduler follow-up](idle_state.md) verify additional input producers.
 
 ## Idle-air feedback admission and proportional correction
 
@@ -99,7 +99,7 @@ $02E2BC calls $047392; its normal admitted path selects the unsigned $991C adjus
 
 The original helper **$045C26** (called at $047456) confirms the signed/incremental distinction. In the tested ordinary non-transient branch ($9922=0, no transient flags, no excess-air multiplier), underspeed first cancels a negative $9952 offset toward zero, then increases learned air $9918; overspeed first cancels a positive offset, then decreases learned air. Limits include $9CED: nonpositive error, warm coolant above C03E, current $9916 above C040 or C042 by load-state selector; and $9CEE: positive error with absolute error > C046 and $98C7 indicating zero demand. Either inhibits further adjustment and sets $98E3. These are explicit anti-windup mechanisms, not a single mathematical PID gain.
 
-The full helper also redistributes increments across $9922, four learned-air state words, and a multiplier path, including saturation and transfer across operating modes. These branches, and the companion selector/memory helper $04EB2C, remain to be exhaustively modeled. The current tests do not claim complete learned-air management or physical air calibration.
+The full helper also redistributes increments across $9922, four learned-air state words, and a multiplier path, including saturation and transfer across operating modes. The [adaptive redistribution follow-up](idle_adaptive.md) and [four-mode memory follow-up](idle_memory.md) verify these branches, including the companion selector/memory helper $04EB2C, with isolated worker cases. The current tests do not claim complete learned-air management or physical air calibration.
 
 ## Air demand and target position
 
@@ -145,7 +145,7 @@ The normal movement sets the opposing direction lock. Before reversing, compare 
 | 2 | 3 | 11 |
 | 3 | 2 | 10 |
 
-At $050264 a byte lookup produces this Gray-code pattern, shifts left two, and replaces only bits 2 and 3 of shadow $9D5E. $05027C writes that shadow to **$FFC002**. Other bits remain intact. This is the logical output code, not a direct four-coil winding map. SIM startup $050024/$05002C writes the CS2 configuration from $232C6/$232C8 (CSBAR=$FFC1, CSOR=$7C20); FFC002 is in that external address window rather than CS4 or the SCI/QSPI controller. Board tracing should follow that chip-select and the output latch/driver, not assume a CPU GPIO is connected to the motor.
+At $050264 a byte lookup produces this Gray-code pattern, shifts left two, and replaces only bits 2 and 3 of shadow $9D5E. $05027C writes that shadow to **$FFC002**. Other bits remain intact. This is the logical output code, not a direct four-coil winding map. SIM startup $050014/$05001C writes the CS2 configuration from $232C6/$232C8 (CSBAR=$FFC1, CSOR=$7C20); FFC002 is in that external address window rather than CS4 or the SCI/QSPI controller. Board tracing should follow that chip-select and the output latch/driver, not assume a CPU GPIO is connected to the motor.
 
 The interrupt rate scheduler at $02E730–$02E804 independently selects BA24/BA26/BA28/BA2A = 80/256/80/200 depending on state, or zero on inhibit. Limit requested value to 200 above BA2E=10240 RPM counts, disable values below 43, and update only when different from $98CE and deadline $9964 has passed. After a change advance the deadline by BA2C=8. Nonzero rate clears FA24.0, writes FA25 = min(255, (clamp(84992/rate, 8, 2048)+4)/8), and writes FA22=0x0142; disabled writes FA22=0x0042. This is consistent with a periodic interrupt timer, not a TPU coil PWM output. Measured timing and physical output coding are still required before assigning steps/sec or the individual winding polarity.
 
@@ -189,4 +189,4 @@ python3 blackbox/idle_control.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_control.py -v
 ```
 
-Next: exercise a fresh scheduler boot through closed idle, accessory-load and recovery events with realistic captured inputs. Correlate the CS2 output sequence with passive scope capture before assigning pins; leave the 7427 and 7060 maps separate.
+The [range and scheduler follow-up](idle_state.md) now executes a fresh stock scheduler boot with synthetic external input changes, verifies the target/airflow chain and motor state, and respects interrupt disable/re-enable. Actual accessory-load, VSS and bench captures remain open. Correlate the CS2 output sequence with passive scope capture before assigning pins; leave the 7427 and 7060 maps separate.

@@ -145,4 +145,4 @@ python3 blackbox/idle_adaptive.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_adaptive.py -v
 ```
 
-These are bounded worker replays, not a closed-loop engine simulation. Full scheduler chronology with captured sensor inputs, the small retained-state flag producers, physical voltage calibration and actual stepper/driver waveforms remain open. No conclusions about actual engine speed stability or vehicle-level behavior follow from the isolated cases alone. Keep 7427 and 7060 work separate.
+These are bounded worker replays, not a closed-loop engine simulation. The [range and scheduler follow-up](idle_state.md) verifies important retained-state flag producers and a 564-round reset-to-running scenario with synthetic external input codes and real vectors/tasks. Real captured sensor inputs, physical voltage calibration and actual stepper/driver waveforms remain open. No conclusions about actual engine speed stability or vehicle-level behavior follow from the isolated cases alone. Keep 7427 and 7060 work separate.

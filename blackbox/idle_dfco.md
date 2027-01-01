@@ -156,4 +156,4 @@ python3 blackbox/idle_dfco.py "$BLACKBOX_BIN"
 python3 -m unittest discover -s blackbox -p test_idle_dfco.py -v
 ```
 
-The [adaptive idle follow-up](idle_adaptive.md) verifies upstream $A2B0/$A2AE target contributors and learned-air redistribution. Remaining: other small terms; integrate real captured inputs through the complete scheduler and verify the actual fuel and IAC electrical boundary. Keep the 7427 and 7060 maps separate.
+The [adaptive idle follow-up](idle_adaptive.md) verifies upstream $A2B0/$A2AE target contributors and learned-air redistribution. The [range and scheduler follow-up](idle_state.md) verifies the shift-air contribution and checks target, air and IAC state from reset through actual task execution with synthetic sensor stimulus. Real inputs through the complete scheduler, a fully integrated DFCO scenario and the actual fuel and IAC electrical boundary remain open. Keep the 7427 and 7060 maps separate.
