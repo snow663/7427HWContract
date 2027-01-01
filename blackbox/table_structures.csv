@@ -1,0 +1,170 @@
+start,end_exclusive,bytes,kind,label,consumer,width,count,basis
+0x000000,0x000004,4,known_structure,INITIAL_SSP,,,,reviewed profile data
+0x000000,0x000400,1024,known_structure,boot_vectors,,,,reviewed atlas structure
+0x000018,0x00001C,4,known_structure,CHK_UNPOPULATED,,,,reviewed profile data
+0x00001C,0x000020,4,known_structure,TRAPV_UNPOPULATED,,,,reviewed profile data
+0x000034,0x000038,4,known_structure,RESERVED_13,,,,reviewed profile data
+0x000040,0x000044,4,known_structure,RESERVED_16,,,,reviewed profile data
+0x000044,0x000048,4,known_structure,RESERVED_17,,,,reviewed profile data
+0x000048,0x00004C,4,known_structure,RESERVED_18,,,,reviewed profile data
+0x00004C,0x000050,4,known_structure,RESERVED_19,,,,reviewed profile data
+0x000050,0x000054,4,known_structure,RESERVED_20,,,,reviewed profile data
+0x000054,0x000058,4,known_structure,RESERVED_21,,,,reviewed profile data
+0x000058,0x00005C,4,known_structure,RESERVED_22,,,,reviewed profile data
+0x00005C,0x000060,4,known_structure,RESERVED_23,,,,reviewed profile data
+0x000430,0x000434,4,pointer_cell,boot_jump_065DDA,0x065DDA,4,1,$065DD2 loads the address of a ROM cell. $065DD8 dereferences it into A2. Jump to $0009FA without a return frame.
+0x000438,0x00043C,4,pointer_cell,boot_jump_0662A2,0x0662A2,4,1,$06629A loads the address of a ROM cell. $0662A0 dereferences it into A2. Jump to $001A88 without a return frame.
+0x0020F2,0x00236E,636,dispatch_table,select_000AAC,0x000AAC,4,159,Unsigned CMPI.W at $000A94 and $000A9C. BCS and BHI both reject to $000ECE. Read longwords starting at $0020F2.
+0x0023E8,0x002408,32,known_structure,boot_qsm_words,,,,reviewed atlas structure
+0x0024D8,0x0024DC,4,pointer_cell,Boot helper pointer,0x000A2E,4,1,"MOVEA.L $0024D8.L,A2 at $000A28 immediately precedes JSR (A2)."
+0x008E2E,0x008E2F,1,known_structure,Constant choice,,,,reviewed profile data
+0x00A380,0x00A384,4,known_structure,Four ROM selectors,,,,reviewed profile data
+0x02000C,0x020044,56,known_structure,segment_bounds,,,,reviewed atlas structure
+0x02054E,0x0207C2,628,dispatch_table,select_03ADC0,0x03ADC0,4,157,Unsigned CMPI.W at $03ADA8 and $03ADB0. BCS and BHI both reject to $03B22C. Read longwords starting at $02054E.
+0x0207C2,0x0207D6,20,dispatch_table,select_11_at_4e2b6,0x4E2B6,4,5,"Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x0207C2,0x0207D6,20,dispatch_table,switch_04E2B6,0x04E2B6,4,5,layout
+0x0207D6,0x0207EA,20,dispatch_table,select_11_at_4e382,0x4E382,4,5,"Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x0207D6,0x0207EA,20,dispatch_table,switch_04E382,0x04E382,4,5,layout
+0x0207EA,0x0207FE,20,dispatch_table,select_11_at_4e3a8,0x4E3A8,4,5,"Counter at $04E288, BLS at $04E40C. $04E29E reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x0207EA,0x0207FE,20,dispatch_table,switch_04E3A8,0x04E3A8,4,5,layout
+0x0211C6,0x02127A,180,dispatch_table,select_02434C,0x02434C,4,45,Unsigned CMPI.W at $024334 and $02433C. BCS and BHI both reject to $024B38. Read longwords starting at $0211C6.
+0x02127A,0x0212CA,80,dispatch_table,select_024BCC,0x024BCC,4,20,Unsigned CMPI.W at $024BB4 and $024BBC. BCS and BHI both reject to $02545E. Read longwords starting at $02127A.
+0x0212CA,0x02137E,180,dispatch_table,select_024D6A,0x024D6A,4,45,Unsigned CMPI.W at $024D52 and $024D5A. BCS and BHI both reject to $02545E. Read longwords starting at $0212CA.
+0x02137E,0x021402,132,dispatch_table,select_02530A,0x02530A,4,33,Unsigned CMPI.W at $0252F2 and $0252FA. BCS and BHI both reject to $02545E. Read longwords starting at $02137E.
+0x021402,0x021676,628,dispatch_table,select_023C0C,0x023C0C,4,157,Unsigned CMPI.W at $023BF4 and $023BFC. BCS and BHI both reject to $0256C4. Read longwords starting at $021402.
+0x021676,0x0219F2,892,known_structure,223 sorted keys and metadata,,,,reviewed profile data
+0x0219F2,0x021D06,788,dispatch_table,select_026F2E,0x026F2E,4,197,The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634F2 takes 26..222. First pointer at $0219F2.
+0x021D50,0x021FC6,630,known_structure,Rows 1 through 63,,,,reviewed profile data
+0x022A10,0x022A2C,28,data_pointer_array_candidate,A358-selected signed grid via 0624F6,0x051A2A,4,7,seven consecutive data pointers; 051A32 passes A0 to 0624F6; slot 0 and selector bounds unproved
+0x022B7C,0x022C2A,174,known_structure,29 six-byte records,,,,reviewed profile data
+0x022CF2,0x022E0A,280,known_structure,Seven by ten state matrix,,,,reviewed profile data
+0x022F80,0x022FC0,64,dispatch_table,Case $34530,0x34530,4,16,selectors · d0.w scaled by four · upper guard
+0x022F80,0x022FC0,64,dispatch_table,switch_034530,0x034530,4,16,upper guard
+0x022FC0,0x023008,72,dispatch_table,dispatch_ae2a_result,0x34A7C,4,18,RAM $AE2A.W. The guard at $034520 belongs to the earlier dispatch. $034524 can bypass it into this reload. $0346C2 and $034928 can set 17.
+0x022FC0,0x023008,72,dispatch_table,switch_034A7C,0x034A7C,4,18,layout
+0x023008,0x02301C,20,dispatch_table,select_test_a_first,0x497D8,4,5,"Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+0x023008,0x02301C,20,dispatch_table,switch_0497D8,0x0497D8,4,5,layout
+0x02301C,0x023030,20,dispatch_table,select_test_b_first,0x4980E,4,5,"Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+0x02301C,0x023030,20,dispatch_table,switch_04980E,0x04980E,4,5,layout
+0x023030,0x023044,20,dispatch_table,select_test_c_first,0x49844,4,5,"Counter at $04975A, BLS at $049982. $0497C4 reads ROM[$00A380+D1.W] for index 0..3."
+0x023030,0x023044,20,dispatch_table,switch_049844,0x049844,4,5,layout
+0x023044,0x023058,20,dispatch_table,select_result_d_first,0x498C4,4,5,"Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+0x023044,0x023058,20,dispatch_table,switch_0498C4,0x0498C4,4,5,layout
+0x023058,0x02306C,20,dispatch_table,select_result_d_alt,0x498F8,4,5,"Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+0x023058,0x02306C,20,dispatch_table,switch_0498F8,0x0498F8,4,5,layout
+0x02306C,0x023080,20,dispatch_table,select_result_d_again,0x49930,4,5,"Counter at $04975A, BLS at $049982. $049878 reads ROM[$00A380+D1.W] for index 0..3. $05DE24 saves and restores D2."
+0x02306C,0x023080,20,dispatch_table,switch_049930,0x049930,4,5,layout
+0x0230B8,0x0230F0,56,known_structure,segment_lengths,,,,reviewed atlas structure
+0x0231C4,0x02322C,104,dispatch_table,select_030A2E,0x030A2E,4,26,The successful search at $060554 returns an index 0..222 through (A0). $0634E0 splits at 26. $0634E8 takes 0..25.
+0x0232EA,0x023312,40,dispatch_table,select_039B3C,0x039B3C,4,10,Unsigned CMPI.W at $039B24 and $039B2C. BCS and BHI both reject to $039C00. Read longwords starting at $0232EA.
+0x023312,0x023346,52,dispatch_table,select_039C48,0x039C48,4,13,"The local at A6-10 receives 0, 1, 2 or byte +3 of 29 records at $022B7C. $039AFA stops at 29. $039C38 excludes zero. Slots 11..13 are layout only."
+0x023346,0x02339A,84,dispatch_table,dispatch_descriptor,0x2B3A0,4,21,A4+4 from queue $FFC0C6. $0622AE stores the ID. 25 direct callers of $062286 pass 1..7 or 9..20. Other queue writes or owners are unproved.
+0x023346,0x02339A,84,dispatch_table,switch_02B3A0,0x02B3A0,4,21,layout
+0x02339A,0x0233BA,32,dispatch_table,select_03CBD4,0x03CBD4,4,8,"MOVEQ #7 at $03CBC4, AND.B and zero extension limit D0.W to 0..7."
+0x0233BA,0x0233EE,52,dispatch_table,select_03CCA8,0x03CCA8,4,13,Bit 7 clear at $03CBAC. $05815E selects row 1. $059DB0 and $058174 bound the other rows to 1..63. $0581FE selects $021D46 + 10*row. Low nibbles of field +4 fit 0..12. Slot 10 was observed.
+0x023496,0x0234AA,20,dispatch_table,select_14_at_4d5ba,0x4D5BA,4,5,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x023496,0x0234AA,20,dispatch_table,switch_04D5BA,0x04D5BA,4,5,layout
+0x0234AA,0x0234BE,20,dispatch_table,select_13_at_4d65c,0x4D65C,4,5,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x0234AA,0x0234BE,20,dispatch_table,switch_04D65C,0x04D65C,4,5,layout
+0x0234BE,0x0234D2,20,dispatch_table,select_13_at_4d682,0x4D682,4,5,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x0234BE,0x0234D2,20,dispatch_table,switch_04D682,0x04D682,4,5,layout
+0x0234D2,0x0234E6,20,dispatch_table,select_13_at_4d6d6,0x4D6D6,4,5,"Counter at $04D56E, BLS at $04D728. $04D578 reads ROM[$00A380+D1.W] for index 0..3."
+0x0234D2,0x0234E6,20,dispatch_table,switch_04D6D6,0x04D6D6,4,5,layout
+0x0234E6,0x023526,64,dispatch_table,dispatch_bea7,0x31B4A,4,16,RAM $BEA7.W. $031B9C merges ten branches and a fall-through before $031B7A. The immediate D4 sources and the direct D7/D0/D2 stores lie in 0..15.
+0x0234E6,0x023526,64,dispatch_table,switch_031B4A,0x031B4A,4,16,layout
+0x023526,0x023546,32,dispatch_table,Case $4CC0A,0x4CC0A,4,8,selectors · d4.w scaled by four · upper guard
+0x023526,0x023546,32,dispatch_table,switch_04CC0A,0x04CC0A,4,8,upper guard
+0x023546,0x023566,32,dispatch_table,Case $4CC84,0x4CC84,4,8,selectors · d4.w scaled by four · upper guard
+0x023546,0x023566,32,dispatch_table,switch_04CC84,0x04CC84,4,8,upper guard
+0x023566,0x02357A,20,dispatch_table,select_10_at_4c4da,0x4C4DA,4,5,"Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+0x023566,0x02357A,20,dispatch_table,switch_04C4DA,0x04C4DA,4,5,layout
+0x02357A,0x02358E,20,dispatch_table,select_10_at_4c502,0x4C502,4,5,"Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+0x02357A,0x02358E,20,dispatch_table,switch_04C502,0x04C502,4,5,layout
+0x02358E,0x0235A2,20,dispatch_table,select_10_at_4c556,0x4C556,4,5,"Counter at $04C41E, BLS at $04C5A8. $04C494 reads ROM[$00A380+D1.W] for index 0..3."
+0x02358E,0x0235A2,20,dispatch_table,switch_04C556,0x04C556,4,5,layout
+0x0235A2,0x0235B6,20,dispatch_table,select_10_at_4e0e4,0x4E0E4,4,5,"Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x0235A2,0x0235B6,20,dispatch_table,switch_04E0E4,0x04E0E4,4,5,layout
+0x0235B6,0x0235CA,20,dispatch_table,select_10_at_4e1b0,0x4E1B0,4,5,"Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x0235B6,0x0235CA,20,dispatch_table,switch_04E1B0,0x04E1B0,4,5,layout
+0x0235CA,0x0235DE,20,dispatch_table,select_10_at_4e1d6,0x4E1D6,4,5,"Counter at $04E0B6, BLS at $04E23A. $04E0CC reads ROM[$00A380+D1.W] for index 0..3. The local at A6-3 preserves this byte."
+0x0235CA,0x0235DE,20,dispatch_table,switch_04E1D6,0x04E1D6,4,5,layout
+0x0235DE,0x02361A,60,dispatch_table,select_04CDE8,0x04CDE8,4,15,Unsigned CMPI.W at $04CDD0 and $04CDD8. BCS and BHI both reject to $04CF96. Read longwords starting at $0235DE.
+0x02361A,0x02362E,20,dispatch_table,select_11_at_4cad4,0x4CAD4,4,5,"Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+0x02361A,0x02362E,20,dispatch_table,switch_04CAD4,0x04CAD4,4,5,layout
+0x02362E,0x023642,20,dispatch_table,select_11_at_4cafc,0x4CAFC,4,5,"Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+0x02362E,0x023642,20,dispatch_table,switch_04CAFC,0x04CAFC,4,5,layout
+0x023642,0x023656,20,dispatch_table,select_11_at_4cb50,0x4CB50,4,5,"Counter at $04CA18, BLS at $04CBA2. $04CAB0 reads ROM[$00A380+D1.W] for index 0..3."
+0x023642,0x023656,20,dispatch_table,switch_04CB50,0x04CB50,4,5,layout
+0x023692,0x0236A6,20,dispatch_table,select_test_a_second,0x4DB30,4,5,"Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+0x023692,0x0236A6,20,dispatch_table,switch_04DB30,0x04DB30,4,5,layout
+0x0236A6,0x0236BA,20,dispatch_table,select_test_b_second,0x4DB5E,4,5,"Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+0x0236A6,0x0236BA,20,dispatch_table,switch_04DB5E,0x04DB5E,4,5,layout
+0x0236BA,0x0236CE,20,dispatch_table,select_test_c_second,0x4DB8C,4,5,"Counter at $04DAF4, BLS at $04DCB8. $04DB1C reads ROM[$00A380+D1.W] for index 0..3."
+0x0236BA,0x0236CE,20,dispatch_table,switch_04DB8C,0x04DB8C,4,5,layout
+0x0236CE,0x0236EA,28,dispatch_table,dispatch_a408_first,0x331C6,4,7,RAM $A408.W. First read at $0331BA. Six nonzero assignments at $0331D0..$033242. Clears at $033256/$033502/$033542.
+0x0236CE,0x0236EA,28,dispatch_table,switch_0331C6,0x0331C6,4,7,layout
+0x0236EA,0x023706,28,dispatch_table,dispatch_a408_second,0x3327C,4,7,RAM $A408.W. Reload at $03326C after the first dispatch. Use the new state independently. Six nonzero assignments at $0331D0..$033242 and three clears.
+0x0236EA,0x023706,28,dispatch_table,switch_03327C,0x03327C,4,7,layout
+0x023706,0x023722,28,dispatch_table,Case $29192,0x29192,4,7,selectors · d2.w scaled by four · upper guard
+0x023706,0x023722,28,dispatch_table,switch_029192,0x029192,4,7,upper guard
+0x023722,0x02373E,28,dispatch_table,select_a4f7_case,0x29676,4,7,RAM $A4F7.W. BCS at $02966A rejects zero. $029306 carries the previous state or a value 1..7. $057E5E clears it and $037D24/$04BC58 set 7.
+0x023722,0x02373E,28,dispatch_table,switch_029676,0x029676,4,7,lower guard + layout
+0x023774,0x0237A8,52,dispatch_table,decode_input_pattern,0x5C45C,4,13,ANDI.B #15 at $05C3F2 clears the high nibble. Bit operations touch only bits 0..3. $05C44E/$05C452 reject 0..2.
+0x023774,0x0237A8,52,dispatch_table,switch_05C45C,0x05C45C,4,13,lower guard + producer
+0x0237DA,0x02380A,48,dispatch_table,select_037E44,0x037E44,4,12,D4 cleared at $037E30 and loaded from D1.B. $037E34 compares with 11. BHI rejects to $0383C8.
+0x02380A,0x02383A,48,dispatch_table,select_049E14,0x049E14,4,12,"D0.B saved at A6-5 by $049DF6. Among the $039C48 cases supported by the descriptor records, only type 4 feeds $039D20. Its eight rows at $022C5A have low nibble zero at +4. $049E04 alone would allow 15."
+0x02383A,0x023862,40,dispatch_table,select_063BF2,0x063BF2,4,10,"Direct calls to $063BE6 at $059F3A, $060762. Each loads D0.B immediately before the call."
+0x023862,0x02388A,40,dispatch_table,select_062EB6,0x062EB6,4,10,Direct calls to $062EA6 at $059F10. Each loads D0.B immediately before the call.
+0x02388A,0x0238B2,40,dispatch_table,select_054D10,0x054D10,4,10,"Direct calls to $054CFC at $036BE4, $036C0E, $036D86, $04B178, $04B23E, $057736, $0577A4. Each loads D0.B immediately before the call."
+0x0238B2,0x0238DA,40,dispatch_table,select_05ECA2,0x05ECA2,4,10,"Direct calls to $05EC96 at $036C1A, $059F1C, $05E052, $062062. Each loads D0.B immediately before the call."
+0x023902,0x023922,32,dispatch_table,select_0431C6,0x0431C6,4,8,Unsigned CMPI.W at $0431AE and $0431B6. BCS and BHI both reject to $0434A6. Read longwords starting at $023902.
+0x023922,0x023942,32,dispatch_table,switch_04EAC2,0x04EAC2,4,8,producer
+0x023922,0x023942,32,dispatch_table,translate_input_report,0x4EAC2,4,8,RAM $ADC6.W. $05C45E..$05C496 produce 0..7. $04EAAA reloads a shared byte in a different job. The change test does not clamp it.
+0x023962,0x023982,32,dispatch_table,dispatch_d0_5c60a,0x5C60A,4,8,"Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05FC64 copies D1 into D0."
+0x023962,0x023982,32,dispatch_table,switch_05C60A,0x05C60A,4,8,layout
+0x023982,0x0239A2,32,dispatch_table,select_aa58_case,0x48746,4,8,"Direct calls to $048732 at $037C24, $037C68, $066CA2. Include the branches at $037AD0 and $037C1A into $037C68."
+0x023982,0x0239A2,32,dispatch_table,switch_048746,0x048746,4,8,layout
+0x0239A2,0x0239C2,32,dispatch_table,dispatch_9d55,0x4E44E,4,8,RAM $9D55.W. $042576/$0426CE clear it. $04E432 supplies 2 via D6. Immediate stores at $04E456..$04E4B8 cover 1 and 3..7.
+0x0239A2,0x0239C2,32,dispatch_table,switch_04E44E,0x04E44E,4,8,layout
+0x0239C2,0x0239E2,32,dispatch_table,select_0641EA,0x0641EA,4,8,"Direct calls to $0641DE at $0379DC, $037B36, $04276E, $04BC0A. Each loads D0.B immediately before the call."
+0x0239E2,0x023A02,32,dispatch_table,select_04F3F8,0x04F3F8,4,8,Unsigned CMPI.W at $04F3E0 and $04F3E8. BCS and BHI both reject to $04F57C. Read longwords starting at $0239E2.
+0x023A02,0x023A22,32,dispatch_table,dispatch_d0_5f1e4,0x5F1E4,4,8,"Five callers of $05FC02 pass 0, 1, 2, 3 or 6. D1 holds the byte across $055EE4. $05C5FE preserves D1, including its call to $06632A. $05FC6C copies it into D0."
+0x023A02,0x023A22,32,dispatch_table,switch_05F1E4,0x05F1E4,4,8,layout
+0x023A22,0x023A3E,28,dispatch_table,dispatch_a359,0x5F18C,4,7,RAM $A359.W. $062D96 selects a row. $059744 produces column 0..9 in $AA7C. $062DB0 loads the word at $022CF2 + 4*(10*row+column). $062DCC copies its low byte to the next row.
+0x023A22,0x023A3E,28,dispatch_table,switch_05F18C,0x05F18C,4,7,layout
+0x023A3E,0x023A5A,28,dispatch_table,dispatch_9f93,0x58CF6,4,7,RAM $9F93.W. $02E716 writes 1. $058D10..$058D96 write 2..6. No direct byte clear was found. Verify initialization or bulk clear.
+0x023A3E,0x023A5A,28,dispatch_table,switch_058CF6,0x058CF6,4,7,layout
+0x023A74,0x023A84,16,data_pointer_array_candidate,A358-selected word grid,0x062852,4,4,four consecutive ROM data pointers; selector bounds remain unproved
+0x023A8C,0x023AA4,24,dispatch_table,select_055218,0x055218,4,6,D2.B starts at 0 at $0551FC. $055310 increments it. BLS at $055316 repeats for 0..5. $05520C clears D7 before copying the byte.
+0x023AA4,0x023ABC,24,dispatch_table,select_0472A4,0x0472A4,4,6,Unsigned CMPI.W at $04728C and $047294. BCS and BHI both reject to $0471B4. Read longwords starting at $023AA4.
+0x023ABC,0x023AD0,20,dispatch_table,dispatch_98e0,0x2E340,4,5,RAM $98E0.W. $02E32A supplies 4. $02E36E/$02E378/$02E3A2/$02E428 store 1/3/2/4. $02E4A4 clears it.
+0x023ABC,0x023AD0,20,dispatch_table,switch_02E340,0x02E340,4,5,layout
+0x023AD0,0x023AE4,20,dispatch_table,select_03D06E,0x03D06E,4,5,ROM byte at $008E2E is 3. $03D05E clears D2.W before the read. Slot 3 selects $03D0A4.
+0x023AE4,0x023AF8,20,dispatch_table,select_060186,0x060186,4,5,Eight callers of $06016E use four-iteration loops. $060172 loads from ROM[$00A380+D3.W]. Additional loop tests at $0492BC/$051984/$057BFA.
+0x023AF8,0x023B0C,20,dispatch_table,Case $5A52A,0x5A52A,4,5,selectors · d1.w scaled by four · upper guard
+0x023AF8,0x023B0C,20,dispatch_table,switch_05A52A,0x05A52A,4,5,upper guard
+0x023B0C,0x023B20,20,dispatch_table,Case $490F6,0x490F6,4,5,selectors · d3.w scaled by four · upper guard
+0x023B0C,0x023B20,20,dispatch_table,switch_0490F6,0x0490F6,4,5,upper guard
+0x023B20,0x023B34,20,dispatch_table,Case $42020,0x42020,4,5,selectors · d5.w scaled by four · upper guard
+0x023B20,0x023B34,20,dispatch_table,switch_042020,0x042020,4,5,upper guard
+0x023B34,0x023B48,20,dispatch_table,dispatch_a4fd,0x394A2,4,5,RAM $A4FD.W. $057EB8 clears it. $03947E/$039482 copy the old value. The merge at $0394E2 preserves it or stores 1..4.
+0x023B34,0x023B48,20,dispatch_table,switch_0394A2,0x0394A2,4,5,layout
+0x023B76,0x023B82,12,known_structure,app_qsm_values,,,,reviewed atlas structure
+0x023B82,0x023B88,6,known_structure,app_tag,,,,reviewed atlas structure
+0x023BA0,0x023BA8,8,data_pointer_array_candidate,ADC0-selected byte grid,0x043BBA,4,2,043B88 sets 1; 043BAA clears; other aliases not exhaustively excluded
+0x023BBA,0x023BBE,4,pointer_cell,Startup pointer,0x02086C,4,1,"MOVEA.L $023BBA.L,A2 immediately precedes JSR (A2). The stored value is $0006340A."
+0x040000,0x040004,4,known_structure,VBR_040000_HEADER_0,,,,reviewed profile data
+0x040000,0x040400,1024,known_structure,app_vectors,,,,reviewed atlas structure
+0x040004,0x040008,4,known_structure,VBR_040000_HEADER_1,,,,reviewed profile data
+0x040018,0x04001C,4,known_structure,VBR_040000_CHK_UNPOPULATED,,,,reviewed profile data
+0x04001C,0x040020,4,known_structure,VBR_040000_TRAPV_UNPOPULATED,,,,reviewed profile data
+0x040034,0x040038,4,known_structure,VBR_040000_RESERVED_13,,,,reviewed profile data
+0x040040,0x040044,4,known_structure,VBR_040000_RESERVED_16,,,,reviewed profile data
+0x040044,0x040048,4,known_structure,VBR_040000_RESERVED_17,,,,reviewed profile data
+0x040048,0x04004C,4,known_structure,VBR_040000_RESERVED_18,,,,reviewed profile data
+0x04004C,0x040050,4,known_structure,VBR_040000_RESERVED_19,,,,reviewed profile data
+0x040050,0x040054,4,known_structure,VBR_040000_RESERVED_20,,,,reviewed profile data
+0x040054,0x040058,4,known_structure,VBR_040000_RESERVED_21,,,,reviewed profile data
+0x040058,0x04005C,4,known_structure,VBR_040000_RESERVED_22,,,,reviewed profile data
+0x04005C,0x040060,4,known_structure,VBR_040000_RESERVED_23,,,,reviewed profile data
+0x056C10,0x056C20,16,known_structure,irq_callback_list,,,,reviewed atlas structure
