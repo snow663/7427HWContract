@@ -6,14 +6,14 @@
 
 - Main reviewed at `427eacdfbb77110babe55357b2e1cdfaaaa49e0d`; ROM-trace ledger batch 13, head `00bc43b7baa51768e50cd2210a3f3279337bb1e061d71aa4d8b066d61f057abe`. The latest tracked analysis covers 55 normal-return helper contracts, 620 sampled replay cases, and 443/479 bounded table-coordinate cases. The physical 16250279 has not been matched to the donor OS 16263425. Donor SHA-256 `96944509df1f725a2b70af8ab8af9947c7fd7469efe9d9306679ac85ffd129cc`. This is a review of the tracked analysis, not a new raw ROM or ledger replay.
 - The [J1850 analysis](../../vpw.md) establishes a separate memory-mapped controller, status/control at FF9000 and data at FF9001. The donor uses CSBAR6=FF90, CSOR6=F820, CSPAR1=00EE or 00A2. CSBAR6 defines the FF9000–FF97FF selection; this is not proof that all addresses are decoded uniquely by the external IC. CSPAR1[1:0]=10 selects an 8-bit port on DATA15:8 under the MC68332 model. CSOR6 uses synchronous ECLK cycles, not a UART/SPI or conventional software-initiated DSACK cycle. Word instructions can therefore cause two byte cycles.
-- A new trace target follows from CSPAR1[9:8]=00: CS10/ADDR23 is reassigned to the discrete ECLK output (MC68332 132-pin reference 125; physical route unverified). Do not substitute CLKOUT. IRQ1 is a hypothesis based on vector 25, not a confirmed wire or electrical behavior. The 90-pad header and DLC IC pinout are unknown. The [flash analysis](../../flash_access.md) remains independent.
-- **132-pin candidate package (owner reports 33 leads per side and pin 1 at top center, not yet confirmed).** The numbers formerly mislabeled as 144-pin actually match Motorola MC68332TS/D Figure 2 (132-pin QFP). Verified against the figure drawing, they are restored in a separate reference column only. The Delco-marked CPU variant, orientation and pin functions remain physically unverified; the actual CPU pin and board-header fields remain unknown. Do not wire or drive a numbered lead until its identity is independently proven. See the [132-pin reference map](mc68332_132_reference.csv), which is not a measured PCM netlist.
+- A new trace target follows from CSPAR1[9:8]=00: CS10/ADDR23 is reassigned to the discrete ECLK output (MC68332 132-pin reference 125; physical route unverified). Do not substitute CLKOUT. IRQ1 is a hypothesis based on vector 25, not a confirmed wire or electrical behavior. The DLC IC pinout remains unknown; initial header matches are reported below. The [flash analysis](../../flash_access.md) remains independent.
+- **132-pin candidate package (owner identifies a likely 132-lead package with pin 1 at top center; 33 leads per side and function match to be confirmed).** The numbers formerly mislabeled as 144-pin actually match Motorola MC68332TS/D Figure 2 (132-pin QFP). Verified against the figure drawing, they are restored in a separate reference column only. The Delco-marked CPU variant, orientation and pin functions remain physically unverified; the board-header fields now include owner-reported continuity for seven CPU leads, with all other positions unknown. Do not wire or drive a numbered lead until its identity is independently proven. See the [132-pin reference map](mc68332_132_reference.csv), which is not a measured PCM netlist.
 
 ## Files
 
 - [BDM schematic PDF](BDM_Bench.pdf) / [KiCad source](BDM_Bench.kicad_sch)
 - [Parallel DLC schematic PDF](DLC_Parallel_Bench.pdf) / [KiCad source](DLC_Parallel_Bench.kicad_sch)
-- [BOM](BOM.csv), [CPU continuity targets](cpu_trace_targets.csv), [combined RP GPIO allocation](integration_gpio.csv)
+- [BOM](BOM.csv), [CPU continuity targets](cpu_trace_targets.csv), [90-via map](header_map.csv), [reported continuity ledger](continuity_measurements.csv), [combined RP GPIO allocation](integration_gpio.csv)
 - [Pin intent and netlists](BDM_Bench.intent.json) ([BDM native](BDM_Bench.actual.xml), [DLC intent](DLC_Parallel_Bench.intent.json), [DLC native](DLC_Parallel_Bench.actual.xml))
 - [Electrical rule results BDM](BDM_Bench.erc.txt) / [DLC](DLC_Parallel_Bench.erc.txt), [verification](verification.txt)
 - `build_interfaces.py`, `verify_interfaces.py`: reproducible native schematic/netlist contract. Open each .kicad_sch with the supplied symbol library, table and project. No physical connector footprints/PCB layout are assigned. Connector numbers are adapter patch positions, not PCM development-header pads, not RP2350 package pins.
@@ -89,6 +89,22 @@ IRQ_SINK  = ARM AND IRQ_LO             (open drain)
 
 - [Motorola MC68332 Technical Summary, p. 7, Figure 2](https://www.farnell.com/datasheets/2293642.pdf#page=7): verified 132-pin top-view drawing. CSV side position counts top/bottom left-to-right and left/right top-to-bottom. ECLK is a configurable CS10 alternative inferred from the SIM register model, not printed as ECLK in the package figure.
 
-## Next action: one probe at a time
+## JDEV physical coordinate convention and first continuity batch
 
-First count 33 leads per side and locate the center pin-1 mark in an oriented top-view photograph. Reference orientation: top left-to-right 17..1, 132..117; left top-to-bottom 18..50; bottom left-to-right 51..83; right top-to-bottom 116..84. With power off, independently check the predicted ground pattern (e.g. 2, 17, 51, 59 and 67) against actual signal ground and identify pin 1 as a candidate VDD via continuity to the CPU supply network; do not assume matching rails alone prove the entire pinout. Once the pin identity has been verified, start with BKPT#/DSCLK and find the corresponding 90-pad header location. Record row/column in the table with a fixed photo orientation, measured resistance, then repeat for IPIPE/DSO, IFETCH/DSI, FREEZE, RESET#, ground and VIO. After the BDM group, trace CS6 toward the candidate DLC device and header; then ECLK and the upper byte data group. Check continuity unpowered, and scope only after identifying the grounds and rails. Do not use the proposed interconnects as a substitute for the physical net map.
+Component-side view: CPU pin 1 at top center, barcode row and via array above CPU, blue FPC toward the left, Intel flash toward the right. A = barcode/board-edge row, B = middle row, C = CPU-side row. Position 01 at left (FPC end), 30 at right (flash end); pin 1 approximately aligned with column 04. Through-hole vias, not a proven connector. Keep the owner-selected 3×30 coordinate convention; the label obscures some pads. Do not mirror the map when accessing the opposite face.
+
+| CPU lead | MC68332 reference signal | JDEV reported pad |
+|---:|---|---|
+| 54 | IPIPE/DSO | C18 |
+| 55 | IFETCH/DSI | C20 |
+| 56 | BKPT#/DSCLK | A02 |
+| 58 | FREEZE | A01 |
+| 68 | RESET# | A19 |
+| 1 | VDD candidate | C30 |
+| 2 | VSS candidate | C27 |
+
+All seven matches are owner-reported continuity beeps, not resistance measurements or powered function verification. In particular C30 and C27 are **candidate** VDD and VSS via CPU pins 1 and 2, not yet independently verified voltage/ground rails. No other pad is presumed connected. Preserve exact endpoint evidence separately from architectural signal hypotheses. The existing circuit drawings remain bench drafts and no drive paths have been connected.
+
+## Next action: remaining DLC targets
+
+Independently confirm the candidate VSS and regulated VDD at C27 and C30, and record resistance both directions relative to the meter leads. Next locate CS6 (121), ECLK (125), ADDR0 (90), R/W (79), and candidate IRQ1 (77) at JDEV, followed by DATA8–15 (100, 99, 98, 97, 94, 93, 92, 91). Keep the board unpowered for continuity measurements. Preserve the reported BDM results and measure actual rail voltage and waveforms only after confirming power and ground. No probing with drive enabled. Do not use the proposed interconnects as a substitute for the physical net map.
