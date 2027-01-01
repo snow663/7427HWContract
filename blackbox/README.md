@@ -44,6 +44,25 @@ This folder keeps the Black Box work independent of the 7427 and 7060 firmware m
 
 In physical order the contiguous low spans are **2, 3, 4, 5, 7, 6** from `0x008000` through `0x01491B`. Span 1 runs from `0x020000` through `0x066F13`. Together they cover 342,064 bytes. Unlisted ranges include live reset code. Do not infer free space from the directory. Segment 6 contains vehicle-specific data and its ID field is intentionally blank.
 
+## Persistent semantic trace ledger
+
+Use the installed **ROM Semantic Trace** skill against `blackbox/.romtrace/96944509df1f725a2b70af8ab8af9947c7fd7469efe9d9306679ac85ffd129cc/`.
+The initial two append-only batches import the existing atlas and selected
+subsystem contracts; the third traces a new [demand-change latch lifecycle](delta_latch_lifecycle.md).
+Each event has a predecessor hash. The raw BIN stays outside the tracked tree.
+The imported evidence is historical/reported unless a new original-byte or
+replay check explicitly establishes the observation; do not interpret imported
+labels, sample traces or graph edge count as complete semantic coverage.
+
+Run the skill's `trace.py status --store <ledger>`, `verify --store <ledger>
+--rom <private donor>`, and `neighbors --store <ledger> --id ram:ff9c38
+--depth 2`. Continue from the recorded resume queue; append revisions instead
+of modifying historical event files. The bootstrap script
+[semantic_trace_seed.py](semantic_trace_seed.py) is for a new empty ledger or
+explicitly recovering the exact first structural import only. Do not reseed an
+existing investigation. The current batch head and backup are independently
+verifiable using the skill's verify and restore commands.
+
 ## Reproduce
 
 Use Python 3.9+ with the standard library. From the repository root, run the snapshot tests with no BIN present.
