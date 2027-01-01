@@ -58,6 +58,9 @@ with a [new verified portable ledger archive](checkpoints/blackbox_romtrace_ledg
 Batch nine reproduces the [wider executable inventory](executable_inventory.md): 77,321 rooted instructions,
 281,236 decoded bytes and 9,208 unclassified bytes after explicit exclusions.
 [Portable nine-batch ledger](checkpoints/blackbox_romtrace_ledger_90281840.zip).
+Batch ten [consolidates the 26-suite PC-entry coverage](execution_coverage.md): 33,086 unique starts
+and 119,982 instruction bytes reached, 42.6624% of decoded executable bytes.
+[Portable ten-batch ledger](checkpoints/blackbox_romtrace_ledger_3b37f092.zip).
 Each event has a predecessor hash. The raw BIN stays outside the tracked tree.
 The imported evidence is historical/reported unless a new original-byte or
 replay check explicitly establishes the observation; do not interpret imported

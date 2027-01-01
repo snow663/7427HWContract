@@ -1,0 +1,857 @@
+{
+  "rom_sha256": "96944509df1f725a2b70af8ab8af9947c7fd7469efe9d9306679ac85ffd129cc",
+  "rom_bytes": 524288,
+  "decoder": "Capstone 5.0.7 with CPU32 table decoder",
+  "emulator": "Unicorn 2.1.4 with existing original-ROM fixtures",
+  "mapped": {
+    "instructions": 77321,
+    "bytes": 281236
+  },
+  "quiet_replay": {
+    "instructions": 18290,
+    "bytes": 67386
+  },
+  "boot_fixture": {
+    "instructions": 28889,
+    "bytes": 105254
+  },
+  "isolated_fixture": {
+    "instructions": 13099,
+    "bytes": 45916
+  },
+  "isolated_only": {
+    "instructions": 4197,
+    "bytes": 14728
+  },
+  "observed_union": {
+    "instructions": 33086,
+    "bytes": 119982
+  },
+  "newly_observed_over_quiet": {
+    "instructions": 14796,
+    "bytes": 52596
+  },
+  "unreached": {
+    "instructions": 44235,
+    "bytes": 161254
+  },
+  "unmatched_observations": [],
+  "unreached_intervals": 2254,
+  "regions": [
+    {
+      "label": "boot",
+      "total": {
+        "instructions": 1905,
+        "bytes": 6966
+      },
+      "reached": {
+        "instructions": 133,
+        "bytes": 458
+      },
+      "boot_fixture": {
+        "instructions": 66,
+        "bytes": 246
+      },
+      "isolated_only": {
+        "instructions": 67,
+        "bytes": 212
+      },
+      "unreached": {
+        "instructions": 1772,
+        "bytes": 6508
+      }
+    },
+    {
+      "label": "application entry and metadata",
+      "total": {
+        "instructions": 21,
+        "bytes": 118
+      },
+      "reached": {
+        "instructions": 19,
+        "bytes": 112
+      },
+      "boot_fixture": {
+        "instructions": 19,
+        "bytes": 112
+      },
+      "isolated_only": {
+        "instructions": 0,
+        "bytes": 0
+      },
+      "unreached": {
+        "instructions": 2,
+        "bytes": 6
+      }
+    },
+    {
+      "label": "application lower code arena",
+      "total": {
+        "instructions": 31957,
+        "bytes": 115736
+      },
+      "reached": {
+        "instructions": 12371,
+        "bytes": 43986
+      },
+      "boot_fixture": {
+        "instructions": 10132,
+        "bytes": 36004
+      },
+      "isolated_only": {
+        "instructions": 2239,
+        "bytes": 7982
+      },
+      "unreached": {
+        "instructions": 19586,
+        "bytes": 71750
+      }
+    },
+    {
+      "label": "application upper code arena",
+      "total": {
+        "instructions": 43438,
+        "bytes": 158416
+      },
+      "reached": {
+        "instructions": 20563,
+        "bytes": 75426
+      },
+      "boot_fixture": {
+        "instructions": 18672,
+        "bytes": 68892
+      },
+      "isolated_only": {
+        "instructions": 1891,
+        "bytes": 6534
+      },
+      "unreached": {
+        "instructions": 22875,
+        "bytes": 82990
+      }
+    }
+  ],
+  "suite_order": [
+    "disassemble",
+    "replay_serial",
+    "replay_reset",
+    "replay_security",
+    "qspi_inventory",
+    "qspi_sensors",
+    "actuator_path",
+    "engine_reference",
+    "airflow",
+    "fuel_control",
+    "transient_fuel",
+    "spark_control",
+    "idle_control",
+    "idle_memory",
+    "idle_oxygen",
+    "idle_transient",
+    "idle_dfco",
+    "idle_adaptive",
+    "idle_state",
+    "vehicle_accessory",
+    "speed_fan",
+    "accessory_feedback",
+    "diagnostic_manager",
+    "trace_delta_latch",
+    "trace_shutdown_retention",
+    "trace_alternate_reset"
+  ],
+  "suites": [
+    {
+      "suite": "disassemble",
+      "fixture_counts": {
+        "scheduler": 1,
+        "isolated": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "75924108f5f4bf4420e9cc5e80aafce42e306a0f8235e42fd020e7da12ea9153",
+      "bitmap_sha256": {
+        "scheduler": "3e7f8ff9b710a978d7c5be742318ac867a0a1895abfe0c05164b87b625b3da24",
+        "isolated": "38388a63c3bc4b8f2ac6c5cb5a337c2f09acf648284055372b777483e1379475"
+      },
+      "scheduler_starts": 18290,
+      "scheduler_mapped_starts": 18290,
+      "scheduler_mapped_bytes": 67386,
+      "isolated_starts": 146,
+      "isolated_mapped_starts": 146,
+      "isolated_mapped_bytes": 488,
+      "union_mapped_starts": 18316,
+      "union_mapped_bytes": 67464
+    },
+    {
+      "suite": "replay_serial",
+      "fixture_counts": {
+        "isolated": 19
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "47ee8500b1c96f6ed4d188a411c625b46e6e50fb409ef6a28efeeb796ec67185",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "2c73c34c993226d8a2a9430934942db71b57486ac034ef732559b3d0abc4fd6f"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 944,
+      "isolated_mapped_starts": 944,
+      "isolated_mapped_bytes": 3220,
+      "union_mapped_starts": 944,
+      "union_mapped_bytes": 3220
+    },
+    {
+      "suite": "replay_reset",
+      "fixture_counts": {
+        "scheduler": 5
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "623c5ceb4271d42a4d82e33680881ee4ea8054326b7cae67fdff4b23fdd8d546",
+      "bitmap_sha256": {
+        "scheduler": "8d9f0b4fad29bd7f712cb41eac0360ba5b6c9b81f5dbde5d2610cb83a76290f0",
+        "isolated": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+      },
+      "scheduler_starts": 17071,
+      "scheduler_mapped_starts": 17071,
+      "scheduler_mapped_bytes": 63166,
+      "isolated_starts": 0,
+      "isolated_mapped_starts": 0,
+      "isolated_mapped_bytes": 0,
+      "union_mapped_starts": 17071,
+      "union_mapped_bytes": 63166
+    },
+    {
+      "suite": "replay_security",
+      "fixture_counts": {
+        "isolated": 1
+      },
+      "stubbed_pcs": [
+        "05FE4C",
+        "061510",
+        "061BDE",
+        "063CC6"
+      ],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "aeab890dcd223b68b95c066a1b4fb0aa7b59835f391664846051a372c1f2fb2d",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "204e3ab0902b4c4569ca623c723b5cbc7048c42bf7070b9315bddd63ae09f7f6"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 200,
+      "isolated_mapped_starts": 200,
+      "isolated_mapped_bytes": 718,
+      "union_mapped_starts": 200,
+      "union_mapped_bytes": 718
+    },
+    {
+      "suite": "qspi_inventory",
+      "fixture_counts": {
+        "isolated": 8,
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "a03f60a65392b30ddc8603e5f7a65233108855223f1dc03b10adcfb64fc83e20",
+      "bitmap_sha256": {
+        "scheduler": "3e7f8ff9b710a978d7c5be742318ac867a0a1895abfe0c05164b87b625b3da24",
+        "isolated": "93d304b0ee306bf6b18c146ec4bfa8acdabfc9a444a9605591770c9a91604555"
+      },
+      "scheduler_starts": 18290,
+      "scheduler_mapped_starts": 18290,
+      "scheduler_mapped_bytes": 67386,
+      "isolated_starts": 159,
+      "isolated_mapped_starts": 159,
+      "isolated_mapped_bytes": 688,
+      "union_mapped_starts": 18345,
+      "union_mapped_bytes": 67656
+    },
+    {
+      "suite": "qspi_sensors",
+      "fixture_counts": {
+        "isolated": 46,
+        "scheduler": 38
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "742489aaa66376735be8a4a589b40476b14ca6ab18061b09db349d324b59fabe",
+      "bitmap_sha256": {
+        "scheduler": "98631cdc65b9d31ddac3571621ce2e9bdcdbbf0ec9bcbae714ad90a35a2511dd",
+        "isolated": "a6c320acd348072ad21013c7bdd1e324e9548ec8fcbb7497074cd122f42100ff"
+      },
+      "scheduler_starts": 18473,
+      "scheduler_mapped_starts": 18473,
+      "scheduler_mapped_bytes": 68546,
+      "isolated_starts": 418,
+      "isolated_mapped_starts": 418,
+      "isolated_mapped_bytes": 1332,
+      "union_mapped_starts": 18887,
+      "union_mapped_bytes": 69862
+    },
+    {
+      "suite": "actuator_path",
+      "fixture_counts": {
+        "isolated": 4
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "bc12a0a4d3a911d53501e361f0f7ee4fb637af88dfe1562201cccb3bf0b04b89",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "7f5caeb2ad4e3028f31e3e615c2e25e1e370055c5adc5b456e235a5079d91d9e"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 250,
+      "isolated_mapped_starts": 250,
+      "isolated_mapped_bytes": 1068,
+      "union_mapped_starts": 250,
+      "union_mapped_bytes": 1068
+    },
+    {
+      "suite": "engine_reference",
+      "fixture_counts": {
+        "isolated": 44,
+        "scheduler": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "448bcf757268bd9043f00cc59fd80f701feea79368e4b4dee46e7dc47bf3ad98",
+      "bitmap_sha256": {
+        "scheduler": "58d1c5c86cda3ddd4fb0049eac5f3e092feb3801ad09ecc936ee93ceeb34d374",
+        "isolated": "a1f9ea45707f3a7cfe5f17d41fc263859e8bb2198cfba603d3a302094d5ecad9"
+      },
+      "scheduler_starts": 20060,
+      "scheduler_mapped_starts": 20060,
+      "scheduler_mapped_bytes": 73762,
+      "isolated_starts": 614,
+      "isolated_mapped_starts": 614,
+      "isolated_mapped_bytes": 2128,
+      "union_mapped_starts": 20371,
+      "union_mapped_bytes": 74852
+    },
+    {
+      "suite": "airflow",
+      "fixture_counts": {
+        "isolated": 114,
+        "scheduler": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "8ab725239371172afb679ee592b6a259efbab4b0fe54ca90d6ffc608c4e1722d",
+      "bitmap_sha256": {
+        "scheduler": "320e58bd4be8a79a59477f96e2bf79197ccb6b8e0200376574f7d72302d7c5f7",
+        "isolated": "14263881619c3cfbf4accf30d9c629f4089da876c57bb0cf17228b97de39569c"
+      },
+      "scheduler_starts": 20328,
+      "scheduler_mapped_starts": 20328,
+      "scheduler_mapped_bytes": 74698,
+      "isolated_starts": 805,
+      "isolated_mapped_starts": 805,
+      "isolated_mapped_bytes": 2704,
+      "union_mapped_starts": 20524,
+      "union_mapped_bytes": 75328
+    },
+    {
+      "suite": "fuel_control",
+      "fixture_counts": {
+        "isolated": 8,
+        "scheduler": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "5813e29d69dd42b7c11df4a4eeb495c0fd4cd3a21b4642b6de1b203c18c99f63",
+      "bitmap_sha256": {
+        "scheduler": "320e58bd4be8a79a59477f96e2bf79197ccb6b8e0200376574f7d72302d7c5f7",
+        "isolated": "d0ab1c7f584e099366648dcf47066f957337423ea8abab4b66b4a588ac1a27b2"
+      },
+      "scheduler_starts": 20328,
+      "scheduler_mapped_starts": 20328,
+      "scheduler_mapped_bytes": 74698,
+      "isolated_starts": 748,
+      "isolated_mapped_starts": 748,
+      "isolated_mapped_bytes": 2644,
+      "union_mapped_starts": 20690,
+      "union_mapped_bytes": 75988
+    },
+    {
+      "suite": "transient_fuel",
+      "fixture_counts": {
+        "isolated": 587,
+        "scheduler": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "08ca24d654fb0fc323cc05bc655f2e71caa834397e3897333e60ebb10e99bd37",
+      "bitmap_sha256": {
+        "scheduler": "320e58bd4be8a79a59477f96e2bf79197ccb6b8e0200376574f7d72302d7c5f7",
+        "isolated": "fe902dd44241ba95e55c03d1a9f2689689fe45ea7ec6994dfa31f0902555a9fb"
+      },
+      "scheduler_starts": 20328,
+      "scheduler_mapped_starts": 20328,
+      "scheduler_mapped_bytes": 74698,
+      "isolated_starts": 1837,
+      "isolated_mapped_starts": 1837,
+      "isolated_mapped_bytes": 6292,
+      "union_mapped_starts": 21054,
+      "union_mapped_bytes": 77128
+    },
+    {
+      "suite": "spark_control",
+      "fixture_counts": {
+        "isolated": 64,
+        "scheduler": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "9ff7f73cdc9df4177def3fde59915ab6e5c39ccc79c823e8fb1c8750b7dcf862",
+      "bitmap_sha256": {
+        "scheduler": "320e58bd4be8a79a59477f96e2bf79197ccb6b8e0200376574f7d72302d7c5f7",
+        "isolated": "093f2814e8f02b3669007f70275bbf3d03004ece3046e288fd3a4d904b7a7eb9"
+      },
+      "scheduler_starts": 20328,
+      "scheduler_mapped_starts": 20328,
+      "scheduler_mapped_bytes": 74698,
+      "isolated_starts": 1451,
+      "isolated_mapped_starts": 1451,
+      "isolated_mapped_bytes": 4982,
+      "union_mapped_starts": 20882,
+      "union_mapped_bytes": 76598
+    },
+    {
+      "suite": "idle_control",
+      "fixture_counts": {
+        "isolated": 11
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "f2b255104c8b3757934f2702f0f6a674952c3f949b54e28d46f21e5c5156be75",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "47f4ef402a1f0f32dadf6b3ab4e5daa58890e88c38bcb6094b09d44210284f00"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 1042,
+      "isolated_mapped_starts": 1042,
+      "isolated_mapped_bytes": 3536,
+      "union_mapped_starts": 1042,
+      "union_mapped_bytes": 3536
+    },
+    {
+      "suite": "idle_memory",
+      "fixture_counts": {
+        "isolated": 8
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "36ab52fbbd52840510e0762cc4e9810d58fb83a881a9765f31b13bdcad7c1a97",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "152f00b0f2e07b80e9f2217347b7df7f41a4fe38c14dae78a18360aaf0a3609c"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 632,
+      "isolated_mapped_starts": 632,
+      "isolated_mapped_bytes": 2284,
+      "union_mapped_starts": 632,
+      "union_mapped_bytes": 2284
+    },
+    {
+      "suite": "idle_oxygen",
+      "fixture_counts": {
+        "isolated": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "47c33b847114cb8e297d81dffa1089b2f57c028d3870e5edfc728d3c67325121",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "c5acdafe7e35ad40f33f62f21da42b6006365b4edff859049f3a92755be053af"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 766,
+      "isolated_mapped_starts": 766,
+      "isolated_mapped_bytes": 2504,
+      "union_mapped_starts": 766,
+      "union_mapped_bytes": 2504
+    },
+    {
+      "suite": "idle_transient",
+      "fixture_counts": {
+        "isolated": 6
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "5b930255860cc513e0d66b9334779805c31566a6fb896de18e3f4ecf478dadc0",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "1d3adcc715957f94df62e691a1f63137b8c1d6e5ee7430507efbe786b6505f42"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 814,
+      "isolated_mapped_starts": 814,
+      "isolated_mapped_bytes": 2868,
+      "union_mapped_starts": 814,
+      "union_mapped_bytes": 2868
+    },
+    {
+      "suite": "idle_dfco",
+      "fixture_counts": {
+        "isolated": 5
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "66a4e8769afc5f7e7b643a5b02407faabc2d35c1f441d78dd9c879adc2dff739",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "0604332b4a078de0e8746c65e9349ea3e9a131e982fa291610d06cc3c2695d48"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 605,
+      "isolated_mapped_starts": 605,
+      "isolated_mapped_bytes": 2170,
+      "union_mapped_starts": 605,
+      "union_mapped_bytes": 2170
+    },
+    {
+      "suite": "idle_adaptive",
+      "fixture_counts": {
+        "isolated": 9
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "e8c509e70aca60d630934f9b9179d6deb922782f7749455133716e755d14f795",
+      "bitmap_sha256": {
+        "scheduler": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+        "isolated": "f09f631f4f087aaff08bbb12f40eb9391f65bd342d1b412d3b0559f359c33453"
+      },
+      "scheduler_starts": 0,
+      "scheduler_mapped_starts": 0,
+      "scheduler_mapped_bytes": 0,
+      "isolated_starts": 782,
+      "isolated_mapped_starts": 782,
+      "isolated_mapped_bytes": 2712,
+      "union_mapped_starts": 782,
+      "union_mapped_bytes": 2712
+    },
+    {
+      "suite": "idle_state",
+      "fixture_counts": {
+        "isolated": 7,
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "b1b93b758e82677c4267f107cff24fee5c82faedc2a7826fad929db4cad3aa3d",
+      "bitmap_sha256": {
+        "scheduler": "d848d1212f69c02f9b6070723f19a02c2bf7a5d5101220814547f97a9341e0b7",
+        "isolated": "480510517756b85ad2a03078ceb4dbf5894b95725e84b5a2ff2067f9d04ea7c3"
+      },
+      "scheduler_starts": 23849,
+      "scheduler_mapped_starts": 23849,
+      "scheduler_mapped_bytes": 87086,
+      "isolated_starts": 511,
+      "isolated_mapped_starts": 511,
+      "isolated_mapped_bytes": 1820,
+      "union_mapped_starts": 23985,
+      "union_mapped_bytes": 87568
+    },
+    {
+      "suite": "vehicle_accessory",
+      "fixture_counts": {
+        "isolated": 13,
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "79e6907c97d89cdccdd5130134a9aa5804b4d8cad60211e5525e4d05bf475937",
+      "bitmap_sha256": {
+        "scheduler": "e0a5ed2107fea831ee9f6e175473c874f7e5ad166c4c38c78bd9e92a13184b5f",
+        "isolated": "f2620c102e7fb1b12b158567bfbf856b15c563f4578ef5522f378b96d3ec1184"
+      },
+      "scheduler_starts": 24048,
+      "scheduler_mapped_starts": 24048,
+      "scheduler_mapped_bytes": 87778,
+      "isolated_starts": 643,
+      "isolated_mapped_starts": 643,
+      "isolated_mapped_bytes": 2212,
+      "union_mapped_starts": 24175,
+      "union_mapped_bytes": 88158
+    },
+    {
+      "suite": "speed_fan",
+      "fixture_counts": {
+        "isolated": 6,
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "90ed2a113cf381108a619fd1cdc8d55070eeb720f25803d0084a04c51b56bbe8",
+      "bitmap_sha256": {
+        "scheduler": "94108bc853eaf3674844de0b9f478ea5b41a613cd5df29a4ec66ea9c0cf12a70",
+        "isolated": "e445e5d88b929bfa89d998f540a9f87919908a9e0a6c83fcf4c23ca16cd96de9"
+      },
+      "scheduler_starts": 23737,
+      "scheduler_mapped_starts": 23737,
+      "scheduler_mapped_bytes": 86746,
+      "isolated_starts": 443,
+      "isolated_mapped_starts": 443,
+      "isolated_mapped_bytes": 1556,
+      "union_mapped_starts": 23805,
+      "union_mapped_bytes": 87000
+    },
+    {
+      "suite": "accessory_feedback",
+      "fixture_counts": {
+        "isolated": 9,
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "acb2cf702a0e3a47179aa5d524e41b9998fad39562995944605dd801fd0f0d57",
+      "bitmap_sha256": {
+        "scheduler": "5c4df04f4ccda87ba6748804d1c91814f016008c0743a05b31f226cfb2c2cf35",
+        "isolated": "0110a94af0d1c71ac6c0c72c18acbc9da343a114ecd920933eb85867eba39944"
+      },
+      "scheduler_starts": 23568,
+      "scheduler_mapped_starts": 23568,
+      "scheduler_mapped_bytes": 86056,
+      "isolated_starts": 417,
+      "isolated_mapped_starts": 417,
+      "isolated_mapped_bytes": 1516,
+      "union_mapped_starts": 23680,
+      "union_mapped_bytes": 86472
+    },
+    {
+      "suite": "diagnostic_manager",
+      "fixture_counts": {
+        "isolated": 15,
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "a7f8a7739ca4ca15f7a934a66a9a994d3626cf8a2a3f3ee037104171198106ef",
+      "bitmap_sha256": {
+        "scheduler": "f0aad921c1dde64e4b1502ba88c23a794b342c90e9461745bcf7e321ce3dfcfa",
+        "isolated": "dd2ccba021c134996287446d96dddcdfb159da7cff5063799bbf4ba7d9b9d6a0"
+      },
+      "scheduler_starts": 23967,
+      "scheduler_mapped_starts": 23967,
+      "scheduler_mapped_bytes": 87298,
+      "isolated_starts": 1765,
+      "isolated_mapped_starts": 1765,
+      "isolated_mapped_bytes": 6046,
+      "union_mapped_starts": 25240,
+      "union_mapped_bytes": 91610
+    },
+    {
+      "suite": "trace_delta_latch",
+      "fixture_counts": {
+        "scheduler": 1
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "e4b1a086b53353273a29f9b6c7cb7db08fce141c229157674f39a349ff0237a9",
+      "bitmap_sha256": {
+        "scheduler": "f075838cbd405797f6009e83c4fa654c4f8de7e9db4ef6db35d56b673b3fd812",
+        "isolated": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+      },
+      "scheduler_starts": 22782,
+      "scheduler_mapped_starts": 22782,
+      "scheduler_mapped_bytes": 83462,
+      "isolated_starts": 0,
+      "isolated_mapped_starts": 0,
+      "isolated_mapped_bytes": 0,
+      "union_mapped_starts": 22782,
+      "union_mapped_bytes": 83462
+    },
+    {
+      "suite": "trace_shutdown_retention",
+      "fixture_counts": {
+        "scheduler": 3
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "4c715484ba7452f0e780ae66b2da90b8c58a89fc2916842284e93a85334f24c2",
+      "bitmap_sha256": {
+        "scheduler": "8ecfb2e24c75fc61263cbca7d3a93af77774a9e94b5e91a7f95e935d779b8100",
+        "isolated": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+      },
+      "scheduler_starts": 23930,
+      "scheduler_mapped_starts": 23930,
+      "scheduler_mapped_bytes": 87462,
+      "isolated_starts": 0,
+      "isolated_mapped_starts": 0,
+      "isolated_mapped_bytes": 0,
+      "union_mapped_starts": 23930,
+      "union_mapped_bytes": 87462
+    },
+    {
+      "suite": "trace_alternate_reset",
+      "fixture_counts": {
+        "scheduler": 9
+      },
+      "stubbed_pcs": [],
+      "checks": "original replay assertions and retained CSV comparisons where supplied",
+      "source_sha256": "9a2fcd2e64b3669d42d1d502d12ab8ffdb14559e46e8a352862c2dc41f2dba96",
+      "bitmap_sha256": {
+        "scheduler": "569a9c31c8c77b9b0cf76bbf282bcf1cf20348b09f85f02c58be92b7f34c4123",
+        "isolated": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+      },
+      "scheduler_starts": 21016,
+      "scheduler_mapped_starts": 21016,
+      "scheduler_mapped_bytes": 77264,
+      "isolated_starts": 0,
+      "isolated_mapped_starts": 0,
+      "isolated_mapped_bytes": 0,
+      "union_mapped_starts": 21016,
+      "union_mapped_bytes": 77264
+    }
+  ],
+  "unreached_atlas_entries": 143,
+  "priority_entry_candidates": [
+    {
+      "pc": "0x063A58",
+      "label": "ext_063A58",
+      "call_sites": 10
+    },
+    {
+      "pc": "0x0659E4",
+      "label": "ext_0659E4",
+      "call_sites": 10
+    },
+    {
+      "pc": "0x06016E",
+      "label": "ext_06016E",
+      "call_sites": 8
+    },
+    {
+      "pc": "0x063EB6",
+      "label": "ext_063EB6",
+      "call_sites": 5
+    },
+    {
+      "pc": "0x062E60",
+      "label": "ext_062E60",
+      "call_sites": 4
+    },
+    {
+      "pc": "0x063A92",
+      "label": "ext_063A92",
+      "call_sites": 4
+    },
+    {
+      "pc": "0x063E80",
+      "label": "ext_063E80",
+      "call_sites": 4
+    },
+    {
+      "pc": "0x064890",
+      "label": "ext_064890",
+      "call_sites": 4
+    },
+    {
+      "pc": "0x0654D4",
+      "label": "ext_0654D4",
+      "call_sites": 4
+    },
+    {
+      "pc": "0x054CFC",
+      "label": "ext_054CFC",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x062D02",
+      "label": "sub_062D02",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x063814",
+      "label": "sub_063814",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x064246",
+      "label": "ext_064246",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x0643DC",
+      "label": "ext_0643DC",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x065D64",
+      "label": "ext_065D64",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x065DC4",
+      "label": "ext_065DC4",
+      "call_sites": 3
+    },
+    {
+      "pc": "0x001EEC",
+      "label": "ext_001EEC",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x040400",
+      "label": "ext_040400",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x041510",
+      "label": "sub_041510",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x044672",
+      "label": "sub_044672",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x04710A",
+      "label": "ext_04710A",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x04A022",
+      "label": "ext_04A022",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x059832",
+      "label": "ext_059832",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x05DBCA",
+      "label": "ext_05DBCA",
+      "call_sites": 2
+    },
+    {
+      "pc": "0x05E350",
+      "label": "sub_05E350",
+      "call_sites": 2
+    }
+  ],
+  "scope": "Instruction-entry reach only; boot-capable fixtures may include isolated direct calls. Includes host-modeled CPU32 operations and stop boundaries; excludes known simulated security stubs. Not semantic or physical validation."
+}
