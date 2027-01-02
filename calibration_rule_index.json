@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "purpose": "Persistent index of disassembly-backed calibration behavior and diagnostic heuristics.",
   "policy": {
     "authority_order": [
@@ -25,103 +25,29 @@
     "aldl_channels",
     "physical_effects"
   ],
-  "verification_states": [
-    "candidate",
-    "trace_verified",
-    "execution_verified",
-    "invalidated"
-  ],
-  "rule_template": {
-    "id": null,
-    "kind": "implementation",
-    "rom_identity": {
-      "mask": null,
-      "revision": null,
-      "sha256": null
-    },
-    "subsystem": null,
-    "aliases": [],
-    "calibration_addresses": [],
-    "instruction_addresses": [],
-    "ram_addresses": [],
-    "aldl_channels": [],
-    "physical_effects": [],
-    "expression": null,
-    "arithmetic": {
-      "width_bits": null,
-      "signedness": null,
-      "scaling": null,
-      "rounding": null,
-      "saturation": null
-    },
-    "directionality": {
-      "increase": null,
-      "decrease": null
-    },
-    "conditions": [],
-    "dependencies": [],
-    "exceptions": [],
-    "evidence": {
-      "source_paths": [],
-      "instruction_trace": [],
-      "test_vectors": []
-    },
-    "verification_status": "candidate"
-  },
-  "heuristic_template": {
-    "id": null,
-    "kind": "heuristic",
-    "scope": [],
-    "observations": [],
-    "hypothesis": null,
-    "preconditions": [],
-    "supporting_rule_ids": [],
-    "confounders": [],
-    "discriminating_tests": [],
-    "counterevidence": [],
-    "recommended_action": null,
-    "confidence": "unassessed",
-    "status": "candidate"
-  },
-  "rules": [
+  "methodology": "knowledge/methodology/investigation_heuristics.json",
+  "schema": "knowledge/methodology/record_templates.json",
+  "codebases": [
     {
-      "id": "FUEL.BPC.001",
-      "kind": "implementation",
-      "rom_identity": {
-        "mask": "D8",
-        "revision": "7427 port; exact revision pending",
-        "sha256": null
-      },
-      "subsystem": "fuel.base_delivery",
-      "aliases": [
-        "BPC",
-        "Base Pulse Constant"
-      ],
-      "physical_effects": [
-        "base fuel quantity",
-        "base pulse width"
-      ],
-      "expression": "Nominal relative model: fuel_new / fuel_old = BPC_old / BPC_new",
-      "directionality": {
-        "increase": "candidate: decreases base fuel",
-        "decrease": "candidate: increases base fuel"
-      },
-      "conditions": [
-        "Other inputs held constant"
-      ],
-      "dependencies": [
-        "injector offset",
-        "delivery mode",
-        "pulse width limits"
-      ],
-      "evidence": {
-        "source_paths": [],
-        "instruction_trace": [],
-        "test_vectors": []
-      },
-      "verification_status": "candidate",
-      "notes": "Conversation-derived hypothesis; bind to actual disassembly before use as verified calibration guidance."
+      "id": "D8_7060_OEM",
+      "source_root": "7060",
+      "index": "knowledge/codebases/D8_7060_OEM/index.json"
+    },
+    {
+      "id": "D8_7427_PORT",
+      "source_root": "d8-port",
+      "index": "knowledge/codebases/D8_7427_PORT/index.json"
+    },
+    {
+      "id": "31_7427_OEM",
+      "source_root": "semantic-graph",
+      "index": "knowledge/codebases/31_7427_OEM/index.json"
+    },
+    {
+      "id": "BLACKBOX",
+      "source_root": "blackbox",
+      "index": "knowledge/codebases/BLACKBOX/index.json"
     }
   ],
-  "heuristics": []
+  "cross_reference": "knowledge/cross_reference/equivalence.json"
 }

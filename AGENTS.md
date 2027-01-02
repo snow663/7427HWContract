@@ -183,3 +183,7 @@ audit journal. Keep stack-local EST/lag words and descriptor-selected serial
 staging as site roles, not invented absolute variables. Legacy recovery slots
 A/B have a counter/clear role but no proved monitor number. The empty current
 broadcast schedule does not imply requested ALDL replies are disabled.
+
+# Calibration knowledge index
+
+Before calibration recommendations or semantic admission, consult `calibration_rule_index.json` and the applicable codebase/revision index under `knowledge/`. Follow the investigation heuristics and verification gates there; preserve existing evidence and semantic admission requirements. Record candidate findings and unresolved dependencies persistently; never treat a candidate as verified. Cross-codebase equivalence requires independent target evidence. Update affected rules and invalidate dependent conclusions when executable behavior changes.

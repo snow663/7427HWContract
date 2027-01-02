@@ -1,0 +1,44 @@
+{
+  "rules": [
+    {
+      "id": "FUEL.BPC.001",
+      "kind": "implementation",
+      "rom_identity": {
+        "mask": "D8",
+        "revision": "7427 port; exact revision pending",
+        "sha256": null
+      },
+      "subsystem": "fuel.base_delivery",
+      "aliases": [
+        "BPC",
+        "Base Pulse Constant"
+      ],
+      "physical_effects": [
+        "base fuel quantity",
+        "base pulse width"
+      ],
+      "expression": "Nominal relative model: fuel_new / fuel_old = BPC_old / BPC_new",
+      "directionality": {
+        "increase": "candidate: decreases base fuel",
+        "decrease": "candidate: increases base fuel"
+      },
+      "conditions": [
+        "Other inputs held constant"
+      ],
+      "dependencies": [
+        "injector offset",
+        "delivery mode",
+        "pulse width limits"
+      ],
+      "evidence": {
+        "source_paths": [],
+        "instruction_trace": [],
+        "test_vectors": []
+      },
+      "verification_status": "candidate",
+      "notes": "Conversation-derived hypothesis; bind to actual disassembly before use as verified calibration guidance.",
+      "codebase_id": "D8_7427_PORT",
+      "revision_id": null
+    }
+  ]
+}

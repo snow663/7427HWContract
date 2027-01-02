@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "heuristics": [
+    {
+      "id": "H001",
+      "statement": "Trace consumers before assigning data meaning",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H002",
+      "statement": "Trace producers and consumers of RAM",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H003",
+      "statement": "Resolve reachable conditional branches and retain unresolved edges",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H004",
+      "statement": "Reconstruct arithmetic before assigning units",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H005",
+      "statement": "Distinguish intermediate values from final outputs",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H006",
+      "statement": "Group repeated instruction patterns as candidates",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H007",
+      "statement": "Treat shared RAM as potential subsystem interfaces",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H008",
+      "statement": "Trace timers to update sources",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H009",
+      "statement": "Check overflow truncation saturation and rounding",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H010",
+      "statement": "Compare ROM families without assuming equivalence",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H011",
+      "statement": "Prioritize high dependency unresolved nodes",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H012",
+      "statement": "Seek counterexamples",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H013",
+      "statement": "Preserve conflicting evidence",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H014",
+      "statement": "Reuse revision-qualified verified mappings",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    },
+    {
+      "id": "H015",
+      "statement": "Invalidate dependent conclusions on evidence changes",
+      "kind": "investigation_policy",
+      "status": "adopted"
+    }
+  ],
+  "priority": {
+    "formula": "(0.4*dependency+0.35*impact+0.25*uncertainty)/effort",
+    "scale": [
+      1,
+      10
+    ],
+    "status": "provisional",
+    "fairness": "Periodically process low-priority unresolved items; priority is not evidence."
+  },
+  "verification": {
+    "states": [
+      "candidate",
+      "trace_verified",
+      "execution_verified",
+      "invalidated"
+    ],
+    "trace_verified_requires": [
+      "exact ROM identity",
+      "instruction trace",
+      "conditions",
+      "arithmetic"
+    ],
+    "execution_verified_requires": [
+      "trace verification",
+      "reproducible passing vectors"
+    ],
+    "invalidation": "Propagate through dependency graph; unknown impact requires review."
+  }
+}
