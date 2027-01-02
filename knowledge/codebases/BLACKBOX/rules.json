@@ -1,3 +1,28 @@
 {
-  "rules": []
+  "rules": [
+    {
+      "id": "BB.FUEL.MIX.001",
+      "codebase_id": "BLACKBOX",
+      "revision_id": "16263425",
+      "subsystem": "fuel.base_delivery",
+      "aliases": [
+        "normalized mixture word"
+      ],
+      "expression": "divisor = mixture==0 ? 65535 : min(65535,floor(37632*4096/mixture)); base=min(65535,floor(charge*5120/divisor))",
+      "directionality": {
+        "increase": "nondecreasing base fuel at fixed charge, subject to quantization and saturation"
+      },
+      "ram_addresses": [
+        "FF9B8E",
+        "FF9B8C",
+        "FF9B54",
+        "FF9AFA"
+      ],
+      "evidence_ids": [
+        "BB.FUEL.DOC"
+      ],
+      "verification_status": "candidate",
+      "notes": "Imported documented reconstruction; bind raw instruction trace and existing replay assertions before promotion. Not physical AFR."
+    }
+  ]
 }

@@ -39,6 +39,121 @@
       "notes": "Conversation-derived hypothesis; bind to actual disassembly before use as verified calibration guidance.",
       "codebase_id": "D8_7427_PORT",
       "revision_id": null
+    },
+    {
+      "codebase_id": "D8_7427_PORT",
+      "revision_id": "V6-R4",
+      "subsystem": "fuel.delivery",
+      "evidence_ids": [
+        "PORT.R4.ASYNC"
+      ],
+      "verification_status": "trace_verified",
+      "exceptions": [
+        "CPU request only; physical injector delivery not established"
+      ],
+      "id": "PORT.FUEL.MODE.001",
+      "aliases": [
+        "sync async hysteresis"
+      ],
+      "calibration_addresses": [
+        "82F3",
+        "82F5",
+        "82F7",
+        "82F8",
+        "82F9",
+        "82FA"
+      ],
+      "ram_addresses": [
+        "003F",
+        "0073",
+        "0206",
+        "0153",
+        "00DE"
+      ],
+      "instruction_addresses": [
+        "AA4F",
+        "AA5B",
+        "AA62",
+        "AA6F",
+        "AA72",
+        "AA74",
+        "AA77",
+        "AA79",
+        "AA7B",
+        "AA87"
+      ],
+      "expression": "If 5B.4 clear and 73.7 set, select async when BPW <= selected threshold OR (MAP raw > selected threshold AND RPM raw > selected threshold). Prior 3F.4 selects pair; async sets 3F.4 and requests zero sync.",
+      "directionality": {
+        "increase": "Increasing selected BPW threshold expands async admission at fixed inputs."
+      }
+    },
+    {
+      "codebase_id": "D8_7427_PORT",
+      "revision_id": "V6-R4",
+      "subsystem": "fuel.delivery",
+      "evidence_ids": [
+        "PORT.R4.ASYNC"
+      ],
+      "verification_status": "trace_verified",
+      "exceptions": [
+        "CPU request only; physical injector delivery not established"
+      ],
+      "id": "PORT.FUEL.PACKET.001",
+      "aliases": [
+        "minimum async shot",
+        "maximum async shot"
+      ],
+      "calibration_addresses": [
+        "82FB",
+        "82FD",
+        "82FF"
+      ],
+      "ram_addresses": [
+        "0208",
+        "01F1"
+      ],
+      "instruction_addresses": [
+        "AAA9",
+        "AAAC",
+        "AAAF",
+        "AAB3",
+        "AAB5",
+        "AAB9",
+        "AABE",
+        "AAD1"
+      ],
+      "expression": "total=low16(RAM0208+RAM01F1); if total>max dispatch low16(max+bias); else if total>min dispatch low16(total+bias); else no dispatch.",
+      "conditions": [
+        "Execution reaches AAA9"
+      ],
+      "directionality": {
+        "increase": "Increasing minimum delays normal dispatch; capped branch has precedence."
+      }
+    },
+    {
+      "codebase_id": "D8_7427_PORT",
+      "revision_id": "V6-R4",
+      "subsystem": "fuel.delivery",
+      "evidence_ids": [
+        "PORT.R4.ASYNC"
+      ],
+      "verification_status": "trace_verified",
+      "exceptions": [
+        "CPU request only; physical injector delivery not established"
+      ],
+      "id": "PORT.FUEL.LOG.001",
+      "aliases": [
+        "saved BPW"
+      ],
+      "ram_addresses": [
+        "0206",
+        "0204"
+      ],
+      "instruction_addresses": [
+        "AB05",
+        "AB08"
+      ],
+      "expression": "RAM0204=RAM0206 at AB08; not final actuator command."
     }
   ]
 }
